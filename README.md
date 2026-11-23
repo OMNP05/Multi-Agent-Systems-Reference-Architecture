@@ -330,6 +330,12 @@ Prices are fetched on each request, and the catalog is cached in memory for 1 ho
 
 ---
 
+### Traceability: the "7. Trace" tab
+Every Generate run is traced by `backend/tracing.py` (a LangChain callback handler). The **7. Trace** tab shows each pipeline step (`load_kb`, `build_prompt`, `call_llm`, `validate_json`, `fetch_prices`, `calculate`) with timing, retries as extra attempts, the exact system and user prompt, each LLM call nested under its step (model, temperature, tokens, stop reason, raw answer), and validation errors fed back to the LLM. Failed runs are traced too. **Download trace JSON** saves the run.
+- Stored in memory (last 20 runs, lost on restart): `GET /api/trace/{id}`. The API key is never recorded and is scrubbed from every string; the endpoint is reduced to its host.
+- Each run carries a **prompt version** (hash of `prompts.py`).
+- **Optional LangSmith** (off by default; sends prompts to the LangSmith cloud, so check your data rules first). Add to `backend/.env`: `LANGSMITH_TRACING=true`, `LANGSMITH_API_KEY=...`, optionally `LANGSMITH_PROJECT=gcp-bom`. No code change needed.
+
 ## 9. Security and reliability features
 
 - **API key handling:** the user's LLM key is sent with each request, used in memory, and never stored or logged. Error messages never include request details. The pricing key lives only in a backend environment variable.

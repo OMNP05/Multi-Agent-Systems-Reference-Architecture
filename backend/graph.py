@@ -232,8 +232,9 @@ def build_graph():
 GRAPH = build_graph()
 
 
-def run_agent(req: BomRequest) -> dict:
-    out = GRAPH.invoke({"req": req})
+def run_agent(req: BomRequest, recorder=None) -> dict:
+    """Run the graph. `recorder` (tracing.TraceRecorder) is attached as a callback to trace every step and LLM call."""
+    out = GRAPH.invoke({"req": req}, config={"callbacks": [recorder]} if recorder else None)
     if not out.get("bom"):
         raise ValueError(f"The LLM did not return a valid BOM after {out.get('attempts', 0)} attempts: {out.get('error')}")
     # Use-case-specific layer purposes from the LLM (keys may be ids or names); the catalogue's generic text is only a fallback.

@@ -86,6 +86,22 @@
   .tab.on { color:var(--blue); border-bottom-color:var(--blue); }
   .tab .n { margin-left:6px; background:var(--bg); color:var(--muted); border-radius:10px; padding:1px 8px; font-size:12px; }
   .tab.on .n { background:var(--blue-l); color:var(--blue-d); }
+  .tr { padding:16px 20px; }
+  .tr-sum { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:14px; }
+  .tr-sum .chip b { font-weight:600; }
+  .tr details { border:1px solid var(--line); border-radius:8px; margin:8px 0; background:var(--card); }
+  .tr details details { margin:8px 12px 12px; background:var(--bg); }
+  .tr summary { cursor:pointer; padding:10px 14px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .tr summary .ms { margin-left:auto; color:var(--muted); font-size:12px; }
+  .tr .body { padding:0 14px 12px; }
+  .tr .st-ok { color:var(--green); } .tr .st-error { color:var(--red); }
+  .tr .lbl { color:var(--muted); font-size:12px; margin:10px 0 4px; }
+  .tr pre { margin:0; padding:10px 12px; background:var(--bg); border:1px solid var(--line); border-radius:6px; max-height:340px; overflow:auto;
+            white-space:pre-wrap; word-break:break-word; font:12px/1.5 ui-monospace, Consolas, monospace; color:var(--text); }
+  .tr details details pre { background:var(--card); }
+  .tr .kv { display:flex; gap:6px 18px; flex-wrap:wrap; color:var(--muted); font-size:12px; margin-top:6px; }
+  .tr .bar { height:4px; background:var(--blue-l); border-radius:2px; margin:0 14px 10px; position:relative; }
+  .tr .bar i { position:absolute; top:0; bottom:0; background:var(--blue); border-radius:2px; min-width:2px; }
   .split { display:flex; align-items:flex-start; }
   .side { flex:0 0 250px; padding:14px 10px; border-right:1px solid var(--line); position:sticky; top:0; max-height:80vh; overflow:auto; }
   .side h4 { margin:12px 10px 4px; font-size:11px; letter-spacing:.06em; color:var(--muted); font-weight:500; }
@@ -148,6 +164,7 @@
       <button class="tab" data-k="bom">4. BOM<span class="n" id="nBom">0</span></button>
       <button class="tab" data-k="boq">5. BOQ<span class="n" id="nBoq">0</span></button>
       <button class="tab" data-k="cost">6. Cost</button>
+      <button class="tab" data-k="trace">7. Trace<span class="n" id="nTrace">0</span></button>
     </div>
 
     <div class="body" id="pIn">
@@ -297,6 +314,7 @@ const EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const EYE_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.9 10.9 0 0 1 12 19C5 19 1 12 1 12a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A10.9 10.9 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19M14.12 14.12A3 3 0 1 1 9.88 9.88"/><path d="M1 1l22 22"/></svg>';
 const ENVS = ["DEV", "SIT", "UAT", "PROD"];
 let data = null;
+let traceData = null;  // trace of the last run (also kept for failed runs)
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -399,7 +417,47 @@ function costHtml(rows) {
   return table('<th>BOM component</th><th class="num">Total instances</th><th>Price (Cloud Billing Catalog API)</th><th>Formula</th><th class="num">Monthly ($)</th><th class="num">One-time build ($)</th>', body, foot, 1000);
 }
 
-const RESULT_TABS = ["pipeline", "bom", "boq", "cost"];
+// 7. Trace: every pipeline step and LLM call of the last run (prompts, answers, timing, tokens)
+const dur = ms => ms == null ? "" : ms >= 1000 ? (ms / 1000).toFixed(1) + " s" : ms + " ms";
+const pre = t => `<pre>${esc(t)}</pre>`;
+function llmHtml(c) {
+  const d = c.data, kv = [d.provider && "provider: " + d.provider, d.model && "model: " + d.model,
+    d.temperature != null && "temperature: " + d.temperature, d.stop_reason && "stop: " + d.stop_reason,
+    d.input_tokens != null && `tokens in/out: ${d.input_tokens}/${d.output_tokens}`].filter(Boolean);
+  const msgs = (d.messages || []).map(m => `<div class="lbl">Prompt: ${esc(m.role)} message (${m.content.length.toLocaleString()} characters)</div>${pre(m.content)}`).join("");
+  return `<details ${c.status === "error" ? "open" : ""}><summary><b>LLM call</b><span class="st-${c.status}">${c.status}</span><span class="ms">${dur(c.duration_ms)}</span></summary>
+    <div class="body"><div class="kv">${kv.map(esc).map(x => `<span>${x}</span>`).join("")}</div>${msgs}
+    ${d.response != null ? `<div class="lbl">LLM answer (raw)</div>${pre(d.response)}` : ""}
+    ${d.error ? `<div class="lbl">Error</div>${pre(d.error)}` : ""}</div></details>`;
+}
+function stepHtml(s, total) {
+  const d = s.data, skip = new Set(["system", "user", "raw", "error"]);
+  const kv = Object.entries(d).filter(([k]) => !skip.has(k)).map(([k, v]) => `<span>${esc(k)}: ${esc(v)}</span>`).join("");
+  const left = total ? (s.start_ms / total * 100).toFixed(1) : 0, w = total ? Math.max(s.duration_ms / total * 100, .5).toFixed(1) : 0;
+  return `<details ${s.status === "error" || d.error ? "open" : ""}><summary><b>${esc(s.name)}</b>${s.iteration > 1 ? `<span class="small">attempt ${s.iteration}</span>` : ""}
+      <span class="st-${s.status}">${s.status}</span><span class="ms">${dur(s.duration_ms)}</span></summary>
+    <div class="bar"><i style="left:${left}%;width:${w}%"></i></div>
+    <div class="body"><div class="kv">${kv}</div>
+    ${d.system ? `<div class="lbl">System prompt (${d.system.length.toLocaleString()} characters)</div>${pre(d.system)}` : ""}
+    ${d.user ? `<div class="lbl">User prompt (${d.user.length.toLocaleString()} characters)</div>${pre(d.user)}` : ""}
+    ${s.children.map(llmHtml).join("")}
+    ${s.name === "validate_json" && d.error ? `<div class="lbl">Validation error (fed back to the LLM on the retry)</div>${pre(d.error)}` : d.error ? `<div class="lbl">Error</div>${pre(d.error)}` : ""}</div></details>`;
+}
+function traceHtml() {
+  const t = traceData;
+  if (!t) return '<div class="empty">No trace yet. Click Generate; every prompt and LLM call of the run is recorded here.</div>';
+  const m = t.meta, s = t.summary;
+  const chips = [["Status", t.status], ["Total time", dur(t.duration_ms)], ["LLM calls", s.llm_calls], ["Attempts", s.attempts],
+    ["Tokens in / out", `${s.input_tokens} / ${s.output_tokens}`], ["Model", m.model], ["Provider", m.provider],
+    ["Endpoint host", m.endpoint_host || "default"], ["Prompt version", m.prompt_version], ["Run id", t.id],
+    ["LangSmith", m.langsmith ? "on" : "off"]].map(([k, v]) => `<span class="chip">${esc(k)}: <b>${esc(v)}</b></span>`).join("");
+  return `<div class="tr"><div class="tr-sum">${chips}<button id="dlTrace" style="margin-left:auto">Download trace JSON</button></div>
+    ${t.error ? `<div class="lbl">Run failed</div>${pre(t.error)}` : ""}
+    <div class="small" style="margin-bottom:6px">Steps run in order, retries shown as extra attempts. The API key is never recorded.</div>
+    ${t.steps.map(x => stepHtml(x, t.duration_ms)).join("")}</div>`;
+}
+
+const RESULT_TABS = ["pipeline", "bom", "boq", "cost", "trace"];
 function render() {
   const has = !!data;
   $("csv").disabled = !has;
@@ -413,7 +471,18 @@ function render() {
   $("nPipe").textContent = $("nBom").textContent = $("nBoq").textContent = has ? data.rows.length : 0;
   const isRes = RESULT_TABS.includes(tab);
   $("pIn").hidden = tab !== "inputs"; $("pLlm").hidden = tab !== "llm"; $("mainv").hidden = !isRes;
+  $("nTrace").textContent = traceData ? traceData.summary.llm_calls : 0;
   if (!isRes) return;
+  if (tab === "trace") {
+    $("mainv").innerHTML = traceHtml();
+    const b = $("dlTrace");
+    if (b) b.addEventListener("click", () => {
+      const url = URL.createObjectURL(new Blob([JSON.stringify(traceData, null, 2)], { type: "application/json" }));
+      const a = Object.assign(document.createElement("a"), { href: url, download: `trace_${traceData.id}.json` });
+      document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+    return;
+  }
   if (!has) { $("mainv").innerHTML = '<div class="empty">No components yet. Fill in Inputs and LLM Setup, then click Generate.</div>'; return; }
   $("mainv").innerHTML = { pipeline: pipelineHtml, bom: bomHtml, boq: boqHtml, cost: costHtml }[tab](ordered());
 }
@@ -464,7 +533,12 @@ $("go").addEventListener("click", async () => {
   try {
     const res = await fetch("/api/bom", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     const d = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(Array.isArray(d.detail) ? d.detail.map(x => x.msg).join("; ") : (d.detail || res.statusText));
+    if (!res.ok) {
+      const tid = res.headers.get("X-Trace-Id");  // a failed run is traced too: show where it broke
+      if (tid) { try { const tr = await fetch("/api/trace/" + tid); if (tr.ok) { traceData = await tr.json(); render(); } } catch (e) {} }
+      throw new Error(Array.isArray(d.detail) ? d.detail.map(x => x.msg).join("; ") : (d.detail || res.statusText));
+    }
+    traceData = d.trace || null; delete d.trace;
     data = d; tab = "pipeline"; render(); setStatus(`Done: ${d.rows.length} components.`, "ok");
   } catch (e) { setStatus("Failed: " + e.message, "err"); }
   finally { $("go").disabled = false; }
@@ -490,7 +564,7 @@ $("csv").addEventListener("click", () => {
 });
 
 $("reset").addEventListener("click", () => {
-  data = null; tab = "inputs"; $("usecase").value = "";
+  data = null; traceData = null; tab = "inputs"; $("usecase").value = "";
   NFR_FIELDS.forEach(([id]) => { $(id).value = ""; });
   document.querySelectorAll(".bad").forEach(x => x.classList.remove("bad")); setStatus(""); render();
 });
