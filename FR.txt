@@ -1,0 +1,20 @@
+FR : 
+The system lets a user enter the name of a public GitHub repository, either as owner/repo or a full GitHub URL, and receive a short, easy-to-read decision brief. Before processing, the system validates the input; if the name is invalid, not found, or private, it shows a clear message and asks the user to enter a correct one. Once a valid repository is accepted, three AI agents work strictly one after another: the first agent reads the project's documentation (such as the README and docs), the second agent analyses that content to identify the project's strengths and risks, and the third agent writes a plain-language summary that ends with exactly one recommendation, Adopt, Trial or Avoid, along with a one-line reason. The user sees progress at each stage (reading docs, analysing, writing) and then the final brief, which is clearly labelled as AI-generated and based on documentation only. Results are cached per repository so repeat requests return quickly, and if any agent fails, the system retries once before showing a friendly error message. No login is needed in the first version, and the page is available 24x7.
+
+150 , 
+1,000 users per hour , 
+99.99 ,
+Web page loads in under 2 s (p95). Each new result is delivered within 60 s (p95). Repeat or cached repos return in under 2 s. Invalid repo name is rejected in under 2 s , 
+15 minutes ,
+1 hour , 
+
+All data (storage, cache, backups, logs) stays in India. The LLM and any other service that processes data must run in an Indian region. , 
+
+Primary: Mumbai. Backup and DR: second Indian region (Hyderabad). Continuous replication to meet the 15-minute RPO. , 
+
+Only the web page is public. Everything else (app, agents, database, cache) is on private networking with no public IPs. Encryption in transit (TLS 1.2+) and at rest (managed keys, KMS). Secrets in a vault. Tamper-proof (immutable) audit logs. Repo-name input validation, rate limiting, and WAF in front of the page. Treat README content as untrusted to guard against prompt injection.
+
+Automatic scaling on CPU and queue depth, handling 3x peak (3,000 users per hour) without manual action. Scale back down when load drops to control cost.
+
+NFR : 
+Input accepts owner/repo or a full GitHub URL. If the name is invalid, not found, or private, the system asks the user for a correct one with a clear message. Three agents run strictly in sequence: (1) Docs Reader, (2) Strengths and Risks Analyst, (3) Summary Writer. Output is a short brief in plain language, ending with exactly one verdict (Adopt, Trial or Avoid) and a one-line reason, and labelled as AI-generated and based on documentation only. Per-stage progress is shown while the result is generated. Results are cached per repo to reduce cost and latency. If an agent fails, retry once, then show a friendly error. The system must be monitored with dashboards and alerts (latency, errors, availability, agent failures, GitHub and LLM rate limits, cost). Running costs must stay within an agreed monthly budget, with budget alerts at 50%, 80% and 100% and a cap on LLM usage per user and per day. Operating hours are 24x7. No login required for the first version.

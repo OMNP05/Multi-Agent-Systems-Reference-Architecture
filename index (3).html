@@ -1,0 +1,932 @@
+ hy<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi Agent Volumetrics Calculator</title>
+<style>
+  :root { --bg:#fff; --fg:#1b1f24; --muted:#5b6670; --line:#d6dbe0; --accent:#1f6feb; --bad:#c0392b; --warn:#a06a00; --ok:#1a7f37; --card:#f6f8fa; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#14181d; --fg:#e6e9ec; --muted:#9aa5af; --line:#2c333b; --accent:#58a6ff; --bad:#ff7b72; --warn:#e3b341; --ok:#56d364; --card:#1b2128; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, sans-serif; background:var(--bg); color:var(--fg); }
+  main { max-width: 1800px; width: 100%; margin: 0 auto; padding: 20px 24px 60px; }
+  h1 { font-size: 22px; margin: 0 0 4px; text-transform: uppercase; letter-spacing: .02em; }
+  h2 { font-size: 16px; margin: 24px 0 8px; } h3 { font-size: 14px; margin: 16px 0 6px; } h4 { margin: 0 0 2px; font-size: 14px; }
+  .hint { color: var(--muted); font-size: 13px; } .sub { color: var(--muted); margin: 0 0 14px; max-width: 900px; }
+
+  .bar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin: 14px 0; }
+  .bar .grow { flex:1; }
+  .tabs { display:flex; gap:4px; border-bottom:1px solid var(--line); margin-bottom:16px; overflow-x:auto; }
+  .tab { background:none; border:0; padding:10px 14px; cursor:pointer; color:var(--muted); font:inherit; border-bottom:2px solid transparent; white-space:nowrap; display:flex; align-items:center; gap:8px; }
+  .tab.on { color:var(--fg); font-weight:600; border-bottom-color:var(--accent); }
+  .num { display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; border:1px solid var(--line); font-size:12px; }
+  .tab.on .num { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .count { background:var(--card); border:1px solid var(--line); border-radius:999px; padding:0 8px; font-size:12px; }
+
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px 18px; }
+  label { display:block; font-weight:600; font-size:13px; margin:14px 0 4px; }
+  input, select, textarea { width:100%; padding:8px; font:inherit; color:var(--fg); background:var(--bg); border:1px solid var(--line); border-radius:6px; }
+  textarea { min-height:150px; resize:vertical; }
+  .row { display:grid; grid-template-columns: 1fr 1fr; gap:12px; } @media (max-width:640px) { .row { grid-template-columns: 1fr; } }
+  fieldset { border:1px solid var(--line); border-radius:8px; margin:18px 0 0; padding:4px 14px 14px; } legend { font-weight:600; padding:0 6px; }
+  .btn { padding:8px 14px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--fg); cursor:pointer; font:inherit; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; } .btn:disabled { opacity:.5; cursor:default; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0; } .chip { background:var(--bg); border:1px solid var(--line); border-radius:999px; padding:2px 6px 2px 12px; display:inline-flex; gap:6px; align-items:center; }
+  .chip button { border:0; background:none; cursor:pointer; color:var(--muted); font-size:16px; line-height:1; }
+  .extra { display:grid; grid-template-columns: 1fr 2fr auto; gap:8px; margin-top:8px; } @media (max-width:640px) { .extra { grid-template-columns: 1fr; } }
+
+  .stats { display:grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap:8px; margin:6px 0 4px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:8px 12px; } .stat b { display:block; font-size:20px; } .stat span { color:var(--muted); font-size:12px; }
+  .cards { display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap:10px; }
+  .mini { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 14px; } .mini p { margin:6px 0; }
+  .meta { color:var(--muted); font-size:12px; } .mini ul { margin:4px 0; padding-left:18px; }
+  .tags { display:flex; flex-wrap:wrap; gap:4px; } .tag { border:1px solid var(--line); border-radius:999px; padding:0 8px; font-size:12px; background:var(--bg); }
+  .badge { display:inline-block; padding:1px 10px; border-radius:999px; font-size:12px; font-weight:600; border:1px solid var(--line); }
+  .valid { color:var(--ok); } .valid_with_warnings, .warning { color:var(--warn); } .failed, .error { color:var(--bad); }
+  .tablewrap { overflow-x:auto; } table { border-collapse:collapse; width:100%; font-size:13px; margin:4px 0 8px; }
+  th, td { border:1px solid var(--line); padding:5px 8px; text-align:left; vertical-align:top; } th { background:var(--card); }
+  .quote { color:var(--muted); font-style:italic; }
+  .err { color:var(--bad); margin-top:10px; white-space:pre-wrap; }
+  /* edit layer: origin chips, tags, dimmed items, banner, impact panel, pinned apply bar */
+  .chiprow { display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 14px; }
+  .ochip { border:1px solid var(--line); background:var(--bg); color:var(--fg); border-radius:999px; padding:3px 12px; font:inherit; font-size:13px; cursor:pointer; }
+  .ochip b { margin-left:6px; }
+  .ochip.on { outline:2px solid var(--accent); outline-offset:1px; }
+  .ochip.ai { border-color:var(--ok); color:var(--ok); } .ochip.user { border-color:var(--accent); color:var(--accent); } .ochip.removed { border-color:var(--warn); color:var(--warn); }
+  .otag { display:inline-block; border-radius:999px; padding:0 8px; font-size:11px; font-weight:600; margin-left:6px; border:1px solid var(--line); vertical-align:middle; }
+  .otag.ai { color:var(--ok); border-color:var(--ok); } .otag.user { color:var(--accent); border-color:var(--accent); } .otag.removed { color:var(--warn); border-color:var(--warn); }
+  .off { opacity:.5; } .off .nm { text-decoration:line-through; }
+  .pick { display:inline-flex; align-items:center; gap:6px; cursor:pointer; }
+  .pick input { width:auto; }
+  .banner { border:1px solid var(--warn); border-left-width:4px; border-radius:6px; padding:10px 14px; margin:10px 0; background:var(--card); }
+  .banner ul { margin:6px 0; padding-left:20px; } .banner .btn { margin-top:4px; }
+  .impact { border:1px dashed var(--warn); border-radius:6px; padding:8px 14px; margin:10px 0; font-size:13px; }
+  .impact.bad { border-color:var(--bad); color:var(--bad); }
+  .applybar { position:sticky; bottom:0; z-index:5; display:flex; gap:10px; align-items:center; padding:10px 16px; margin-top:16px; background:var(--card); border:1px solid var(--accent); border-radius:8px; box-shadow:0 -2px 8px rgba(0,0,0,.2); }
+  .applybar .grow { flex:1; }
+  .adder { border:1px solid var(--line); border-radius:8px; padding:10px 14px; margin:8px 0; }
+  .adder .row { margin-top:6px; }
+  .struck { text-decoration:line-through; color:var(--muted); }
+  [hidden] { display:none !important; }
+
+  /* ---- Logical BOM tab (self-contained; scoped to #panel-lbom so the other tabs are unaffected) ---- */
+  #panel-lbom { --blue:#1a73e8; --blue-d:#1765cc; --blue-l:#e8f0fe; --red:#d93025; --green:#188038; --in:#fff; --tgl:#bdc1c6; --text:#202124; --warn:#b06000; padding:0; }
+  @media (prefers-color-scheme: dark) { #panel-lbom { --blue:#6ea8fe; --blue-d:#8ab4f8; --blue-l:#1f2a3d; --red:#f28b82; --green:#81c995; --in:#0d0f14; --tgl:#4a4f5a; --text:#e8eaed; --warn:#fdd663; } }
+  #panel-lbom .lbcfg { padding:16px 20px 0; }
+  #panel-lbom .lbcfg .row { grid-template-columns: 1fr 1fr 1fr 1fr; } @media (max-width:760px) { #panel-lbom .lbcfg .row { grid-template-columns: 1fr; } }
+  #panel-lbom .lbcfg label { margin:0 0 4px; }
+  #panel-lbom button { padding:9px 18px; border:1px solid var(--line); background:var(--in); color:var(--blue); border-radius:8px; cursor:pointer; font:inherit; font-weight:500; }
+  #panel-lbom button:hover:not(:disabled) { background:var(--blue-l); }
+  #panel-lbom button.primary { background:var(--blue); border-color:var(--blue); color:#fff; }
+  #panel-lbom button.primary:hover:not(:disabled) { background:var(--blue-d); }
+  #panel-lbom button:disabled { opacity:.5; cursor:not-allowed; }
+  #panel-lbom table { width:100%; border-collapse:collapse; margin:4px 0 8px; font-size:14px; }
+  #panel-lbom th, #panel-lbom td { padding:12px 16px; text-align:left; border:0; border-bottom:1px solid var(--line); vertical-align:top; }
+  #panel-lbom th { color:var(--muted); font-weight:500; font-size:12px; white-space:nowrap; background:var(--bg); }
+  #panel-lbom td.num, #panel-lbom th.num { text-align:right; white-space:nowrap; }
+  #panel-lbom tbody tr:hover { background:var(--card); }
+  #panel-lbom .small { color:var(--muted); font-size:12px; }
+  #panel-lbom .chip { background:var(--blue-l); color:var(--blue-d); padding:4px 12px; border-radius:16px; font-size:13px; display:inline-block; }
+  #panel-lbom .sec { display:inline-block; font-size:10px; letter-spacing:.06em; background:var(--card); color:var(--blue-d); border:1px solid var(--line); border-radius:10px; padding:0 8px; margin-right:6px; vertical-align:middle; }
+  #panel-lbom .empty { padding:28px 20px; color:var(--muted); text-align:center; }
+  #panel-lbom .st-ok { color:var(--green); } #panel-lbom .st-error { color:var(--red); }
+  #panel-lbom input, #panel-lbom select { background:var(--in); }
+  #panel-lbom .lb { padding:16px 20px 20px; }
+  #panel-lbom .lb h4 { margin:20px 0 8px; font-size:13px; font-weight:500; }
+  #panel-lbom .lb .bar2 { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  #panel-lbom .lb .badge { display:inline-block; padding:2px 10px; border-radius:12px; font-size:12px; font-weight:500; border:1px solid var(--line); }
+  #panel-lbom .lb .b-ok { color:var(--green); } #panel-lbom .lb .b-warn { color:var(--warn); } #panel-lbom .lb .b-bad { color:var(--red); }
+  #panel-lbom .lb .box { border:1px solid var(--line); border-radius:8px; padding:10px 14px; margin:8px 0; background:var(--bg); font-size:13px; }
+  #panel-lbom .lb .box.bad { border-color:var(--red); } #panel-lbom .lb .box.warn { border-color:var(--warn); }
+  #panel-lbom .lb details { margin:4px 0; } #panel-lbom .lb summary { cursor:pointer; color:var(--blue); font-size:12px; }
+  #panel-lbom .lb blockquote { margin:6px 0; padding:6px 10px; border-left:3px solid var(--blue); background:var(--card); font:12px/1.5 ui-monospace, Consolas, monospace; white-space:pre-wrap; word-break:break-word; }
+  #panel-lbom .lb pre { margin:6px 0; padding:10px 12px; background:var(--bg); border:1px solid var(--line); border-radius:8px; max-width:100%; overflow:auto;
+            white-space:pre-wrap; word-break:break-word; overflow-wrap:anywhere; font:12px/1.5 ui-monospace, Consolas, monospace; color:var(--text); }
+  #panel-lbom .lb .dlog { display:flex; flex-direction:column; gap:6px; margin:8px 0; }
+  #panel-lbom .lb .dl { border:1px solid var(--line); border-radius:8px; padding:8px 12px; background:var(--bg); font-size:13px; overflow-wrap:anywhere; }
+  #panel-lbom .lb .tag { display:inline-block; font-size:11px; padding:1px 8px; border-radius:10px; margin-right:8px; border:1px solid var(--line); background:var(--card); white-space:nowrap; }
+  /* four states: green = included by the AI, blue = added by you, amber = removed by you, grey = not selected by the AI */
+  #panel-lbom .lb .tag.inc { color:var(--green); border-color:var(--green); } #panel-lbom .lb .tag.add { color:var(--blue); border-color:var(--blue); }
+  #panel-lbom .lb .tag.rm { color:var(--warn); border-color:var(--warn); } #panel-lbom .lb .tag.rej { color:var(--muted); } #panel-lbom .lb .tag.retry { color:var(--warn); }
+  #panel-lbom .lb tr.ai > td:first-child { box-shadow:inset 3px 0 0 var(--green); } #panel-lbom .lb tr.added > td:first-child { box-shadow:inset 3px 0 0 var(--blue); }
+  #panel-lbom .lb tr.removed > td:first-child { box-shadow:inset 3px 0 0 var(--warn); } #panel-lbom .lb tr.none > td:first-child { box-shadow:inset 3px 0 0 var(--tgl); }
+  #panel-lbom .lb tr.added { background:var(--blue-l); } #panel-lbom .lb tr.removed { background:rgba(176,96,0,.08); }
+  #panel-lbom .lb .dl.ai { border-left:3px solid var(--green); } #panel-lbom .lb .dl.added { border-left:3px solid var(--blue); }
+  #panel-lbom .lb .dl.removed { border-left:3px solid var(--warn); } #panel-lbom .lb .dl.none { border-left:3px solid var(--tgl); }
+  #panel-lbom .lb .dlh { display:flex; align-items:center; gap:4px; flex-wrap:wrap; } #panel-lbom .lb .dlh .abtn { margin-left:auto; }
+  #panel-lbom .lb .abtn { padding:3px 12px; font-size:12px; border-radius:6px; white-space:nowrap; background:var(--in); }
+  #panel-lbom .lb .abtn.add { color:var(--green); border-color:var(--green); } #panel-lbom .lb .abtn.remove { color:var(--red); border-color:var(--red); }
+  #panel-lbom .lb .abtn:hover:not(:disabled) { background:var(--blue-l); }
+  #panel-lbom .lb .legend { margin:4px 0 10px; line-height:2.2; }
+  /* the legend chips are filter buttons */
+  #panel-lbom .lb button.fbtn { cursor:pointer; font:inherit; font-size:12px; padding:2px 12px; margin:0 8px 0 0; }
+  #panel-lbom .lb button.fbtn b { margin-left:4px; font-weight:600; }
+  #panel-lbom .lb button.fbtn:hover:not(.on) { background:var(--blue-l); }
+  #panel-lbom .lb button.fbtn.on { background:var(--blue-l); box-shadow:0 0 0 2px currentColor; font-weight:600; }
+  #panel-lbom .lb button.fbtn.all { color:var(--text); }
+  #panel-lbom .lb .dl .meta { color:var(--muted); font-size:12px; margin-top:4px; }
+  #panel-lbom .lb .gchips { display:flex; gap:4px; flex-wrap:wrap; margin-top:6px; }
+  #panel-lbom .lb .gchips span { font-size:11px; padding:0 6px; border-radius:8px; border:1px solid var(--line); background:var(--card); }
+  #panel-lbom .lb .gs { display:flex; gap:6px; flex-wrap:wrap; }
+  #panel-lbom .lb .g-pass { color:var(--green); } #panel-lbom .lb .g-warn { color:var(--warn); } #panel-lbom .lb .g-fail { color:var(--red); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Multi Agent Volumetrics Calculator</h1>
+  <p class="sub">Describe a use case and your non-functional requirements. <strong>Agent 1</strong> extracts the requirements, each traced to your own words, and designs the agentic flow. The later agents are not part of this page yet.</p>
+
+  <div class="tabs" role="tablist">
+    <button class="tab on" id="tab-in" type="button" role="tab" aria-selected="true"><span class="num">1</span>Inputs</button>
+    <button class="tab" id="tab-flow" type="button" role="tab" aria-selected="false"><span class="num">2</span>Agentic Flow <span class="count" id="count-flow">0</span></button>
+    <button class="tab" id="tab-lbom" type="button" role="tab" aria-selected="false"><span class="num">3</span>Logical BOM <span class="count" id="nLb">0</span></button>
+  </div>
+
+  <section class="card" id="panel-in" role="tabpanel">
+    <div class="row">
+      <div><label for="cloud" style="margin-top:0">Cloud provider</label><select id="cloud"></select></div>
+      <div><label for="region" style="margin-top:0">Region</label><input id="region" maxlength="40"></div>
+    </div>
+    <label>Environments <span class="hint">(add or remove)</span></label>
+    <div class="chips" id="chips"></div>
+    <div class="row"><input id="newenv" maxlength="40" placeholder="Add environment, e.g. DR"><div><button type="button" class="btn" id="addenv">Add</button></div></div>
+
+    <label for="use_case">Use case <span class="hint">(business problem, users, scenarios, expected usage)</span></label>
+    <textarea id="use_case" maxlength="20000" placeholder="e.g. A support assistant answers customer questions from our product manuals and hands the chat to a human agent when it is not confident. Customers use a web chat."></textarea>
+
+    <fieldset><legend>Non-functional requirements <span class="hint">(all optional; empty means not stated)</span></legend>
+      <div class="row">
+        <div><label for="nfr_concurrent_users">Peak concurrent users</label><input id="nfr_concurrent_users" placeholder="e.g. 800"></div>
+        <div><label for="nfr_availability">Availability target</label><input id="nfr_availability" placeholder="e.g. 99.9%"></div>
+        <div><label for="nfr_rpo">RPO <span class="hint">(data you can afford to lose)</span></label><input id="nfr_rpo" placeholder="e.g. 15 minutes"></div>
+        <div><label for="nfr_rto">RTO <span class="hint">(time to recover)</span></label><input id="nfr_rto" placeholder="e.g. 1 hour"></div>
+        <div><label for="nfr_latency">Response latency</label><input id="nfr_latency" placeholder="e.g. p95 under 5 s"></div>
+        <div><label for="nfr_data_residency">Data residency</label><input id="nfr_data_residency" placeholder="e.g. all data stays in India"></div>
+      </div>
+      <label for="nfr_compliance">Security and compliance</label><input id="nfr_compliance" placeholder="e.g. SOC 2, PCI DSS, private networking only">
+      <label>Other requirements <span class="hint">(your own name and value, e.g. budget = 5000 USD per month)</span></label>
+      <div id="extras"></div>
+      <button type="button" class="btn" id="addextra" style="margin-top:8px">+ Add requirement</button>
+    </fieldset>
+
+    <div class="bar" style="margin-top:18px">
+      <button class="btn primary" id="go" type="button">Generate</button>
+      <span class="hint" id="status" role="status"></span>
+    </div>
+    <div class="err" id="error" role="alert" hidden></div>
+  </section>
+
+  <section class="card" id="panel-flow" role="tabpanel" hidden>
+    <p class="hint" id="empty-flow">Nothing yet. Fill in <strong>Inputs</strong> and click <strong>Generate</strong>.</p>
+    <div id="out-flow" hidden>
+      <div class="bar">
+        <button class="btn" id="download" type="button">Download JSON-LD</button>
+        <span class="hint" id="dlnote"></span>
+        <span class="hint" id="flowstatus" role="status"></span>
+      </div>
+      <div class="err" id="flowerror" role="alert" hidden></div>
+      <div id="stale" class="banner" hidden></div>
+      <div class="impact" id="impact" hidden></div>
+      <div class="chiprow" id="originchips" role="group" aria-label="Filter by origin"></div>
+      <div id="flowbody"></div>
+      <h2>Add to the design</h2>
+      <div id="adders"></div>
+      <div id="pendinglist"></div>
+    </div>
+  </section>
+
+
+  <section class="card" id="panel-lbom" role="tabpanel" hidden>
+    <div class="lbcfg">
+      <div class="row">
+        <div><label for="lb_provider">LLM provider</label>
+          <select id="lb_provider">
+            <option value="openai_compatible">OpenAI-compatible</option>
+            <option value="azure_openai">Azure OpenAI</option>
+            <option value="anthropic">Anthropic</option>
+            <option value="gemini">Google Gemini</option>
+          </select></div>
+        <div><label for="lb_endpoint" id="lb_eplabel">Endpoint URL</label><input id="lb_endpoint" placeholder="https://api.openai.com/v1"></div>
+        <div><label for="lb_model">Model / deployment</label><input id="lb_model" placeholder="gpt-4o"></div>
+        <div><label for="lb_apikey">API key</label><input id="lb_apikey" type="password" autocomplete="off" spellcheck="false"></div>
+      </div>
+      <p class="hint">The API key is sent to your backend with each request and is never saved. The use case and non-functional requirements are taken from the Inputs tab.</p>
+    </div>
+    <div id="lbmain"></div>
+  </section>
+  <div class="applybar" id="applybar" hidden>
+    <span id="applycount"></span>
+    <span class="grow"></span>
+    <button class="btn" id="discard" type="button">Discard</button>
+    <button class="btn primary" id="apply" type="button">Apply changes</button>
+  </div>
+</main>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var cfg = null, envs = [], last = null;
+
+  // All model text goes in with textContent, never innerHTML.
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined && text !== null) e.textContent = String(text); return e; }
+  function showError(msg) { var e = $("error"); e.textContent = msg || ""; e.hidden = !msg; }
+
+  function setTab(name) {
+    ["in", "flow", "lbom"].forEach(function (t) {
+      $("panel-" + t).hidden = t !== name;
+      $("tab-" + t).className = "tab" + (t === name ? " on" : "");
+      $("tab-" + t).setAttribute("aria-selected", t === name ? "true" : "false");
+    });
+  }
+  $("tab-in").onclick = function () { setTab("in"); }; $("tab-flow").onclick = function () { setTab("flow"); }; $("tab-lbom").onclick = function () { setTab("lbom"); };
+
+  // ---------- inputs ----------
+  function renderChips() {
+    var box = $("chips"); box.textContent = "";
+    envs.forEach(function (name, i) {
+      var c = el("span", "chip", name), x = el("button", "", "×"); x.type = "button"; x.title = "Remove " + name;
+      x.onclick = function () { envs.splice(i, 1); renderChips(); }; c.appendChild(x); box.appendChild(c);
+    });
+  }
+  function addEnv() {
+    var v = $("newenv").value.trim(); if (!v) return;
+    if (envs.some(function (e) { return e.toLowerCase() === v.toLowerCase(); })) { $("newenv").value = ""; return; }
+    if (envs.length >= cfg.limits.max_envs) { showError("At most " + cfg.limits.max_envs + " environments are supported."); return; }
+    showError(""); envs.push(v.slice(0, 40)); $("newenv").value = ""; renderChips();
+  }
+  $("addenv").onclick = addEnv;
+  $("newenv").onkeydown = function (ev) { if (ev.key === "Enter") { ev.preventDefault(); addEnv(); } };
+
+  function addExtra() {
+    if ($("extras").children.length >= cfg.limits.nfr_extra_max_items) { showError("At most " + cfg.limits.nfr_extra_max_items + " extra requirements."); return; }
+    var r = el("div", "extra"), key = el("input"), val = el("input"), rm = el("button", "btn", "Remove");
+    key.placeholder = "Name, e.g. budget"; key.maxLength = cfg.limits.nfr_extra_key_max;
+    val.placeholder = "Value, e.g. 5000 USD per month"; val.maxLength = cfg.limits.nfr_extra_value_max;
+    rm.type = "button"; rm.onclick = function () { r.remove(); };
+    r.appendChild(key); r.appendChild(val); r.appendChild(rm); $("extras").appendChild(r);
+  }
+  $("addextra").onclick = addExtra;
+  $("cloud").onchange = function () { $("region").value = cfg.default_region[$("cloud").value] || ""; };
+
+  var NFR_KEYS = ["concurrent_users", "availability", "rpo", "rto", "latency", "data_residency", "compliance"];
+  function collect() {
+    var nfr = {}; NFR_KEYS.forEach(function (k) { nfr[k] = $("nfr_" + k).value.trim(); });
+    nfr.extra = Array.prototype.map.call($("extras").children, function (r) { return { key: r.children[0].value.trim(), value: r.children[1].value.trim() }; })
+      .filter(function (x) { return x.key || x.value; });
+    return { use_case: $("use_case").value.trim(), cloud_provider: $("cloud").value, region: $("region").value.trim(), environments: envs, nfr: nfr };
+  }
+  function detail(d) { return Array.isArray(d) ? d.map(function (e) { return (e.loc || []).slice(1).join(".") + ": " + e.msg; }).join("\n") : String(d || "Request failed."); }
+
+  $("go").onclick = function () {
+    showError("");
+    var body = collect();
+    if (body.use_case.length < cfg.limits.use_case_min) { setTab("in"); showError("The use case must be at least " + cfg.limits.use_case_min + " characters."); return; }
+    if (!body.environments.length) { setTab("in"); showError("Add at least one environment."); return; }
+    $("go").disabled = true; $("status").textContent = "Running. This can take a minute or two...";
+    fetch("/api/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), cache: "no-store" })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (res) {
+        if (!res.ok) { showError(detail(res.j.detail)); $("status").textContent = ""; return; }
+        startFlow(res.j.artifacts[0] || null); setTab("flow");
+        $("status").textContent = last && last.validation.status !== "failed" ? "Done. Review the Agentic Flow tab." : "Agent 1 could not finish. See the issues in the Agentic Flow tab.";
+      })
+      .catch(function () { showError("Could not reach the server."); $("status").textContent = ""; })
+      .then(function () { $("go").disabled = false; });
+  };
+
+  $("download").onclick = function () {
+    if (!last) return;
+    var d = JSON.parse(JSON.stringify(last));
+    ["flow_needs_update", "issues_after_edit", "marked_stale"].forEach(function (k) { delete d[k]; }); // page-only extras
+    var blob = new Blob([JSON.stringify(d, null, 2)], { type: "application/ld+json" }), a = el("a");
+    a.href = URL.createObjectURL(blob); a.download = "agent1-" + last.request_id + "-v" + last.version + ".jsonld";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  };
+
+  // ---------- Agentic Flow tab ----------
+  // State: `last` is the last APPLIED envelope. `pending` holds edits not applied yet; the page shows them on top of
+  // `last` (an overlay) and asks the server what they would break (/api/preview), using the same rules as /api/edit.
+  var pending = [], filter = null, lastStale = [], previewTimer = null, previewSeq = 0, previewBad = false, addersBuilt = false;
+  var LABELS = { ai: "included by AI", user: "added by you", removed: "removed by you" };
+  var REQ_GROUPS = [["functional", "Functional"], ["non_functional", "Non-functional"], ["constraints", "Constraints"], ["dependencies", "Dependencies"]];
+
+  function section(box, title) { box.appendChild(el("h2", "", title)); }
+  function ul(items) { var u = el("ul"); items.forEach(function (t) { u.appendChild(el("li", "", t)); }); return u; }
+  function tags(items) { var d = el("div", "tags"); items.forEach(function (t) { d.appendChild(el("span", "tag", t)); }); return d; }
+  function table(parent, heads, rows, strike) {
+    if (!rows.length) { parent.appendChild(el("p", "hint", "None.")); return; }
+    var w = el("div", "tablewrap"), t = el("table"), hr = el("tr");
+    heads.forEach(function (h) { hr.appendChild(el("th", "", h)); }); t.appendChild(hr);
+    rows.forEach(function (r, i) { var tr = el("tr", strike && strike(i) ? "struck" : ""); r.forEach(function (c) { tr.appendChild(el("td", "", c)); }); t.appendChild(tr); });
+    w.appendChild(t); parent.appendChild(w);
+  }
+  function stats(box, pairs) {
+    var g = el("div", "stats");
+    pairs.forEach(function (p) { var s = el("div", "stat"); s.appendChild(el("b", "", p[1])); s.appendChild(el("span", "", p[0])); g.appendChild(s); });
+    box.appendChild(g);
+  }
+  function source(s) {
+    if (!s) return "";
+    if (s.kind === "user_added") return "added by you";
+    return s.kind + (s.ref ? " (" + s.ref + ")" : "") + (s.quote ? " — “" + s.quote + "”" : "");
+  }
+
+  function postJson(url, body) {
+    return fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), cache: "no-store" })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); });
+  }
+  function showFlowError(msg) { var e = $("flowerror"); e.textContent = msg || ""; e.hidden = !msg; }
+
+  // ----- selection state: stored value + the pending overlay -----
+  function pendingSel(target, id) {
+    for (var i = 0; i < pending.length; i++) { var p = pending[i]; if (p.op === "set_selected" && p.target === target && p.id === id) return p; }
+    return null;
+  }
+  function isGone(target, id) { return pending.some(function (p) { return p.op === "remove_user_item" && p.target === target && p.id === id; }); }
+  // Saved items plus the additions waiting to be applied, so a new item shows in its list at once (marked pending).
+  function withPending(items, op, make) {
+    var out = (items || []).slice();
+    pending.forEach(function (p, i) {
+      if (p.op !== op) return;
+      var it = make(p);
+      if (!it) return;              // the builder returns null when the addition belongs to a different list
+      it.__pending = i + 1; out.push(it);
+    });
+    return out;
+  }
+  function nextIds(rq) {
+    var n = { FR: 0, NFR: 0 };
+    ["functional", "non_functional"].forEach(function (g) { (rq[g] || []).forEach(function (r) { var m = /^(FR|NFR)-(\d+)$/.exec(r.id); if (m) n[m[1]] = Math.max(n[m[1]], +m[2]); }); });
+    return n;
+  }
+  function isSelected(item, target, id) { var p = pendingSel(target, id); return p ? p.selected : item.selected !== false; }
+  function labelOf(item, sel) { return item.origin === "user" ? "user" : (sel ? "ai" : "removed"); }
+
+  function toggle(target, id, item, value) {
+    var i = pending.findIndex(function (p) { return p.op === "set_selected" && p.target === target && p.id === id; });
+    if (i >= 0) pending.splice(i, 1);
+    if (value !== (item.selected !== false)) pending.push({ op: "set_selected", target: target, id: id, selected: value });
+    changed();
+  }
+  function changed() { renderFlow(); renderPending(); updateBar(); schedulePreview(); }
+
+  // checkbox for an AI item; a Remove button for something the user added (it was never the AI's, so remove deletes it)
+  function selBox(target, id, item, sel) {
+    var w = el("span", "pick");
+    if (item.origin === "user") {
+      var rm = el("button", "btn", "Remove"); rm.type = "button"; rm.title = "Delete what you added";
+      rm.onclick = function () { pending.push({ op: "remove_user_item", target: target, id: id }); changed(); };
+      w.appendChild(rm); return w;
+    }
+    var cb = el("input"); cb.type = "checkbox"; cb.checked = sel; cb.setAttribute("aria-label", (sel ? "Deselect " : "Select ") + id);
+    cb.onchange = function () { toggle(target, id, item, cb.checked); };
+    w.appendChild(cb); return w;
+  }
+  function otag(lab) { return el("span", "otag " + lab, LABELS[lab]); }
+
+  // a table whose rows are items the user can select, deselect or (if added by them) remove
+  function itemTable(parent, heads, items, target, idOf, cellsOf) {
+    var shown = [];
+    items.forEach(function (it) {
+      var id = idOf(it); if (isGone(target, id)) return;
+      var sel = isSelected(it, target, id), lab = labelOf(it, sel);
+      if (!filter || filter === lab) shown.push([it, id, sel, lab]);
+    });
+    if (!shown.length) { parent.appendChild(el("p", "hint", filter ? "None match this filter." : "None.")); return; }
+    var w = el("div", "tablewrap"), t = el("table"), hr = el("tr");
+    hr.appendChild(el("th", "", "")); heads.forEach(function (h) { hr.appendChild(el("th", "", h)); }); t.appendChild(hr);
+    shown.forEach(function (s) {
+      var tr = el("tr", s[2] ? "" : "off"), td0 = el("td");
+      td0.appendChild(selBox(target, s[1], s[0], s[2])); tr.appendChild(td0);
+      cellsOf(s[0]).forEach(function (c, i) { var td = el("td", "", c); if (i === 0) { td.appendChild(otag(s[3])); if (s[0].__pending) td.appendChild(el("span", "otag", "pending")); } tr.appendChild(td); });
+      t.appendChild(tr);
+    });
+    w.appendChild(t); parent.appendChild(w);
+  }
+
+  // counts for the origin chips, over every selectable list on the tab
+  function countOrigins(rq, fl) {
+    var c = { all: 0, ai: 0, user: 0, removed: 0 };
+    function add(items, target, idOf) {
+      (items || []).forEach(function (it) {
+        var id = idOf(it); if (isGone(target, id)) return;
+        c.all++; c[labelOf(it, isSelected(it, target, id))]++;
+      });
+    }
+    REQ_GROUPS.forEach(function (g) { add(rq[g[0]], "requirement", function (x) { return x.id; }); });
+    ["agents", "tools", "security"].forEach(function (g) { add(fl[g], g, function (x) { return x.name; }); });
+    return c;
+  }
+  function renderOrigin(c) {
+    var box = $("originchips"); box.textContent = "";
+    var head = el("span", "hint", "Included in the design (" + (c.ai + c.user) + ")"); head.style.alignSelf = "center"; head.style.marginRight = "8px"; box.appendChild(head);
+    [[null, "All", c.all, ""], ["ai", "included by AI", c.ai, "ai"], ["user", "added by you", c.user, "user"], ["removed", "removed by you", c.removed, "removed"]].forEach(function (d) {
+      var b = el("button", "ochip " + d[3] + (filter === d[0] ? " on" : "")); b.type = "button"; b.textContent = d[1]; b.appendChild(el("b", "", d[2]));
+      b.onclick = function () { filter = filter === d[0] ? null : d[0]; renderFlow(); };
+      box.appendChild(b);
+    });
+  }
+
+  function startFlow(a1) {
+    last = a1; pending = []; filter = null; lastStale = []; previewBad = false;
+    showFlowError(""); showImpact(null); renderFlow(); renderPending(); updateBar();
+  }
+
+  function renderStale() {
+    var b = $("stale"); b.textContent = ""; var c = (last && last.content) || {}, any = false;
+    if (c.flow_needs_update) {
+      var issues = c.flow_issues || [];
+      b.appendChild(el("strong", "", "Flow design is out of date: " + issues.length + " issue" + (issues.length === 1 ? "" : "s")));
+      b.appendChild(ul(issues.slice(0, 12).map(function (i) { return i.message; })));
+      var btn = el("button", "btn primary", "Update flow design"); btn.type = "button"; btn.onclick = redesign; b.appendChild(btn);
+      b.appendChild(el("div", "hint", "Re-runs only the flow design, not the requirements. Your selections are kept and removed items stay removed."));
+      any = true;
+    }
+    if (lastStale.length) { b.appendChild(el("p", "hint", "Outputs of later agents are marked stale: " + lastStale.join(", ") + ".")); any = true; }
+    b.hidden = !any;
+  }
+
+  function renderFlow() {
+    var body = $("flowbody"); body.textContent = "";
+    $("empty-flow").hidden = true; $("out-flow").hidden = false;
+    if (!last) { body.appendChild(el("p", "err", "No output.")); $("originchips").hidden = true; $("adders").hidden = true; return; }
+    var a1 = last, v = a1.validation, c = a1.content || {}, rq = c.requirements, fl = c.flow, design = !!(rq && fl);
+    $("originchips").hidden = !design; $("adders").hidden = !design;
+    renderStale();
+
+    var head = el("div", "mini");
+    head.appendChild(el("h4", "", "Agent 1: " + a1.agent.name + " v" + a1.agent.version + " · version " + a1.version));
+    head.appendChild(el("span", "badge " + v.status, v.status.replace(/_/g, " ")));
+    head.appendChild(el("div", "meta", "request " + a1.request_id + " · " + a1.cloud_provider + " / " + a1.region + " · model: " + (a1.agent.model || "-") + " · model calls: " + v.llm_calls + " · schema " + a1.schema_version));
+    body.appendChild(head);
+
+    if (v.issues.length) {
+      section(body, "Validation issues (" + v.issues.length + ")");
+      var u = el("ul");
+      v.issues.forEach(function (i) { var li = el("li"); li.appendChild(el("span", i.severity, i.severity + " [" + i.code + "] ")); li.appendChild(document.createTextNode((i.path ? i.path + ": " : "") + i.message)); u.appendChild(li); });
+      body.appendChild(u);
+    }
+    if (!design) { $("count-flow").textContent = 0; return; }
+
+    // the design as the user sees it: saved items plus pending additions
+    var ids = nextIds(rq);
+    rq = Object.assign({}, rq);
+    rq.functional = withPending(rq.functional, "add_requirement", function (p) {
+      return p.group === "functional" ? { id: "FR-" + (++ids.FR) + "*", text: p.text, priority: p.priority || "unspecified", source: { kind: "user_added" }, origin: "user", selected: true } : null;
+    }).filter(Boolean);
+    rq.non_functional = withPending(rq.non_functional, "add_requirement", function (p) {
+      return p.group === "non_functional" ? { id: "NFR-" + (++ids.NFR) + "*", category: p.category, text: p.text, value: p.value || "", source: { kind: "user_added" }, origin: "user", selected: true } : null;
+    }).filter(Boolean);
+    fl = Object.assign({}, fl);
+    fl.agents = withPending(fl.agents, "add_agent", function (p) { return { name: p.name, type: p.type, role: p.role, responsibilities: [], model_need: "", tools: [], memory: "none", knowledge_sources: [], human_in_loop: false, satisfies: [], origin: "user", selected: true }; });
+    fl.tools = withPending(fl.tools, "add_tool", function (p) { return { name: p.name, kind: p.kind, purpose: p.purpose, used_by: [], origin: "user", selected: true }; });
+    var counts = countOrigins(rq, fl); renderOrigin(counts);
+    function live(items, target, idOf) { return (items || []).filter(function (x) { return !isGone(target, idOf(x)) && isSelected(x, target, idOf(x)); }).length; }
+    var byName = function (x) { return x.name; }, byId = function (x) { return x.id; };
+    var nAgents = live(fl.agents, "agents", byName);
+    $("count-flow").textContent = nAgents;
+    stats(body, [["requirements", live(rq.functional, "requirement", byId) + live(rq.non_functional, "requirement", byId)], ["agents", nAgents],
+                 ["tools", live(fl.tools, "tools", byName)], ["security controls", live(fl.security, "security", byName)],
+                 ["pipelines", fl.pipelines.length], ["flows", fl.flows.length], ["evaluations", fl.evaluation.length],
+                 ["observability signals", fl.observability.length], ["alerts", fl.alerts.length]]);
+
+    // names of agents and tools that are deselected, so pipeline and flow steps that use them are shown struck through
+    var removed = {};
+    (fl.agents || []).forEach(function (a) { if (!isSelected(a, "agents", a.name)) removed[a.name] = 1; });
+    (fl.tools || []).forEach(function (t) { if (!isSelected(t, "tools", t.name)) removed[t.name] = 1; });
+    function actor(n) { return removed[n] ? n + " (removed by you)" : n; }
+
+    section(body, "Requirements"); body.appendChild(el("p", "", rq.summary));
+    REQ_GROUPS.forEach(function (g) {
+      if (!(rq[g[0]] || []).length) return;
+      body.appendChild(el("h3", "", g[1]));
+      itemTable(body, ["ID", "Requirement", "Detail", "Source"], rq[g[0]], "requirement", byId, function (r) {
+        return [r.id, r.text, [r.category, r.value, r.priority && r.priority !== "unspecified" ? r.priority : ""].filter(Boolean).join(" | "), source(r.source)];
+      });
+    });
+    if ((rq.assumptions || []).length) { body.appendChild(el("h3", "", "Assumptions")); table(body, ["ID", "Assumption", "Why"], rq.assumptions.map(function (x) { return [x.id, x.text, x.reason]; })); }
+    if ((rq.missing_info || []).length) { body.appendChild(el("h3", "", "Missing information")); body.appendChild(ul(rq.missing_info)); }
+    if ((rq.clarification_questions || []).length) { body.appendChild(el("h3", "", "Clarification questions")); body.appendChild(ul(rq.clarification_questions)); }
+    if ((rq.contradictions || []).length) { body.appendChild(el("h3", "", "Contradictions")); body.appendChild(ul(rq.contradictions.map(function (x) { return x.ids.join(", ") + ": " + x.description; }))); }
+
+    section(body, "Agents");
+    var cards = el("div", "cards"), shownAgents = 0;
+    (fl.agents || []).forEach(function (a) {
+      if (isGone("agents", a.name)) return;
+      var sel = isSelected(a, "agents", a.name), lab = labelOf(a, sel);
+      if (filter && filter !== lab) return;
+      shownAgents++;
+      var m = el("div", "mini" + (sel ? "" : " off")), h = el("h4");
+      if (a.origin === "user") { h.appendChild(document.createTextNode(a.name)); h.appendChild(otag(lab)); if (a.__pending) h.appendChild(el("span", "otag", "pending")); h.appendChild(document.createTextNode(" ")); h.appendChild(selBox("agents", a.name, a, sel)); }
+      else { h.appendChild(selBox("agents", a.name, a, sel)); h.appendChild(document.createTextNode(" " + a.name)); h.appendChild(otag(lab)); }
+      m.appendChild(h);
+      m.appendChild(el("div", "meta", [a.type, a.model_need, a.memory !== "none" ? "memory: " + a.memory : "", a.human_in_loop ? "human in the loop" : ""].filter(Boolean).join(" | ")));
+      m.appendChild(el("p", "", a.role));
+      if ((a.responsibilities || []).length) m.appendChild(ul(a.responsibilities));
+      if ((a.tools || []).length) { m.appendChild(el("p", "meta", "Tools")); m.appendChild(tags(a.tools)); }
+      if ((a.knowledge_sources || []).length) { m.appendChild(el("p", "meta", "Reads")); m.appendChild(tags(a.knowledge_sources)); }
+      if ((a.satisfies || []).length) { m.appendChild(el("p", "meta", "Satisfies")); m.appendChild(tags(a.satisfies)); }
+      cards.appendChild(m);
+    });
+    body.appendChild(cards);
+    if (!shownAgents) body.appendChild(el("p", "hint", filter ? "None match this filter." : "None."));
+
+    section(body, "Tools");
+    itemTable(body, ["Tool", "Kind", "Purpose", "Used by"], fl.tools || [], "tools", byName, function (t) { return [t.name, t.kind, t.purpose, (t.used_by || []).join(", ")]; });
+
+    section(body, "Security");
+    itemTable(body, ["Control", "Area", "What", "Applies to", "Satisfies"], fl.security || [], "security", byName, function (s) {
+      return [s.name, s.area.replace(/_/g, " "), s.what, (s.applies_to || []).join(", "), (s.satisfies || []).join(", ")];
+    });
+
+    section(body, "Pipelines");
+    (fl.pipelines || []).forEach(function (p) {
+      var m = el("div", "mini"); m.style.marginBottom = "10px";
+      m.appendChild(el("h4", "", p.name)); if (p.purpose) m.appendChild(el("div", "meta", p.purpose));
+      table(m, ["#", "Step", "Agent / tool", "Action"], p.stages.map(function (s, i) { return [i + 1, s.step, actor(s.actor), s.action]; }),
+            function (i) { return !!removed[p.stages[i].actor]; });
+      body.appendChild(m);
+    });
+    if (!(fl.pipelines || []).length) body.appendChild(el("p", "hint", "None."));
+
+    section(body, "Flows");
+    (fl.flows || []).forEach(function (f) {
+      var m = el("div", "mini"); m.style.marginBottom = "10px";
+      m.appendChild(el("h4", "", f.name)); if (f.trigger) m.appendChild(el("div", "meta", "Trigger: " + f.trigger));
+      table(m, ["From", "To", "Message"], f.steps.map(function (s) { return [actor(s.sender), actor(s.receiver), s.message]; }),
+            function (i) { return !!(removed[f.steps[i].sender] || removed[f.steps[i].receiver]); });
+      if (f.failure_handling) m.appendChild(el("p", "", "On failure: " + f.failure_handling));
+      body.appendChild(m);
+    });
+    if (!(fl.flows || []).length) body.appendChild(el("p", "hint", "None."));
+
+    section(body, "Context management");
+    table(body, ["Aspect", "Approach"], Object.keys(fl.context_management).map(function (k) { return [k.replace(/_/g, " "), fl.context_management[k]]; }));
+    section(body, "Evaluation");
+    table(body, ["Evaluation", "Measures", "Method", "When", "Pass mark", "Satisfies"], fl.evaluation.map(function (e) { return [e.name, e.what_it_measures, e.method, e.when, e.threshold, e.satisfies.join(", ")]; }));
+    section(body, "Observability");
+    table(body, ["Signal", "Captured", "Capability"], fl.observability.map(function (o) { return [o.signal, o.what, o.capability]; }));
+    section(body, "Alerts");
+    table(body, ["Alert", "Condition", "Severity", "Notify", "Satisfies"], fl.alerts.map(function (x) { return [x.name, x.condition, x.severity, x.notify, x.satisfies.join(", ")]; }));
+    buildAdders();
+  }
+
+  // ----- adding things (forms are built once, so typed text survives re-renders) -----
+  function buildAdders() {
+    if (addersBuilt) return; addersBuilt = true;
+    var box = $("adders");
+    function opts(list) { return list.map(function (o) { return { value: o, label: o.replace(/_/g, " ") }; }); }
+    function adder(title, fields, make) {
+      var d = el("details", "adder"), inputs = {}, row = el("div", "row");
+      d.appendChild(el("summary", "", title));
+      fields.forEach(function (f) {
+        var wrap = el("div"); wrap.appendChild(el("label", "", f.label));
+        var inp = f.options ? el("select") : f.area ? el("textarea") : el("input");
+        if (f.options) f.options.forEach(function (o) { var op = el("option", "", o.label); op.value = o.value; inp.appendChild(op); });
+        if (f.max) inp.maxLength = f.max; if (f.ph) inp.placeholder = f.ph; if (f.area) inp.style.minHeight = "60px";
+        inputs[f.key] = inp; wrap.appendChild(inp); row.appendChild(wrap);
+      });
+      d.appendChild(row);
+      var add = el("button", "btn", "Add to pending changes"); add.type = "button"; add.style.marginTop = "8px";
+      add.onclick = function () {
+        showFlowError("");
+        var e = make(inputs); if (!e) return;
+        pending.push(e);
+        fields.forEach(function (f) { if (!f.options) inputs[f.key].value = ""; });
+        changed();
+      };
+      d.appendChild(add); box.appendChild(d);
+    }
+    function need(v, what) { if (!v) { showFlowError("Enter " + what + "."); return false; } return true; }
+    adder("+ Add functional requirement", [
+      { key: "text", label: "Requirement", area: true, max: 600, ph: "e.g. Send the chat transcript to the customer by email." },
+      { key: "priority", label: "Priority", options: opts(["unspecified", "must", "should", "could"]) }
+    ], function (i) { var t = i.text.value.trim(); if (!need(t, "the requirement text")) return null; return { op: "add_requirement", group: "functional", text: t, priority: i.priority.value }; });
+    adder("+ Add non-functional requirement", [
+      { key: "category", label: "Category", options: opts(["availability", "performance", "capacity", "recovery", "data_residency", "security_compliance", "cost", "operations", "integration", "other"]) },
+      { key: "text", label: "Requirement", area: true, max: 600, ph: "e.g. Backups must be encrypted." },
+      { key: "value", label: "Target (optional)", max: 120, ph: "e.g. AES-256" }
+    ], function (i) { var t = i.text.value.trim(); if (!need(t, "the requirement text")) return null; return { op: "add_requirement", group: "non_functional", category: i.category.value, text: t, value: i.value.value.trim() }; });
+    adder("+ Add agent", [
+      { key: "name", label: "Name", max: 80, ph: "e.g. Escalation Agent" },
+      { key: "type", label: "Type", options: opts(["specialist", "orchestrator", "retrieval", "tool", "reviewer"]) },
+      { key: "role", label: "Role", max: 600, ph: "One sentence" }
+    ], function (i) { var n = i.name.value.trim(); if (!need(n, "a name")) return null; return { op: "add_agent", name: n, type: i.type.value, role: i.role.value.trim() }; });
+    adder("+ Add tool", [
+      { key: "name", label: "Name", max: 80, ph: "e.g. Ticket API" },
+      { key: "kind", label: "Kind", options: opts(["api", "mcp_connector", "database", "search", "code_sandbox", "other"]) },
+      { key: "purpose", label: "Purpose", max: 600, ph: "One sentence" }
+    ], function (i) { var n = i.name.value.trim(); if (!need(n, "a name")) return null; return { op: "add_tool", name: n, kind: i.kind.value, purpose: i.purpose.value.trim() }; });
+  }
+
+  // ----- pending list, impact preview, apply bar -----
+  function describe(p) {
+    if (p.op === "set_selected") return (p.selected ? "Select " : "Deselect ") + p.target.replace(/s$/, "") + " " + p.id;
+    if (p.op === "add_requirement") return "Add " + p.group.replace("_", "-") + " requirement: " + (p.text || "").slice(0, 60);
+    if (p.op === "add_agent") return "Add agent: " + p.name;
+    if (p.op === "add_tool") return "Add tool: " + p.name;
+    return "Remove " + p.target.replace(/s$/, "") + " " + p.id + " (added by you)";
+  }
+  function renderPending() {
+    var box = $("pendinglist"); box.textContent = "";
+    if (!pending.length) return;
+    box.appendChild(el("h3", "", "Changes not applied yet"));
+    var u = el("ul");
+    pending.forEach(function (p, i) {
+      var li = el("li", "", describe(p) + " "), b = el("button", "btn", "Undo"); b.type = "button";
+      b.onclick = function () { pending.splice(i, 1); changed(); }; li.appendChild(b); u.appendChild(li);
+    });
+    box.appendChild(u);
+  }
+  function updateBar() {
+    var n = pending.length;
+    $("applybar").hidden = !n;
+    $("applycount").textContent = n + " change" + (n === 1 ? "" : "s") + " not applied";
+    $("dlnote").textContent = n ? (n === 1 ? "1 change is" : n + " changes are") + " not in this file yet. Apply " + (n === 1 ? "it" : "them") + " first." : "";
+    $("apply").disabled = previewBad;
+  }
+  function showImpact(d) {
+    var box = $("impact"); box.textContent = ""; previewBad = false;
+    if (!d) { box.hidden = true; updateBar(); return; }
+    box.hidden = false;
+    if (!d.ok) {
+      previewBad = true; box.className = "impact bad";
+      box.appendChild(el("strong", "", "This change cannot be applied: ")); box.appendChild(document.createTextNode(d.error));
+    } else if (!d.issues.length) {
+      box.className = "impact"; box.appendChild(el("span", "", "No problems found. The design still lines up."));
+    } else {
+      box.className = "impact"; box.appendChild(el("strong", "", "What these changes would break (" + d.issues.length + ")"));
+      box.appendChild(ul(d.issues.slice(0, 12).map(function (i) { return i.message; })));
+    }
+    updateBar();
+  }
+  function schedulePreview() {
+    clearTimeout(previewTimer);
+    if (!pending.length) { showImpact(null); return; }
+    previewTimer = setTimeout(function () {
+      var seq = ++previewSeq;
+      postJson("/api/preview", { request_id: last.request_id, base_version: last.version, edits: pending }).then(function (res) {
+        if (seq !== previewSeq) return;
+        showImpact(res.ok ? res.j : { ok: false, error: detail(res.j.detail), issues: [] });
+      }).catch(function () { if (seq === previewSeq) showImpact({ ok: false, error: "Could not check the impact.", issues: [] }); });
+    }, 250);
+  }
+
+  $("discard").onclick = function () { pending = []; changed(); };
+  $("apply").onclick = function () {
+    if (!pending.length || !last) return;
+    $("apply").disabled = true; showFlowError("");
+    postJson("/api/edit", { request_id: last.request_id, base_version: last.version, edits: pending }).then(function (res) {
+      if (!res.ok) { showFlowError(detail(res.j.detail)); return; }
+      lastStale = res.j.marked_stale || []; last = res.j; pending = []; showImpact(null);
+      renderFlow(); renderPending(); updateBar();
+    }).catch(function () { showFlowError("Could not reach the server."); }).then(function () { $("apply").disabled = previewBad; });
+  };
+
+  function redesign() {
+    if (pending.length) { showFlowError("Apply or discard your pending changes first."); return; }
+    showFlowError(""); $("flowstatus").textContent = "Updating the flow design. This can take a minute...";
+    Array.prototype.forEach.call(document.querySelectorAll("#stale .btn"), function (b) { b.disabled = true; });
+    postJson("/api/redesign", { request_id: last.request_id, base_version: last.version }).then(function (res) {
+      if (!res.ok) { showFlowError(detail(res.j.detail)); return; }
+      last = res.j; renderFlow(); updateBar();
+    }).catch(function () { showFlowError("Could not reach the server."); })
+      .then(function () { $("flowstatus").textContent = ""; renderStale(); });
+  }
+
+  // ---------- start ----------
+  fetch("/api/config").then(function (r) { return r.json(); }).then(function (c) {
+    cfg = c; envs = c.default_environments.slice(); renderChips();
+    c.cloud_providers.forEach(function (p) { var o = el("option", "", p === "aws" ? "AWS" : "Azure"); o.value = p; $("cloud").appendChild(o); });
+    $("region").value = c.default_region[$("cloud").value] || "";
+  }).catch(function () { showError("Could not load the page settings. Is the server running?"); });
+})();
+</script>
+
+<script>
+// Logical BOM tab: same behaviour as the original agent's tab (POST /v1/logical-bom, GET /v1/trace/{id}); kept in its own scope.
+(function () {
+const PRESETS = {
+  openai_compatible: { ep: "https://api.openai.com/v1", model: "gpt-4o", label: "Endpoint URL" },
+  azure_openai: { ep: "https://YOUR-RESOURCE.openai.azure.com", model: "your-deployment-name", label: "Azure endpoint" },
+  anthropic: { ep: "optional, blank = default", model: "claude-sonnet-5-5", label: "Endpoint URL" },
+  gemini: { ep: "not used for Gemini", model: "gemini-2.5-pro", label: "Endpoint URL" },
+};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const table = (head, body, foot, min) =>
+  `<div class="tablewrap"><table style="min-width:${min}px"><thead><tr>${head}</tr></thead><tbody>${body}</tbody>${foot ? `<tfoot>${foot}</tfoot>` : ""}</table></div>`;
+const dur = ms => ms == null ? "" : ms >= 1000 ? (ms / 1000).toFixed(1) + " s" : ms + " ms";
+const pre = t => `<pre>${esc(t)}</pre>`;
+function applyPreset() {
+  const p = PRESETS[$("lb_provider").value];
+  $("lb_endpoint").placeholder = p.ep; $("lb_model").placeholder = p.model; $("lb_eplabel").textContent = p.label;
+  $("lb_endpoint").disabled = $("lb_provider").value === "gemini";
+}
+$("lb_provider").addEventListener("change", applyPreset); applyPreset();
+
+// the Inputs tab's non-functional fields -> one text block (same "Label: value" format the agent already understands)
+const NFR_FIELDS = [["nfr_concurrent_users", "Peak concurrent users"], ["nfr_availability", "Availability target"], ["nfr_rpo", "RPO (data loss allowed)"],
+  ["nfr_rto", "RTO (time to recover)"], ["nfr_latency", "Response latency"], ["nfr_data_residency", "Data residency"], ["nfr_compliance", "Security and compliance"]];
+function nfrText() {
+  const lines = NFR_FIELDS.map(([id, l]) => [l, $(id).value.trim()]).filter(x => x[1]).map(x => `${x[0]}: ${x[1]}`);
+  Array.prototype.forEach.call($("extras").children, r => { const k = r.children[0].value.trim(), v = r.children[1].value.trim(); if (k || v) lines.push(`${k || "Other"}: ${v}`); });
+  return lines.join("\n");
+}
+function lbRender() {
+  $("nLb").textContent = lbEffCount();
+  
+  $("lbmain").innerHTML = lbomHtml();
+  $("lbRun").addEventListener("click", runLbom);
+  $("lbmain").querySelectorAll("button[data-lb]").forEach(b => b.addEventListener("click", () => lbToggle(b.dataset.lb, b.dataset.act)));
+  $("lbmain").querySelectorAll("button[data-filter]").forEach(b => b.addEventListener("click", () => {
+    const y = window.scrollY; lbFilter = lbFilter === b.dataset.filter ? "" : b.dataset.filter; lbRender(); window.scrollTo(0, y); }));
+  // clarify: open / close an answer box; the typed text is kept as you type so it survives a re-render
+  $("lbmain").querySelectorAll("button[data-clar]").forEach(b => b.addEventListener("click", () => {
+    const q = b.dataset.clar; if (lbOpen.has(q)) lbOpen.delete(q); else lbOpen.add(q); lbRender(); }));
+  $("lbmain").querySelectorAll("textarea[data-ans]").forEach(t => {
+    t.addEventListener("input", () => { lbDraft[t.dataset.ans] = t.value; const it = $("lbIterate"); if (it) it.disabled = !(lbDrafts().length && lbIter < LB_MAX_ITER && !lbBusy); });
+    if (lbOpen.has(t.dataset.ans) && document.activeElement === document.body && !lbBusy && lbOpen.size === 1) t.focus();
+  });
+  const itb = $("lbIterate"); if (itb) itb.addEventListener("click", () => runLbomWith(true));
+  const sv = $("lbSave"); if (sv) sv.addEventListener("click", () => {
+    const name = `logical_bom_FINAL_${lb.trace_id || "run"}.json`;
+    save(lbExport(true), name);
+    lbSavedMsg = `<b>Final version saved</b> as <code>${esc(name)}</code> (iteration ${lbIter} of ${LB_MAX_ITER}, ${lbEffCount()} components). Send this file to the next agent.`; lbRender();
+  });
+  const lg = $("lbLog"); if (lg) lg.addEventListener("toggle", () => { lbLogOpen = lg.open; });
+  const un = $("lbUndo"); if (un) un.addEventListener("click", () => { lbUser = { added: new Set(), removed: new Set() }; lbRender(); });
+  const save = (obj, name) => {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2)], { type: "application/json" }));
+    const a = Object.assign(document.createElement("a"), { href: url, download: name });
+    document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  };
+  const dl = $("lbDl"), dt = $("lbDlTrace");
+  if (dl) dl.addEventListener("click", () => save(lbExport(), `logical_bom_${lb.trace_id || "run"}.json`));
+  if (dt) dt.addEventListener("click", () => save(lbTrace, `logical_bom_trace_${lbTrace.id}.json`));
+}
+window.lbShow = lbRender;
+let lb = null, lbTrace = null, lbBusy = false, lbMsg = "", lbLogOpen = false, lbFilter = "";   // lbFilter: "" = all | ai | added | removed | none
+let lbUser = { added: new Set(), removed: new Set() };   // the user's manual changes on top of the AI's selection (component ids)
+// iterations: run 1 is the first generation; each answered round of questions can start one more run, up to LB_MAX_ITER runs in all
+const LB_MAX_ITER = 3;
+let lbIter = 1, lbClar = [], lbDraft = {}, lbOpen = new Set(), lbSavedMsg = "";   // lbClar: [{question, answer}] sent with every later run
+// every component the page may list. The server sends the full KB catalog; if it is an older build that does not, fall back to
+// the components it did send (selected + rejected) so Add / Remove / the filters still work for those.
+function lbCatalog() {
+  if (lb.catalog && lb.catalog.length) return lb.catalog;
+  const seen = new Map();
+  [...lb.components, ...lb.rejected_components].forEach(c => { if (!seen.has(c.id)) seen.set(c.id, { id: c.id, name: c.name, evidence: (c.evidence && c.evidence[0]) || null }); });
+  return [...seen.values()];
+}
+const lbEffCount = () => lb ? lb.components.filter(c => !lbUser.removed.has(c.id)).length + lbUser.added.size : 0;
+function lbToggle(id, act) {
+  if (!lbCatalog().some(c => c.id === id)) return;   // never record a change the page cannot show
+  const y = window.scrollY;
+  if (act === "add") { if (lbUser.removed.has(id)) lbUser.removed.delete(id); else lbUser.added.add(id); }
+  else { if (lbUser.added.has(id)) lbUser.added.delete(id); else lbUser.removed.add(id); }
+  lbSavedMsg = ""; lbRender(); window.scrollTo(0, y);
+}
+const lbDrafts = () => (lb ? lb.needs_info : []).filter(n => (lbDraft[n.question] || "").trim());   // current questions the user has answered
+function lbExport(final) {   // the BOM as the user finally wants it, with what they changed
+  const addedIds = new Set([...lbUser.added]);
+  const cat = Object.fromEntries(lbCatalog().map(c => [c.id, c]));
+  const added = [...lbUser.added].filter(id => cat[id]).map(id => ({ id, name: cat[id].name, layer: "manual", purpose: "", justification: "Added manually by the user",
+    satisfies: [], required_by: [], evidence: cat[id].evidence ? [cat[id].evidence] : [], depends_on: [], constraints_assumptions: [], validation_status: "ADDED_BY_USER", guardrail_results: {} }));
+  const { catalog, dependency_rules, ...rest } = lb;
+  const out = { ...rest, components: [...lb.components.filter(c => !lbUser.removed.has(c.id) && !addedIds.has(c.id)), ...added.filter(a => !lb.components.some(c => c.id === a.id)),
+      ...lb.components.filter(c => addedIds.has(c.id) && !lbUser.removed.has(c.id))],
+    user_changes: { added: [...lbUser.added], removed: [...lbUser.removed] },
+    iteration: { number: lbIter, max: LB_MAX_ITER, clarifications: lbClar.map(c => ({ ...c })) } };
+  if (final) out.finalized = true;
+  return out;
+}
+const lbCls = s => s === "ACCEPTED" ? "b-ok" : s === "REJECTED" || s === "ERROR" ? "b-bad" : "b-warn";
+function lbomHtml() {
+  const run = `<div class="bar2"><button class="primary" id="lbRun" ${lbBusy ? "disabled" : ""}>${lbBusy ? "Generating..." : "Generate Logical BOM"}</button>
+    <span class="small">Uses the requirements on the Inputs tab and the model set above. Provider-neutral: no sizing, no prices.</span>${lbMsg ? `<span class="small" style="color:var(--red)">${esc(lbMsg)}</span>` : ""}</div>`;
+  if (!lb) return `<div class="lb">${run}<div class="empty">No Logical BOM yet. Every component it lists comes with the requirement it serves and the knowledge-base line that supports it.</div></div>`;
+  const cat = Object.fromEntries(lbCatalog().map(c => [c.id, c]));
+  const agent = Object.fromEntries(lb.components.map(c => [c.id, c]));
+  const byName = Object.fromEntries(lbCatalog().map(c => [c.name, c.id]));
+  const nm = Object.fromEntries([...lbCatalog().map(c => [c.id, c.name]), ...lb.components.map(c => [c.id, c.name])]);
+  const stateOf = id => lbUser.added.has(id) ? "added" : lbUser.removed.has(id) ? "removed" : agent[id] ? "ai" : "none";
+  const eff = id => stateOf(id) === "ai" || stateOf(id) === "added";
+  const vis = s => !lbFilter || lbFilter === s;                       // does the current filter show this state?
+  const cnt = { ai: lb.components.filter(c => stateOf(c.id) === "ai").length, added: [...lbUser.added].filter(id => cat[id]).length,
+    removed: lbUser.removed.size, none: lbCatalog().filter(c => stateOf(c.id) === "none").length };
+  const rules = lb.dependency_rules || [];
+  const manual = [...lbUser.added].filter(id => cat[id]).map(id => ({ id, name: cat[id].name, layer: "manual", purpose: "", justification: "", satisfies: [], required_by: [], constraints_assumptions: [],
+    evidence: cat[id].evidence ? [cat[id].evidence] : [], depends_on: rules.filter(r => r.subject === id && eff(r.object)).map(r => ({ id: r.object, kind: r.kind })), manual: true }));
+  const included = [...lb.components.filter(c => stateOf(c.id) === "ai"), ...manual];
+  const tag = s => ({ ai: '<span class="tag inc">included by AI</span>', added: '<span class="tag add">added by you</span>',
+    removed: '<span class="tag rm">removed by you</span>', none: '<span class="tag rej">not selected by AI</span>' })[s];
+  const btn = (id, act, label) => `<button class="abtn ${act}" data-lb="${esc(id)}" data-act="${act}">${esc(label)}</button>`;
+  const addLabel = id => stateOf(id) === "removed" ? "Add back" : "Add";
+  const chips = [["Status", lb.status], ["Components", included.length], ["Requirements covered", `${lb.summary.covered ?? 0}/${lb.summary.requirements ?? 0}`],
+    ["Iteration", `${lbIter}/${LB_MAX_ITER}`], ["Retries", lb.summary.retries ?? 0], ["KB", lb.versions.kb], ["Rules", lb.versions.rules], ["Prompt", lb.versions.prompt], ["Trace", lb.trace_id]]
+    .filter(x => x[1] !== undefined && x[1] !== null).map(([k, v]) => `<span class="chip">${esc(k)}: <b>${esc(v)}</b></span>`).join("");
+  const stale = !(lb.catalog && lb.catalog.length) && lb.status !== "ERROR" && lb.status !== "REJECTED"
+    ? `<div class="box warn"><b>The server is running an older version of the agent.</b> It did not send the full component list, so Add only works for the ${lbCatalog().length} components it considered. Restart the server (stop uvicorn, start it again) to be able to add any of the 44.</div>` : "";
+  const errs = lb.errors.length ? `<h4>Why no Logical BOM was returned</h4>${lb.errors.map(e => `<div class="box bad"><b>${esc(e.guardrail || e.code)}</b>${e.component ? " · " + esc(e.component) : ""}: ${esc(e.message)}</div>`).join("")}` : "";
+  const nAns = lbDrafts().length, canIter = lbIter < LB_MAX_ITER;
+  const qBox = n => {
+    const q = n.question, open = lbOpen.has(q), draft = lbDraft[q] || "";
+    return `<div class="box warn"><div class="dlh"><span>${esc(q)}</span><button class="abtn" data-clar="${esc(q)}" ${canIter ? "" : "disabled"}>${open ? "Hide" : draft.trim() ? "Edit answer" : "Clarify"}</button></div>
+      <div class="small">${n.requirement_ids.length ? "requirements: " + esc(n.requirement_ids.join(", ")) : ""}${n.blocks.length ? " · affects: " + esc(n.blocks.map(b => nm[b] || b).join(", ")) : ""}</div>
+      ${draft.trim() && !open ? `<div class="small" style="margin-top:4px">Your answer: <b>${esc(draft)}</b></div>` : ""}
+      ${open ? `<textarea data-ans="${esc(q)}" maxlength="2000" rows="2" style="margin-top:8px;min-height:60px" placeholder="Type your clarification here">${esc(draft)}</textarea>` : ""}</div>`;
+  };
+  const prev = lbClar.length ? `<details style="margin:8px 0"><summary>Answers you gave in earlier iterations (${lbClar.length})</summary>${lbClar.map(c => `<div class="box"><div class="small">${esc(c.question)}</div><b>${esc(c.answer)}</b></div>`).join("")}</details>` : "";
+  const need = (lb.needs_info.length || lbClar.length) ? `<h4>Information needed from you</h4>${lb.needs_info.map(qBox).join("")}${prev}
+    ${lb.needs_info.length ? `<div class="bar2" style="margin-top:8px"><button class="primary" id="lbIterate" ${nAns && canIter && !lbBusy ? "" : "disabled"}>${lbBusy ? "Running..." : canIter ? `Apply answers and run iteration ${lbIter + 1}` : "Iteration limit reached"}</button>
+      <span class="small">${nAns} of ${lb.needs_info.length} answered · iteration ${lbIter} of ${LB_MAX_ITER}${canIter ? "" : " · no more iterations; you can still add or remove components and save"}</span></div>` : ""}` : "";
+  const gs = Object.entries(lb.guardrail_summary).map(([k, v]) => `<span class="chip g-${v}">${esc(k)}: ${esc(v)}</span>`).join("");
+  const shownIn = included.filter(c => vis(c.manual ? "added" : "ai"));
+  const rows = shownIn.map(c => `<tr class="${c.manual ? "added" : "ai"}"><td><span class="sec">${esc(c.layer)}</span></td>
+    <td><b>${esc(c.name)}</b><div style="margin-top:4px">${tag(c.manual ? "added" : "ai")}</div></td>
+    <td class="small">${c.manual ? "-" : esc(c.purpose)}</td>
+    <td class="small">${c.manual ? "Added manually by you. The agent did not check it against your requirements." : esc(c.justification)}${c.satisfies.length ? `<div>Satisfies: <b>${esc(c.satisfies.join(", "))}</b></div>` : ""}${c.constraints_assumptions.map(n => `<div>• ${esc(n)}</div>`).join("")}</td>
+    <td class="small">${c.evidence.map(e => `<details><summary>${esc(e.id)} · ${esc(e.source)}</summary><blockquote>${esc(e.quote)}</blockquote><div class="small">${esc(e.section)}</div></details>`).join("")}</td>
+    <td class="small">${c.depends_on.length ? c.depends_on.map(d => `${esc(nm[d.id] || d.id)} <i>(${esc(d.kind)})</i>`).join("<br>") : "-"}${c.required_by.length ? `<div>needed by: ${esc(c.required_by.map(b => nm[b] || b).join(", "))}</div>` : ""}</td>
+    <td>${c.manual ? '<span class="badge b-warn">not validated</span>' : `<span class="badge ${c.validation_status === "VALIDATED" ? "b-ok" : "b-warn"}">${esc(c.validation_status.replace(/_/g, " ").toLowerCase())}</span>`}</td>
+    <td>${btn(c.id, "remove", "Remove")}</td></tr>`).join("");
+  // what the user's changes break: a component whose "requires" target is no longer included
+  const dep = [];
+  for (const r of rules) if (eff(r.subject) && !eff(r.object)) dep.push(`<div class="box ${r.kind === "requires" ? "bad" : "warn"}"><b>${esc(nm[r.subject])}</b> ${r.kind === "requires" ? "requires" : "recommends"} <b>${esc(nm[r.object])}</b>, which is not in the BOM. ${btn(r.object, "add", "Add " + nm[r.object])}</div>`);
+  const changes = lbUser.added.size + lbUser.removed.size;
+  const fb = (key, cls, label, n) => `<button class="tag fbtn ${cls}${lbFilter === key ? " on" : ""}" data-filter="${key}" title="Show only: ${esc(label)}">${esc(label)} <b>${n}</b></button>`;
+  const legend = `<div class="small legend">${fb("", "all", "All", included.length + cnt.removed + cnt.none)}${fb("ai", "inc", "included by AI", cnt.ai)}${fb("added", "add", "added by you", cnt.added)}${fb("removed", "rm", "removed by you", cnt.removed)}${fb("none", "rej", "not selected by AI", cnt.none)}</div>`;
+  const comps = `<h4>Included components (${included.length})</h4>${legend}${dep.length ? dep.join("") : ""}`
+    + (!shownIn.length ? `<div class="empty">${included.length ? "No included components match this filter." : "No components are included."}</div>` : table("<th>Layer</th><th>Logical component</th><th>Purpose</th><th>Justification</th><th>Knowledge-base evidence</th><th>Dependencies</th><th>Validation</th><th></th>", rows, "", 1150))
+    + (changes ? `<div class="small" style="margin-top:6px">You changed ${changes} component${changes > 1 ? "s" : ""}. <button class="abtn" id="lbUndo">Undo all my changes</button> Your changes are kept in "Download JSON".</div>` : "");
+  // everything the KB names that is not currently included: the AI's rejections (with its reason), what you removed, and the rest
+  const reasonOf = Object.fromEntries(lb.rejected_components.map(r => [r.id, r.reason]));
+  const outList = lbCatalog().filter(c => !eff(c.id) && vis(stateOf(c.id))).map(c => ({ ...c, st: stateOf(c.id), reason: reasonOf[c.id] || "" }))
+    .sort((a, b) => (a.st === "removed" ? 0 : a.reason ? 1 : 2) - (b.st === "removed" ? 0 : b.reason ? 1 : 2) || a.name.localeCompare(b.name));
+  const outTotal = lbCatalog().filter(c => !eff(c.id)).length;
+  const rej = outList.length ? `<h4>Not included (${outTotal})</h4>` + table("<th>Logical component</th><th>Why it is not included</th><th>Knowledge-base line</th><th></th>",
+    outList.map(c => `<tr class="${c.st === "removed" ? "removed" : "none"}"><td><b>${esc(c.name)}</b><div style="margin-top:4px">${tag(c.st)}</div></td>
+      <td class="small">${c.st === "removed" ? "You removed it." : esc(c.reason || "The agent did not select it: no requirement needs it.")}</td>
+      <td class="small">${c.evidence ? `<details><summary>${esc(c.evidence.id)}</summary><blockquote>${esc(c.evidence.quote)}</blockquote></details>` : "-"}</td>
+      <td>${btn(c.id, "add", addLabel(c.id))}</td></tr>`).join(""), "", 700) : "";
+  const reqs = lb.requirements.length ? `<h4>Requirements understood</h4>${table("<th>Id</th><th>Type</th><th>Category</th><th>Requirement</th><th>Result</th>", lb.requirements.map(r => `<tr><td>${esc(r.id)}</td><td>${esc(r.type)}</td><td class="small">${esc(r.category)}</td><td>${esc(r.text)}${r.ambiguous ? `<div class="small" style="color:var(--warn)">ambiguous: ${esc(r.ambiguity_note)}</div>` : ""}</td><td class="small">${esc(r.disposition.replace("_", " "))}</td></tr>`).join(""), "", 700)}` : "";
+  const una = lb.unaddressed_requirements.length ? `<h4>Not addressed by the knowledge base</h4>${lb.unaddressed_requirements.map(u => `<div class="box warn"><b>${esc(u.id)}</b>: ${esc(u.reason)}</div>`).join("")}` : "";
+  const asm = lb.assumptions.length ? `<h4>Assumptions (need human validation)</h4>${lb.assumptions.map(a => `<div class="box">${esc(a.text)}</div>`).join("")}` : "";
+  const wr = lb.warnings.length ? `<h4>Warnings</h4>${lb.warnings.map(w => `<div class="box warn"><b>${esc(w.guardrail)}</b>${w.component ? " · " + esc(w.component) : ""}: ${esc(w.message)}</div>`).join("")}` : "";
+  const dlRow = d => {
+    const g = Object.entries(d.guardrails || {}).map(([k, v]) => `<span class="g-${v}">${esc(k)}</span>`).join("");
+    if (d.step === "retry") return `<div class="dl"><span class="tag retry">retry after attempt ${esc(d.attempt)}</span>Guardrails rejected the proposal; the violations were sent back to the model.<details><summary>show violations</summary>${pre(d.feedback)}</details></div>`;
+    const id = byName[d.component] || d.component, st = stateOf(id);
+    const head = `<div class="dlh">${tag(st)}<b>${esc(d.component)}</b>${eff(id) ? btn(id, "remove", "Remove") : btn(id, "add", addLabel(id))}</div>`;
+    if (d.decision === "rejected") return `<div class="dl ${st}">${head}<div class="meta">${esc(d.reason || "")}</div></div>`;
+    return `<div class="dl ${st}">${head}
+      <div class="meta">${d.requirements && d.requirements.length ? "serves " + esc(d.requirements.join(", ")) : "required by another component"}${d.evidence && d.evidence.length ? " · evidence " + esc(d.evidence.join(", ")) : ""}${d.status ? " · " + esc(String(d.status).replace(/_/g, " ").toLowerCase()) : ""}</div>
+      ${g ? `<div class="gchips">${g}</div>` : ""}</div>`;
+  };
+  const log = lbTrace ? `<h4>Decision log</h4><details id="lbLog" ${lbLogOpen ? "open" : ""}><summary>${lbTrace.decisions.length} decisions · ${lbTrace.spans.length} steps · ${dur(lbTrace.duration_ms)}</summary>
+    <div class="dlog">${lbTrace.decisions.map(dlRow).join("")}</div>
+    <div class="small" style="margin:10px 0 4px">Steps</div>
+    ${table("<th>Step</th><th>Attempt</th><th>Status</th><th class='num'>Time</th>", lbTrace.spans.map(s => `<tr><td>${esc(s.name)}</td><td>${s.attempt}</td><td class="st-${s.status}">${esc(s.status)}</td><td class="num">${dur(s.duration_ms)}</td></tr>`).join(""), "", 400)}
+    <button id="lbDlTrace" style="margin-top:8px">Download full trace JSON</button></details>` : "";
+  return `<div class="lb">${run}<div class="bar2" style="margin-top:12px"><span class="badge ${lbCls(lb.status)}">${esc(lb.status.replace(/_/g, " "))}</span>${chips}
+    <button id="lbDl" style="margin-left:auto">Download JSON</button>
+    <button class="primary" id="lbSave" ${lb.components.length && !lbBusy ? "" : "disabled"} title="Finalize this version and save it for the next agent">Save final version</button></div>
+    ${lbSavedMsg ? `<div class="box" style="border-color:var(--green)">${lbSavedMsg}</div>` : ""}${stale}${errs}${need}<h4>Guardrails</h4><div class="gs">${gs}</div>${comps}${rej}${reqs}${una}${asm}${wr}${log}</div>`;
+}
+const runLbom = () => runLbomWith(false);
+async function runLbomWith(iterate) {   // iterate = false: a fresh run (1st iteration). true: re-run with the user's answers, keeping their component changes
+  const fr = $("use_case").value.trim();
+  if (fr.length < 10) { lbMsg = "Enter the use case on the Inputs tab first."; return lbRender(); }
+  const body = { requirements: { functional: fr, non_functional: nfrText() } };
+  let newClar = lbClar;
+  if (iterate) {
+    if (lbIter >= LB_MAX_ITER) { lbMsg = `Iteration limit (${LB_MAX_ITER}) reached.`; return lbRender(); }
+    const answered = lbDrafts().map(n => ({ question: n.question, answer: lbDraft[n.question].trim() }));
+    if (!answered.length) { lbMsg = "Answer at least one question first."; return lbRender(); }
+    newClar = [...lbClar.filter(c => !answered.some(a => a.question === c.question)), ...answered];
+    body.clarifications = newClar;
+  }
+  const m = $("lb_model").value.trim(), k = $("lb_apikey").value.trim();
+  if (m && k) body.llm = { provider: $("lb_provider").value, endpoint: $("lb_endpoint").value.trim() || null, model: m, api_key: k };
+  else { lbMsg = "Model and API key are required (fields above)."; return lbRender(); }
+  lbBusy = true; lbMsg = ""; lbRender();
+  try {
+    const res = await fetch("/v1/logical-bom", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const d = await res.json().catch(() => null);
+    if (!d || !d.status) throw new Error(res.statusText || "no response");
+    if (d.status === "ERROR" && iterate) throw new Error((d.errors[0] && d.errors[0].message) || "the iteration failed");   // keep the previous result on screen
+    lb = d; lbTrace = null; lbFilter = ""; lbSavedMsg = ""; lbOpen = new Set(); lbDraft = {};
+    if (iterate) { lbClar = newClar; lbIter += 1; }   // your added / removed components stay exactly as they were
+    else { lbUser = { added: new Set(), removed: new Set() }; lbClar = []; lbIter = 1; }
+    if (d.trace_id) { try { const tr = await fetch("/v1/trace/" + d.trace_id); if (tr.ok) lbTrace = await tr.json(); } catch (e) {} }
+  } catch (e) { lbMsg = "Failed: " + e.message; }
+  finally { lbBusy = false; lbRender(); }
+}
+
+
+lbRender();
+})();
+</script>
+</body>
+</html>
