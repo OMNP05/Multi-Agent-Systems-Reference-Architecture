@@ -13,10 +13,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Optional
 
-FILES = {"01": "01_Architecture_Overview.md", "02": "02_L3_GCP_Component_Overview.md", "03": "03_GCP_BOM.md"}
-# Extra grounding, read-only: the reference page's own text for each layer (purpose, components, roles). Optional - the agent
-# works without it. It never adds components or layers (those come only from 01-03); it only adds text to read and quote.
-OPTIONAL_FILES = {"04": "04_L3_Logical_Component_Reference.md"}
+# Order = priority. 04 is the reference page's own text for each layer/component: REQUIRED (a missing file is an error), listed
+# first in the prompt and searched first for evidence. It never adds components or layers; those come only from 01-03.
+FILES = {"04": "04_L3_Logical_Component_Reference.md", "01": "01_Architecture_Overview.md", "02": "02_L3_GCP_Component_Overview.md", "03": "03_GCP_BOM.md"}
 
 # A component can only be the object of a dependency the KB itself shows (e.g. the agent sequence calls the model).
 # kind "requires" is blocking (G8), "recommends" is a warning.
@@ -93,12 +92,7 @@ class KB:
                 missing.append(str(p))
         if missing:
             raise KbError("KB file not found: " + "; ".join(missing))
-        used = list(FILES.values())
-        for k, n in OPTIONAL_FILES.items():
-            if (kb_path / n).exists():
-                self.lines[k] = (kb_path / n).read_text(encoding="utf-8").splitlines()
-                used.append(n)
-        self.version = "sha256:" + hashlib.sha256(b"".join((kb_path / n).read_bytes() for n in used)).hexdigest()[:12]
+        self.version = "sha256:" + hashlib.sha256(b"".join((kb_path / n).read_bytes() for n in FILES.values())).hexdigest()[:12]
         l1, l2, l3 = self.lines["01"], self.lines["02"], self.lines["03"]
         # layers: 01 "Layer stack" table, second column
         self.layers = [re.sub(r"[*]", "", r[1]).strip() for r in _section_rows(l1, "## 2. Layer stack", "### Diagram") if len(r) > 1 and r[1] and "Layer block" not in r[1]]
@@ -142,7 +136,7 @@ class KB:
     def row_for(self, name: str) -> Optional[Hit]:
         """First KB table row naming the component (used by tests and to show an example)."""
         n = norm(name)
-        for k in ("03", "02", "01"):
+        for k in ("04", "03", "02", "01"):
             section = ""
             for i, ln in enumerate(self.lines[k]):
                 m = re.match(r"^#{2,4}\s+(.*)", ln)
@@ -167,7 +161,7 @@ _LOCK, _CACHE = threading.Lock(), {}
 
 def load_kb(path: Optional[Path] = None) -> KB:
     path = Path(path) if path else kb_dir()
-    stamp = tuple((str(path / n), (path / n).stat().st_mtime_ns if (path / n).exists() else 0) for n in [*FILES.values(), *OPTIONAL_FILES.values()])
+    stamp = tuple((str(path / n), (path / n).stat().st_mtime_ns if (path / n).exists() else 0) for n in FILES.values())
     with _LOCK:
         if _CACHE.get("stamp") != stamp:
             _CACHE.update(stamp=stamp, kb=KB(path))
