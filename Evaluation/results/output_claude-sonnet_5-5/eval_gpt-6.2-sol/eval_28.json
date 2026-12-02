@@ -1,0 +1,592 @@
+{
+  "case_id": "case_28",
+  "input_file": "case_28_T7_retail.jsonld",
+  "output_file": "output_sample/output_28.json",
+  "tier": "T7",
+  "industry": "retail",
+  "title": "Commerce API platform for a global retailer",
+  "employee_count": 500000,
+  "agent_status": "NEEDS_INFO",
+  "judge": {
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+  },
+  "agent_model": "claude-sonnet-5-5",
+  "evaluated_at": "2026-12-01T07:04:38+00:00",
+  "partial": false,
+  "metrics": [
+    {
+      "id": "D1",
+      "name": "Schema validity",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": true,
+      "reason": "all 18 keys valid, status NEEDS_INFO, layers valid",
+      "details": {
+        "problems": [],
+        "invalid_layers": [],
+        "extra_keys": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D2",
+      "name": "Evidence verification",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": true,
+      "reason": "15/15 evidence items verified against KB lines",
+      "details": {
+        "checked": 15,
+        "bad": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D3",
+      "name": "KB membership",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": false,
+      "reason": "15/15 components found in catalog and KB",
+      "details": {
+        "bad": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D4",
+      "name": "Requirement linkage",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "15/15 components linked to valid requirements; 34/34 covered requirements have a component",
+      "details": {
+        "component_problems": [],
+        "covered_but_unserved_requirements": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D5",
+      "name": "Coverage",
+      "type": "deterministic",
+      "score": 0.8947,
+      "threshold": 0.9,
+      "passed": false,
+      "gate": false,
+      "reason": "34/38 requirements covered; unaddressed list has 3",
+      "details": {
+        "dispositions": {
+          "covered": 34,
+          "unaddressed": 3,
+          "deferred_sizing": 1
+        },
+        "unaddressed_requirements": [
+          {
+            "id": "R15",
+            "reason": "No allowed component provides event publishing and subscriber delivery."
+          },
+          {
+            "id": "R16",
+            "reason": "No allowed component provides event publishing and subscriber delivery."
+          },
+          {
+            "id": "R35",
+            "reason": "No allowed component covers distributed tracing, metrics, structured logs and alerting."
+          }
+        ],
+        "not_covered": [
+          {
+            "id": "R15",
+            "disposition": "unaddressed"
+          },
+          {
+            "id": "R16",
+            "disposition": "unaddressed"
+          },
+          {
+            "id": "R28",
+            "disposition": "deferred_sizing"
+          },
+          {
+            "id": "R35",
+            "disposition": "unaddressed"
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "D6",
+      "name": "Requirement fidelity",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "38/38 input FR/NFR found in output; 0 output requirement(s) with no input counterpart",
+      "details": {
+        "expected": 38,
+        "dropped": [],
+        "invented": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D7",
+      "name": "Vendor neutrality",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": true,
+      "reason": "no vendor or product names found",
+      "details": {
+        "hits": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D8",
+      "name": "Unsupported numbers",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "0 of 1 numbers not found in input or evidence",
+      "details": {
+        "numbers_checked": 1,
+        "unsupported": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D9",
+      "name": "Dependency closure",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": false,
+      "reason": "no dependencies to check",
+      "details": {},
+      "error": ""
+    },
+    {
+      "id": "D10",
+      "name": "Redundancy",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": false,
+      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 18",
+      "details": {
+        "duplicate_names": [],
+        "similar_pairs": [],
+        "same_layer_pairs": 18
+      },
+      "error": ""
+    },
+    {
+      "id": "D11",
+      "name": "Status expectation",
+      "type": "deterministic",
+      "score": 0.25,
+      "threshold": 0.75,
+      "passed": false,
+      "gate": false,
+      "reason": "status NEEDS_INFO; inputs are complete so ACCEPTED is expected",
+      "details": {
+        "status": "NEEDS_INFO"
+      },
+      "error": ""
+    },
+    {
+      "id": "D12",
+      "name": "Guardrail agreement",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "6/6 guardrail verdicts reproduced independently",
+      "details": {
+        "comparison": [
+          {
+            "check": "D2",
+            "guardrail": "G3 Evidence verification",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D3",
+            "guardrail": "G2 KB membership",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D4",
+            "guardrail": "G5 Requirement linkage",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D5",
+            "guardrail": "G11 Coverage",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D9",
+            "guardrail": "G8 Dependency closure",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D10",
+            "guardrail": "G9 Redundancy",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "D13",
+      "name": "Operational (info only)",
+      "type": "deterministic",
+      "score": null,
+      "threshold": null,
+      "passed": null,
+      "gate": false,
+      "reason": "181.1s, 1 attempt(s), 15 components",
+      "details": {
+        "duration_seconds": 181.1,
+        "attempts": 1,
+        "retries_in_output": 1,
+        "components": 15,
+        "rejected_components": 29,
+        "agent_model": "claude-sonnet-5-5",
+        "trace_id": "lb-20261130-123747-5fd5e6"
+      },
+      "error": ""
+    },
+    {
+      "id": "F1",
+      "name": "Faithfulness",
+      "type": "deepeval",
+      "score": 1.0,
+      "threshold": 0.8,
+      "passed": true,
+      "gate": false,
+      "reason": "The score is 1.00 because the output aligns with the retrieval context with no contradictions.",
+      "details": {
+        "success": true,
+        "context_items": 16
+      },
+      "error": ""
+    },
+    {
+      "id": "J1",
+      "name": "Requirement Coverage Quality",
+      "type": "deepeval",
+      "score": 0.6,
+      "threshold": 0.7,
+      "passed": false,
+      "gate": false,
+      "reason": "All 24 FRs and 14 NFRs are mapped, with fitting links for Prod approval, stock reservation, tokenisation and audit logging. However, the gateway and datastore expose and store commerce data without specifying service logic for order lifecycle or payment operations. Generic deployment and security links also leave the 40,000 RPS burst, 5-second RPO, annual PCI assessment and pipeline test coverage unsupported. Stock and order events and observability are explicitly flagged with useful questions, but concurrency sizing is deferred without explanation, and questions about environments and systems of record overlook facts supplied in the input.",
+      "details": {
+        "success": false,
+        "context_items": 16
+      },
+      "error": ""
+    },
+    {
+      "id": "J2",
+      "name": "NFR Alignment",
+      "type": "deepeval",
+      "score": 0.7,
+      "threshold": 0.7,
+      "passed": true,
+      "gate": false,
+      "reason": "The BOM preserves the input’s numeric targets and maps most of them to relevant components: dual-region deployment for 99.99% availability, gateway and autoscaling for latency and throughput, security controls for PCI-DSS, and lifecycle controls for retention, backups, and cost. However, it does not explicitly restrict cardholder and order data to us-east-1 and one U.S. secondary region, or show how replication and failover would meet the 5-second RPO and 5-minute RTO. Capacity sizing is deferred and observability is explicitly flagged as missing; the cost clarification also overlooks the five environments already specified.",
+      "details": {
+        "success": true,
+        "context_items": 16
+      },
+      "error": ""
+    },
+    {
+      "id": "J3",
+      "name": "Scale Appropriateness",
+      "type": "deepeval",
+      "score": 0.5,
+      "threshold": 0.7,
+      "passed": false,
+      "gate": false,
+      "reason": "For a T7 retailer with 500,000 employees and 40 million end users, the BOM appropriately includes a dual-region deployment, replication, backups, and autoscaling. But it leaves production observability entirely unaddressed, defers concurrency sizing, and provides no concrete AWS capacity or failover design to substantiate 40,000-RPS bursts or 99.99% availability.",
+      "details": {
+        "success": false,
+        "context_items": 16
+      },
+      "error": ""
+    },
+    {
+      "id": "J4",
+      "name": "Justification Quality",
+      "type": "deepeval",
+      "score": 0.7,
+      "threshold": 0.7,
+      "passed": true,
+      "gate": false,
+      "reason": "Most selected components tie to concrete needs, such as Prod release approvals, stock release on cancellation or payment failure, payment tokenisation, and seven-year retention. The browser, mobile, and identity justifications largely restate their purposes, while the deployment rationale omits key targets such as 99.99% availability and 25,000 requests per second. The logical roles generally fit the GCP-oriented references without proposing GCP for the AWS deployment, but rejecting ERP/CRM because no enterprise application is named directly contradicts the Salesforce Commerce Cloud and SAP S/4HANA dependencies. The clarification about which environments exist also ignores the explicit Dev, SIT, UAT, Perf, and Prod list.",
+      "details": {
+        "success": true,
+        "context_items": 16
+      },
+      "error": ""
+    },
+    {
+      "id": "J5",
+      "name": "Component Selection Quality",
+      "type": "deepeval",
+      "score": 0.6,
+      "threshold": 0.7,
+      "passed": false,
+      "gate": false,
+      "reason": "The selected components cover OAuth 2.0 and scoped access, PCI tokenisation, encryption and secrets, audit logging, backups and regional recovery. The logical component names are supported by the retrieval context, but it provides only GCP mappings, so AWS implementations are unverified. Mandatory distributed tracing and one-minute alerting are missing, and stock and order event delivery is left open. The ERP/CRM rejection contradicts the explicit SAP S/4HANA and Salesforce Commerce Cloud dependencies; external payment processor and corporate OIDC integration are also not explicitly covered. Rejecting AI components is justified, but asking which environments exist overlooks the stated Dev, SIT, UAT, Perf and Prod list.",
+      "details": {
+        "success": false,
+        "context_items": 16
+      },
+      "error": ""
+    },
+    {
+      "id": "V1",
+      "name": "Outcome gate",
+      "type": "deepeval",
+      "score": 0.0,
+      "threshold": 0.7,
+      "passed": false,
+      "gate": false,
+      "reason": "Outcome gate [DAG] scored 0.0 because both checks returned False. The first found NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, with R28 deferred and R15, R16, and R35 unaddressed. The second found that some questions repeated details already in the input, including the five environments and SAP S/4HANA’s ownership of product, price, and stock data. The final VerdictNode was therefore False.",
+      "details": {
+        "success": false
+      },
+      "error": ""
+    }
+  ],
+  "composite": 0.7421,
+  "grade": "B",
+  "hard_fail": [],
+  "group_scores": {
+    "D": 0.9287,
+    "F": 1.0,
+    "J": 0.62,
+    "V": 0.0
+  },
+  "missing_groups": [],
+  "components": [
+    {
+      "id": "external-users",
+      "name": "External Users",
+      "layer": "User",
+      "satisfies": [
+        "R9",
+        "R13"
+      ]
+    },
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "layer": "User",
+      "satisfies": [
+        "R6",
+        "R8",
+        "R23"
+      ]
+    },
+    {
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "layer": "Channels",
+      "satisfies": [
+        "R13"
+      ]
+    },
+    {
+      "id": "mobile-applications",
+      "name": "Mobile Applications",
+      "layer": "Channels",
+      "satisfies": [
+        "R13"
+      ]
+    },
+    {
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "layer": "Tool & Integration",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R20",
+        "R23",
+        "R26",
+        "R27"
+      ]
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R9",
+        "R10",
+        "R12"
+      ]
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R12",
+        "R31"
+      ]
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "layer": "Business Process – Workflows & Applications",
+      "satisfies": [
+        "R8",
+        "R9",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R17",
+        "R18",
+        "R21",
+        "R24",
+        "R30"
+      ]
+    },
+    {
+      "id": "data-lake-warehouse",
+      "name": "Data Lake / Warehouse",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R20",
+        "R30"
+      ]
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "layer": "Deployment Layer",
+      "satisfies": [
+        "R21",
+        "R25",
+        "R26",
+        "R27",
+        "R28",
+        "R29",
+        "R33",
+        "R38"
+      ]
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R22",
+        "R36"
+      ]
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R19",
+        "R31",
+        "R32",
+        "R36"
+      ]
+    },
+    {
+      "id": "perimeter-threat-posture",
+      "name": "Perimeter & Threat Posture",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R31",
+        "R32",
+        "R38"
+      ]
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R30",
+        "R33",
+        "R34",
+        "R37"
+      ]
+    }
+  ],
+  "needs_info": [
+    "R21 is ambiguous (Source and volume of the synthetic data are not stated.): Provide a sandbox with synthetic test data in non-production environments so that consumers can test an API without touching real customer data.. What exactly is required?",
+    "R29 is ambiguous (Baseline load and forecast peak are not quantified separately.): Scale out automatically from baseline load to peak load within 5 minutes and keep 100% headroom above the forecast peak, with no manual action.. What exactly is required?",
+    "R37 is ambiguous (The Perf environment and the full environment list are not defined.): Keep the total monthly run cost of all environments at or below USD 2.5 million, with the cost of each environment other than Prod and Perf at or below 5% of Prod and a cost per million API calls of at most USD 20 in Prod.. What exactly is required?",
+    "Conflicting requirements: A recovery time objective of at most 5 minutes can exceed the monthly downtime allowance of 4.4 minutes, so a single regional failover could breach the availability target.. Which one applies?",
+    "How should subscribed consumers receive stock and order status events (push callbacks, streaming or queue) and what delivery guarantees are needed?",
+    "Which tracing, metrics, logging and alerting capability is to be used, since none is in the component list?",
+    "How is synthetic test data produced and refreshed for the sandbox?",
+    "Which external card acquirer or tokenisation vault is used for authorise, capture and refund, and is it in PCI scope?",
+    "Are product, price and stock data mastered in existing enterprise systems that the APIs must read from, or is the platform the master?",
+    "Which environments exist besides Prod, including Perf, and which are used for the sandbox?"
+  ]
+}

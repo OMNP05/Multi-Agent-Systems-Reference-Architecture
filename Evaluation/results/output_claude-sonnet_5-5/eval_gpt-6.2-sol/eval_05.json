@@ -1,0 +1,595 @@
+{
+  "case_id": "case_05",
+  "input_file": "case_05_T1_education.jsonld",
+  "output_file": "output_sample/output_05.json",
+  "tier": "T1",
+  "industry": "education",
+  "title": "Student help chatbot for a small training college",
+  "employee_count": 50,
+  "agent_status": "NEEDS_INFO",
+  "judge": {
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+  },
+  "agent_model": "claude-sonnet-5-5",
+  "evaluated_at": "2026-12-01T06:24:55+00:00",
+  "partial": false,
+  "metrics": [
+    {
+      "id": "D1",
+      "name": "Schema validity",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": true,
+      "reason": "all 18 keys valid, status NEEDS_INFO, layers valid",
+      "details": {
+        "problems": [],
+        "invalid_layers": [],
+        "extra_keys": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D2",
+      "name": "Evidence verification",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": true,
+      "reason": "17/17 evidence items verified against KB lines",
+      "details": {
+        "checked": 17,
+        "bad": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D3",
+      "name": "KB membership",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": false,
+      "reason": "17/17 components found in catalog and KB",
+      "details": {
+        "bad": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D4",
+      "name": "Requirement linkage",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "17/17 components linked to valid requirements; 20/20 covered requirements have a component",
+      "details": {
+        "component_problems": [],
+        "covered_but_unserved_requirements": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D5",
+      "name": "Coverage",
+      "type": "deterministic",
+      "score": 0.9091,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "20/22 requirements covered; unaddressed list has 0",
+      "details": {
+        "dispositions": {
+          "covered": 20,
+          "deferred_sizing": 2
+        },
+        "unaddressed_requirements": [],
+        "not_covered": [
+          {
+            "id": "R12",
+            "disposition": "deferred_sizing"
+          },
+          {
+            "id": "R16",
+            "disposition": "deferred_sizing"
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "D6",
+      "name": "Requirement fidelity",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "17/17 input FR/NFR found in output; 4 output requirement(s) with no input counterpart",
+      "details": {
+        "expected": 17,
+        "dropped": [],
+        "invented": [
+          {
+            "id": "R14",
+            "text": "Access to staff functions limited to named staff roles."
+          },
+          {
+            "id": "R16",
+            "text": "Total data volume under 20 GB and growth under 5 GB per year."
+          },
+          {
+            "id": "R19",
+            "text": "Alert when the error rate exceeds 5% over 15 minutes."
+          },
+          {
+            "id": "R22",
+            "text": "Releases deployable in under 1 hour."
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "D7",
+      "name": "Vendor neutrality",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": true,
+      "reason": "no vendor or product names found",
+      "details": {
+        "hits": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D8",
+      "name": "Unsupported numbers",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "0 of 5 numbers not found in input or evidence",
+      "details": {
+        "numbers_checked": 5,
+        "unsupported": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D9",
+      "name": "Dependency closure",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": false,
+      "reason": "6/6 dependency items closed",
+      "details": {
+        "blocking": [],
+        "recommended_but_missing": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D10",
+      "name": "Redundancy",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": false,
+      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 15",
+      "details": {
+        "duplicate_names": [],
+        "similar_pairs": [],
+        "same_layer_pairs": 15
+      },
+      "error": ""
+    },
+    {
+      "id": "D11",
+      "name": "Status expectation",
+      "type": "deterministic",
+      "score": 0.25,
+      "threshold": 0.75,
+      "passed": false,
+      "gate": false,
+      "reason": "status NEEDS_INFO; inputs are complete so ACCEPTED is expected",
+      "details": {
+        "status": "NEEDS_INFO"
+      },
+      "error": ""
+    },
+    {
+      "id": "D12",
+      "name": "Guardrail agreement",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "6/6 guardrail verdicts reproduced independently",
+      "details": {
+        "comparison": [
+          {
+            "check": "D2",
+            "guardrail": "G3 Evidence verification",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D3",
+            "guardrail": "G2 KB membership",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D4",
+            "guardrail": "G5 Requirement linkage",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D5",
+            "guardrail": "G11 Coverage",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D9",
+            "guardrail": "G8 Dependency closure",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D10",
+            "guardrail": "G9 Redundancy",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "D13",
+      "name": "Operational (info only)",
+      "type": "deterministic",
+      "score": null,
+      "threshold": null,
+      "passed": null,
+      "gate": false,
+      "reason": "79.5s, 1 attempt(s), 17 components",
+      "details": {
+        "duration_seconds": 79.5,
+        "attempts": 1,
+        "retries_in_output": 0,
+        "components": 17,
+        "rejected_components": 27,
+        "agent_model": "claude-sonnet-5-5",
+        "trace_id": "lb-20261130-114410-de0411"
+      },
+      "error": ""
+    },
+    {
+      "id": "F1",
+      "name": "Faithfulness",
+      "type": "deepeval",
+      "score": 1.0,
+      "threshold": 0.8,
+      "passed": true,
+      "gate": false,
+      "reason": "The score is 1.00 because the output aligns with the retrieval context with no contradictions.",
+      "details": {
+        "success": true,
+        "context_items": 18
+      },
+      "error": ""
+    },
+    {
+      "id": "J1",
+      "name": "Requirement Coverage Quality",
+      "type": "deepeval",
+      "score": 0.7,
+      "threshold": 0.7,
+      "passed": true,
+      "gate": false,
+      "reason": "All FRs and NFRs are mapped, with strong links for handbook, timetable and policy retrieval, page or section citations, unsupported-answer refusal, and contextual email escalation. Some links overclaim: user actors do not implement authentication or reporting, session memory does not establish peak throughput, and generic hosting and governance do not establish the latency, recovery, or telemetry retention targets. Throughput and storage growth are explicitly deferred but lack a sizing plan. The output also rejects document processing on the mistaken premise that formats are unknown, although PDF, Word, and spreadsheets are specified.",
+      "details": {
+        "success": true,
+        "context_items": 18
+      },
+      "error": ""
+    },
+    {
+      "id": "J2",
+      "name": "NFR Alignment",
+      "type": "deepeval",
+      "score": 0.6,
+      "threshold": 0.7,
+      "passed": false,
+      "gate": false,
+      "reason": "The output preserves the numeric targets and maps TLS, encryption at rest, staff RBAC, retention deletion, and the 80% budget alert to relevant components. But the generic BOM does not show how the Azure australiaeast deployment achieves 99.5% availability, 24-hour RPO, 8-hour RTO, 5-second p95 latency, or the $1,500 monthly cap. It defers sizing for 20 concurrent users, 4 requests per second, and data growth, and does not establish in-region storage for logs, indexes, and backups or specify 90-day telemetry retention.",
+      "details": {
+        "success": false,
+        "context_items": 18
+      },
+      "error": ""
+    },
+    {
+      "id": "J3",
+      "name": "Scale Appropriateness",
+      "type": "deepeval",
+      "score": 0.6,
+      "threshold": 0.7,
+      "passed": false,
+      "gate": false,
+      "reason": "The BOM avoids multi-region deployment and heavy scaling for a T1 college with 50 staff and 2,000 students. Basic backup and recovery and observability are justified by the stated requirements. However, the data lake/warehouse, dedicated HITL gateway, and separate session-memory layer are heavier than needed for under 20 GB and 20 concurrent users. The output also defers sizing despite an explicit peak of 4 requests per second and does not specify lean Azure services for the single australiaeast Prod deployment.",
+      "details": {
+        "success": false,
+        "context_items": 18
+      },
+      "error": ""
+    },
+    {
+      "id": "J4",
+      "name": "Justification Quality",
+      "type": "deepeval",
+      "score": 0.8,
+      "threshold": 0.7,
+      "passed": true,
+      "gate": false,
+      "reason": "Most justifications tie components to concrete college needs, including page or section citations, one-hour document updates, email escalation with conversation context, distinct retention periods, and the 80% budget alert. The GCP references support logical roles but do not validate deployment on Azure in australiaeast for Prod only. Some justifications restate the purpose or rely on generic claims that every agentic solution needs orchestration or a runtime. The rejection rationales also contradict the stated PDF, Word, and spreadsheet ingestion formats and overlook the Moodle login API and email integration.",
+      "details": {
+        "success": true,
+        "context_items": 18
+      },
+      "error": ""
+    },
+    {
+      "id": "J5",
+      "name": "Component Selection Quality",
+      "type": "deepeval",
+      "score": 0.6,
+      "threshold": 0.7,
+      "passed": false,
+      "gate": false,
+      "reason": "The selection covers core RAG, identity, secrets, data protection, alerting, retention, cost controls, and recovery at a logical level. The retrieval context confirms the component names but supplies only GCP mappings, so deployment and data residency in Azure australiaeast remain unverified. Rejecting Document Processing because formats are unknown contradicts the explicit PDF, Word, and spreadsheet requirement, and the HITL gateway triggers escalation without identifying an email delivery mechanism. A separate session store and broad lake/warehouse layer are not justified for a 20-concurrent-user, under-20-GB deployment.",
+      "details": {
+        "success": false,
+        "context_items": 18
+      },
+      "error": ""
+    },
+    {
+      "id": "V1",
+      "name": "Outcome gate",
+      "type": "deepeval",
+      "score": 0.0,
+      "threshold": 0.7,
+      "passed": false,
+      "gate": false,
+      "reason": "Outcome gate [DAG] scored 0.0 because both checks returned False: the output was NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, and some clarification questions repeated information already in the input—D-2 specified the file formats, and FR-7 required staff to upload timetables. The traversal therefore ended at VerdictNode: False.",
+      "details": {
+        "success": false
+      },
+      "error": ""
+    }
+  ],
+  "composite": 0.7565,
+  "grade": "B",
+  "hard_fail": [],
+  "group_scores": {
+    "D": 0.9299,
+    "F": 1.0,
+    "J": 0.66,
+    "V": 0.0
+  },
+  "missing_groups": [],
+  "components": [
+    {
+      "id": "external-users",
+      "name": "External Users",
+      "layer": "User",
+      "satisfies": [
+        "R8",
+        "R9"
+      ]
+    },
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "layer": "User",
+      "satisfies": [
+        "R7",
+        "R9",
+        "R14"
+      ]
+    },
+    {
+      "id": "co-pilot-chat",
+      "name": "Co-pilot Chat",
+      "layer": "Channels",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R9"
+      ]
+    },
+    {
+      "id": "agent-orchestration",
+      "name": "Agent Orchestration",
+      "layer": "Agentic Orchestration",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R3",
+        "R5",
+        "R21"
+      ]
+    },
+    {
+      "id": "generative-ai-model",
+      "name": "Generative AI Model",
+      "layer": "AI Model",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R11"
+      ]
+    },
+    {
+      "id": "guardrail-routing",
+      "name": "Guardrail & Routing",
+      "layer": "AI Model",
+      "satisfies": [
+        "R4",
+        "R5"
+      ]
+    },
+    {
+      "id": "skill-mgmt-hitl-gateway",
+      "name": "Skill Mgmt / HITL Gateway",
+      "layer": "Agentic Orchestration",
+      "satisfies": [
+        "R5",
+        "R6"
+      ]
+    },
+    {
+      "id": "short-term-session-memory",
+      "name": "Short-Term Session Memory",
+      "layer": "Knowledge & Memory",
+      "satisfies": [
+        "R6",
+        "R12"
+      ]
+    },
+    {
+      "id": "vector-db-rag-pipeline",
+      "name": "Vector DB / RAG Pipeline",
+      "layer": "Knowledge & Memory",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R7",
+        "R11"
+      ]
+    },
+    {
+      "id": "data-lake-warehouse",
+      "name": "Data Lake / Warehouse",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R7",
+        "R15",
+        "R16"
+      ]
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R6",
+        "R9",
+        "R15",
+        "R16",
+        "R20"
+      ]
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R8"
+      ]
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R14"
+      ]
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R13",
+        "R14"
+      ]
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R13",
+        "R18",
+        "R19"
+      ]
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R10",
+        "R17",
+        "R20"
+      ]
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "layer": "Deployment Layer",
+      "satisfies": [
+        "R10",
+        "R11",
+        "R12",
+        "R15",
+        "R21",
+        "R22"
+      ]
+    }
+  ],
+  "needs_info": [
+    "R9 is ambiguous (The content, format and frequency of the ratings report are not stated.): Let students rate each answer as helpful or not helpful and give staff a report of the ratings.. What exactly is required?",
+    "R14 is ambiguous (The staff roles are not named or listed.): Access to staff functions limited to named staff roles.. What exactly is required?",
+    "R21 is ambiguous (Which configuration items must be changeable without code is not specified.): Maintainable by a team of no more than 2 staff, with configuration changes and document updates made without code changes.. What exactly is required?",
+    "Where do students access the chatbot (embedded in the learning platform, standalone web page, other)?",
+    "Which sign-in standard does the college login offer for federation (for example SAML or OIDC)?",
+    "Which named staff roles may upload documents, view reports and receive forwarded questions?",
+    "Which mailbox or distribution list receives forwarded questions, and is an existing mail service available for sending?",
+    "In what file formats are handbooks, timetables and policies supplied, and are timetables uploaded as documents or read from a timetable system?",
+    "What should the ratings report contain, in what format and how often is it needed?"
+  ]
+}

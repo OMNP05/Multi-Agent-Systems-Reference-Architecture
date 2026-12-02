@@ -1,0 +1,1909 @@
+{
+  "schema_version": "1.0",
+  "request_id": "ed30975dbbec4412a0e60b7034fbdd40",
+  "trace_id": "lb-20261202-062359-9e9f40",
+  "status": "NEEDS_INFO",
+  "versions": {
+    "module": "1.0.0",
+    "prompt": "478328013c2a",
+    "kb": "sha256:eae56908bfb7"
+  },
+  "requirements": [
+    {
+      "id": "R1",
+      "type": "FR",
+      "category": "ingestion",
+      "text": "Collect new and changed product usage records nightly from the product usage database.",
+      "ambiguous": true,
+      "ambiguity_note": "The database interface and change marker are unspecified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R2",
+      "type": "FR",
+      "category": "ingestion",
+      "text": "Collect new and changed billing records nightly from the billing system.",
+      "ambiguous": true,
+      "ambiguity_note": "The extraction interface and change marker are unspecified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R3",
+      "type": "FR",
+      "category": "ingestion",
+      "text": "Collect new and changed CRM account records nightly.",
+      "ambiguous": true,
+      "ambiguity_note": "The extraction interface and change marker are unspecified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R4",
+      "type": "FR",
+      "category": "ingestion",
+      "text": "Collect new and changed CRM contact records nightly.",
+      "ambiguous": true,
+      "ambiguity_note": "The extraction interface and change marker are unspecified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R5",
+      "type": "FR",
+      "category": "ingestion",
+      "text": "Collect new and changed CRM opportunity records nightly.",
+      "ambiguous": true,
+      "ambiguity_note": "The extraction interface and change marker are unspecified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R6",
+      "type": "FR",
+      "category": "validation",
+      "text": "Validate required fields on every record before loading.",
+      "ambiguous": true,
+      "ambiguity_note": "The required fields are not listed.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R7",
+      "type": "FR",
+      "category": "validation",
+      "text": "Validate data types on every record before loading.",
+      "ambiguous": true,
+      "ambiguity_note": "The expected field types are not listed.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R8",
+      "type": "FR",
+      "category": "validation",
+      "text": "Validate value ranges on every record before loading.",
+      "ambiguous": true,
+      "ambiguity_note": "The permitted ranges are not listed.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R9",
+      "type": "FR",
+      "category": "validation",
+      "text": "Check every record for duplicate keys before loading.",
+      "ambiguous": true,
+      "ambiguity_note": "The keys and scope of duplicate detection are unspecified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R10",
+      "type": "FR",
+      "category": "matching",
+      "text": "Match identifiers across usage, billing and CRM so each clean row links to one customer account.",
+      "ambiguous": true,
+      "ambiguity_note": "Matching precedence and handling of missing or competing matches are unspecified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R11",
+      "type": "FR",
+      "category": "loading",
+      "text": "Load validated billing and revenue tables for finance.",
+      "ambiguous": true,
+      "ambiguity_note": "The target schemas and revenue calculation rules are unspecified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R12",
+      "type": "FR",
+      "category": "loading",
+      "text": "Load validated product usage and account health tables for customer success.",
+      "ambiguous": true,
+      "ambiguity_note": "The target schemas and account health calculation rules are unspecified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R13",
+      "type": "FR",
+      "category": "scheduling",
+      "text": "Start the full nightly run on a fixed schedule without manual action.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R14",
+      "type": "NFR",
+      "category": "performance",
+      "text": "Finish loading all clean tables within the fixed nightly window.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R15",
+      "type": "FR",
+      "category": "reporting",
+      "text": "Report every rejected record with its source system, record key, failed rule and run date.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R16",
+      "type": "FR",
+      "category": "notification",
+      "text": "Email the rejection report and run summary with record counts to both groups of data owners after each run.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R17",
+      "type": "FR",
+      "category": "recovery",
+      "text": "Allow a failed run to be restarted.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R18",
+      "type": "FR",
+      "category": "integrity",
+      "text": "On restart, load each record exactly once without duplicate rows.",
+      "ambiguous": true,
+      "ambiguity_note": "The stable source change identity and handling of partially committed runs are unspecified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R19",
+      "type": "NFR",
+      "category": "performance",
+      "text": "Process at least 1,500 records per second.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R20",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Handle up to 20 million source records per night.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R21",
+      "type": "NFR",
+      "category": "performance",
+      "text": "Finish loading within the 4-hour window from 01:00 to 05:00 Singapore time.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R22",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Hold 1 TB of clean tables at launch.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R23",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Support data growth of up to 30 GB per month.",
+      "ambiguous": true,
+      "ambiguity_note": "It is unclear whether growth is gross intake or net retained growth.",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R24",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Keep total volume under 2 TB through the 7-year finance retention period.",
+      "ambiguous": true,
+      "ambiguity_note": "The expected effect of retention expiry on total volume is unspecified.",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R25",
+      "type": "NFR",
+      "category": "retention",
+      "text": "Retain billing and revenue tables for 7 years.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R26",
+      "type": "NFR",
+      "category": "retention",
+      "text": "Retain product usage detail for 24 months.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R27",
+      "type": "NFR",
+      "category": "retention",
+      "text": "Retain rejection reports for 24 months.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R28",
+      "type": "NFR",
+      "category": "availability",
+      "text": "Keep clean tables readable at 99.9% monthly availability in Prod.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R29",
+      "type": "NFR",
+      "category": "availability",
+      "text": "Spread the service across multiple availability zones.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R30",
+      "type": "NFR",
+      "category": "recovery",
+      "text": "Take recovery points at least every 4 hours to meet a 4-hour RPO.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R31",
+      "type": "NFR",
+      "category": "recovery",
+      "text": "Restore clean tables and job state within 2 hours.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R32",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Support about 200 concurrent finance and customer success users outside the load window.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R33",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Support about 50 clean-table read requests per second outside the load window.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R34",
+      "type": "NFR",
+      "category": "performance",
+      "text": "Keep p95 clean-table query time under 3 seconds outside the load window.",
+      "ambiguous": true,
+      "ambiguity_note": "The query mix and measurement boundary are unspecified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R35",
+      "type": "NFR",
+      "category": "security",
+      "text": "Encrypt data in transit with TLS 1.2 or higher.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R36",
+      "type": "NFR",
+      "category": "security",
+      "text": "Encrypt data at rest with AES-256.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R37",
+      "type": "NFR",
+      "category": "access",
+      "text": "Grant access through named roles.",
+      "ambiguous": true,
+      "ambiguity_note": "The roles and their permissions are unspecified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R38",
+      "type": "NFR",
+      "category": "identity",
+      "text": "Require multi-factor sign-in.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R39",
+      "type": "NFR",
+      "category": "secrets",
+      "text": "Store source-system credentials in a managed secret vault.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R40",
+      "type": "NFR",
+      "category": "secrets",
+      "text": "Rotate source-system credentials every 90 days.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R41",
+      "type": "NFR",
+      "category": "compliance",
+      "text": "Meet SOC 2 controls.",
+      "ambiguous": true,
+      "ambiguity_note": "The applicable control scope and required evidence are unspecified.",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R42",
+      "type": "NFR",
+      "category": "audit",
+      "text": "Audit every data access.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R43",
+      "type": "NFR",
+      "category": "audit",
+      "text": "Audit every job change.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R44",
+      "type": "NFR",
+      "category": "retention",
+      "text": "Retain the audit log for 12 months.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R45",
+      "type": "FR",
+      "category": "observability",
+      "text": "Show run status, duration and record counts per source on a dashboard.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R46",
+      "type": "NFR",
+      "category": "alerting",
+      "text": "Alert the data team within 5 minutes of a failed job.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R47",
+      "type": "NFR",
+      "category": "alerting",
+      "text": "Alert the data team within 5 minutes of a projected window overrun.",
+      "ambiguous": true,
+      "ambiguity_note": "The rule for detecting a projected overrun is unspecified.",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R48",
+      "type": "NFR",
+      "category": "maintainability",
+      "text": "Allow a new source field to be added and released within 5 working days.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R49",
+      "type": "NFR",
+      "category": "maintainability",
+      "text": "Allow a new validation rule to be added and released within 5 working days.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R50",
+      "type": "NFR",
+      "category": "maintainability",
+      "text": "Allow source field and validation rule changes without changing unrelated jobs.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R51",
+      "type": "NFR",
+      "category": "testability",
+      "text": "Cover at least 80% of validation rules with automated tests.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R52",
+      "type": "NFR",
+      "category": "cost",
+      "text": "Keep total monthly Prod run cost under USD 8,000.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R53",
+      "type": "NFR",
+      "category": "cost",
+      "text": "Keep combined monthly Dev, SIT and UAT run cost under USD 2,400.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R54",
+      "type": "NFR",
+      "category": "cost",
+      "text": "Scale compute down outside the load window.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    }
+  ],
+  "components": [
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "layer": "User",
+      "purpose": "Represents the finance and customer success staff who read the clean tables.",
+      "justification": "Both teams are internal consumers who need access to the tables intended for their work.",
+      "satisfies": [
+        "R11",
+        "R12",
+        "R32",
+        "R37",
+        "R38"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:20",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Layer: User",
+          "quote": "| Enterprise Users | → Cloud Identity + Workforce IDP + IAP. Examples: Marketing, Finance, HR |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "This identifies the consumers, not a new end-user channel."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "layer": "Business Process – Workflows & Applications",
+      "purpose": "Runs the scheduled batch and coordinates extraction, validation, customer matching, loading, rejection reporting and restart.",
+      "justification": "The work follows defined rules and dependencies, so ordinary workflow orchestration is sufficient. Workflow monitoring supplies the status, duration and per-source counts for the dashboard.",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R17",
+        "R18",
+        "R19",
+        "R21",
+        "R45",
+        "R48",
+        "R49",
+        "R50"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:38",
+          "source": "03_GCP_BOM.md",
+          "section": "Table A (left)",
+          "quote": "| BPM / RPA | Cloud Workflows / App Integration |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Use independently changeable source mappings and validation steps; no desktop automation is implied.",
+        "Implement the dashboard using workflow telemetry; the reference does not specify its presentation layer.",
+        "Validate the window and the release lead time in practice."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "erp-crm-itsm",
+      "name": "ERP / CRM / ITSM",
+      "layer": "Enterprise Data & Systems",
+      "purpose": "Provides the billing and CRM systems of record for incremental extraction.",
+      "justification": "Billing, account, contact and opportunity records originate in enterprise applications.",
+      "satisfies": [
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:62",
+          "source": "03_GCP_BOM.md",
+          "section": "Table B (right)",
+          "quote": "| ERP / CRM / ITSM | SAP / Salesforce on GCP |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "The ITSM portion is not needed."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "layer": "Enterprise Data & Systems",
+      "purpose": "Represents the usage database as a source and provides durable operational state for restart.",
+      "justification": "The batch reads changed usage records from a database and needs persistent progress state to recover after a failed run. Exactly-once results also depend on safe writes to the target, not checkpoint storage alone.",
+      "satisfies": [
+        "R1",
+        "R17",
+        "R18",
+        "R30",
+        "R31"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:60",
+          "source": "03_GCP_BOM.md",
+          "section": "Table B (right)",
+          "quote": "| RDBMS / No-SQL | Cloud SQL/AlloyDB / Firestore |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Restore job state consistently with committed target writes.",
+        "The logical component does not prescribe a separate database product."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "data-lake-warehouse",
+      "name": "Data Lake / Warehouse",
+      "layer": "Enterprise Data & Systems",
+      "purpose": "Stores and serves the clean finance and customer success tables and persists rejected records.",
+      "justification": "The pipeline needs a durable analytical destination for validated loads, concurrent reads and retained outputs. Target writes must be safe to repeat without creating duplicate rows.",
+      "satisfies": [
+        "R10",
+        "R11",
+        "R12",
+        "R14",
+        "R15",
+        "R18",
+        "R19",
+        "R20",
+        "R21",
+        "R22",
+        "R23",
+        "R24",
+        "R25",
+        "R26",
+        "R27",
+        "R28",
+        "R29",
+        "R31",
+        "R32",
+        "R33",
+        "R34"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:63",
+          "source": "03_GCP_BOM.md",
+          "section": "Table B (right)",
+          "quote": "| Data Lake / Warehouse | Cloud Storage + BigQuery |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "This does not require separate lake and warehouse products.",
+        "Verify load and query performance under the stated workloads.",
+        "The volume cap depends on net retained growth."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "layer": "Deployment Layer",
+      "purpose": "Hosts the batch workloads across availability zones and scales processing compute down outside the load window.",
+      "justification": "The batch needs runtime capacity to finish within its window, while production reads must remain available and off-window scaling must not remove the read-serving capacity.",
+      "satisfies": [
+        "R14",
+        "R19",
+        "R21",
+        "R28",
+        "R29",
+        "R34",
+        "R54"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:64",
+          "source": "03_GCP_BOM.md",
+          "section": "Table B (right)",
+          "quote": "| Deployment Layer | GKE / Cloud Run / Distributed Cloud |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Verify availability, peak processing and scale-down behavior before accepting the deployment."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "layer": "Security & Governance",
+      "purpose": "Authenticates workforce users with multi-factor sign-in and identifies the batch workload when it accesses systems.",
+      "justification": "The application needs to distinguish human access from automated job access and enforce the workforce sign-in requirement.",
+      "satisfies": [
+        "R38"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:233",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Security",
+          "quote": "| IDENTITY & DELEGATION (Engagement & Multi-Agent) | Cloud Identity + Workload Identity Federation |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Apply multi-factor sign-in to human users; protect source-system credentials separately."
+      ],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "layer": "Security & Governance",
+      "purpose": "Enforces named access roles for clean tables and job operations.",
+      "justification": "Named-role authorization is explicitly required. Only the access-control portion is needed because the pipeline uses no models.",
+      "satisfies": [
+        "R37"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:242",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Governance",
+          "quote": "| ACCESS & MODEL REGISTRY (Users & AI Model) | Cloud IAM; Apigee / API Hub (Agent Registry); Vertex AI Model Registry; Cloud IAM (RBAC/ABAC) |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "No model or agent registry is selected."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "layer": "Security & Governance",
+      "purpose": "Protects data in transit and at rest and manages source credentials in a vault with scheduled rotation.",
+      "justification": "The pipeline needs encryption and managed source credentials. The specified transport version, at-rest cipher and rotation interval are implementation acceptance criteria.",
+      "satisfies": [
+        "R35",
+        "R36",
+        "R39",
+        "R40"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:236",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Security",
+          "quote": "| DATA, SECRETS & PRIVACY (Knowledge & Enterprise Data) | Cloud KMS + Secret Manager; Cloud Sensitive Data Protection (DLP); Vertex Search Access Controls & GCS ACLs |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Verify source endpoint compatibility and credential rotation support."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "layer": "Security & Governance",
+      "purpose": "Collects audit events for data access and job changes across the solution.",
+      "justification": "Auditing must cover both the data and workflow layers. The reference interaction calls for immutable transaction traces, but coverage of every required event must be verified.",
+      "satisfies": [
+        "R42",
+        "R43"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "01:64",
+          "source": "01_Architecture_Overview.md",
+          "section": "3. Layer purposes (as stated on the L3 pages)",
+          "quote": "| Security & Governance | Cross-cutting security and governance concerns (identity, adversarial defense, sandboxing, data privacy, perimeter, access/model registry, responsible AI, FinOps). |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Verify that read, write and job-change events are all captured."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "layer": "Security & Governance",
+      "purpose": "Applies retention policies, manages backup and recovery, and tracks spending against the environment budgets.",
+      "justification": "The application has different retention periods, explicit recovery objectives and separate spending limits for production and nonproduction.",
+      "satisfies": [
+        "R25",
+        "R26",
+        "R27",
+        "R30",
+        "R31",
+        "R44",
+        "R52",
+        "R53"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:244",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Governance",
+          "quote": "| FINOPS & DATA LIFECYCLE (Data & Infra) | Cloud Billing / Recommender; Data Catalog / Lifecycle; Backup and DR Service |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Test restoration of clean tables and job state together.",
+        "Cost tracking supports the limits but does not prove they can be met."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    }
+  ],
+  "rejected_components": [
+    {
+      "id": "agent-orchestration",
+      "name": "Agent Orchestration",
+      "reason": "The scheduled pipeline uses defined rules and fixed dependencies, not autonomous agents.",
+      "detail": ""
+    },
+    {
+      "id": "generative-ai-model",
+      "name": "Generative AI Model",
+      "reason": "Extraction, validation, matching and loading do not require generation.",
+      "detail": ""
+    },
+    {
+      "id": "classical-ml-model",
+      "name": "Classical ML Model",
+      "reason": "No predictive model or learned customer matching is requested.",
+      "detail": ""
+    },
+    {
+      "id": "knowledge-graph-vector-db",
+      "name": "Knowledge Graph / Vector DB",
+      "reason": "Linking records to a customer account does not require graph traversal or vector similarity.",
+      "detail": ""
+    },
+    {
+      "id": "model-tool-connectors-mcp",
+      "name": "Model-Tool Connectors (MCP)",
+      "reason": "Source extraction is workflow integration, not model-to-tool invocation.",
+      "detail": ""
+    },
+    {
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "reason": "The requirements do not call for publishing APIs or discovering tools.",
+      "detail": ""
+    },
+    {
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "reason": "A dashboard is required, but no browser channel is specified.",
+      "detail": ""
+    },
+    {
+      "id": "finance-transformation",
+      "name": "Finance Transformation",
+      "reason": "Finance needs curated tables, not a separate finance transformation application.",
+      "detail": ""
+    },
+    {
+      "id": "responsible-ai-quality",
+      "name": "Responsible AI & Quality",
+      "reason": "Its model quality capabilities do not provide automated testing for deterministic validation rules.",
+      "detail": ""
+    }
+  ],
+  "unaddressed_requirements": [
+    {
+      "id": "R16",
+      "reason": "The workflow can prepare the report and summary, but no allowed component provides email delivery."
+    },
+    {
+      "id": "R41",
+      "reason": "The reference supports individual controls but does not establish the full SOC 2 control scope or operating evidence."
+    },
+    {
+      "id": "R46",
+      "reason": "Workflow monitoring provides failure status, but no allowed component is evidenced for timed operational alert delivery."
+    },
+    {
+      "id": "R47",
+      "reason": "No allowed component is evidenced for projecting a window overrun and delivering a timed alert."
+    },
+    {
+      "id": "R51",
+      "reason": "No allowed component is evidenced for automated validation-rule testing and coverage measurement."
+    }
+  ],
+  "needs_info": [
+    {
+      "key": "clarify_R1",
+      "question": "R1 is ambiguous (The database interface and change marker are unspecified.): Collect new and changed product usage records nightly from the product usage database.. What exactly is required?",
+      "requirement_ids": [
+        "R1"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R2",
+      "question": "R2 is ambiguous (The extraction interface and change marker are unspecified.): Collect new and changed billing records nightly from the billing system.. What exactly is required?",
+      "requirement_ids": [
+        "R2"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R3",
+      "question": "R3 is ambiguous (The extraction interface and change marker are unspecified.): Collect new and changed CRM account records nightly.. What exactly is required?",
+      "requirement_ids": [
+        "R3"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R4",
+      "question": "R4 is ambiguous (The extraction interface and change marker are unspecified.): Collect new and changed CRM contact records nightly.. What exactly is required?",
+      "requirement_ids": [
+        "R4"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R5",
+      "question": "R5 is ambiguous (The extraction interface and change marker are unspecified.): Collect new and changed CRM opportunity records nightly.. What exactly is required?",
+      "requirement_ids": [
+        "R5"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R6",
+      "question": "R6 is ambiguous (The required fields are not listed.): Validate required fields on every record before loading.. What exactly is required?",
+      "requirement_ids": [
+        "R6"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R7",
+      "question": "R7 is ambiguous (The expected field types are not listed.): Validate data types on every record before loading.. What exactly is required?",
+      "requirement_ids": [
+        "R7"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R8",
+      "question": "R8 is ambiguous (The permitted ranges are not listed.): Validate value ranges on every record before loading.. What exactly is required?",
+      "requirement_ids": [
+        "R8"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R9",
+      "question": "R9 is ambiguous (The keys and scope of duplicate detection are unspecified.): Check every record for duplicate keys before loading.. What exactly is required?",
+      "requirement_ids": [
+        "R9"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R10",
+      "question": "R10 is ambiguous (Matching precedence and handling of missing or competing matches are unspecified.): Match identifiers across usage, billing and CRM so each clean row links to one customer account.. What exactly is required?",
+      "requirement_ids": [
+        "R10"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R11",
+      "question": "R11 is ambiguous (The target schemas and revenue calculation rules are unspecified.): Load validated billing and revenue tables for finance.. What exactly is required?",
+      "requirement_ids": [
+        "R11"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R12",
+      "question": "R12 is ambiguous (The target schemas and account health calculation rules are unspecified.): Load validated product usage and account health tables for customer success.. What exactly is required?",
+      "requirement_ids": [
+        "R12"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R18",
+      "question": "R18 is ambiguous (The stable source change identity and handling of partially committed runs are unspecified.): On restart, load each record exactly once without duplicate rows.. What exactly is required?",
+      "requirement_ids": [
+        "R18"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R23",
+      "question": "R23 is ambiguous (It is unclear whether growth is gross intake or net retained growth.): Support data growth of up to 30 GB per month.. What exactly is required?",
+      "requirement_ids": [
+        "R23"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R24",
+      "question": "R24 is ambiguous (The expected effect of retention expiry on total volume is unspecified.): Keep total volume under 2 TB through the 7-year finance retention period.. What exactly is required?",
+      "requirement_ids": [
+        "R24"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R34",
+      "question": "R34 is ambiguous (The query mix and measurement boundary are unspecified.): Keep p95 clean-table query time under 3 seconds outside the load window.. What exactly is required?",
+      "requirement_ids": [
+        "R34"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R37",
+      "question": "R37 is ambiguous (The roles and their permissions are unspecified.): Grant access through named roles.. What exactly is required?",
+      "requirement_ids": [
+        "R37"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R41",
+      "question": "R41 is ambiguous (The applicable control scope and required evidence are unspecified.): Meet SOC 2 controls.. What exactly is required?",
+      "requirement_ids": [
+        "R41"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R47",
+      "question": "R47 is ambiguous (The rule for detecting a projected overrun is unspecified.): Alert the data team within 5 minutes of a projected window overrun.. What exactly is required?",
+      "requirement_ids": [
+        "R47"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "conflict_1",
+      "question": "Conflicting requirements: If the maximum monthly growth is net retained growth sustained throughout the finance retention period, the launch volume and that growth cannot stay under the stated cap. The cap may be feasible if growth is gross and expirations offset it.. Which one applies?",
+      "requirement_ids": [
+        "R22",
+        "R23",
+        "R24"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "incremental_source_contracts",
+      "question": "What extraction interfaces, change markers and stable record or change keys does each source expose?",
+      "requirement_ids": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R17",
+        "R18"
+      ],
+      "blocks": [
+        "BPM / RPA",
+        "RDBMS / No-SQL"
+      ]
+    },
+    {
+      "key": "validation_and_matching_rules",
+      "question": "What are the field rules, duplicate-key scope, customer matching precedence and disposition for unmatched or multiply matched records?",
+      "requirement_ids": [
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R10",
+        "R15",
+        "R51"
+      ],
+      "blocks": [
+        "BPM / RPA"
+      ]
+    },
+    {
+      "key": "target_table_contracts",
+      "question": "What are the target schemas, business keys, revenue and account health calculations, and commit rules for restarting a partial load?",
+      "requirement_ids": [
+        "R11",
+        "R12",
+        "R17",
+        "R18",
+        "R31"
+      ],
+      "blocks": [
+        "BPM / RPA",
+        "Data Lake / Warehouse"
+      ]
+    },
+    {
+      "key": "net_retained_growth",
+      "question": "Is monthly growth gross or net of expirations, and how much retained volume is attributable to each retention class?",
+      "requirement_ids": [
+        "R22",
+        "R23",
+        "R24",
+        "R25",
+        "R26",
+        "R27"
+      ],
+      "blocks": [
+        "Data Lake / Warehouse",
+        "FinOps & Data Lifecycle"
+      ]
+    },
+    {
+      "key": "workload_profile",
+      "question": "What source extraction limits, record sizes, query mix and environment run profiles should be used to validate timing, latency and cost?",
+      "requirement_ids": [
+        "R14",
+        "R19",
+        "R20",
+        "R21",
+        "R32",
+        "R33",
+        "R34",
+        "R52",
+        "R53"
+      ],
+      "blocks": [
+        "BPM / RPA",
+        "Data Lake / Warehouse",
+        "Deployment Layer",
+        "FinOps & Data Lifecycle"
+      ]
+    },
+    {
+      "key": "role_and_credential_policies",
+      "question": "Which named roles need which permissions, and how can each source credential be rotated without interrupting extraction?",
+      "requirement_ids": [
+        "R37",
+        "R39",
+        "R40"
+      ],
+      "blocks": [
+        "Access & Model Registry",
+        "Data, Secrets & Privacy"
+      ]
+    },
+    {
+      "key": "compliance_scope",
+      "question": "Which SOC 2 controls apply, and what evidence is required for data access, job changes and audit retention?",
+      "requirement_ids": [
+        "R41",
+        "R42",
+        "R43",
+        "R44"
+      ],
+      "blocks": [
+        "Security & Governance",
+        "FinOps & Data Lifecycle"
+      ]
+    },
+    {
+      "key": "overrun_detection",
+      "question": "What progress signal and decision rule determine when a run is projected to miss its window?",
+      "requirement_ids": [
+        "R47"
+      ],
+      "blocks": []
+    }
+  ],
+  "assumptions": [],
+  "human_review": [
+    "enterprise-users",
+    "bpm-rpa",
+    "erp-crm-itsm",
+    "rdbms-no-sql",
+    "data-lake-warehouse",
+    "deployment-layer",
+    "access-model-registry",
+    "data-secrets-privacy",
+    "security-governance",
+    "finops-data-lifecycle"
+  ],
+  "warnings": [],
+  "errors": [],
+  "guardrail_summary": {
+    "G1 Structured output": "pass",
+    "G2 KB membership": "pass",
+    "G3 Evidence verification": "pass",
+    "G4 Evidence presence": "pass",
+    "G5 Requirement linkage": "pass",
+    "G6 Requirement id validity": "pass",
+    "G7 Layer validity": "pass",
+    "G8 Dependency closure": "pass",
+    "G9 Redundancy": "pass",
+    "G10 Unsupported specification": "pass",
+    "G11 Coverage": "pass",
+    "G12 Selection consistency": "pass",
+    "G13 Ambiguity gate": "pass",
+    "G14 Justification quality": "pass",
+    "G15 Requirement grounding": "pass"
+  },
+  "summary": {
+    "requirements": 54,
+    "covered": 43,
+    "unaddressed": 5,
+    "components": 11,
+    "rejected": 9,
+    "retries": 0
+  },
+  "catalog": [
+    {
+      "id": "a2a-protocol",
+      "name": "A2A Protocol",
+      "evidence": {
+        "id": "03:18",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Tool & Integration | MCP Connectors, A2A Protocol, API Gateway, Tool Registry, Sandbox | Cloud Run (MCP/A2A), Apigee, Apigee API Hub, Vertex AI Code Interpreter |"
+      }
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "evidence": {
+        "id": "02:242",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Governance",
+        "quote": "| ACCESS & MODEL REGISTRY (Users & AI Model) | Cloud IAM; Apigee / API Hub (Agent Registry); Vertex AI Model Registry; Cloud IAM (RBAC/ABAC) |"
+      }
+    },
+    {
+      "id": "adversarial-ai-model-defense",
+      "name": "Adversarial AI & Model Defense",
+      "evidence": {
+        "id": "02:234",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| ADVERSARIAL AI & MODEL DEFENSE (Agentic & AI Model) | Vertex AI Safety Filter & Model Armor; Vertex AI Agent Policy Gating |"
+      }
+    },
+    {
+      "id": "agent-orchestration",
+      "name": "Agent Orchestration",
+      "evidence": {
+        "id": "03:40",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Agent Orchestration | Vertex AI Agent Builder / Agent Engine |"
+      }
+    },
+    {
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "evidence": {
+        "id": "03:46",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| API Gateway / Tool Registry | Apigee / Apigee API Hub |"
+      }
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "evidence": {
+        "id": "03:38",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| BPM / RPA | Cloud Workflows / App Integration |"
+      }
+    },
+    {
+      "id": "classical-ml-model",
+      "name": "Classical ML Model",
+      "evidence": {
+        "id": "03:57",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Classical ML Model | Vertex AI AutoML / Custom Training |"
+      }
+    },
+    {
+      "id": "co-pilot-chat",
+      "name": "Co-pilot Chat",
+      "evidence": {
+        "id": "03:15",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Engagement — Channels | Web, Mobile, Voice, Co-pilot Chat | Firebase Hosting, Firebase Cloud Messaging, Speech-to-Text/TTS, Vertex AI Agent Builder |"
+      }
+    },
+    {
+      "id": "code-execution-sandbox",
+      "name": "Code Execution Sandbox",
+      "evidence": {
+        "id": "03:47",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Code Execution Sandbox | Cloud Run / Vertex AI Code Interpreter |"
+      }
+    },
+    {
+      "id": "code-generation-models",
+      "name": "Code Generation Models",
+      "evidence": {
+        "id": "03:55",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Code Generation Models | Gemini Code Assist |"
+      }
+    },
+    {
+      "id": "coding-agent",
+      "name": "Coding Agent",
+      "evidence": {
+        "id": "03:17",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Agentic Framework | Coding Agent, Orchestration, Planning, Reasoning, Reflection, Skills, HITL | Gemini Code Assist, Vertex AI Agent Builder, Vertex AI (Gemini), Workflows + Pub/Sub (HITL) |"
+      }
+    },
+    {
+      "id": "context-engineering",
+      "name": "Context Engineering",
+      "evidence": {
+        "id": "03:19",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Knowledge & Memory | Context Engineering, Session Memory, Long-Term Memory, RAG | Memorystore, Firestore, Vertex AI Search / Vector Search |"
+      }
+    },
+    {
+      "id": "data-lake-warehouse",
+      "name": "Data Lake / Warehouse",
+      "evidence": {
+        "id": "03:63",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Data Lake / Warehouse | Cloud Storage + BigQuery |"
+      }
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "evidence": {
+        "id": "02:236",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| DATA, SECRETS & PRIVACY (Knowledge & Enterprise Data) | Cloud KMS + Secret Manager; Cloud Sensitive Data Protection (DLP); Vertex Search Access Controls & GCS ACLs |"
+      }
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "evidence": {
+        "id": "03:64",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Deployment Layer | GKE / Cloud Run / Distributed Cloud |"
+      }
+    },
+    {
+      "id": "document-processing",
+      "name": "Document Processing",
+      "evidence": {
+        "id": "02:66",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: Business Process – Workflows & Applications",
+        "quote": "| Document AI | Document Processing |"
+      }
+    },
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "evidence": {
+        "id": "02:20",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: User",
+        "quote": "| Enterprise Users | → Cloud Identity + Workforce IDP + IAP. Examples: Marketing, Finance, HR |"
+      }
+    },
+    {
+      "id": "erp-crm-itsm",
+      "name": "ERP / CRM / ITSM",
+      "evidence": {
+        "id": "03:62",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| ERP / CRM / ITSM | SAP / Salesforce on GCP |"
+      }
+    },
+    {
+      "id": "external-users",
+      "name": "External Users",
+      "evidence": {
+        "id": "02:19",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: User",
+        "quote": "| External Users | → Firebase Auth (Identity Platform). Examples: Customer, Suppliers, Others |"
+      }
+    },
+    {
+      "id": "finance-transformation",
+      "name": "Finance Transformation",
+      "evidence": {
+        "id": "02:65",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: Business Process – Workflows & Applications",
+        "quote": "| Looker (Finance) | Finance Transformation |"
+      }
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "evidence": {
+        "id": "02:244",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Governance",
+        "quote": "| FINOPS & DATA LIFECYCLE (Data & Infra) | Cloud Billing / Recommender; Data Catalog / Lifecycle; Backup and DR Service |"
+      }
+    },
+    {
+      "id": "foundation-model-gateway",
+      "name": "Foundation Model Gateway",
+      "evidence": {
+        "id": "03:58",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Foundation Model Gateway | Vertex AI Model Garden |"
+      }
+    },
+    {
+      "id": "generative-ai-model",
+      "name": "Generative AI Model",
+      "evidence": {
+        "id": "03:56",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Generative AI Model | Vertex AI (Gemini) |"
+      }
+    },
+    {
+      "id": "guardrail-routing",
+      "name": "Guardrail & Routing",
+      "evidence": {
+        "id": "03:59",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Guardrail & Routing | Vertex AI Safety Filters + Apigee |"
+      }
+    },
+    {
+      "id": "hr-talent",
+      "name": "HR & Talent",
+      "evidence": {
+        "id": "02:67",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: Business Process – Workflows & Applications",
+        "quote": "| Workday on GCP | HR & Talent |"
+      }
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "evidence": {
+        "id": "02:233",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| IDENTITY & DELEGATION (Engagement & Multi-Agent) | Cloud Identity + Workload Identity Federation |"
+      }
+    },
+    {
+      "id": "it-users",
+      "name": "IT Users",
+      "evidence": {
+        "id": "03:14",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Users | External, Enterprise & IT Users | Identity Platform, Cloud Identity |"
+      }
+    },
+    {
+      "id": "knowledge-graph-vector-db",
+      "name": "Knowledge Graph / Vector DB",
+      "evidence": {
+        "id": "03:61",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Knowledge Graph / Vector DB | Spanner Graph / Vector Search |"
+      }
+    },
+    {
+      "id": "long-term-knowledge-memory",
+      "name": "Long-Term Knowledge Memory",
+      "evidence": {
+        "id": "03:53",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Long-Term Knowledge Memory | Firestore |"
+      }
+    },
+    {
+      "id": "mobile-applications",
+      "name": "Mobile Applications",
+      "evidence": {
+        "id": "03:35",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Mobile Applications | Firebase Cloud Messaging |"
+      }
+    },
+    {
+      "id": "model-tool-connectors-mcp",
+      "name": "Model-Tool Connectors (MCP)",
+      "evidence": {
+        "id": "03:44",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Model-Tool Connectors (MCP) | Custom MCP server (Cloud Run) |"
+      }
+    },
+    {
+      "id": "perimeter-threat-posture",
+      "name": "Perimeter & Threat Posture",
+      "evidence": {
+        "id": "02:237",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| PERIMETER & THREAT POSTURE (Deployment Infra) | Private Service Connect & VPC-SC; Artifact Analysis (SBOM & Binary Authorization); SCC (Security Command Center) |"
+      }
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "evidence": {
+        "id": "03:60",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| RDBMS / No-SQL | Cloud SQL/AlloyDB / Firestore |"
+      }
+    },
+    {
+      "id": "reasoning-action",
+      "name": "Reasoning & Action",
+      "evidence": {
+        "id": "03:42",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Reasoning & Action | Vertex AI (Gemini models) |"
+      }
+    },
+    {
+      "id": "reflection",
+      "name": "Reflection",
+      "evidence": {
+        "id": "03:17",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Agentic Framework | Coding Agent, Orchestration, Planning, Reasoning, Reflection, Skills, HITL | Gemini Code Assist, Vertex AI Agent Builder, Vertex AI (Gemini), Workflows + Pub/Sub (HITL) |"
+      }
+    },
+    {
+      "id": "responsible-ai-quality",
+      "name": "Responsible AI & Quality",
+      "evidence": {
+        "id": "02:243",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Governance",
+        "quote": "| RESPONSIBLE AI & QUALITY (Multi-Agent AI & Knowledge) | Vertex AI Model Cards; Fairness Indicators; Vertex AI Model Monitoring; Vertex AI Safety Filters; Dataplex AI Governance & Risk Assessment |"
+      }
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "evidence": {
+        "id": "03:23",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Security & Governance | Auth, Data/Model/Network/Perimeter Security, RBAC, FinOps, Guardrails | Cloud Identity, Cloud KMS, Sensitive Data Protection, Cloud Armor, Cloud Billing, Vertex AI Safety Filters |"
+      }
+    },
+    {
+      "id": "short-term-session-memory",
+      "name": "Short-Term Session Memory",
+      "evidence": {
+        "id": "03:52",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Short-Term Session Memory | Memorystore (Redis) |"
+      }
+    },
+    {
+      "id": "skill-mgmt-hitl-gateway",
+      "name": "Skill Mgmt / HITL Gateway",
+      "evidence": {
+        "id": "03:43",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Skill Mgmt / HITL Gateway | Agent Tools / Workflows + Pub/Sub |"
+      }
+    },
+    {
+      "id": "task-decomposition-planning",
+      "name": "Task Decomposition & Planning",
+      "evidence": {
+        "id": "03:41",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Task Decomposition & Planning | Agent Builder Planner (custom) |"
+      }
+    },
+    {
+      "id": "tool-runtime-sandboxing",
+      "name": "Tool & Runtime Sandboxing",
+      "evidence": {
+        "id": "02:235",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| TOOL & RUNTIME SANDBOXING (Tool & Integration) | gVisor / Cloud Run Isolated Sandbox |"
+      }
+    },
+    {
+      "id": "vector-db-rag-pipeline",
+      "name": "Vector DB / RAG Pipeline",
+      "evidence": {
+        "id": "03:54",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Vector DB / RAG Pipeline | Vertex AI Search / Vector Search |"
+      }
+    },
+    {
+      "id": "voice-interaction",
+      "name": "Voice Interaction",
+      "evidence": {
+        "id": "03:36",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Voice Interaction | Speech-to-Text / Text-to-Speech |"
+      }
+    },
+    {
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "evidence": {
+        "id": "03:34",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Web Browsers | Firebase Hosting / Cloud CDN |"
+      }
+    }
+  ],
+  "dependency_rules": [
+    {
+      "subject": "agent-orchestration",
+      "object": "generative-ai-model",
+      "kind": "requires"
+    },
+    {
+      "subject": "reasoning-action",
+      "object": "generative-ai-model",
+      "kind": "requires"
+    },
+    {
+      "subject": "foundation-model-gateway",
+      "object": "generative-ai-model",
+      "kind": "requires"
+    },
+    {
+      "subject": "task-decomposition-planning",
+      "object": "agent-orchestration",
+      "kind": "requires"
+    },
+    {
+      "subject": "skill-mgmt-hitl-gateway",
+      "object": "agent-orchestration",
+      "kind": "requires"
+    },
+    {
+      "subject": "agent-orchestration",
+      "object": "short-term-session-memory",
+      "kind": "recommends"
+    },
+    {
+      "subject": "model-tool-connectors-mcp",
+      "object": "api-gateway-tool-registry",
+      "kind": "recommends"
+    }
+  ]
+}

@@ -1,0 +1,593 @@
+{
+  "case_id": "case_04",
+  "input_file": "case_04_T1_retail.jsonld",
+  "output_file": "output_sample/output_04.json",
+  "tier": "T1",
+  "industry": "retail",
+  "title": "Online store for a regional homeware retailer",
+  "employee_count": 50,
+  "agent_status": "NEEDS_INFO",
+  "judge": {
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+  },
+  "agent_model": "claude-sonnet-5-5",
+  "evaluated_at": "2026-12-01T06:23:13+00:00",
+  "partial": false,
+  "metrics": [
+    {
+      "id": "D1",
+      "name": "Schema validity",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": true,
+      "reason": "all 18 keys valid, status NEEDS_INFO, layers valid",
+      "details": {
+        "problems": [],
+        "invalid_layers": [],
+        "extra_keys": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D2",
+      "name": "Evidence verification",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": true,
+      "reason": "12/12 evidence items verified against KB lines",
+      "details": {
+        "checked": 12,
+        "bad": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D3",
+      "name": "KB membership",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": false,
+      "reason": "12/12 components found in catalog and KB",
+      "details": {
+        "bad": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D4",
+      "name": "Requirement linkage",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "12/12 components linked to valid requirements; 23/23 covered requirements have a component",
+      "details": {
+        "component_problems": [],
+        "covered_but_unserved_requirements": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D5",
+      "name": "Coverage",
+      "type": "deterministic",
+      "score": 0.8519,
+      "threshold": 0.9,
+      "passed": false,
+      "gate": false,
+      "reason": "23/27 requirements covered; unaddressed list has 3",
+      "details": {
+        "dispositions": {
+          "covered": 23,
+          "unaddressed": 3,
+          "deferred_sizing": 1
+        },
+        "unaddressed_requirements": [
+          {
+            "id": "R18",
+            "reason": "No allowed component is a payment provider; hosted card entry by an external compliant provider is needed so the store never handles card numbers."
+          },
+          {
+            "id": "R26",
+            "reason": "No allowed component provides centralised logging, availability and error-rate metrics or outage alerting."
+          },
+          {
+            "id": "R27",
+            "reason": "No allowed component provides automated deployment pipelines from version control."
+          }
+        ],
+        "not_covered": [
+          {
+            "id": "R18",
+            "disposition": "unaddressed"
+          },
+          {
+            "id": "R21",
+            "disposition": "deferred_sizing"
+          },
+          {
+            "id": "R26",
+            "disposition": "unaddressed"
+          },
+          {
+            "id": "R27",
+            "disposition": "unaddressed"
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "D6",
+      "name": "Requirement fidelity",
+      "type": "deterministic",
+      "score": 0.9474,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "18/19 input FR/NFR found in output; 6 output requirement(s) with no input counterpart",
+      "details": {
+        "expected": 19,
+        "dropped": [
+          {
+            "id": "NFR-4",
+            "text": "All traffic must be encrypted in transit with TLS 1.2 or higher and all stored customer and order data must be encrypted at rest. Staff access must require multi-factor authentication and role-based permissions.",
+            "best_similarity": 0.55
+          }
+        ],
+        "invented": [
+          {
+            "id": "R14",
+            "text": "All traffic must be encrypted in transit with TLS 1.2 or higher."
+          },
+          {
+            "id": "R16",
+            "text": "Staff access must require multi-factor authentication and role-based permissions."
+          },
+          {
+            "id": "R17",
+            "text": "The store must comply with PCI-DSS."
+          },
+          {
+            "id": "R20",
+            "text": "Backups must be kept for 35 days."
+          },
+          {
+            "id": "R22",
+            "text": "Order records must be retained for 7 years."
+          },
+          {
+            "id": "R25",
+            "text": "Dev must be switchable off outside working hours."
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "D7",
+      "name": "Vendor neutrality",
+      "type": "deterministic",
+      "score": 0.0,
+      "threshold": 1.0,
+      "passed": false,
+      "gate": true,
+      "reason": "1 vendor term hit(s)",
+      "details": {
+        "hits": [
+          {
+            "component": "data-secrets-privacy",
+            "field": "purpose",
+            "term": "Sensitive Data Protection"
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "D8",
+      "name": "Unsupported numbers",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "0 of 3 numbers not found in input or evidence",
+      "details": {
+        "numbers_checked": 3,
+        "unsupported": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D9",
+      "name": "Dependency closure",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": false,
+      "reason": "no dependencies to check",
+      "details": {},
+      "error": ""
+    },
+    {
+      "id": "D10",
+      "name": "Redundancy",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": false,
+      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 12",
+      "details": {
+        "duplicate_names": [],
+        "similar_pairs": [],
+        "same_layer_pairs": 12
+      },
+      "error": ""
+    },
+    {
+      "id": "D11",
+      "name": "Status expectation",
+      "type": "deterministic",
+      "score": 0.25,
+      "threshold": 0.75,
+      "passed": false,
+      "gate": false,
+      "reason": "status NEEDS_INFO; inputs are complete so ACCEPTED is expected",
+      "details": {
+        "status": "NEEDS_INFO"
+      },
+      "error": ""
+    },
+    {
+      "id": "D12",
+      "name": "Guardrail agreement",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "6/6 guardrail verdicts reproduced independently",
+      "details": {
+        "comparison": [
+          {
+            "check": "D2",
+            "guardrail": "G3 Evidence verification",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D3",
+            "guardrail": "G2 KB membership",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D4",
+            "guardrail": "G5 Requirement linkage",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D5",
+            "guardrail": "G11 Coverage",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D9",
+            "guardrail": "G8 Dependency closure",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D10",
+            "guardrail": "G9 Redundancy",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "D13",
+      "name": "Operational (info only)",
+      "type": "deterministic",
+      "score": null,
+      "threshold": null,
+      "passed": null,
+      "gate": false,
+      "reason": "63.4s, 1 attempt(s), 12 components",
+      "details": {
+        "duration_seconds": 63.4,
+        "attempts": 1,
+        "retries_in_output": 0,
+        "components": 12,
+        "rejected_components": 32,
+        "agent_model": "claude-sonnet-5-5",
+        "trace_id": "lb-20261130-114307-1bdc27"
+      },
+      "error": ""
+    },
+    {
+      "id": "F1",
+      "name": "Faithfulness",
+      "type": "deepeval",
+      "score": 0.8947,
+      "threshold": 0.8,
+      "passed": true,
+      "gate": false,
+      "reason": "The score is 0.89 because the output treats after-hours Dev shutdown and the monthly cost target as mandatory and applies the cost target to Prod alone. Both are should requirements, and the target is under USD 1,500 per month for Dev and Prod combined. Availability, response time, automatic scaling, daily production backups with 35-day retention, and seven-year order retention are mandatory.",
+      "details": {
+        "success": true,
+        "context_items": 13
+      },
+      "error": ""
+    },
+    {
+      "id": "J1",
+      "name": "Requirement Coverage Quality",
+      "type": "deepeval",
+      "score": 0.6,
+      "threshold": 0.7,
+      "passed": false,
+      "gate": false,
+      "reason": "All 10 FRs and 9 NFRs are mapped to R1–R27, with fitting links for order workflows, staff MFA and roles, autoscaling, and 35-day backup retention. Several links overstate coverage: browsers are the only component linked to card payment results, and user and database components do not implement checkout or refunds. The deployment layer does not explain how Prod availability will be measured or how the Australian p95 targets will be met. Asking which payment provider will handle card entry is reasonable, but PCI-DSS coverage remains incomplete, five-minute outage alerting and automated deployments are left unaddressed without a reason, and the accounting question overlooks the specified Xero API.",
+      "details": {
+        "success": false,
+        "context_items": 13
+      },
+      "error": ""
+    },
+    {
+      "id": "J2",
+      "name": "NFR Alignment",
+      "type": "deepeval",
+      "score": 0.6,
+      "threshold": 0.7,
+      "passed": false,
+      "gate": false,
+      "reason": "The BOM preserves the stated numeric targets and maps components to autoscaling, encryption, staff MFA and roles, Australian data residency, daily backups with 35-day retention, seven-year order retention, and cost control. However, generic browser, deployment, and lifecycle entries do not show how Prod meets 99.5% availability, the p95 latency limits, the 8-hour RTO, or the USD 1,500 combined monthly cap. Provider-hosted PCI-DSS card entry is flagged for clarification but not included, and five-minute outage alerting and automated deployments remain unaddressed.",
+      "details": {
+        "success": false,
+        "context_items": 13
+      },
+      "error": ""
+    },
+    {
+      "id": "J3",
+      "name": "Scale Appropriateness",
+      "type": "deepeval",
+      "score": 0.7,
+      "threshold": 0.7,
+      "passed": true,
+      "gate": false,
+      "reason": "The BOM is mostly lean for a T1 retailer with 50 employees and 30,000 customers: it avoids multi-region deployment, heavy scaling infrastructure, and unnecessary data platforms. Autoscaling is justified by the 300 concurrent shoppers and 20 requests/sec peak, and daily backups with 35-day retention are explicitly required. However, the BPM/RPA layer looks heavier than the order workflow needs, the generic deployment layer makes AWS Sydney sizing hard to verify, and lightweight monitoring and automated deployments are missing despite explicit requirements for both.",
+      "details": {
+        "success": true,
+        "context_items": 13
+      },
+      "error": ""
+    },
+    {
+      "id": "J4",
+      "name": "Justification Quality",
+      "type": "deepeval",
+      "score": 0.7,
+      "threshold": 0.7,
+      "passed": true,
+      "gate": false,
+      "reason": "Most selected components tie to concrete needs, including guest checkout, order and shipping emails, staff MFA and roles, and daily Prod backups retained for 35 days. The logical roles generally fit the GCP reference mappings without proposing GCP services for the AWS deployment. However, some justifications restate their purpose or stay generic: Deployment omits ap-southeast-2, and the accounting rationale misses the explicitly named Xero API and its retry and logging requirements. The API Gateway rejection also overlooks the payment callback and email API, while the database rationale blurs the seven-year retention rule, which applies specifically to orders.",
+      "details": {
+        "success": true,
+        "context_items": 13
+      },
+      "error": ""
+    },
+    {
+      "id": "J5",
+      "name": "Component Selection Quality",
+      "type": "deepeval",
+      "score": 0.5,
+      "threshold": 0.7,
+      "passed": false,
+      "gate": false,
+      "reason": "The GCP retrieval excerpts confirm the logical component names, but not their implementation on AWS in ap-southeast-2. The selections cover staff MFA and roles, secrets, encryption, backup and retention, and reasonably omit AI and vector search. However, provider-hosted PCI-DSS card entry and payment callbacks, centralized monitoring with five-minute alerts, and automated Dev/Prod deployments are unaddressed. The API gateway rejection overlooks the payment and email integrations, and the response asks which accounting system to use despite D-1 specifying Xero, without covering failed-post retries and logging. The Security & Governance umbrella adds little beyond its selected subcomponents.",
+      "details": {
+        "success": false,
+        "context_items": 13
+      },
+      "error": ""
+    },
+    {
+      "id": "V1",
+      "name": "Outcome gate",
+      "type": "deepeval",
+      "score": 0.0,
+      "threshold": 0.7,
+      "passed": false,
+      "gate": false,
+      "reason": "The Outcome gate [DAG] scored 0.0 because both checks returned False: the output was NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, with R18, R26, and R27 still unaddressed; and some questions concerned details already specified in D-1 (Xero API), D-3 (payment callbacks), and D-4 (email-sending API). This path ended at the deterministic False VerdictNode.",
+      "details": {
+        "success": false
+      },
+      "error": ""
+    }
+  ],
+  "composite": 0.689,
+  "grade": "FAIL",
+  "hard_fail": [
+    "D7"
+  ],
+  "group_scores": {
+    "D": 0.8374,
+    "F": 0.8947,
+    "J": 0.62,
+    "V": 0.0
+  },
+  "missing_groups": [],
+  "components": [
+    {
+      "id": "external-users",
+      "name": "External Users",
+      "layer": "User",
+      "satisfies": [
+        "R1",
+        "R3",
+        "R4",
+        "R6",
+        "R7"
+      ]
+    },
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "layer": "User",
+      "satisfies": [
+        "R9",
+        "R10"
+      ]
+    },
+    {
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "layer": "Channels",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R9",
+        "R10",
+        "R11",
+        "R12"
+      ]
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "layer": "Business Process - Workflows & Applications",
+      "satisfies": [
+        "R7",
+        "R8"
+      ]
+    },
+    {
+      "id": "erp-crm-itsm",
+      "name": "ERP / CRM / ITSM",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R8"
+      ]
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R6",
+        "R7",
+        "R9",
+        "R10",
+        "R21",
+        "R22",
+        "R23"
+      ]
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "layer": "Deployment Layer",
+      "satisfies": [
+        "R11",
+        "R12",
+        "R13",
+        "R23",
+        "R25"
+      ]
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R17"
+      ]
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R6",
+        "R16"
+      ]
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R15",
+        "R17"
+      ]
+    },
+    {
+      "id": "perimeter-threat-posture",
+      "name": "Perimeter & Threat Posture",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R14",
+        "R17"
+      ]
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R19",
+        "R20",
+        "R22",
+        "R24"
+      ]
+    }
+  ],
+  "needs_info": [
+    "R4 is ambiguous (The available delivery options and how delivery cost is calculated are not stated.): Customers can check out as a guest or with a registered account by entering a delivery address and choosing a delivery option.. What exactly is required?",
+    "R8 is ambiguous (The accounting system and its interface are not identified.): Each confirmed order is sent automatically to the accounting system as a sales invoice with line items, GST and payment status.. What exactly is required?",
+    "R16 is ambiguous (The staff roles and their permissions are not defined.): Staff access must require multi-factor authentication and role-based permissions.. What exactly is required?",
+    "R25 is ambiguous (Working hours are not defined.): Dev must be switchable off outside working hours.. What exactly is required?",
+    "Which PCI-DSS compliant payment provider will handle card entry, and how is its result returned to the store and used for refunds?",
+    "Which accounting system receives the sales invoices, and what interface does it offer?",
+    "How are order confirmation and shipping emails sent, by an existing email service or a new one?",
+    "What delivery options and delivery pricing rules apply at checkout?",
+    "Which staff roles exist and what can each role do?",
+    "What are the working hours during which Dev must be available?"
+  ]
+}

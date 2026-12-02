@@ -1,0 +1,416 @@
+{
+  "@context": {
+    "@vocab": "https://example.invalid/agentic-bom#"
+  },
+  "@type": "Agent1Output",
+  "@id": "urn:run:151b9e3a1d5246aca4480546ef9e28d7:requirements-and-flow",
+  "schema_version": "1.0",
+  "agent": {
+    "name": "requirements-and-flow",
+    "version": "1.0.0",
+    "model": "claude-sonnet-5-5"
+  },
+  "request_id": "151b9e3a1d5246aca4480546ef9e28d7",
+  "version": 1,
+  "status": "draft",
+  "created_at": "2026-11-30T10:13:05+00:00",
+  "inputs_digest": "sha256:3ac57f6e54fe81e6a90d404ca9df6b2f41ce3bcae4945a219bf8b03591be8a41",
+  "depends_on": [],
+  "cloud_provider": "gcp",
+  "region": "us-east4",
+  "environments": [
+    "Dev",
+    "UAT",
+    "Prod"
+  ],
+  "validation": {
+    "status": "valid",
+    "issues": [],
+    "llm_calls": 2
+  },
+  "content": {
+    "requirements": {
+      "summary": "Build one student and staff portal for a university with 1,000 staff and 20,000 students, covering course registration, grades, fee payment and staff requests, with FERPA-protected student records. It runs on GCP in us-east4 across Dev, UAT and Prod environments.",
+      "functional": [
+        {
+          "id": "FR-1",
+          "text": "Students sign in to the portal with their university credentials and see a personalised home page with their registration status, grades and balance due.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "one portal for course registration, grades, fee payment and staff requests"
+          }
+        },
+        {
+          "id": "FR-2",
+          "text": "Students search the course catalog by term, subject, instructor and meeting time.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "pull courses from the learning system"
+          }
+        },
+        {
+          "id": "FR-3",
+          "text": "Students register for and drop courses during an open registration window, and the portal enforces seat capacity and prerequisites.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "course registration"
+          }
+        },
+        {
+          "id": "FR-4",
+          "text": "Students join a waitlist for a full course and are enrolled automatically when a seat opens, with an email notification sent.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "course registration"
+          }
+        },
+        {
+          "id": "FR-5",
+          "text": "Students view their final grades and grade history for each completed term.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "grades"
+          }
+        },
+        {
+          "id": "FR-6",
+          "text": "Students download an unofficial transcript as a PDF.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "grades"
+          }
+        },
+        {
+          "id": "FR-7",
+          "text": "Instructors enter and submit final grades for their course sections during the grading period.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "grades"
+          }
+        },
+        {
+          "id": "FR-8",
+          "text": "Students view their tuition and fee statement and pay it online by card or bank transfer.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "fee payment"
+          }
+        },
+        {
+          "id": "FR-9",
+          "text": "Students receive a downloadable payment receipt and see payment history for the past 5 years.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "fee payment"
+          }
+        },
+        {
+          "id": "FR-10",
+          "text": "Staff submit service requests such as leave, equipment or facilities requests through the portal.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "staff requests"
+          }
+        },
+        {
+          "id": "FR-11",
+          "text": "Managers approve or reject staff requests, and the requester sees the status of each request.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "staff requests"
+          }
+        },
+        {
+          "id": "FR-12",
+          "text": "The portal imports staff records, including name, department, role and manager, from the HR system every night and on demand.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "staff data from the HR system"
+          }
+        },
+        {
+          "id": "FR-13",
+          "text": "The portal synchronises courses, sections and enrolments with the learning system at least every 15 minutes.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "pull courses from the learning system"
+          }
+        },
+        {
+          "id": "FR-14",
+          "text": "Role-based access limits each user to their own records: students see only their own data, instructors see only their sections, and registrar staff see records for their assigned programs.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "student records protected under US education privacy law"
+          }
+        }
+      ],
+      "non_functional": [
+        {
+          "id": "NFR-1",
+          "text": "The Prod portal achieves 99.9% monthly availability, with services deployed across at least 2 zones in the region.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "one portal for course registration, grades, fee payment and staff requests"
+          }
+        },
+        {
+          "id": "NFR-2",
+          "text": "Recovery point objective is 4 hours and recovery time objective is 2 hours for Prod data and services.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "student records protected"
+          }
+        },
+        {
+          "id": "NFR-3",
+          "text": "The p95 response time is under 800 ms for page views and under 2 seconds for registration and payment submissions, measured at the portal edge.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "20,000 students"
+          }
+        },
+        {
+          "id": "NFR-4",
+          "text": "The portal supports 1,500 concurrent users and 50 requests per second at registration peaks, and scales out automatically to 3 times that load without manual action.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "1,000 staff and 20,000 students"
+          }
+        },
+        {
+          "id": "NFR-5",
+          "text": "All traffic is encrypted in transit with TLS 1.2 or higher, all stored data is encrypted at rest, and sign-in requires multi-factor authentication for staff and for grade entry.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "student records protected under US education privacy law"
+          }
+        },
+        {
+          "id": "NFR-6",
+          "text": "The portal complies with FERPA: student education records are disclosed only to the student and authorised officials, and every access to a student record is logged with user, time and purpose.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "protected under US education privacy law"
+          }
+        },
+        {
+          "id": "NFR-7",
+          "text": "All student and staff data is stored and processed only in the us-east4 region, including backups.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "student records protected"
+          }
+        },
+        {
+          "id": "NFR-8",
+          "text": "The portal holds about 1 TB of data at launch, growing by about 200 GB per year, within the data volume the platform is sized for over 5 years.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "20,000 students"
+          }
+        },
+        {
+          "id": "NFR-9",
+          "text": "Grade and enrolment records are retained for 7 years after a student leaves, and payment records for 7 years, after which they are deleted or anonymised. Access logs are kept for 2 years.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "student records protected"
+          }
+        },
+        {
+          "id": "NFR-10",
+          "text": "Every release is deployed from version-controlled automated pipelines through Dev, UAT and Prod, with automated tests covering at least 80% of code and rollback completed within 30 minutes.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "one portal"
+          }
+        },
+        {
+          "id": "NFR-11",
+          "text": "The portal records traces, structured logs and metrics for every request, retains them for 90 days, and raises an alert to the on-call team within 5 minutes when availability drops below 99.9% or p95 latency exceeds the target.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "one portal for course registration, grades, fee payment and staff requests"
+          }
+        },
+        {
+          "id": "NFR-12",
+          "text": "Total monthly running cost for Prod, Dev and UAT stays under 12,000 USD, and cost is reported per environment each month with an alert at 80% of the ceiling.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "1,000 staff and 20,000 students"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "id": "C-1",
+          "text": "Deploy on GCP.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-2",
+          "text": "Use the us-east4 region.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-3",
+          "text": "Provide a Dev environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-4",
+          "text": "Provide a UAT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-5",
+          "text": "Provide a Prod environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-6",
+          "text": "Handle student education records in line with FERPA.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "student records protected under US education privacy law"
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "D-1",
+          "text": "Canvas LMS provides courses, sections and enrolments to the portal through its REST API, polled at least every 15 minutes.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "pull courses from the learning system"
+          }
+        },
+        {
+          "id": "D-2",
+          "text": "Workday provides staff records, departments and reporting lines to the portal through its API and a nightly file export.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "staff data from the HR system"
+          }
+        },
+        {
+          "id": "D-3",
+          "text": "The university identity provider authenticates students and staff using single sign-on over a standard federation protocol.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "one portal"
+          }
+        },
+        {
+          "id": "D-4",
+          "text": "An external payment gateway processes card and bank transfer fee payments through an API and returns payment confirmation events to the portal.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "fee payment"
+          }
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "A-1",
+          "text": "The cloud provider, region and environments given in the request header are binding constraints.",
+          "reason": "They were stated outside the use case and NFR text, so no quote can be cited."
+        },
+        {
+          "id": "A-2",
+          "text": "Canvas LMS is the system of record for courses and Workday is the system of record for staff data.",
+          "reason": "The brief states that courses and staff data are pulled from these existing systems."
+        }
+      ]
+    }
+  }
+}

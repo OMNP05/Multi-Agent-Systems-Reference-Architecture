@@ -1,0 +1,1 @@
+{"model": "gpt-6.2-sol", "text": "{\n  \"reason\": \"The score is 0.88 because the output incorrectly attributes the course catalog and enrolment status to Workday rather than the organisation’s learning platform API, treats optional keyword search as mandatory, and presents the GCP Vector DB/RAG reference as the portal’s chosen search implementation.\"\n}"}

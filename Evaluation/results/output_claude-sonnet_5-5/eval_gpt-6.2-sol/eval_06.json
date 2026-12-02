@@ -1,0 +1,540 @@
+{
+  "case_id": "case_06",
+  "input_file": "case_06_T2_manufacturing.jsonld",
+  "output_file": "output_sample/output_06.json",
+  "tier": "T2",
+  "industry": "manufacturing",
+  "title": "Machine sensor monitoring for a components manufacturer",
+  "employee_count": 250,
+  "agent_status": "NEEDS_INFO",
+  "judge": {
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+  },
+  "agent_model": "claude-sonnet-5-5",
+  "evaluated_at": "2026-12-01T09:11:59+00:00",
+  "partial": false,
+  "metrics": [
+    {
+      "id": "D1",
+      "name": "Schema validity",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": true,
+      "reason": "all 18 keys valid, status NEEDS_INFO, layers valid",
+      "details": {
+        "problems": [],
+        "invalid_layers": [],
+        "extra_keys": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D2",
+      "name": "Evidence verification",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": true,
+      "reason": "14/14 evidence items verified against KB lines",
+      "details": {
+        "checked": 14,
+        "bad": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D3",
+      "name": "KB membership",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": false,
+      "reason": "14/14 components found in catalog and KB",
+      "details": {
+        "bad": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D4",
+      "name": "Requirement linkage",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "14/14 components linked to valid requirements; 21/21 covered requirements have a component",
+      "details": {
+        "component_problems": [],
+        "covered_but_unserved_requirements": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D5",
+      "name": "Coverage",
+      "type": "deterministic",
+      "score": 0.9545,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "21/22 requirements covered; unaddressed list has 0",
+      "details": {
+        "dispositions": {
+          "covered": 21,
+          "deferred_sizing": 1
+        },
+        "unaddressed_requirements": [],
+        "not_covered": [
+          {
+            "id": "R18",
+            "disposition": "deferred_sizing"
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "D6",
+      "name": "Requirement fidelity",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "22/22 input FR/NFR found in output; 0 output requirement(s) with no input counterpart",
+      "details": {
+        "expected": 22,
+        "dropped": [],
+        "invented": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D7",
+      "name": "Vendor neutrality",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": true,
+      "reason": "no vendor or product names found",
+      "details": {
+        "hits": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D8",
+      "name": "Unsupported numbers",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "0 of 1 numbers not found in input or evidence",
+      "details": {
+        "numbers_checked": 1,
+        "unsupported": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D9",
+      "name": "Dependency closure",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": false,
+      "reason": "3/3 dependency items closed",
+      "details": {
+        "blocking": [],
+        "recommended_but_missing": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D10",
+      "name": "Redundancy",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": false,
+      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 10",
+      "details": {
+        "duplicate_names": [],
+        "similar_pairs": [],
+        "same_layer_pairs": 10
+      },
+      "error": ""
+    },
+    {
+      "id": "D11",
+      "name": "Status expectation",
+      "type": "deterministic",
+      "score": 0.25,
+      "threshold": 0.75,
+      "passed": false,
+      "gate": false,
+      "reason": "status NEEDS_INFO; inputs are complete so ACCEPTED is expected",
+      "details": {
+        "status": "NEEDS_INFO"
+      },
+      "error": ""
+    },
+    {
+      "id": "D12",
+      "name": "Guardrail agreement",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "6/6 guardrail verdicts reproduced independently",
+      "details": {
+        "comparison": [
+          {
+            "check": "D2",
+            "guardrail": "G3 Evidence verification",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D3",
+            "guardrail": "G2 KB membership",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D4",
+            "guardrail": "G5 Requirement linkage",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D5",
+            "guardrail": "G11 Coverage",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D9",
+            "guardrail": "G8 Dependency closure",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D10",
+            "guardrail": "G9 Redundancy",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "D13",
+      "name": "Operational (info only)",
+      "type": "deterministic",
+      "score": null,
+      "threshold": null,
+      "passed": null,
+      "gate": false,
+      "reason": "155.4s, 1 attempt(s), 14 components",
+      "details": {
+        "duration_seconds": 155.4,
+        "attempts": 1,
+        "retries_in_output": 1,
+        "components": 14,
+        "rejected_components": 30,
+        "agent_model": "claude-sonnet-5-5",
+        "trace_id": "lb-20261201-084811-24465d"
+      },
+      "error": ""
+    },
+    {
+      "id": "F1",
+      "name": "Faithfulness",
+      "type": "deepeval",
+      "score": 1.0,
+      "threshold": 0.8,
+      "passed": true,
+      "gate": false,
+      "reason": "The score is 1.00 because the output aligns with the retrieval context with no contradictions.",
+      "details": {
+        "success": true,
+        "context_items": 15
+      },
+      "error": ""
+    },
+    {
+      "id": "J1",
+      "name": "Requirement Coverage Quality",
+      "type": "deepeval",
+      "score": 0.7,
+      "threshold": 0.7,
+      "passed": true,
+      "gate": false,
+      "reason": "All 12 FRs and 10 NFRs are mapped, with fitting links for queryable history, editable thresholds, SAP work-order handling, identity, and retention. Deferring storage sizing is justified by the ambiguity between 60 three-value sets per second and 60 individual readings. However, generic hosting does not explain how both floors’ readings are collected and tagged or how five-minute bursts are absorbed without loss. The browser link does not address the SAP latency target, and the availability and cost links lack concrete mechanisms. User roles are also credited with delivering features, and generative AI serves no stated requirement.",
+      "details": {
+        "success": true,
+        "context_items": 15
+      },
+      "error": ""
+    },
+    {
+      "id": "J2",
+      "name": "NFR Alignment",
+      "type": "deepeval",
+      "score": 0.7,
+      "threshold": 0.7,
+      "passed": true,
+      "gate": false,
+      "reason": "The BOM preserves the stated numeric targets and maps autoscaling, encryption, gateway identity, corporate SSO, audit logging, and retention to relevant components, including automatic deletion for 180-day raw data and 3-year aggregates. It appropriately flags whether 60 readings/s counts sets or individual values. However, generic hosting, backup, and cost-control entries do not substantiate 99.5% availability, the 12-hour RPO and 4-hour RTO, lossless 300/s bursts, dashboard and SAP latency targets, or the USD 3,000/month cap. The BOM also does not explicitly anchor deployment or data storage to GCP us-central1.",
+      "details": {
+        "success": true,
+        "context_items": 15
+      },
+      "error": ""
+    },
+    {
+      "id": "J3",
+      "name": "Scale Appropriateness",
+      "type": "deepeval",
+      "score": 0.5,
+      "threshold": 0.7,
+      "passed": false,
+      "gate": false,
+      "reason": "For a T2 manufacturer with 250 employees and 250 end users, the output avoids multi-region infrastructure and appropriately includes autoscaling for the 600-machine workload, observability, and backups for the explicit 12-hour RPO and 4-hour RTO. But agent orchestration, a generative model that meets no requirement, and a separate BPM/RPA layer overcomplicate the deterministic SAP workflow. Generic component labels and deferred sizing also make it hard to verify that the three GCP environments in us-central1 fit the $3,000 monthly target.",
+      "details": {
+        "success": false,
+        "context_items": 15
+      },
+      "error": ""
+    },
+    {
+      "id": "J4",
+      "name": "Justification Quality",
+      "type": "deepeval",
+      "score": 0.8,
+      "threshold": 0.7,
+      "passed": true,
+      "gate": false,
+      "reason": "Most justifications tie components to concrete needs, such as the live dashboard for 50 concurrent users, one open SAP S/4HANA work order per machine and reading type, and retention of raw readings and hourly aggregates. Some security justifications mostly restate their purposes, and the cited Cloud Identity/KMS/DLP mapping does not substantiate operational monitoring and alerting. The clearest gap is using agent orchestration and Gemini for a deterministic three-reading rule: the KB maps those components to GCP products but does not establish a need for them.",
+      "details": {
+        "success": true,
+        "context_items": 15
+      },
+      "error": ""
+    },
+    {
+      "id": "J5",
+      "name": "Component Selection Quality",
+      "type": "deepeval",
+      "score": 0.6,
+      "threshold": 0.7,
+      "passed": false,
+      "gate": false,
+      "reason": "All selected logical components are confirmed by the retrieval context, and the set covers corporate SSO, per-gateway identity, encryption, secrets, retention and recovery. Most exclusions are justified, but Vertex AI orchestration and a generative model are unnecessary for the fixed three-reading rule and SAP workflow. Generic hosting does not establish lossless buffering for 300 readings per second over five minutes, and the cited Security & Governance entry does not substantiate metrics, traces or five-minute alerting. The daily SAP equipment mapping and protection of the dedicated SAP technical-user credential are also not explicitly covered.",
+      "details": {
+        "success": false,
+        "context_items": 15
+      },
+      "error": ""
+    },
+    {
+      "id": "V1",
+      "name": "Outcome gate",
+      "type": "deepeval",
+      "score": 0.0,
+      "threshold": 0.7,
+      "passed": false,
+      "gate": false,
+      "reason": "Outcome gate [DAG] scored 0.0 because both judgment nodes returned False. At Level 1, the status was NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, with R18 deferred pending storage sizing clarification. At Level 2, some questions repeated details already in the input, such as the dedicated SAP technical user and one gateway per floor, even though other questions addressed genuine gaps. This path led to the final False verdict.",
+      "details": {
+        "success": false
+      },
+      "error": ""
+    }
+  ],
+  "composite": 0.7578,
+  "grade": "B",
+  "hard_fail": [],
+  "group_scores": {
+    "D": 0.9337,
+    "F": 1.0,
+    "J": 0.66,
+    "V": 0.0
+  },
+  "missing_groups": [],
+  "components": [
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "layer": "User",
+      "satisfies": [
+        "R6",
+        "R7",
+        "R20"
+      ]
+    },
+    {
+      "id": "it-users",
+      "name": "IT Users",
+      "layer": "User",
+      "satisfies": [
+        "R21"
+      ]
+    },
+    {
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "layer": "Channels",
+      "satisfies": [
+        "R5",
+        "R6",
+        "R11",
+        "R12",
+        "R15",
+        "R16"
+      ]
+    },
+    {
+      "id": "agent-orchestration",
+      "name": "Agent Orchestration",
+      "layer": "Agentic Orchestration",
+      "satisfies": [
+        "R8",
+        "R9",
+        "R10",
+        "R12"
+      ]
+    },
+    {
+      "id": "generative-ai-model",
+      "name": "Generative AI Model",
+      "layer": "AI Model",
+      "satisfies": []
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "layer": "Business Process - Workflows & Applications",
+      "satisfies": [
+        "R9",
+        "R10"
+      ]
+    },
+    {
+      "id": "erp-crm-itsm",
+      "name": "ERP / CRM / ITSM",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R9",
+        "R10",
+        "R11",
+        "R16"
+      ]
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R3",
+        "R5",
+        "R7",
+        "R10",
+        "R11",
+        "R20"
+      ]
+    },
+    {
+      "id": "data-lake-warehouse",
+      "name": "Data Lake / Warehouse",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R4",
+        "R6",
+        "R18",
+        "R19"
+      ]
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "layer": "Deployment Layer",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R3",
+        "R13",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R22"
+      ]
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R20",
+        "R21"
+      ]
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R20"
+      ]
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R20"
+      ]
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R13",
+        "R19",
+        "R22"
+      ]
+    }
+  ],
+  "needs_info": [
+    "R1 is ambiguous (The stated rate of 60 readings per second and about 5 million readings per day does not obviously match three reading types per machine every 10 seconds.): Collect temperature, vibration and output readings from each of the 600 machines every 10 seconds.. What exactly is required?",
+    "R14 is ambiguous (A reading set per machine may contain several reading types, so 60 readings per second may be a count of sets rather than individual readings.): Ingestion sustains 60 readings per second (600 machines, one reading set every 10 seconds) and absorbs bursts of 300 readings per second for 5 minutes without losing data.. What exactly is required?",
+    "Conflicting requirements: Reading temperature, vibration and output from 600 machines every 10 seconds may produce more individual readings than the stated 60 readings per second and about 5 million readings per day, unless a reading set counts as one reading.. Which one applies?",
+    "Does a reading set per machine contain one reading per type, so that the real rate is higher than 60 readings per second, or is 60 readings per second the true count of individual readings?",
+    "Which SAP S/4HANA interface and authentication are available for creating work orders and reading open order status, and how is an open order identified per machine and reading type?",
+    "Which protocol and message format do the machine gateways use to send readings, and how many gateways exist per floor?",
+    "How many machine types exist and what initial allowed ranges and plausible-value limits apply per reading type?",
+    "When is a work order considered closed so that a new one may be created for the same machine and reading type?"
+  ]
+}

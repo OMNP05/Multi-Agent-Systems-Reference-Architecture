@@ -1,0 +1,2145 @@
+{
+  "schema_version": "1.0",
+  "request_id": "151b9e3a1d5246aca4480546ef9e28d7",
+  "trace_id": "lb-20261202-062206-5a5125",
+  "status": "NEEDS_INFO",
+  "versions": {
+    "module": "1.0.0",
+    "prompt": "478328013c2a",
+    "kb": "sha256:eae56908bfb7"
+  },
+  "requirements": [
+    {
+      "id": "R1",
+      "type": "FR",
+      "category": "identity",
+      "text": "Students sign in to the portal with university credentials.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R2",
+      "type": "FR",
+      "category": "channel",
+      "text": "Show each student a personalised home page.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R3",
+      "type": "FR",
+      "category": "registration",
+      "text": "Show the student's registration status on the home page.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R4",
+      "type": "FR",
+      "category": "grades",
+      "text": "Show the student's grades on the home page.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R5",
+      "type": "FR",
+      "category": "finance",
+      "text": "Show the student's balance due on the home page.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R6",
+      "type": "FR",
+      "category": "catalog",
+      "text": "Let students search the course catalog by term, subject, instructor and meeting time.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R7",
+      "type": "FR",
+      "category": "registration",
+      "text": "Let students register for courses during an open registration window.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R8",
+      "type": "FR",
+      "category": "registration",
+      "text": "Let students drop courses during an open registration window.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R9",
+      "type": "FR",
+      "category": "registration",
+      "text": "Enforce course seat capacity.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R10",
+      "type": "FR",
+      "category": "registration",
+      "text": "Enforce course prerequisites.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R11",
+      "type": "FR",
+      "category": "waitlist",
+      "text": "Let students join the waitlist for a full course.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R12",
+      "type": "FR",
+      "category": "waitlist",
+      "text": "Automatically enrol a waitlisted student when a seat opens.",
+      "ambiguous": true,
+      "ambiguity_note": "The selection order and treatment of an ineligible student at the head of the waitlist are unspecified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R13",
+      "type": "FR",
+      "category": "notification",
+      "text": "Send an email notification when a student is automatically enrolled from the waitlist.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R14",
+      "type": "FR",
+      "category": "grades",
+      "text": "Let students view final grades for each completed term.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R15",
+      "type": "FR",
+      "category": "grades",
+      "text": "Let students view grade history for each completed term.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R16",
+      "type": "FR",
+      "category": "transcript",
+      "text": "Let students download an unofficial transcript as a PDF.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R17",
+      "type": "FR",
+      "category": "grades",
+      "text": "Let instructors enter final grades for their sections during the grading period.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R18",
+      "type": "FR",
+      "category": "grades",
+      "text": "Let instructors submit final grades for their sections during the grading period.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R19",
+      "type": "FR",
+      "category": "finance",
+      "text": "Let students view their tuition and fee statement.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R20",
+      "type": "FR",
+      "category": "payment",
+      "text": "Let students pay their tuition and fee statement online by card.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R21",
+      "type": "FR",
+      "category": "payment",
+      "text": "Let students pay their tuition and fee statement online by bank transfer.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R22",
+      "type": "FR",
+      "category": "payment",
+      "text": "Provide students a downloadable payment receipt.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R23",
+      "type": "FR",
+      "category": "payment",
+      "text": "Let students view payment history for the past 5 years.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R24",
+      "type": "FR",
+      "category": "workflow",
+      "text": "Let staff submit service requests through the portal, including requests such as leave, equipment or facilities.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R25",
+      "type": "FR",
+      "category": "workflow",
+      "text": "Let managers approve staff requests.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R26",
+      "type": "FR",
+      "category": "workflow",
+      "text": "Let managers reject staff requests.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R27",
+      "type": "FR",
+      "category": "workflow",
+      "text": "Let requesters see the status of each request.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R28",
+      "type": "FR",
+      "category": "integration",
+      "text": "Import staff records from the HR system nightly, including name, department, role and manager.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R29",
+      "type": "FR",
+      "category": "integration",
+      "text": "Import staff records from the HR system on demand, including name, department, role and manager.",
+      "ambiguous": true,
+      "ambiguity_note": "The authorised caller and on-demand trigger are unspecified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R30",
+      "type": "FR",
+      "category": "integration",
+      "text": "Synchronise courses, sections and enrolments with the learning system at least every 15 minutes.",
+      "ambiguous": true,
+      "ambiguity_note": "The direction of synchronisation and record ownership are unspecified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R31",
+      "type": "FR",
+      "category": "access",
+      "text": "Restrict students to their own data.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R32",
+      "type": "FR",
+      "category": "access",
+      "text": "Restrict instructors to their own sections.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R33",
+      "type": "FR",
+      "category": "access",
+      "text": "Restrict registrar staff to records for their assigned programs.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R34",
+      "type": "NFR",
+      "category": "availability",
+      "text": "Achieve 99.9% monthly availability for the Prod portal.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R35",
+      "type": "NFR",
+      "category": "availability",
+      "text": "Deploy Prod services across at least 2 zones in the region.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R36",
+      "type": "NFR",
+      "category": "recovery",
+      "text": "Meet a recovery point objective of 4 hours for Prod data and services.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R37",
+      "type": "NFR",
+      "category": "recovery",
+      "text": "Meet a recovery time objective of 2 hours for Prod data and services.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R38",
+      "type": "NFR",
+      "category": "performance",
+      "text": "Keep p95 page view response time under 800 ms at the portal edge.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R39",
+      "type": "NFR",
+      "category": "performance",
+      "text": "Keep p95 registration submission response time under 2 seconds at the portal edge.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R40",
+      "type": "NFR",
+      "category": "performance",
+      "text": "Keep p95 payment submission response time under 2 seconds at the portal edge.",
+      "ambiguous": true,
+      "ambiguity_note": "It is unclear whether a payment response acknowledges submission or confirms payment.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R41",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Support 1,500 concurrent users at registration peaks.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R42",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Support 50 requests per second at registration peaks.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R43",
+      "type": "NFR",
+      "category": "scalability",
+      "text": "Scale out automatically to 3 times the registration peak load without manual action.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R44",
+      "type": "NFR",
+      "category": "security",
+      "text": "Encrypt all traffic in transit using TLS 1.2 or higher.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R45",
+      "type": "NFR",
+      "category": "security",
+      "text": "Encrypt all stored data at rest.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R46",
+      "type": "NFR",
+      "category": "identity",
+      "text": "Require multi-factor authentication for staff sign-in.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R47",
+      "type": "NFR",
+      "category": "identity",
+      "text": "Require multi-factor authentication for grade entry.",
+      "ambiguous": true,
+      "ambiguity_note": "It is unspecified whether a verified sign-in is sufficient or grade entry requires fresh authentication.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R48",
+      "type": "NFR",
+      "category": "privacy",
+      "text": "Comply with FERPA by disclosing student education records only to the student and authorised officials.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R49",
+      "type": "NFR",
+      "category": "audit",
+      "text": "Log every access to a student record with the user, time and purpose.",
+      "ambiguous": true,
+      "ambiguity_note": "The approved purposes and the way each access obtains its purpose are unspecified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R50",
+      "type": "NFR",
+      "category": "residency",
+      "text": "Store all student and staff data only in the us-east4 region.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R51",
+      "type": "NFR",
+      "category": "residency",
+      "text": "Process all student and staff data only in the us-east4 region.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R52",
+      "type": "NFR",
+      "category": "residency",
+      "text": "Keep backups of student and staff data only in the us-east4 region.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R53",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Size for about 1 TB at launch and about 200 GB of annual growth over 5 years.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R54",
+      "type": "NFR",
+      "category": "retention",
+      "text": "Retain grade and enrolment records for 7 years after a student leaves.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R55",
+      "type": "NFR",
+      "category": "retention",
+      "text": "Retain payment records for 7 years.",
+      "ambiguous": true,
+      "ambiguity_note": "The event that starts the retention period is unspecified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R56",
+      "type": "NFR",
+      "category": "retention",
+      "text": "Delete or anonymise grade, enrolment and payment records after their retention periods.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R57",
+      "type": "NFR",
+      "category": "retention",
+      "text": "Retain access logs for 2 years.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R58",
+      "type": "NFR",
+      "category": "release",
+      "text": "Deploy every release from version-controlled automated pipelines.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R59",
+      "type": "NFR",
+      "category": "release",
+      "text": "Deploy every release through Dev, UAT and Prod.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R60",
+      "type": "NFR",
+      "category": "testing",
+      "text": "Cover at least 80% of code with automated tests.",
+      "ambiguous": true,
+      "ambiguity_note": "The coverage metric and the code included in its denominator are unspecified.",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R61",
+      "type": "NFR",
+      "category": "release",
+      "text": "Complete rollback within 30 minutes.",
+      "ambiguous": true,
+      "ambiguity_note": "The clock start and whether rollback includes data changes are unspecified.",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R62",
+      "type": "NFR",
+      "category": "observability",
+      "text": "Record traces for every portal request.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R63",
+      "type": "NFR",
+      "category": "observability",
+      "text": "Record structured logs for every portal request.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R64",
+      "type": "NFR",
+      "category": "observability",
+      "text": "Record metrics for every portal request.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R65",
+      "type": "NFR",
+      "category": "retention",
+      "text": "Retain request traces, structured logs and metrics for 90 days.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R66",
+      "type": "NFR",
+      "category": "alerting",
+      "text": "Alert the on-call team within 5 minutes when availability drops below 99.9%.",
+      "ambiguous": true,
+      "ambiguity_note": "The availability evaluation window for alerting is unspecified.",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R67",
+      "type": "NFR",
+      "category": "alerting",
+      "text": "Alert the on-call team within 5 minutes when p95 latency exceeds its target.",
+      "ambiguous": true,
+      "ambiguity_note": "The latency evaluation window for alerting is unspecified.",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R68",
+      "type": "NFR",
+      "category": "cost",
+      "text": "Keep total monthly running cost for Prod, Dev and UAT under 12,000 USD.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R69",
+      "type": "NFR",
+      "category": "cost",
+      "text": "Report cost per environment each month.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R70",
+      "type": "NFR",
+      "category": "cost",
+      "text": "Alert when cost reaches 80% of the monthly ceiling.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    }
+  ],
+  "components": [
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "layer": "User",
+      "purpose": "Represent students, instructors, staff, managers and registrar staff as the university portal's user population.",
+      "justification": "The portal serves university-affiliated roles whose permissions and actions depend on who is signed in.",
+      "satisfies": [
+        "R1",
+        "R24",
+        "R25",
+        "R26",
+        "R31",
+        "R32",
+        "R33"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:20",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Layer: User",
+          "quote": "| Enterprise Users | → Cloud Identity + Workforce IDP + IAP. Examples: Marketing, Finance, HR |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "layer": "Channels",
+      "purpose": "Provide the portal channel for dashboards, catalog search, submissions and downloads.",
+      "justification": "Users need an interactive portal to view their records, submit forms and retrieve transcripts and receipts.",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R11",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "R20",
+        "R21",
+        "R22",
+        "R23",
+        "R24",
+        "R25",
+        "R26",
+        "R27",
+        "R38"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:34",
+          "source": "03_GCP_BOM.md",
+          "section": "Table A (left)",
+          "quote": "| Web Browsers | Firebase Hosting / Cloud CDN |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "The channel delivers PDF content; the transcript source is not specified.",
+        "Page latency must be measured at the portal edge."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "layer": "Business Process – Workflows & Applications",
+      "purpose": "Run the portal's registration, waitlist, grading, payment, staff approval and synchronisation workflows.",
+      "justification": "These processes have explicit rules, triggers and state transitions, including scheduled imports and manual manager decisions. Workflow orchestration coordinates transactions without requiring an agent.",
+      "satisfies": [
+        "R7",
+        "R8",
+        "R9",
+        "R10",
+        "R11",
+        "R12",
+        "R17",
+        "R18",
+        "R20",
+        "R21",
+        "R22",
+        "R24",
+        "R25",
+        "R26",
+        "R27",
+        "R28",
+        "R29",
+        "R30",
+        "R39",
+        "R40"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:38",
+          "source": "03_GCP_BOM.md",
+          "section": "Table A (left)",
+          "quote": "| BPM / RPA | Cloud Workflows / App Integration |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Seat allocation and enrolment must commit together so competing requests cannot overbook a section.",
+        "The workflow can trigger a notification but does not itself establish email delivery.",
+        "Payment workflow latency depends on the agreed response boundary."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "layer": "Enterprise Data & Systems",
+      "purpose": "Provide structured queries and transactional persistence for portal records.",
+      "justification": "Catalog filters, histories and request statuses need structured retrieval, while registration and waitlist processing need consistent updates to shared records.",
+      "satisfies": [
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R10",
+        "R11",
+        "R12",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "R22",
+        "R23",
+        "R24",
+        "R25",
+        "R26",
+        "R27",
+        "R28",
+        "R30",
+        "R38",
+        "R39",
+        "R50",
+        "R54",
+        "R55",
+        "R56"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:60",
+          "source": "03_GCP_BOM.md",
+          "section": "Table B (right)",
+          "quote": "| RDBMS / No-SQL | Cloud SQL/AlloyDB / Firestore |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Use transactional semantics for enrolment and seat allocation.",
+        "Record ownership and systems of record must be confirmed before assigning portal writes."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "hr-talent",
+      "name": "HR & Talent",
+      "layer": "Business Process – Workflows & Applications",
+      "purpose": "Represent the HR application integration that supplies staff attributes and manager relationships.",
+      "justification": "Both scheduled and on-demand imports explicitly depend on the HR system as the source of staff records.",
+      "satisfies": [
+        "R28",
+        "R29"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:67",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Layer: Business Process – Workflows & Applications",
+          "quote": "| Workday on GCP | HR & Talent |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "This represents integration with the existing HR system, not an HR system replacement."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "layer": "Tool & Integration",
+      "purpose": "Provide governed API access for HR imports, learning-system synchronisation and online payment submissions.",
+      "justification": "The portal needs controlled interfaces to enterprise applications and the payment service. The gateway provides the integration boundary, not the underlying payment rails.",
+      "satisfies": [
+        "R20",
+        "R21",
+        "R28",
+        "R29",
+        "R30",
+        "R40",
+        "R44"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:46",
+          "source": "03_GCP_BOM.md",
+          "section": "Table A (left)",
+          "quote": "| API Gateway / Tool Registry | Apigee / Apigee API Hub |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Use the gateway capability; a separate agent tool registry is not required.",
+        "Confirm interface availability, transport policy and payment data flows."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "layer": "Deployment Layer",
+      "purpose": "Run the portal and its workflows in the named environments with resilient placement and automatic scale-out.",
+      "justification": "The service needs a regional runtime that supports zonal redundancy, recovery, scaling and response-time validation at the portal edge.",
+      "satisfies": [
+        "R34",
+        "R35",
+        "R37",
+        "R38",
+        "R39",
+        "R40",
+        "R43",
+        "R50",
+        "R51",
+        "R59"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:64",
+          "source": "03_GCP_BOM.md",
+          "section": "Table B (right)",
+          "quote": "| Deployment Layer | GKE / Cloud Run / Distributed Cloud |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Runtime capability does not prove the availability, recovery or latency targets; validate them under load and failure.",
+        "This component hosts the environments but does not establish release automation."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "layer": "Security & Governance",
+      "purpose": "Authenticate university users and establish verified identities for portal calls and grade entry.",
+      "justification": "University sign-in and multi-factor authentication require an identity boundary that conveys the caller's identity and authentication assurance.",
+      "satisfies": [
+        "R1",
+        "R46",
+        "R47"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:233",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Security",
+          "quote": "| IDENTITY & DELEGATION (Engagement & Multi-Agent) | Cloud Identity + Workload Identity Federation |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Confirm university identity integration and how grade entry verifies multi-factor assurance."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "layer": "Security & Governance",
+      "purpose": "Enforce record access using the user's role and relationship to the student, section or program.",
+      "justification": "Role membership alone cannot enforce own-record, assigned-section or assigned-program limits; the access decision also needs record-level attributes.",
+      "satisfies": [
+        "R31",
+        "R32",
+        "R33",
+        "R48"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:242",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Governance",
+          "quote": "| ACCESS & MODEL REGISTRY (Users & AI Model) | Cloud IAM; Apigee / API Hub (Agent Registry); Vertex AI Model Registry; Cloud IAM (RBAC/ABAC) |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Use access-control capabilities only; no agent or model registry is needed.",
+        "Apply record-scope checks to downloads and service calls as well as portal views."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "layer": "Security & Governance",
+      "purpose": "Protect stored portal data and control exposure of student and staff information.",
+      "justification": "Encryption at rest and restricted education-record disclosure require managed keys, protected secrets and data access controls.",
+      "satisfies": [
+        "R45",
+        "R48"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:236",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Security",
+          "quote": "| DATA, SECRETS & PRIVACY (Knowledge & Enterprise Data) | Cloud KMS + Secret Manager; Cloud Sensitive Data Protection (DLP); Vertex Search Access Controls & GCS ACLs |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Apply at-rest encryption to backups and logs as well as primary stores."
+      ],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "perimeter-threat-posture",
+      "name": "Perimeter & Threat Posture",
+      "layer": "Security & Governance",
+      "purpose": "Protect portal traffic across network boundaries and constrain data-bearing paths to the required region.",
+      "justification": "All traffic must meet the transport-encryption policy, and network boundaries help prevent integrations from bypassing residency controls.",
+      "satisfies": [
+        "R44",
+        "R50",
+        "R51"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:237",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Security",
+          "quote": "| PERIMETER & THREAT POSTURE (Deployment Infra) | Private Service Connect & VPC-SC; Artifact Analysis (SBOM & Binary Authorization); SCC (Security Command Center) |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Verify the required TLS minimum on external and internal communication paths.",
+        "A network perimeter does not by itself prove where a connected service processes data."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "layer": "Security & Governance",
+      "purpose": "Capture an attributable audit record whenever student education records are accessed.",
+      "justification": "The reference architecture calls for immutable transaction traces; the portal must extend those traces with user, time and purpose for every student-record access.",
+      "satisfies": [
+        "R49"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "01:64",
+          "source": "01_Architecture_Overview.md",
+          "section": "3. Layer purposes (as stated on the L3 pages)",
+          "quote": "| Security & Governance | Cross-cutting security and governance concerns (identity, adversarial defense, sandboxing, data privacy, perimeter, access/model registry, responsible AI, FinOps). |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "This is student-record access auditing, not general request observability."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "layer": "Security & Governance",
+      "purpose": "Govern backups, recovery, record disposal, retention and environment-level cost controls.",
+      "justification": "The portal needs distinct lifecycle policies for records, access logs and request telemetry, plus regional recovery and budget tracking.",
+      "satisfies": [
+        "R36",
+        "R37",
+        "R52",
+        "R54",
+        "R55",
+        "R56",
+        "R57",
+        "R65",
+        "R68",
+        "R69",
+        "R70"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:244",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Governance",
+          "quote": "| FINOPS & DATA LIFECYCLE (Data & Infra) | Cloud Billing / Recommender; Data Catalog / Lifecycle; Backup and DR Service |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Apply request-telemetry retention once a telemetry source is available.",
+        "Validate recovery objectives with restore exercises.",
+        "Budget reporting and threshold alerts do not by themselves guarantee spending stays below the ceiling."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    }
+  ],
+  "rejected_components": [
+    {
+      "id": "agent-orchestration",
+      "name": "Agent Orchestration",
+      "reason": "The stated flows use explicit rules and human decisions; none requires autonomous agent behaviour.",
+      "detail": ""
+    },
+    {
+      "id": "generative-ai-model",
+      "name": "Generative AI Model",
+      "reason": "No requirement calls for generation or model inference.",
+      "detail": ""
+    },
+    {
+      "id": "skill-mgmt-hitl-gateway",
+      "name": "Skill Mgmt / HITL Gateway",
+      "reason": "Managers approve ordinary staff workflows, not proposed agent actions.",
+      "detail": ""
+    },
+    {
+      "id": "document-processing",
+      "name": "Document Processing",
+      "reason": "The portal must deliver a PDF transcript; no document extraction or analysis is required.",
+      "detail": ""
+    },
+    {
+      "id": "finance-transformation",
+      "name": "Finance Transformation",
+      "reason": "Statements, payments and receipts require transaction workflows, not a finance transformation or analytics capability.",
+      "detail": ""
+    },
+    {
+      "id": "erp-crm-itsm",
+      "name": "ERP / CRM / ITSM",
+      "reason": "No deployment or integration with a system in this category is specified; staff requests can run in the portal workflow.",
+      "detail": ""
+    },
+    {
+      "id": "external-users",
+      "name": "External Users",
+      "reason": "The stated audiences are university-affiliated; no public or partner access is requested.",
+      "detail": ""
+    },
+    {
+      "id": "it-users",
+      "name": "IT Users",
+      "reason": "On-call alert recipients are named, but no IT portal user journey is specified.",
+      "detail": ""
+    },
+    {
+      "id": "mobile-applications",
+      "name": "Mobile Applications",
+      "reason": "No native mobile channel is requested, and mobile push would not deliver the required email.",
+      "detail": ""
+    },
+    {
+      "id": "vector-db-rag-pipeline",
+      "name": "Vector DB / RAG Pipeline",
+      "reason": "The catalog requires structured filters, not semantic retrieval or generated answers.",
+      "detail": ""
+    },
+    {
+      "id": "model-tool-connectors-mcp",
+      "name": "Model-Tool Connectors (MCP)",
+      "reason": "The integrations are portal-to-system interfaces, not model-to-tool calls.",
+      "detail": ""
+    },
+    {
+      "id": "coding-agent",
+      "name": "Coding Agent",
+      "reason": "Release automation and test coverage do not require an AI coding assistant.",
+      "detail": ""
+    }
+  ],
+  "unaddressed_requirements": [
+    {
+      "id": "R13",
+      "reason": "A workflow can trigger a notification, but no allowed component establishes email delivery."
+    },
+    {
+      "id": "R58",
+      "reason": "No allowed component establishes version-controlled automated release pipelines."
+    },
+    {
+      "id": "R60",
+      "reason": "No allowed component provides automated code coverage measurement and enforcement."
+    },
+    {
+      "id": "R61",
+      "reason": "The runtime hosts releases, but no allowed component establishes a timed application release rollback."
+    },
+    {
+      "id": "R62",
+      "reason": "The reference shows transaction audit traces, but no allowed component covers end-to-end tracing for every portal request."
+    },
+    {
+      "id": "R63",
+      "reason": "Student-record auditing does not provide structured application logs for every portal request."
+    },
+    {
+      "id": "R64",
+      "reason": "The reference shows runtime metrics, but no allowed component establishes metrics for every portal request."
+    },
+    {
+      "id": "R66",
+      "reason": "No allowed component provides portal availability alert evaluation and on-call notification."
+    },
+    {
+      "id": "R67",
+      "reason": "No allowed component provides portal p95 latency alert evaluation and on-call notification."
+    }
+  ],
+  "needs_info": [
+    {
+      "key": "clarify_R12",
+      "question": "R12 is ambiguous (The selection order and treatment of an ineligible student at the head of the waitlist are unspecified.): Automatically enrol a waitlisted student when a seat opens.. What exactly is required?",
+      "requirement_ids": [
+        "R12"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R29",
+      "question": "R29 is ambiguous (The authorised caller and on-demand trigger are unspecified.): Import staff records from the HR system on demand, including name, department, role and manager.. What exactly is required?",
+      "requirement_ids": [
+        "R29"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R30",
+      "question": "R30 is ambiguous (The direction of synchronisation and record ownership are unspecified.): Synchronise courses, sections and enrolments with the learning system at least every 15 minutes.. What exactly is required?",
+      "requirement_ids": [
+        "R30"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R40",
+      "question": "R40 is ambiguous (It is unclear whether a payment response acknowledges submission or confirms payment.): Keep p95 payment submission response time under 2 seconds at the portal edge.. What exactly is required?",
+      "requirement_ids": [
+        "R40"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R47",
+      "question": "R47 is ambiguous (It is unspecified whether a verified sign-in is sufficient or grade entry requires fresh authentication.): Require multi-factor authentication for grade entry.. What exactly is required?",
+      "requirement_ids": [
+        "R47"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R49",
+      "question": "R49 is ambiguous (The approved purposes and the way each access obtains its purpose are unspecified.): Log every access to a student record with the user, time and purpose.. What exactly is required?",
+      "requirement_ids": [
+        "R49"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R55",
+      "question": "R55 is ambiguous (The event that starts the retention period is unspecified.): Retain payment records for 7 years.. What exactly is required?",
+      "requirement_ids": [
+        "R55"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R60",
+      "question": "R60 is ambiguous (The coverage metric and the code included in its denominator are unspecified.): Cover at least 80% of code with automated tests.. What exactly is required?",
+      "requirement_ids": [
+        "R60"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R61",
+      "question": "R61 is ambiguous (The clock start and whether rollback includes data changes are unspecified.): Complete rollback within 30 minutes.. What exactly is required?",
+      "requirement_ids": [
+        "R61"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R66",
+      "question": "R66 is ambiguous (The availability evaluation window for alerting is unspecified.): Alert the on-call team within 5 minutes when availability drops below 99.9%.. What exactly is required?",
+      "requirement_ids": [
+        "R66"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R67",
+      "question": "R67 is ambiguous (The latency evaluation window for alerting is unspecified.): Alert the on-call team within 5 minutes when p95 latency exceeds its target.. What exactly is required?",
+      "requirement_ids": [
+        "R67"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "registration_and_grading_rules",
+      "question": "What are the authoritative registration and grading calendars, prerequisite rules and waitlist selection policy?",
+      "requirement_ids": [
+        "R7",
+        "R8",
+        "R10",
+        "R12",
+        "R17",
+        "R18"
+      ],
+      "blocks": [
+        "BPM / RPA"
+      ]
+    },
+    {
+      "key": "academic_and_financial_record_sources",
+      "question": "Which systems own registration, grades, statements and balances, and where does the downloadable transcript PDF come from?",
+      "requirement_ids": [
+        "R3",
+        "R4",
+        "R5",
+        "R14",
+        "R15",
+        "R16",
+        "R19"
+      ],
+      "blocks": [
+        "RDBMS / No-SQL",
+        "Web Browsers"
+      ]
+    },
+    {
+      "key": "payment_interface",
+      "question": "What payment interface supports card and bank transfer, and does the submission latency target end at acknowledgement or payment confirmation?",
+      "requirement_ids": [
+        "R20",
+        "R21",
+        "R22",
+        "R40",
+        "R51"
+      ],
+      "blocks": [
+        "API Gateway / Tool Registry",
+        "BPM / RPA"
+      ]
+    },
+    {
+      "key": "hr_import_trigger",
+      "question": "Which HR interface is available and who or what can trigger an on-demand import?",
+      "requirement_ids": [
+        "R28",
+        "R29"
+      ],
+      "blocks": [
+        "HR & Talent",
+        "API Gateway / Tool Registry",
+        "BPM / RPA"
+      ]
+    },
+    {
+      "key": "learning_system_sync",
+      "question": "Which system owns each synchronised record type, which direction does each flow take, and how are conflicting updates handled?",
+      "requirement_ids": [
+        "R30"
+      ],
+      "blocks": [
+        "API Gateway / Tool Registry",
+        "BPM / RPA",
+        "RDBMS / No-SQL"
+      ]
+    },
+    {
+      "key": "identity_and_authorisation",
+      "question": "What identity claims identify users and assigned programs, and does grade entry require fresh multi-factor authentication?",
+      "requirement_ids": [
+        "R1",
+        "R31",
+        "R32",
+        "R33",
+        "R46",
+        "R47",
+        "R48"
+      ],
+      "blocks": [
+        "Identity & Delegation",
+        "Access & Model Registry"
+      ]
+    },
+    {
+      "key": "audit_purpose",
+      "question": "What purposes are allowed for student-record access, and which can be derived from the workflow versus declared by the user?",
+      "requirement_ids": [
+        "R49"
+      ],
+      "blocks": [
+        "Security & Governance"
+      ]
+    },
+    {
+      "key": "residency_boundary",
+      "question": "Can all connected systems and operational services keep student and staff data, including copies in backups and telemetry, within the prescribed region?",
+      "requirement_ids": [
+        "R50",
+        "R51",
+        "R52"
+      ],
+      "blocks": [
+        "Deployment Layer",
+        "API Gateway / Tool Registry",
+        "Perimeter & Threat Posture",
+        "FinOps & Data Lifecycle"
+      ]
+    },
+    {
+      "key": "retention_policy",
+      "question": "Which event starts payment retention, and which expired records should be deleted rather than anonymised?",
+      "requirement_ids": [
+        "R55",
+        "R56"
+      ],
+      "blocks": [
+        "FinOps & Data Lifecycle",
+        "RDBMS / No-SQL"
+      ]
+    }
+  ],
+  "assumptions": [],
+  "human_review": [
+    "web-browsers",
+    "bpm-rpa",
+    "rdbms-no-sql",
+    "hr-talent",
+    "api-gateway-tool-registry",
+    "deployment-layer",
+    "identity-delegation",
+    "access-model-registry",
+    "perimeter-threat-posture",
+    "security-governance",
+    "finops-data-lifecycle"
+  ],
+  "warnings": [],
+  "errors": [],
+  "guardrail_summary": {
+    "G1 Structured output": "pass",
+    "G2 KB membership": "pass",
+    "G3 Evidence verification": "pass",
+    "G4 Evidence presence": "pass",
+    "G5 Requirement linkage": "pass",
+    "G6 Requirement id validity": "pass",
+    "G7 Layer validity": "pass",
+    "G8 Dependency closure": "pass",
+    "G9 Redundancy": "pass",
+    "G10 Unsupported specification": "pass",
+    "G11 Coverage": "pass",
+    "G12 Selection consistency": "pass",
+    "G13 Ambiguity gate": "pass",
+    "G14 Justification quality": "pass",
+    "G15 Requirement grounding": "pass"
+  },
+  "summary": {
+    "requirements": 70,
+    "covered": 58,
+    "unaddressed": 9,
+    "components": 13,
+    "rejected": 12,
+    "retries": 0
+  },
+  "catalog": [
+    {
+      "id": "a2a-protocol",
+      "name": "A2A Protocol",
+      "evidence": {
+        "id": "03:18",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Tool & Integration | MCP Connectors, A2A Protocol, API Gateway, Tool Registry, Sandbox | Cloud Run (MCP/A2A), Apigee, Apigee API Hub, Vertex AI Code Interpreter |"
+      }
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "evidence": {
+        "id": "02:242",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Governance",
+        "quote": "| ACCESS & MODEL REGISTRY (Users & AI Model) | Cloud IAM; Apigee / API Hub (Agent Registry); Vertex AI Model Registry; Cloud IAM (RBAC/ABAC) |"
+      }
+    },
+    {
+      "id": "adversarial-ai-model-defense",
+      "name": "Adversarial AI & Model Defense",
+      "evidence": {
+        "id": "02:234",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| ADVERSARIAL AI & MODEL DEFENSE (Agentic & AI Model) | Vertex AI Safety Filter & Model Armor; Vertex AI Agent Policy Gating |"
+      }
+    },
+    {
+      "id": "agent-orchestration",
+      "name": "Agent Orchestration",
+      "evidence": {
+        "id": "03:40",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Agent Orchestration | Vertex AI Agent Builder / Agent Engine |"
+      }
+    },
+    {
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "evidence": {
+        "id": "03:46",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| API Gateway / Tool Registry | Apigee / Apigee API Hub |"
+      }
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "evidence": {
+        "id": "03:38",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| BPM / RPA | Cloud Workflows / App Integration |"
+      }
+    },
+    {
+      "id": "classical-ml-model",
+      "name": "Classical ML Model",
+      "evidence": {
+        "id": "03:57",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Classical ML Model | Vertex AI AutoML / Custom Training |"
+      }
+    },
+    {
+      "id": "co-pilot-chat",
+      "name": "Co-pilot Chat",
+      "evidence": {
+        "id": "03:15",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Engagement — Channels | Web, Mobile, Voice, Co-pilot Chat | Firebase Hosting, Firebase Cloud Messaging, Speech-to-Text/TTS, Vertex AI Agent Builder |"
+      }
+    },
+    {
+      "id": "code-execution-sandbox",
+      "name": "Code Execution Sandbox",
+      "evidence": {
+        "id": "03:47",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Code Execution Sandbox | Cloud Run / Vertex AI Code Interpreter |"
+      }
+    },
+    {
+      "id": "code-generation-models",
+      "name": "Code Generation Models",
+      "evidence": {
+        "id": "03:55",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Code Generation Models | Gemini Code Assist |"
+      }
+    },
+    {
+      "id": "coding-agent",
+      "name": "Coding Agent",
+      "evidence": {
+        "id": "03:17",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Agentic Framework | Coding Agent, Orchestration, Planning, Reasoning, Reflection, Skills, HITL | Gemini Code Assist, Vertex AI Agent Builder, Vertex AI (Gemini), Workflows + Pub/Sub (HITL) |"
+      }
+    },
+    {
+      "id": "context-engineering",
+      "name": "Context Engineering",
+      "evidence": {
+        "id": "03:19",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Knowledge & Memory | Context Engineering, Session Memory, Long-Term Memory, RAG | Memorystore, Firestore, Vertex AI Search / Vector Search |"
+      }
+    },
+    {
+      "id": "data-lake-warehouse",
+      "name": "Data Lake / Warehouse",
+      "evidence": {
+        "id": "03:63",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Data Lake / Warehouse | Cloud Storage + BigQuery |"
+      }
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "evidence": {
+        "id": "02:236",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| DATA, SECRETS & PRIVACY (Knowledge & Enterprise Data) | Cloud KMS + Secret Manager; Cloud Sensitive Data Protection (DLP); Vertex Search Access Controls & GCS ACLs |"
+      }
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "evidence": {
+        "id": "03:64",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Deployment Layer | GKE / Cloud Run / Distributed Cloud |"
+      }
+    },
+    {
+      "id": "document-processing",
+      "name": "Document Processing",
+      "evidence": {
+        "id": "02:66",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: Business Process – Workflows & Applications",
+        "quote": "| Document AI | Document Processing |"
+      }
+    },
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "evidence": {
+        "id": "02:20",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: User",
+        "quote": "| Enterprise Users | → Cloud Identity + Workforce IDP + IAP. Examples: Marketing, Finance, HR |"
+      }
+    },
+    {
+      "id": "erp-crm-itsm",
+      "name": "ERP / CRM / ITSM",
+      "evidence": {
+        "id": "03:62",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| ERP / CRM / ITSM | SAP / Salesforce on GCP |"
+      }
+    },
+    {
+      "id": "external-users",
+      "name": "External Users",
+      "evidence": {
+        "id": "02:19",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: User",
+        "quote": "| External Users | → Firebase Auth (Identity Platform). Examples: Customer, Suppliers, Others |"
+      }
+    },
+    {
+      "id": "finance-transformation",
+      "name": "Finance Transformation",
+      "evidence": {
+        "id": "02:65",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: Business Process – Workflows & Applications",
+        "quote": "| Looker (Finance) | Finance Transformation |"
+      }
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "evidence": {
+        "id": "02:244",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Governance",
+        "quote": "| FINOPS & DATA LIFECYCLE (Data & Infra) | Cloud Billing / Recommender; Data Catalog / Lifecycle; Backup and DR Service |"
+      }
+    },
+    {
+      "id": "foundation-model-gateway",
+      "name": "Foundation Model Gateway",
+      "evidence": {
+        "id": "03:58",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Foundation Model Gateway | Vertex AI Model Garden |"
+      }
+    },
+    {
+      "id": "generative-ai-model",
+      "name": "Generative AI Model",
+      "evidence": {
+        "id": "03:56",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Generative AI Model | Vertex AI (Gemini) |"
+      }
+    },
+    {
+      "id": "guardrail-routing",
+      "name": "Guardrail & Routing",
+      "evidence": {
+        "id": "03:59",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Guardrail & Routing | Vertex AI Safety Filters + Apigee |"
+      }
+    },
+    {
+      "id": "hr-talent",
+      "name": "HR & Talent",
+      "evidence": {
+        "id": "02:67",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: Business Process – Workflows & Applications",
+        "quote": "| Workday on GCP | HR & Talent |"
+      }
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "evidence": {
+        "id": "02:233",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| IDENTITY & DELEGATION (Engagement & Multi-Agent) | Cloud Identity + Workload Identity Federation |"
+      }
+    },
+    {
+      "id": "it-users",
+      "name": "IT Users",
+      "evidence": {
+        "id": "03:14",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Users | External, Enterprise & IT Users | Identity Platform, Cloud Identity |"
+      }
+    },
+    {
+      "id": "knowledge-graph-vector-db",
+      "name": "Knowledge Graph / Vector DB",
+      "evidence": {
+        "id": "03:61",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Knowledge Graph / Vector DB | Spanner Graph / Vector Search |"
+      }
+    },
+    {
+      "id": "long-term-knowledge-memory",
+      "name": "Long-Term Knowledge Memory",
+      "evidence": {
+        "id": "03:53",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Long-Term Knowledge Memory | Firestore |"
+      }
+    },
+    {
+      "id": "mobile-applications",
+      "name": "Mobile Applications",
+      "evidence": {
+        "id": "03:35",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Mobile Applications | Firebase Cloud Messaging |"
+      }
+    },
+    {
+      "id": "model-tool-connectors-mcp",
+      "name": "Model-Tool Connectors (MCP)",
+      "evidence": {
+        "id": "03:44",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Model-Tool Connectors (MCP) | Custom MCP server (Cloud Run) |"
+      }
+    },
+    {
+      "id": "perimeter-threat-posture",
+      "name": "Perimeter & Threat Posture",
+      "evidence": {
+        "id": "02:237",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| PERIMETER & THREAT POSTURE (Deployment Infra) | Private Service Connect & VPC-SC; Artifact Analysis (SBOM & Binary Authorization); SCC (Security Command Center) |"
+      }
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "evidence": {
+        "id": "03:60",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| RDBMS / No-SQL | Cloud SQL/AlloyDB / Firestore |"
+      }
+    },
+    {
+      "id": "reasoning-action",
+      "name": "Reasoning & Action",
+      "evidence": {
+        "id": "03:42",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Reasoning & Action | Vertex AI (Gemini models) |"
+      }
+    },
+    {
+      "id": "reflection",
+      "name": "Reflection",
+      "evidence": {
+        "id": "03:17",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Agentic Framework | Coding Agent, Orchestration, Planning, Reasoning, Reflection, Skills, HITL | Gemini Code Assist, Vertex AI Agent Builder, Vertex AI (Gemini), Workflows + Pub/Sub (HITL) |"
+      }
+    },
+    {
+      "id": "responsible-ai-quality",
+      "name": "Responsible AI & Quality",
+      "evidence": {
+        "id": "02:243",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Governance",
+        "quote": "| RESPONSIBLE AI & QUALITY (Multi-Agent AI & Knowledge) | Vertex AI Model Cards; Fairness Indicators; Vertex AI Model Monitoring; Vertex AI Safety Filters; Dataplex AI Governance & Risk Assessment |"
+      }
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "evidence": {
+        "id": "03:23",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Security & Governance | Auth, Data/Model/Network/Perimeter Security, RBAC, FinOps, Guardrails | Cloud Identity, Cloud KMS, Sensitive Data Protection, Cloud Armor, Cloud Billing, Vertex AI Safety Filters |"
+      }
+    },
+    {
+      "id": "short-term-session-memory",
+      "name": "Short-Term Session Memory",
+      "evidence": {
+        "id": "03:52",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Short-Term Session Memory | Memorystore (Redis) |"
+      }
+    },
+    {
+      "id": "skill-mgmt-hitl-gateway",
+      "name": "Skill Mgmt / HITL Gateway",
+      "evidence": {
+        "id": "03:43",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Skill Mgmt / HITL Gateway | Agent Tools / Workflows + Pub/Sub |"
+      }
+    },
+    {
+      "id": "task-decomposition-planning",
+      "name": "Task Decomposition & Planning",
+      "evidence": {
+        "id": "03:41",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Task Decomposition & Planning | Agent Builder Planner (custom) |"
+      }
+    },
+    {
+      "id": "tool-runtime-sandboxing",
+      "name": "Tool & Runtime Sandboxing",
+      "evidence": {
+        "id": "02:235",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| TOOL & RUNTIME SANDBOXING (Tool & Integration) | gVisor / Cloud Run Isolated Sandbox |"
+      }
+    },
+    {
+      "id": "vector-db-rag-pipeline",
+      "name": "Vector DB / RAG Pipeline",
+      "evidence": {
+        "id": "03:54",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Vector DB / RAG Pipeline | Vertex AI Search / Vector Search |"
+      }
+    },
+    {
+      "id": "voice-interaction",
+      "name": "Voice Interaction",
+      "evidence": {
+        "id": "03:36",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Voice Interaction | Speech-to-Text / Text-to-Speech |"
+      }
+    },
+    {
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "evidence": {
+        "id": "03:34",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Web Browsers | Firebase Hosting / Cloud CDN |"
+      }
+    }
+  ],
+  "dependency_rules": [
+    {
+      "subject": "agent-orchestration",
+      "object": "generative-ai-model",
+      "kind": "requires"
+    },
+    {
+      "subject": "reasoning-action",
+      "object": "generative-ai-model",
+      "kind": "requires"
+    },
+    {
+      "subject": "foundation-model-gateway",
+      "object": "generative-ai-model",
+      "kind": "requires"
+    },
+    {
+      "subject": "task-decomposition-planning",
+      "object": "agent-orchestration",
+      "kind": "requires"
+    },
+    {
+      "subject": "skill-mgmt-hitl-gateway",
+      "object": "agent-orchestration",
+      "kind": "requires"
+    },
+    {
+      "subject": "agent-orchestration",
+      "object": "short-term-session-memory",
+      "kind": "recommends"
+    },
+    {
+      "subject": "model-tool-connectors-mcp",
+      "object": "api-gateway-tool-registry",
+      "kind": "recommends"
+    }
+  ]
+}

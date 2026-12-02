@@ -1,0 +1,2074 @@
+{
+  "schema_version": "1.0",
+  "request_id": "78d07f4649f345aea027532819842e96",
+  "trace_id": "lb-20261202-060946-4f280d",
+  "status": "NEEDS_INFO",
+  "versions": {
+    "module": "1.0.0",
+    "prompt": "478328013c2a",
+    "kb": "sha256:eae56908bfb7"
+  },
+  "requirements": [
+    {
+      "id": "R1",
+      "type": "FR",
+      "category": "events",
+      "text": "Publish an event for every parcel scan with parcel identifier, scan location, scan type and timestamp.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R2",
+      "type": "FR",
+      "category": "events",
+      "text": "Publish a delay event with a reason code and revised estimated arrival whenever expected arrival is after the promised delivery time.",
+      "ambiguous": true,
+      "ambiguity_note": "The source of the estimate and whether subsequent revisions trigger new events are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R3",
+      "type": "FR",
+      "category": "events",
+      "text": "Publish a delivery event with recipient confirmation and delivery timestamp at handover.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R4",
+      "type": "FR",
+      "category": "notification",
+      "text": "Send email notifications for scan, delay and delivery events to customers subscribed to the corresponding event type.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R5",
+      "type": "NFR",
+      "category": "latency",
+      "text": "Send eligible email notifications within 60 seconds of the event.",
+      "ambiguous": true,
+      "ambiguity_note": "The event clock start and whether send ends at dispatch, provider acceptance or receipt are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R6",
+      "type": "FR",
+      "category": "subscription",
+      "text": "Let each business customer choose the event types that apply to its shipments.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R7",
+      "type": "FR",
+      "category": "subscription",
+      "text": "Let each business customer choose email or webhook notification channels for its shipments.",
+      "ambiguous": true,
+      "ambiguity_note": "It is not stated whether both channels may be enabled for the same event type or how they interact with the email requirement.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R8",
+      "type": "FR",
+      "category": "case",
+      "text": "Open an exception case automatically when a delay event exceeds 2 hours.",
+      "ambiguous": true,
+      "ambiguity_note": "The 2 hours could refer to the predicted lateness or to how long the delay has persisted.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R9",
+      "type": "FR",
+      "category": "case",
+      "text": "Open an exception case automatically when a parcel has no scan for 24 hours.",
+      "ambiguous": true,
+      "ambiguity_note": "The clock start for a parcel with no prior scan and the point at which checks stop are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R10",
+      "type": "FR",
+      "category": "case",
+      "text": "Assign each exception case to an operations agent queue based on exception type.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R11",
+      "type": "FR",
+      "category": "case",
+      "text": "Track the status of each exception case until resolution.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R12",
+      "type": "FR",
+      "category": "tracking",
+      "text": "Show business customers the current parcel status in a real-time tracking view.",
+      "ambiguous": true,
+      "ambiguity_note": "Real-time freshness is quantified for scans but not for delay or delivery updates.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R13",
+      "type": "FR",
+      "category": "tracking",
+      "text": "Show business customers the full event history of each of their parcels.",
+      "ambiguous": true,
+      "ambiguity_note": "Confirm whether full history means all retained events after retention and privacy deletions.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R14",
+      "type": "FR",
+      "category": "access",
+      "text": "Restrict each business customer to shipments belonging to its own account.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R15",
+      "type": "FR",
+      "category": "query",
+      "text": "Provide a tracking query interface for shipment status lookup by parcel identifier.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R16",
+      "type": "FR",
+      "category": "query",
+      "text": "Provide a tracking query interface for shipment status lookup by customer reference.",
+      "ambiguous": true,
+      "ambiguity_note": "The uniqueness of customer references within an account and handling of multiple matches are unspecified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R17",
+      "type": "FR",
+      "category": "replay",
+      "text": "Replay stored events for a chosen parcel.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R18",
+      "type": "FR",
+      "category": "replay",
+      "text": "Replay stored events for a chosen time range.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R19",
+      "type": "FR",
+      "category": "replay",
+      "text": "Resend failed notifications using replayed events.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R20",
+      "type": "FR",
+      "category": "replay",
+      "text": "Rebuild downstream results using replayed events.",
+      "ambiguous": true,
+      "ambiguity_note": "The downstream results and the required ordering and duplicate handling are unspecified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R21",
+      "type": "NFR",
+      "category": "availability",
+      "text": "Achieve 99.9% monthly availability for the tracking view in Prod.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R22",
+      "type": "NFR",
+      "category": "availability",
+      "text": "Achieve 99.9% monthly availability for the tracking query interface in Prod.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R23",
+      "type": "NFR",
+      "category": "availability",
+      "text": "Achieve 99.9% monthly availability for event publishing in Prod.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R24",
+      "type": "NFR",
+      "category": "latency",
+      "text": "Show scan events in the tracking view within 5 seconds at p95.",
+      "ambiguous": true,
+      "ambiguity_note": "The measurement start is not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R25",
+      "type": "NFR",
+      "category": "latency",
+      "text": "Respond to tracking queries within 500 ms at p95.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R26",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Sustain an average of 30 events per second.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R27",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Sustain a peak of 100 events per second.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R28",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Serve 20 tracking requests per second at peak.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R29",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Support 400 concurrent customer users.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R30",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Support 8,000 registered business customers.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R31",
+      "type": "NFR",
+      "category": "scalability",
+      "text": "Scale automatically to 3 times the peak event rate without manual intervention.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R32",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Limit launch data volume to 500 GB.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R33",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Accommodate data growth of 20 GB per month.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R34",
+      "type": "NFR",
+      "category": "retention",
+      "text": "Retain event history for 24 months.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R35",
+      "type": "NFR",
+      "category": "deletion",
+      "text": "Delete event history at the end of its 24-month retention period.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R36",
+      "type": "NFR",
+      "category": "recovery",
+      "text": "Meet a Prod recovery point objective of 1 hour.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R37",
+      "type": "NFR",
+      "category": "recovery",
+      "text": "Meet a Prod recovery time objective of 4 hours.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R38",
+      "type": "NFR",
+      "category": "durability",
+      "text": "Do not lose any already published events.",
+      "ambiguous": true,
+      "ambiguity_note": "The publication acknowledgement point and failure scenarios covered by the guarantee are unspecified.",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R39",
+      "type": "NFR",
+      "category": "encryption",
+      "text": "Encrypt all data in transit using TLS 1.2 or higher.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R40",
+      "type": "NFR",
+      "category": "encryption",
+      "text": "Encrypt all data at rest using AES-256.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R41",
+      "type": "NFR",
+      "category": "authentication",
+      "text": "Require multi-factor sign-in for customers.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R42",
+      "type": "NFR",
+      "category": "authorization",
+      "text": "Use role-based access control.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R43",
+      "type": "NFR",
+      "category": "authorization",
+      "text": "Enforce least privilege for access.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R44",
+      "type": "NFR",
+      "category": "compliance",
+      "text": "Comply with GDPR.",
+      "ambiguous": true,
+      "ambiguity_note": "Only selected obligations are stated; the full processing scope and applicable obligations are not specified.",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R45",
+      "type": "NFR",
+      "category": "privacy",
+      "text": "Delete a data subject's personal data within 30 days of a verified request.",
+      "ambiguous": true,
+      "ambiguity_note": "The affected data, recipients, backup handling and treatment of retained event history are unspecified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R46",
+      "type": "NFR",
+      "category": "compliance",
+      "text": "Maintain a processing record for every personal data store.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R47",
+      "type": "NFR",
+      "category": "residency",
+      "text": "Store all personal data, backups and logs only within European regions.",
+      "ambiguous": true,
+      "ambiguity_note": "The permitted jurisdictions and regions are not enumerated.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R48",
+      "type": "NFR",
+      "category": "residency",
+      "text": "Process all personal data, backups and logs only within European regions.",
+      "ambiguous": true,
+      "ambiguity_note": "The permitted regions and boundaries for outbound notification processing are not defined.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R49",
+      "type": "NFR",
+      "category": "residency",
+      "text": "Keep no copy of personal data, backups or logs outside Europe.",
+      "ambiguous": true,
+      "ambiguity_note": "The scope of copies held by notification providers and customer destinations is not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R50",
+      "type": "NFR",
+      "category": "observability",
+      "text": "Trace every event, notification and exception case end to end using a correlation identifier.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R51",
+      "type": "NFR",
+      "category": "retention",
+      "text": "Keep logs for 12 months.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R52",
+      "type": "NFR",
+      "category": "alerting",
+      "text": "Alert the on-call engineer within 5 minutes when event processing backlog exceeds 60 seconds.",
+      "ambiguous": true,
+      "ambiguity_note": "The backlog age metric and alert delivery endpoint are unspecified.",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R53",
+      "type": "NFR",
+      "category": "alerting",
+      "text": "Alert the on-call engineer within 5 minutes when the notification failure rate exceeds 2%.",
+      "ambiguous": true,
+      "ambiguity_note": "The failure definition, denominator, measurement window and alert delivery endpoint are unspecified.",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R54",
+      "type": "NFR",
+      "category": "schema",
+      "text": "Version event formats.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R55",
+      "type": "NFR",
+      "category": "release",
+      "text": "Deploy new event fields without downtime.",
+      "ambiguous": true,
+      "ambiguity_note": "Compatibility expectations for existing consumers are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R56",
+      "type": "NFR",
+      "category": "release",
+      "text": "Deploy each component independently.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R57",
+      "type": "NFR",
+      "category": "release",
+      "text": "Deploy components through an automated pipeline.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R58",
+      "type": "NFR",
+      "category": "release",
+      "text": "Deploy across Dev, SIT and Prod.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R59",
+      "type": "NFR",
+      "category": "cost",
+      "text": "Keep Prod monthly run cost under 6,000 EUR.",
+      "ambiguous": true,
+      "ambiguity_note": "The cost boundary for shared services and third-party charges is not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R60",
+      "type": "NFR",
+      "category": "cost",
+      "text": "Keep combined Dev and SIT monthly run cost under 1,500 EUR.",
+      "ambiguous": true,
+      "ambiguity_note": "The cost boundary for shared services and third-party charges is not specified.",
+      "disposition": "covered"
+    }
+  ],
+  "components": [
+    {
+      "id": "external-users",
+      "name": "External Users",
+      "layer": "User",
+      "purpose": "Represent business customers as external actors who manage subscriptions and access shipment tracking.",
+      "justification": "The reference explicitly identifies customers as external users, and their account context is necessary for shipment isolation.",
+      "satisfies": [
+        "R6",
+        "R7",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:19",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Layer: User",
+          "quote": "| External Users | → Firebase Auth (Identity Platform). Examples: Customer, Suppliers, Others |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "layer": "User",
+      "purpose": "Represent the internal operations staff who handle exception cases.",
+      "justification": "Operations queues are assigned to staff by business exception type, not to autonomous AI agents.",
+      "satisfies": [
+        "R10",
+        "R11"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:20",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Layer: User",
+          "quote": "| Enterprise Users | → Cloud Identity + Workforce IDP + IAP. Examples: Marketing, Finance, HR |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "layer": "Channels",
+      "purpose": "Present current shipment status and event history to business customers.",
+      "justification": "The tracking view needs a customer-facing visual channel, and the reference lists a web channel for that role.",
+      "satisfies": [
+        "R12",
+        "R13",
+        "R21",
+        "R24"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:34",
+          "source": "03_GCP_BOM.md",
+          "section": "Table A (left)",
+          "quote": "| Web Browsers | Firebase Hosting / Cloud CDN |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Confirm the tracking view is delivered through a browser."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "layer": "Business Process – Workflows & Applications",
+      "purpose": "Run the parcel event, subscription, notification, exception and replay workflows.",
+      "justification": "The triggers, thresholds, routing and replay actions are defined business rules. Workflow orchestration can apply those rules and invoke integrations without autonomous planning.",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R10",
+        "R11",
+        "R17",
+        "R18",
+        "R19",
+        "R20",
+        "R23",
+        "R50",
+        "R54",
+        "R55"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:38",
+          "source": "03_GCP_BOM.md",
+          "section": "Table A (left)",
+          "quote": "| BPM / RPA | Cloud Workflows / App Integration |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "This is the workflow role, not a claim that the reference supplies an event broker, email transport or event schema registry.",
+        "Validate notification timing end to end, including the integration handoff.",
+        "Confirm replay ordering, duplicate handling and side effects before enabling resends or rebuilds."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "layer": "Tool & Integration",
+      "purpose": "Expose a governed customer tracking query endpoint and integrate outbound webhook delivery.",
+      "justification": "Tracking by identifier or reference requires an API entry point, and the webhook option requires an integration boundary. The gateway capability is needed; tool discovery is not.",
+      "satisfies": [
+        "R7",
+        "R14",
+        "R15",
+        "R16",
+        "R22",
+        "R25",
+        "R39",
+        "R50"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:46",
+          "source": "03_GCP_BOM.md",
+          "section": "Table A (left)",
+          "quote": "| API Gateway / Tool Registry | Apigee / Apigee API Hub |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Enforce account ownership in the backing lookup as well as authenticating at the gateway.",
+        "Confirm the query interface is an API and define webhook destination and authentication rules."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "layer": "Enterprise Data & Systems",
+      "purpose": "Store account-scoped shipment status, event history, subscriptions and exception case state.",
+      "justification": "Tracking and replay need durable records retrievable by parcel, customer reference or time range. Notification eligibility and case handling also need persistent state.",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R3",
+        "R6",
+        "R7",
+        "R9",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "R20",
+        "R24",
+        "R25",
+        "R34",
+        "R35",
+        "R40",
+        "R45",
+        "R47",
+        "R50",
+        "R54"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:60",
+          "source": "03_GCP_BOM.md",
+          "section": "Table B (right)",
+          "quote": "| RDBMS / No-SQL | Cloud SQL/AlloyDB / Firestore |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Account-scoped access, query performance and event ordering must be validated.",
+        "Persistent storage alone does not establish the no-loss publication guarantee."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "layer": "Deployment Layer",
+      "purpose": "Host independently deployable tracking and event workloads with automatic scaling and separate environments.",
+      "justification": "The reference supplies runtime, hosting and scaling roles for the application workloads. Hosting is necessary for the availability and latency targets, but those targets are not guaranteed by the reference.",
+      "satisfies": [
+        "R5",
+        "R21",
+        "R22",
+        "R23",
+        "R24",
+        "R25",
+        "R31",
+        "R47",
+        "R48",
+        "R55",
+        "R56",
+        "R58"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "01:63",
+          "source": "01_Architecture_Overview.md",
+          "section": "3. Layer purposes (as stated on the L3 pages)",
+          "quote": "| Deployment Layer | Host and run the platform across cloud and on-premise environments with Kubernetes, serverless and hybrid deployment options. |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Validate scaling and service targets under load.",
+        "Select eligible runtime locations and verify where supporting services process data."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "layer": "Security & Governance",
+      "purpose": "Authenticate customer and workload identities and carry identity context across request boundaries.",
+      "justification": "Multi-factor sign-in requires an identity control, and downstream shipment authorization depends on a trusted customer identity.",
+      "satisfies": [
+        "R14",
+        "R41",
+        "R43"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:233",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Security",
+          "quote": "| IDENTITY & DELEGATION (Engagement & Multi-Agent) | Cloud Identity + Workload Identity Federation |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Verify multi-factor enforcement and how customer identities bind to business accounts."
+      ],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "layer": "Security & Governance",
+      "purpose": "Apply role-based, least-privilege access to customer, operations and service actions.",
+      "justification": "The access-control capability supports different entitlements for customers, operations staff and service identities. A model registry is not needed for this application.",
+      "satisfies": [
+        "R14",
+        "R42",
+        "R43"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:242",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Governance",
+          "quote": "| ACCESS & MODEL REGISTRY (Users & AI Model) | Cloud IAM; Apigee / API Hub (Agent Registry); Vertex AI Model Registry; Cloud IAM (RBAC/ABAC) |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Role membership does not replace shipment ownership checks."
+      ],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "layer": "Security & Governance",
+      "purpose": "Protect stored personal data and integration credentials and support verified personal-data deletion.",
+      "justification": "Shipment records, recipient confirmations and notification credentials require encryption and privacy controls. Deletion must cover the personal data held across the selected application stores.",
+      "satisfies": [
+        "R40",
+        "R45",
+        "R47",
+        "R48",
+        "R49"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:236",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Security",
+          "quote": "| DATA, SECRETS & PRIVACY (Knowledge & Enterprise Data) | Cloud KMS + Secret Manager; Cloud Sensitive Data Protection (DLP); Vertex Search Access Controls & GCS ACLs |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Verify the required encryption algorithm and regional scope for stores, keys and supporting services.",
+        "Privacy controls support, but do not themselves execute or prove, deletion across all copies."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "perimeter-threat-posture",
+      "name": "Perimeter & Threat Posture",
+      "layer": "Security & Governance",
+      "purpose": "Control service network boundaries and constrain paths that could move protected data outside permitted regions.",
+      "justification": "Transport encryption and residency need enforceable controls across internal and external traffic, not just regional storage placement.",
+      "satisfies": [
+        "R39",
+        "R47",
+        "R48",
+        "R49"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:237",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Security",
+          "quote": "| PERIMETER & THREAT POSTURE (Deployment Infra) | Private Service Connect & VPC-SC; Artifact Analysis (SBOM & Binary Authorization); SCC (Security Command Center) |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Verify TLS policy on each path and validate supported regional and egress controls.",
+        "Confirm whether customer destinations and external notification processing are inside the residency boundary."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "layer": "Security & Governance",
+      "purpose": "Govern event and log retention, recovery, data inventory and environment-level run costs.",
+      "justification": "The reference groups catalog and lifecycle, backup and recovery, and cost management. These support retention and deletion policies, processing records, recovery objectives and separate cost tracking.",
+      "satisfies": [
+        "R34",
+        "R35",
+        "R36",
+        "R37",
+        "R45",
+        "R46",
+        "R47",
+        "R49",
+        "R51",
+        "R59",
+        "R60"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:244",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Governance",
+          "quote": "| FINOPS & DATA LIFECYCLE (Data & Infra) | Cloud Billing / Recommender; Data Catalog / Lifecycle; Backup and DR Service |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Recovery objectives require restore tests; backup and recovery do not establish zero loss of published events.",
+        "A data catalog supports processing records but does not substitute for their required contents.",
+        "Cost controls track the limits; cost compliance requires a separate estimate and operating evidence."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "layer": "Security & Governance",
+      "purpose": "Carry correlation identifiers across workflows, queries, notifications and cases for end-to-end audit tracing.",
+      "justification": "The reference describes cross-layer transaction tracing, which supports following a parcel event into its notification and exception records.",
+      "satisfies": [
+        "R50",
+        "R51"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "01:30",
+          "source": "01_Architecture_Overview.md",
+          "section": "2. Layer stack (top → bottom)",
+          "quote": "| *(cross-cutting, right side, full height — purple block)* | **Security & Governance** | Spans every layer above |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Propagate the identifier into downstream integrations and record links for replayed actions.",
+        "Trace retention and protection must also honor privacy and residency requirements."
+      ],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    }
+  ],
+  "rejected_components": [
+    {
+      "id": "agent-orchestration",
+      "name": "Agent Orchestration",
+      "reason": "The requirements describe rule-based business workflows, not autonomous agent behavior.",
+      "detail": ""
+    },
+    {
+      "id": "generative-ai-model",
+      "name": "Generative AI Model",
+      "reason": "No generation or model inference is requested.",
+      "detail": ""
+    },
+    {
+      "id": "classical-ml-model",
+      "name": "Classical ML Model",
+      "reason": "The requirements use an expected arrival time but do not require this solution to predict it.",
+      "detail": ""
+    },
+    {
+      "id": "skill-mgmt-hitl-gateway",
+      "name": "Skill Mgmt / HITL Gateway",
+      "reason": "Operations queue assignment is business case handling, not an approval checkpoint for autonomous agents.",
+      "detail": ""
+    },
+    {
+      "id": "erp-crm-itsm",
+      "name": "ERP / CRM / ITSM",
+      "reason": "No integration with an existing case management system of record is specified; workflows and persistent case state cover the stated need.",
+      "detail": ""
+    },
+    {
+      "id": "mobile-applications",
+      "name": "Mobile Applications",
+      "reason": "No mobile application or push channel is specified; email and webhooks are distinct from mobile push.",
+      "detail": ""
+    },
+    {
+      "id": "data-lake-warehouse",
+      "name": "Data Lake / Warehouse",
+      "reason": "Operational tracking and replay require an event history, but no analytical warehouse workload is stated.",
+      "detail": ""
+    },
+    {
+      "id": "long-term-knowledge-memory",
+      "name": "Long-Term Knowledge Memory",
+      "reason": "Parcel history is operational data, not agent memory.",
+      "detail": ""
+    }
+  ],
+  "unaddressed_requirements": [
+    {
+      "id": "R38",
+      "reason": "The allowed components support persistence and recovery, but do not establish a durable publication acknowledgement and recovery contract that proves no loss of published events."
+    },
+    {
+      "id": "R44",
+      "reason": "The reference supports specific privacy and governance controls, but no allowed component establishes overall GDPR compliance."
+    },
+    {
+      "id": "R52",
+      "reason": "The reference covers traces and runtime telemetry but does not identify an allowed component for backlog threshold evaluation and timed delivery to an on-call engineer."
+    },
+    {
+      "id": "R53",
+      "reason": "The reference covers traces and runtime telemetry but does not identify an allowed component for notification failure-rate alerting and timed on-call delivery."
+    },
+    {
+      "id": "R57",
+      "reason": "The deployment layer hosts workloads, but no allowed component represents an automated application delivery pipeline."
+    }
+  ],
+  "needs_info": [
+    {
+      "key": "clarify_R2",
+      "question": "R2 is ambiguous (The source of the estimate and whether subsequent revisions trigger new events are not specified.): Publish a delay event with a reason code and revised estimated arrival whenever expected arrival is after the promised delivery time.. What exactly is required?",
+      "requirement_ids": [
+        "R2"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R5",
+      "question": "R5 is ambiguous (The event clock start and whether send ends at dispatch, provider acceptance or receipt are not specified.): Send eligible email notifications within 60 seconds of the event.. What exactly is required?",
+      "requirement_ids": [
+        "R5"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R7",
+      "question": "R7 is ambiguous (It is not stated whether both channels may be enabled for the same event type or how they interact with the email requirement.): Let each business customer choose email or webhook notification channels for its shipments.. What exactly is required?",
+      "requirement_ids": [
+        "R7"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R8",
+      "question": "R8 is ambiguous (The 2 hours could refer to the predicted lateness or to how long the delay has persisted.): Open an exception case automatically when a delay event exceeds 2 hours.. What exactly is required?",
+      "requirement_ids": [
+        "R8"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R9",
+      "question": "R9 is ambiguous (The clock start for a parcel with no prior scan and the point at which checks stop are not specified.): Open an exception case automatically when a parcel has no scan for 24 hours.. What exactly is required?",
+      "requirement_ids": [
+        "R9"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R12",
+      "question": "R12 is ambiguous (Real-time freshness is quantified for scans but not for delay or delivery updates.): Show business customers the current parcel status in a real-time tracking view.. What exactly is required?",
+      "requirement_ids": [
+        "R12"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R13",
+      "question": "R13 is ambiguous (Confirm whether full history means all retained events after retention and privacy deletions.): Show business customers the full event history of each of their parcels.. What exactly is required?",
+      "requirement_ids": [
+        "R13"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R16",
+      "question": "R16 is ambiguous (The uniqueness of customer references within an account and handling of multiple matches are unspecified.): Provide a tracking query interface for shipment status lookup by customer reference.. What exactly is required?",
+      "requirement_ids": [
+        "R16"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R20",
+      "question": "R20 is ambiguous (The downstream results and the required ordering and duplicate handling are unspecified.): Rebuild downstream results using replayed events.. What exactly is required?",
+      "requirement_ids": [
+        "R20"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R24",
+      "question": "R24 is ambiguous (The measurement start is not specified.): Show scan events in the tracking view within 5 seconds at p95.. What exactly is required?",
+      "requirement_ids": [
+        "R24"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R38",
+      "question": "R38 is ambiguous (The publication acknowledgement point and failure scenarios covered by the guarantee are unspecified.): Do not lose any already published events.. What exactly is required?",
+      "requirement_ids": [
+        "R38"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R44",
+      "question": "R44 is ambiguous (Only selected obligations are stated; the full processing scope and applicable obligations are not specified.): Comply with GDPR.. What exactly is required?",
+      "requirement_ids": [
+        "R44"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R45",
+      "question": "R45 is ambiguous (The affected data, recipients, backup handling and treatment of retained event history are unspecified.): Delete a data subject's personal data within 30 days of a verified request.. What exactly is required?",
+      "requirement_ids": [
+        "R45"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R47",
+      "question": "R47 is ambiguous (The permitted jurisdictions and regions are not enumerated.): Store all personal data, backups and logs only within European regions.. What exactly is required?",
+      "requirement_ids": [
+        "R47"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R48",
+      "question": "R48 is ambiguous (The permitted regions and boundaries for outbound notification processing are not defined.): Process all personal data, backups and logs only within European regions.. What exactly is required?",
+      "requirement_ids": [
+        "R48"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R49",
+      "question": "R49 is ambiguous (The scope of copies held by notification providers and customer destinations is not specified.): Keep no copy of personal data, backups or logs outside Europe.. What exactly is required?",
+      "requirement_ids": [
+        "R49"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R52",
+      "question": "R52 is ambiguous (The backlog age metric and alert delivery endpoint are unspecified.): Alert the on-call engineer within 5 minutes when event processing backlog exceeds 60 seconds.. What exactly is required?",
+      "requirement_ids": [
+        "R52"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R53",
+      "question": "R53 is ambiguous (The failure definition, denominator, measurement window and alert delivery endpoint are unspecified.): Alert the on-call engineer within 5 minutes when the notification failure rate exceeds 2%.. What exactly is required?",
+      "requirement_ids": [
+        "R53"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R55",
+      "question": "R55 is ambiguous (Compatibility expectations for existing consumers are not specified.): Deploy new event fields without downtime.. What exactly is required?",
+      "requirement_ids": [
+        "R55"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R59",
+      "question": "R59 is ambiguous (The cost boundary for shared services and third-party charges is not specified.): Keep Prod monthly run cost under 6,000 EUR.. What exactly is required?",
+      "requirement_ids": [
+        "R59"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R60",
+      "question": "R60 is ambiguous (The cost boundary for shared services and third-party charges is not specified.): Keep combined Dev and SIT monthly run cost under 1,500 EUR.. What exactly is required?",
+      "requirement_ids": [
+        "R60"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "event_sources_and_publication",
+      "question": "Which systems supply scan, arrival estimate and handover data, when should revised estimates trigger another event, who consumes each event, and what counts as published?",
+      "requirement_ids": [
+        "R1",
+        "R2",
+        "R3",
+        "R23",
+        "R38"
+      ],
+      "blocks": [
+        "BPM / RPA",
+        "RDBMS / No-SQL"
+      ]
+    },
+    {
+      "key": "notification_channel_rules",
+      "question": "Can customers enable both channels, does webhook-only selection suppress email, and which email handoff defines send completion?",
+      "requirement_ids": [
+        "R4",
+        "R5",
+        "R7",
+        "R19"
+      ],
+      "blocks": [
+        "BPM / RPA",
+        "API Gateway / Tool Registry"
+      ]
+    },
+    {
+      "key": "exception_rules",
+      "question": "Does the delay threshold measure predicted lateness or elapsed time, when does the no-scan clock start and stop, and how do exception types map to queues?",
+      "requirement_ids": [
+        "R8",
+        "R9",
+        "R10"
+      ],
+      "blocks": [
+        "BPM / RPA"
+      ]
+    },
+    {
+      "key": "tracking_contract",
+      "question": "Is the tracking view browser-based and the query interface an API, how should duplicate customer references be handled, and what starts the freshness clock for each event type?",
+      "requirement_ids": [
+        "R12",
+        "R15",
+        "R16",
+        "R24",
+        "R25"
+      ],
+      "blocks": [
+        "Web Browsers",
+        "API Gateway / Tool Registry",
+        "RDBMS / No-SQL"
+      ]
+    },
+    {
+      "key": "replay_and_compatibility",
+      "question": "Which downstream results are rebuilt, what ordering and duplicate-handling rules apply, and which event versions must existing consumers continue to accept?",
+      "requirement_ids": [
+        "R17",
+        "R18",
+        "R19",
+        "R20",
+        "R54",
+        "R55"
+      ],
+      "blocks": [
+        "BPM / RPA",
+        "RDBMS / No-SQL"
+      ]
+    },
+    {
+      "key": "recovery_scope",
+      "question": "Which failures must preserve published events, and which other data may use the stated Prod recovery point objective?",
+      "requirement_ids": [
+        "R36",
+        "R37",
+        "R38"
+      ],
+      "blocks": [
+        "RDBMS / No-SQL",
+        "FinOps & Data Lifecycle"
+      ]
+    },
+    {
+      "key": "privacy_and_residency_scope",
+      "question": "Which regions are permitted, which external notification destinations are in scope, and how should erasure affect event history, backups and logs?",
+      "requirement_ids": [
+        "R13",
+        "R34",
+        "R35",
+        "R44",
+        "R45",
+        "R46",
+        "R47",
+        "R48",
+        "R49",
+        "R51"
+      ],
+      "blocks": [
+        "Data, Secrets & Privacy",
+        "Perimeter & Threat Posture",
+        "FinOps & Data Lifecycle",
+        "Deployment Layer"
+      ]
+    },
+    {
+      "key": "on_call_alert_contract",
+      "question": "How is backlog age measured, what window and denominator define notification failures, and which on-call endpoint must receive alerts?",
+      "requirement_ids": [
+        "R52",
+        "R53"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "cost_boundary",
+      "question": "Which shared services, notification charges and support costs count toward each environment budget?",
+      "requirement_ids": [
+        "R59",
+        "R60"
+      ],
+      "blocks": [
+        "FinOps & Data Lifecycle"
+      ]
+    }
+  ],
+  "assumptions": [],
+  "human_review": [
+    "external-users",
+    "web-browsers",
+    "bpm-rpa",
+    "api-gateway-tool-registry",
+    "rdbms-no-sql",
+    "deployment-layer",
+    "data-secrets-privacy",
+    "perimeter-threat-posture",
+    "finops-data-lifecycle"
+  ],
+  "warnings": [],
+  "errors": [],
+  "guardrail_summary": {
+    "G1 Structured output": "pass",
+    "G2 KB membership": "pass",
+    "G3 Evidence verification": "pass",
+    "G4 Evidence presence": "pass",
+    "G5 Requirement linkage": "pass",
+    "G6 Requirement id validity": "pass",
+    "G7 Layer validity": "pass",
+    "G8 Dependency closure": "pass",
+    "G9 Redundancy": "pass",
+    "G10 Unsupported specification": "pass",
+    "G11 Coverage": "pass",
+    "G12 Selection consistency": "pass",
+    "G13 Ambiguity gate": "pass",
+    "G14 Justification quality": "pass",
+    "G15 Requirement grounding": "pass"
+  },
+  "summary": {
+    "requirements": 60,
+    "covered": 48,
+    "unaddressed": 5,
+    "components": 13,
+    "rejected": 8,
+    "retries": 0
+  },
+  "catalog": [
+    {
+      "id": "a2a-protocol",
+      "name": "A2A Protocol",
+      "evidence": {
+        "id": "03:18",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Tool & Integration | MCP Connectors, A2A Protocol, API Gateway, Tool Registry, Sandbox | Cloud Run (MCP/A2A), Apigee, Apigee API Hub, Vertex AI Code Interpreter |"
+      }
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "evidence": {
+        "id": "02:242",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Governance",
+        "quote": "| ACCESS & MODEL REGISTRY (Users & AI Model) | Cloud IAM; Apigee / API Hub (Agent Registry); Vertex AI Model Registry; Cloud IAM (RBAC/ABAC) |"
+      }
+    },
+    {
+      "id": "adversarial-ai-model-defense",
+      "name": "Adversarial AI & Model Defense",
+      "evidence": {
+        "id": "02:234",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| ADVERSARIAL AI & MODEL DEFENSE (Agentic & AI Model) | Vertex AI Safety Filter & Model Armor; Vertex AI Agent Policy Gating |"
+      }
+    },
+    {
+      "id": "agent-orchestration",
+      "name": "Agent Orchestration",
+      "evidence": {
+        "id": "03:40",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Agent Orchestration | Vertex AI Agent Builder / Agent Engine |"
+      }
+    },
+    {
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "evidence": {
+        "id": "03:46",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| API Gateway / Tool Registry | Apigee / Apigee API Hub |"
+      }
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "evidence": {
+        "id": "03:38",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| BPM / RPA | Cloud Workflows / App Integration |"
+      }
+    },
+    {
+      "id": "classical-ml-model",
+      "name": "Classical ML Model",
+      "evidence": {
+        "id": "03:57",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Classical ML Model | Vertex AI AutoML / Custom Training |"
+      }
+    },
+    {
+      "id": "co-pilot-chat",
+      "name": "Co-pilot Chat",
+      "evidence": {
+        "id": "03:15",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Engagement — Channels | Web, Mobile, Voice, Co-pilot Chat | Firebase Hosting, Firebase Cloud Messaging, Speech-to-Text/TTS, Vertex AI Agent Builder |"
+      }
+    },
+    {
+      "id": "code-execution-sandbox",
+      "name": "Code Execution Sandbox",
+      "evidence": {
+        "id": "03:47",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Code Execution Sandbox | Cloud Run / Vertex AI Code Interpreter |"
+      }
+    },
+    {
+      "id": "code-generation-models",
+      "name": "Code Generation Models",
+      "evidence": {
+        "id": "03:55",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Code Generation Models | Gemini Code Assist |"
+      }
+    },
+    {
+      "id": "coding-agent",
+      "name": "Coding Agent",
+      "evidence": {
+        "id": "03:17",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Agentic Framework | Coding Agent, Orchestration, Planning, Reasoning, Reflection, Skills, HITL | Gemini Code Assist, Vertex AI Agent Builder, Vertex AI (Gemini), Workflows + Pub/Sub (HITL) |"
+      }
+    },
+    {
+      "id": "context-engineering",
+      "name": "Context Engineering",
+      "evidence": {
+        "id": "03:19",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Knowledge & Memory | Context Engineering, Session Memory, Long-Term Memory, RAG | Memorystore, Firestore, Vertex AI Search / Vector Search |"
+      }
+    },
+    {
+      "id": "data-lake-warehouse",
+      "name": "Data Lake / Warehouse",
+      "evidence": {
+        "id": "03:63",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Data Lake / Warehouse | Cloud Storage + BigQuery |"
+      }
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "evidence": {
+        "id": "02:236",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| DATA, SECRETS & PRIVACY (Knowledge & Enterprise Data) | Cloud KMS + Secret Manager; Cloud Sensitive Data Protection (DLP); Vertex Search Access Controls & GCS ACLs |"
+      }
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "evidence": {
+        "id": "03:64",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Deployment Layer | GKE / Cloud Run / Distributed Cloud |"
+      }
+    },
+    {
+      "id": "document-processing",
+      "name": "Document Processing",
+      "evidence": {
+        "id": "02:66",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: Business Process – Workflows & Applications",
+        "quote": "| Document AI | Document Processing |"
+      }
+    },
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "evidence": {
+        "id": "02:20",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: User",
+        "quote": "| Enterprise Users | → Cloud Identity + Workforce IDP + IAP. Examples: Marketing, Finance, HR |"
+      }
+    },
+    {
+      "id": "erp-crm-itsm",
+      "name": "ERP / CRM / ITSM",
+      "evidence": {
+        "id": "03:62",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| ERP / CRM / ITSM | SAP / Salesforce on GCP |"
+      }
+    },
+    {
+      "id": "external-users",
+      "name": "External Users",
+      "evidence": {
+        "id": "02:19",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: User",
+        "quote": "| External Users | → Firebase Auth (Identity Platform). Examples: Customer, Suppliers, Others |"
+      }
+    },
+    {
+      "id": "finance-transformation",
+      "name": "Finance Transformation",
+      "evidence": {
+        "id": "02:65",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: Business Process – Workflows & Applications",
+        "quote": "| Looker (Finance) | Finance Transformation |"
+      }
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "evidence": {
+        "id": "02:244",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Governance",
+        "quote": "| FINOPS & DATA LIFECYCLE (Data & Infra) | Cloud Billing / Recommender; Data Catalog / Lifecycle; Backup and DR Service |"
+      }
+    },
+    {
+      "id": "foundation-model-gateway",
+      "name": "Foundation Model Gateway",
+      "evidence": {
+        "id": "03:58",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Foundation Model Gateway | Vertex AI Model Garden |"
+      }
+    },
+    {
+      "id": "generative-ai-model",
+      "name": "Generative AI Model",
+      "evidence": {
+        "id": "03:56",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Generative AI Model | Vertex AI (Gemini) |"
+      }
+    },
+    {
+      "id": "guardrail-routing",
+      "name": "Guardrail & Routing",
+      "evidence": {
+        "id": "03:59",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Guardrail & Routing | Vertex AI Safety Filters + Apigee |"
+      }
+    },
+    {
+      "id": "hr-talent",
+      "name": "HR & Talent",
+      "evidence": {
+        "id": "02:67",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: Business Process – Workflows & Applications",
+        "quote": "| Workday on GCP | HR & Talent |"
+      }
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "evidence": {
+        "id": "02:233",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| IDENTITY & DELEGATION (Engagement & Multi-Agent) | Cloud Identity + Workload Identity Federation |"
+      }
+    },
+    {
+      "id": "it-users",
+      "name": "IT Users",
+      "evidence": {
+        "id": "03:14",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Users | External, Enterprise & IT Users | Identity Platform, Cloud Identity |"
+      }
+    },
+    {
+      "id": "knowledge-graph-vector-db",
+      "name": "Knowledge Graph / Vector DB",
+      "evidence": {
+        "id": "03:61",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Knowledge Graph / Vector DB | Spanner Graph / Vector Search |"
+      }
+    },
+    {
+      "id": "long-term-knowledge-memory",
+      "name": "Long-Term Knowledge Memory",
+      "evidence": {
+        "id": "03:53",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Long-Term Knowledge Memory | Firestore |"
+      }
+    },
+    {
+      "id": "mobile-applications",
+      "name": "Mobile Applications",
+      "evidence": {
+        "id": "03:35",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Mobile Applications | Firebase Cloud Messaging |"
+      }
+    },
+    {
+      "id": "model-tool-connectors-mcp",
+      "name": "Model-Tool Connectors (MCP)",
+      "evidence": {
+        "id": "03:44",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Model-Tool Connectors (MCP) | Custom MCP server (Cloud Run) |"
+      }
+    },
+    {
+      "id": "perimeter-threat-posture",
+      "name": "Perimeter & Threat Posture",
+      "evidence": {
+        "id": "02:237",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| PERIMETER & THREAT POSTURE (Deployment Infra) | Private Service Connect & VPC-SC; Artifact Analysis (SBOM & Binary Authorization); SCC (Security Command Center) |"
+      }
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "evidence": {
+        "id": "03:60",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| RDBMS / No-SQL | Cloud SQL/AlloyDB / Firestore |"
+      }
+    },
+    {
+      "id": "reasoning-action",
+      "name": "Reasoning & Action",
+      "evidence": {
+        "id": "03:42",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Reasoning & Action | Vertex AI (Gemini models) |"
+      }
+    },
+    {
+      "id": "reflection",
+      "name": "Reflection",
+      "evidence": {
+        "id": "03:17",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Agentic Framework | Coding Agent, Orchestration, Planning, Reasoning, Reflection, Skills, HITL | Gemini Code Assist, Vertex AI Agent Builder, Vertex AI (Gemini), Workflows + Pub/Sub (HITL) |"
+      }
+    },
+    {
+      "id": "responsible-ai-quality",
+      "name": "Responsible AI & Quality",
+      "evidence": {
+        "id": "02:243",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Governance",
+        "quote": "| RESPONSIBLE AI & QUALITY (Multi-Agent AI & Knowledge) | Vertex AI Model Cards; Fairness Indicators; Vertex AI Model Monitoring; Vertex AI Safety Filters; Dataplex AI Governance & Risk Assessment |"
+      }
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "evidence": {
+        "id": "03:23",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Security & Governance | Auth, Data/Model/Network/Perimeter Security, RBAC, FinOps, Guardrails | Cloud Identity, Cloud KMS, Sensitive Data Protection, Cloud Armor, Cloud Billing, Vertex AI Safety Filters |"
+      }
+    },
+    {
+      "id": "short-term-session-memory",
+      "name": "Short-Term Session Memory",
+      "evidence": {
+        "id": "03:52",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Short-Term Session Memory | Memorystore (Redis) |"
+      }
+    },
+    {
+      "id": "skill-mgmt-hitl-gateway",
+      "name": "Skill Mgmt / HITL Gateway",
+      "evidence": {
+        "id": "03:43",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Skill Mgmt / HITL Gateway | Agent Tools / Workflows + Pub/Sub |"
+      }
+    },
+    {
+      "id": "task-decomposition-planning",
+      "name": "Task Decomposition & Planning",
+      "evidence": {
+        "id": "03:41",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Task Decomposition & Planning | Agent Builder Planner (custom) |"
+      }
+    },
+    {
+      "id": "tool-runtime-sandboxing",
+      "name": "Tool & Runtime Sandboxing",
+      "evidence": {
+        "id": "02:235",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| TOOL & RUNTIME SANDBOXING (Tool & Integration) | gVisor / Cloud Run Isolated Sandbox |"
+      }
+    },
+    {
+      "id": "vector-db-rag-pipeline",
+      "name": "Vector DB / RAG Pipeline",
+      "evidence": {
+        "id": "03:54",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Vector DB / RAG Pipeline | Vertex AI Search / Vector Search |"
+      }
+    },
+    {
+      "id": "voice-interaction",
+      "name": "Voice Interaction",
+      "evidence": {
+        "id": "03:36",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Voice Interaction | Speech-to-Text / Text-to-Speech |"
+      }
+    },
+    {
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "evidence": {
+        "id": "03:34",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Web Browsers | Firebase Hosting / Cloud CDN |"
+      }
+    }
+  ],
+  "dependency_rules": [
+    {
+      "subject": "agent-orchestration",
+      "object": "generative-ai-model",
+      "kind": "requires"
+    },
+    {
+      "subject": "reasoning-action",
+      "object": "generative-ai-model",
+      "kind": "requires"
+    },
+    {
+      "subject": "foundation-model-gateway",
+      "object": "generative-ai-model",
+      "kind": "requires"
+    },
+    {
+      "subject": "task-decomposition-planning",
+      "object": "agent-orchestration",
+      "kind": "requires"
+    },
+    {
+      "subject": "skill-mgmt-hitl-gateway",
+      "object": "agent-orchestration",
+      "kind": "requires"
+    },
+    {
+      "subject": "agent-orchestration",
+      "object": "short-term-session-memory",
+      "kind": "recommends"
+    },
+    {
+      "subject": "model-tool-connectors-mcp",
+      "object": "api-gateway-tool-registry",
+      "kind": "recommends"
+    }
+  ]
+}

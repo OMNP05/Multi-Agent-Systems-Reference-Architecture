@@ -1,0 +1,586 @@
+{
+  "case_id": "case_13",
+  "input_file": "case_13_T3_education.jsonld",
+  "output_file": "output_sample/output_13.json",
+  "tier": "T3",
+  "industry": "education",
+  "title": "Student and staff portal for a university",
+  "employee_count": 1000,
+  "agent_status": "NEEDS_INFO",
+  "judge": {
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+  },
+  "agent_model": "claude-sonnet-5-5",
+  "evaluated_at": "2026-12-01T06:38:10+00:00",
+  "partial": false,
+  "metrics": [
+    {
+      "id": "D1",
+      "name": "Schema validity",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": true,
+      "reason": "all 18 keys valid, status NEEDS_INFO, layers valid",
+      "details": {
+        "problems": [],
+        "invalid_layers": [],
+        "extra_keys": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D2",
+      "name": "Evidence verification",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": true,
+      "reason": "16/16 evidence items verified against KB lines",
+      "details": {
+        "checked": 16,
+        "bad": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D3",
+      "name": "KB membership",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": false,
+      "reason": "16/16 components found in catalog and KB",
+      "details": {
+        "bad": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D4",
+      "name": "Requirement linkage",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "16/16 components linked to valid requirements; 22/22 covered requirements have a component",
+      "details": {
+        "component_problems": [],
+        "covered_but_unserved_requirements": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D5",
+      "name": "Coverage",
+      "type": "deterministic",
+      "score": 0.8462,
+      "threshold": 0.9,
+      "passed": false,
+      "gate": false,
+      "reason": "22/26 requirements covered; unaddressed list has 3",
+      "details": {
+        "dispositions": {
+          "covered": 22,
+          "unaddressed": 3,
+          "deferred_sizing": 1
+        },
+        "unaddressed_requirements": [
+          {
+            "id": "R8",
+            "reason": "Online card and bank transfer payment processing is not covered by any allowed component."
+          },
+          {
+            "id": "R24",
+            "reason": "Version-controlled automated release pipelines, test coverage and rollback are not covered by any allowed component."
+          },
+          {
+            "id": "R25",
+            "reason": "Request-level traces, logs, metrics retention and latency or availability alerting to on-call are not covered by any allowed component."
+          }
+        ],
+        "not_covered": [
+          {
+            "id": "R8",
+            "disposition": "unaddressed"
+          },
+          {
+            "id": "R22",
+            "disposition": "deferred_sizing"
+          },
+          {
+            "id": "R24",
+            "disposition": "unaddressed"
+          },
+          {
+            "id": "R25",
+            "disposition": "unaddressed"
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "D6",
+      "name": "Requirement fidelity",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "26/26 input FR/NFR found in output; 0 output requirement(s) with no input counterpart",
+      "details": {
+        "expected": 26,
+        "dropped": [],
+        "invented": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D7",
+      "name": "Vendor neutrality",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": true,
+      "reason": "no vendor or product names found",
+      "details": {
+        "hits": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D8",
+      "name": "Unsupported numbers",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "0 of 1 numbers not found in input or evidence",
+      "details": {
+        "numbers_checked": 1,
+        "unsupported": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D9",
+      "name": "Dependency closure",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": false,
+      "reason": "5/5 dependency items closed",
+      "details": {
+        "blocking": [],
+        "recommended_but_missing": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D10",
+      "name": "Redundancy",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": false,
+      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 18",
+      "details": {
+        "duplicate_names": [],
+        "similar_pairs": [],
+        "same_layer_pairs": 18
+      },
+      "error": ""
+    },
+    {
+      "id": "D11",
+      "name": "Status expectation",
+      "type": "deterministic",
+      "score": 0.25,
+      "threshold": 0.75,
+      "passed": false,
+      "gate": false,
+      "reason": "status NEEDS_INFO; inputs are complete so ACCEPTED is expected",
+      "details": {
+        "status": "NEEDS_INFO"
+      },
+      "error": ""
+    },
+    {
+      "id": "D12",
+      "name": "Guardrail agreement",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "6/6 guardrail verdicts reproduced independently",
+      "details": {
+        "comparison": [
+          {
+            "check": "D2",
+            "guardrail": "G3 Evidence verification",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D3",
+            "guardrail": "G2 KB membership",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D4",
+            "guardrail": "G5 Requirement linkage",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D5",
+            "guardrail": "G11 Coverage",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D9",
+            "guardrail": "G8 Dependency closure",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D10",
+            "guardrail": "G9 Redundancy",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "D13",
+      "name": "Operational (info only)",
+      "type": "deterministic",
+      "score": null,
+      "threshold": null,
+      "passed": null,
+      "gate": false,
+      "reason": "263.5s, 1 attempt(s), 16 components",
+      "details": {
+        "duration_seconds": 263.5,
+        "attempts": 1,
+        "retries_in_output": 2,
+        "components": 16,
+        "rejected_components": 28,
+        "agent_model": "claude-sonnet-5-5",
+        "trace_id": "lb-20261130-120018-25c406"
+      },
+      "error": ""
+    },
+    {
+      "id": "F1",
+      "name": "Faithfulness",
+      "type": "deepeval",
+      "score": 1.0,
+      "threshold": 0.8,
+      "passed": true,
+      "gate": false,
+      "reason": "The score is 1.00 because the output aligns with the retrieval context with no contradictions.",
+      "details": {
+        "success": true,
+        "context_items": 17
+      },
+      "error": ""
+    },
+    {
+      "id": "J1",
+      "name": "Requirement Coverage Quality",
+      "type": "deepeval",
+      "score": 0.6,
+      "threshold": 0.7,
+      "passed": false,
+      "gate": false,
+      "reason": "All 26 FRs and NFRs are mapped, with fitting links for waitlist and staff approval workflows, university SSO/MFA, and FERPA access auditing. However, browsers and storage do not implement registration rules or transcript PDF generation, and generative AI is unnecessary for waitlist enrollment. Generic deployment and governance links do not establish edge p95 targets, threefold autoscaling, 4-hour RPO/2-hour RTO, or us-east4-only processing and backups. Payments, CI/CD, and observability are explicitly unaddressed, but only payments get a follow-up question, which overlooks the specified card and bank transfer channels. Five-year storage sizing is deferred without a clear next step.",
+      "details": {
+        "success": false,
+        "context_items": 17
+      },
+      "error": ""
+    },
+    {
+      "id": "J2",
+      "name": "NFR Alignment",
+      "type": "deepeval",
+      "score": 0.6,
+      "threshold": 0.7,
+      "passed": false,
+      "gate": false,
+      "reason": "The output preserves the numeric targets and maps the 99.9% two-zone availability, TLS and MFA, FERPA access auditing, retention, and $12,000 budget reporting and alerts to relevant components. However, the generic hosting and backup entries do not show how the 4-hour RPO, 2-hour RTO, edge p95 targets, 3× autoscaling, or us-east4-only processing and backups would be achieved. Five-year capacity sizing is deferred, and CI/CD and request observability are unaddressed without clarification questions.",
+      "details": {
+        "success": false,
+        "context_items": 17
+      },
+      "error": ""
+    },
+    {
+      "id": "J3",
+      "name": "Scale Appropriateness",
+      "type": "deepeval",
+      "score": 0.5,
+      "threshold": 0.7,
+      "passed": false,
+      "gate": false,
+      "reason": "For a T3 university with 1,000 staff and 20,000 students, the output appropriately proposes multi-zone hosting in us-east4, backups, and autoscaling for three times the 50 RPS peak without adding a second region. However, it leaves the 4-hour RPO and 2-hour RTO backed only by generic recovery components and omits required request-level observability and alerting. Generative AI and agent orchestration also overengineer deterministic waitlist and approval workflows.",
+      "details": {
+        "success": false,
+        "context_items": 17
+      },
+      "error": ""
+    },
+    {
+      "id": "J4",
+      "name": "Justification Quality",
+      "type": "deepeval",
+      "score": 0.7,
+      "threshold": 0.7,
+      "passed": true,
+      "gate": false,
+      "reason": "Most justifications tie components to concrete university needs: workflows handle waitlist enrolment and scheduled imports, the database supports seat-capacity checks, and deployment addresses two-zone availability and us-east4 residency. Some identity and privacy justifications mostly restate their purposes. The input does not require agent orchestration or Gemini for rule-based enrolment and manager approvals, and the cited KB mappings do not establish that need. The cited Cloud Identity, KMS and DLP mapping also does not substantiate the claimed FERPA audit trail.",
+      "details": {
+        "success": true,
+        "context_items": 17
+      },
+      "error": ""
+    },
+    {
+      "id": "J5",
+      "name": "Component Selection Quality",
+      "type": "deepeval",
+      "score": 0.5,
+      "threshold": 0.7,
+      "passed": false,
+      "gate": false,
+      "reason": "The retrieval context confirms the selected component names, and the set reasonably covers university SSO/MFA, secrets, encryption, backup, retention, and multi-zone hosting in us-east4. However, it omits required request telemetry with 90-day retention and five-minute alerts, leaves out the specified card and bank-transfer gateway integration, and offers no CI/CD for Dev, UAT, and Prod. Gemini, agent orchestration, and an agent-specific approval gateway duplicate deterministic waitlist and manager approval workflows. Most exclusions are justified, but dismissing the API gateway solely because no tool registry is needed overlooks payment callbacks, and the cited security components do not establish FERPA audit logging of who accessed each record, when, and why.",
+      "details": {
+        "success": false,
+        "context_items": 17
+      },
+      "error": ""
+    },
+    {
+      "id": "V1",
+      "name": "Outcome gate",
+      "type": "deepeval",
+      "score": 0.0,
+      "threshold": 0.7,
+      "passed": false,
+      "gate": false,
+      "reason": "Outcome gate [DAG] scored 0.0 because both judgment nodes returned False. The status was NEEDS_INFO, not ACCEPTED or ACCEPTED_WITH_WARNINGS, and some clarification questions asked for details the input already specified, such as the Canvas and Workday interfaces. R24 and R25 were also explicitly defined but left unaddressed, making them output gaps rather than missing inputs. The traversal therefore ended at VerdictNode: False.",
+      "details": {
+        "success": false
+      },
+      "error": ""
+    }
+  ],
+  "composite": 0.7266,
+  "grade": "B",
+  "hard_fail": [],
+  "group_scores": {
+    "D": 0.9247,
+    "F": 1.0,
+    "J": 0.58,
+    "V": 0.0
+  },
+  "missing_groups": [],
+  "components": [
+    {
+      "id": "external-users",
+      "name": "External Users",
+      "layer": "User",
+      "satisfies": [
+        "R1",
+        "R14"
+      ]
+    },
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "layer": "User",
+      "satisfies": [
+        "R7",
+        "R10",
+        "R11",
+        "R14"
+      ]
+    },
+    {
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "layer": "Channels",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R3",
+        "R5",
+        "R6"
+      ]
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "layer": "Business Process – Workflows & Applications",
+      "satisfies": [
+        "R4",
+        "R10",
+        "R11",
+        "R12",
+        "R13"
+      ]
+    },
+    {
+      "id": "agent-orchestration",
+      "name": "Agent Orchestration",
+      "layer": "Agentic Orchestration",
+      "satisfies": [
+        "R4",
+        "R11"
+      ]
+    },
+    {
+      "id": "skill-mgmt-hitl-gateway",
+      "name": "Skill Mgmt / HITL Gateway",
+      "layer": "Agentic Orchestration",
+      "satisfies": [
+        "R11"
+      ]
+    },
+    {
+      "id": "generative-ai-model",
+      "name": "Generative AI Model",
+      "layer": "AI Model",
+      "satisfies": [
+        "R4"
+      ]
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R3",
+        "R5",
+        "R6",
+        "R7",
+        "R9",
+        "R23"
+      ]
+    },
+    {
+      "id": "erp-crm-itsm",
+      "name": "ERP / CRM / ITSM",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R12",
+        "R13"
+      ]
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R1",
+        "R14",
+        "R19"
+      ]
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R14",
+        "R20"
+      ]
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R19",
+        "R20"
+      ]
+    },
+    {
+      "id": "perimeter-threat-posture",
+      "name": "Perimeter & Threat Posture",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R19",
+        "R21"
+      ]
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R20",
+        "R23"
+      ]
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R16",
+        "R23",
+        "R26"
+      ]
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "layer": "Deployment Layer",
+      "satisfies": [
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R21"
+      ]
+    }
+  ],
+  "needs_info": [
+    "R3 is ambiguous (The dates and rules of the open registration window are not defined.): Students register for and drop courses during an open registration window, and the portal enforces seat capacity and prerequisites.. What exactly is required?",
+    "R7 is ambiguous (The grading period is not defined.): Instructors enter and submit final grades for their course sections during the grading period.. What exactly is required?",
+    "R8 is ambiguous (The payment provider and the payment channels are not specified.): Students view their tuition and fee statement and pay it online by card or bank transfer.. What exactly is required?",
+    "R10 is ambiguous (The full list of request types is open (such as).): Staff submit service requests such as leave, equipment or facilities requests through the portal.. What exactly is required?",
+    "R20 is ambiguous (It is not stated how the purpose of each access is captured.): The portal complies with FERPA: student education records are disclosed only to the student and authorised officials, and every access to a student record is logged with user, time and purpose.. What exactly is required?",
+    "Which payment provider or bank integration will process card and bank transfer payments and issue receipts?",
+    "Which email delivery service should send waitlist enrolment notifications?",
+    "What interfaces (API, file, events) do the HR system and learning system offer for import and synchronisation?",
+    "How is the purpose of each student record access to be captured for the FERPA access log?",
+    "What are the registration window and grading period dates and rules?"
+  ]
+}

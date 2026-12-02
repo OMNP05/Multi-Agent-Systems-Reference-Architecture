@@ -1,0 +1,1 @@
+{"model": "gpt-6.2-sol", "text": "{\n  \"reason\": \"The score is 0.95 because the output treats monthly CSV exports of case volumes, processing times, and fee income as required, while the context explicitly makes them optional.\"\n}"}

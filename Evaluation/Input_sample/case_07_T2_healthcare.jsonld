@@ -1,0 +1,406 @@
+{
+  "@context": {
+    "@vocab": "https://example.invalid/agentic-bom#"
+  },
+  "@type": "Agent1Output",
+  "@id": "urn:run:0f5f8f469edb467e801a7b6d8ad7e69e:requirements-and-flow",
+  "schema_version": "1.0",
+  "agent": {
+    "name": "requirements-and-flow",
+    "version": "1.0.0",
+    "model": "claude-sonnet-5-5"
+  },
+  "request_id": "0f5f8f469edb467e801a7b6d8ad7e69e",
+  "version": 1,
+  "status": "draft",
+  "created_at": "2026-11-30T10:10:08+00:00",
+  "inputs_digest": "sha256:1cf23147bc8bea7de11c951ec77099b72373c7ad6956438b67daf516a3859c8a",
+  "depends_on": [],
+  "cloud_provider": "aws",
+  "region": "us-west-2",
+  "environments": [
+    "Dev",
+    "UAT",
+    "Prod"
+  ],
+  "validation": {
+    "status": "valid",
+    "issues": [],
+    "llm_calls": 2
+  },
+  "content": {
+    "requirements": {
+      "summary": "Build an insurance claim form processing solution for a group of clinics with 250 staff that scans claim forms, extracts patient, procedure and billing fields, validates them and writes them to the electronic health record, hosted on AWS in us-west-2 with Dev, UAT and Prod environments.",
+      "functional": [
+        {
+          "id": "FR-1",
+          "text": "Accept scanned insurance claim forms uploaded by clinic staff as PDF, TIFF, JPEG or PNG files up to 20 MB each.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "scan and read insurance claim forms"
+          }
+        },
+        {
+          "id": "FR-2",
+          "text": "Read the text of each scanned claim form, including printed and handwritten entries, and produce a machine-readable representation of the page.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "scan and read insurance claim forms"
+          }
+        },
+        {
+          "id": "FR-3",
+          "text": "Extract patient fields from each claim form: full name, date of birth, member ID, and insurer name.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "extract patient, procedure and billing fields"
+          }
+        },
+        {
+          "id": "FR-4",
+          "text": "Extract procedure fields from each claim form: procedure codes, diagnosis codes, date of service and treating provider.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "extract patient, procedure and billing fields"
+          }
+        },
+        {
+          "id": "FR-5",
+          "text": "Extract billing fields from each claim form: billed amount per line, total amount, billing provider ID and policy number.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "extract patient, procedure and billing fields"
+          }
+        },
+        {
+          "id": "FR-6",
+          "text": "Assign a confidence score to every extracted field and flag fields scoring below 90% for human review.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "validate them before submission"
+          }
+        },
+        {
+          "id": "FR-7",
+          "text": "Validate extracted data before submission by checking required fields are present, dates are valid, procedure and diagnosis codes are in valid code formats, and line amounts sum to the total.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "validate them before submission"
+          }
+        },
+        {
+          "id": "FR-8",
+          "text": "Provide a review screen where staff see the original form image beside the extracted values, correct any field, and approve the claim for submission.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "validate them before submission"
+          }
+        },
+        {
+          "id": "FR-9",
+          "text": "Write approved claim data to the patient's record in Epic and store the returned Epic record reference against the claim.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "written to the electronic health record"
+          }
+        },
+        {
+          "id": "FR-10",
+          "text": "Match each claim to an existing Epic patient by name, date of birth and member ID, and send claims with no match or multiple matches to staff review.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "written to the electronic health record"
+          }
+        },
+        {
+          "id": "FR-11",
+          "text": "Show staff the processing status of each claim (received, extracted, in review, approved, written to Epic, rejected) and list claims by status and date.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "scan and read insurance claim forms"
+          }
+        },
+        {
+          "id": "FR-12",
+          "text": "Reject unreadable or incomplete scans with a stated reason and let staff rescan and resubmit the form.",
+          "priority": "could",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "validate them before submission"
+          }
+        }
+      ],
+      "non_functional": [
+        {
+          "id": "NFR-1",
+          "text": "The solution is available at least 99.9% of each calendar month in Prod during clinic operating hours of 06:00 to 20:00 Pacific time.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "250 staff"
+          }
+        },
+        {
+          "id": "NFR-2",
+          "text": "Extraction and validation of a single one-to-three-page claim form completes within 30 seconds at p95, and review screen pages load within 2 seconds at p95.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "validate them before submission"
+          }
+        },
+        {
+          "id": "NFR-3",
+          "text": "The solution supports 50 concurrent users and a peak of 10 requests per second, with processing capacity scaling automatically with queue depth.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "250 staff"
+          }
+        },
+        {
+          "id": "NFR-4",
+          "text": "The solution stores up to 200 GB of claim images, extracted data and audit records in total, growing by about 5 GB per month.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "scan and read insurance claim forms"
+          }
+        },
+        {
+          "id": "NFR-5",
+          "text": "All patient data is encrypted in transit with TLS 1.2 or higher and at rest with AES-256, access uses single sign-on with multi-factor authentication and role-based permissions, and staff see only claims for their own clinic.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "all patient data must remain in the United States under HIPAA rules"
+          }
+        },
+        {
+          "id": "NFR-6",
+          "text": "The solution complies with HIPAA Security and Privacy Rules, including an audit record of every view, change and write of patient data, retained for 6 years.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "under HIPAA rules"
+          }
+        },
+        {
+          "id": "NFR-7",
+          "text": "Claim images and extracted data are retained for 7 years after submission and then deleted automatically.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "extract patient, procedure and billing fields"
+          }
+        },
+        {
+          "id": "NFR-8",
+          "text": "Claim data and backups are backed up at least every 12 hours with a recovery point objective of 12 hours and a recovery time objective of 4 hours, and a restore is tested at least once every quarter.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "written to the electronic health record"
+          }
+        },
+        {
+          "id": "NFR-9",
+          "text": "All patient data, including images, extracted fields, backups, logs and model processing, stays within the United States.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "must remain in the United States"
+          }
+        },
+        {
+          "id": "NFR-10",
+          "text": "The solution records traces, structured logs without patient identifiers, and metrics for processing time, queue depth, error rate and extraction accuracy, with alerts sent to the on-call team within 5 minutes when the error rate exceeds 5% over 15 minutes.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "validate them before submission"
+          }
+        },
+        {
+          "id": "NFR-11",
+          "text": "Extraction accuracy reaches at least 95% of fields correct on a test set of 500 labelled claim forms before Prod release.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "extract patient, procedure and billing fields"
+          }
+        },
+        {
+          "id": "NFR-12",
+          "text": "Total monthly running cost for Prod stays under 6,000 USD, with Dev and UAT scaled down outside working hours.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "A group of clinics with 250 staff"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "id": "C-1",
+          "text": "Deploy on AWS.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-2",
+          "text": "Use the us-west-2 region.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-3",
+          "text": "Provide a Dev environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-4",
+          "text": "Provide a UAT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-5",
+          "text": "Provide a Prod environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-6",
+          "text": "Comply with HIPAA for all handling of patient data.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "under HIPAA rules"
+          }
+        },
+        {
+          "id": "C-7",
+          "text": "Keep all patient data within the United States.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "must remain in the United States"
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "D-1",
+          "text": "Integration with Epic, the clinics' existing electronic health record, through its web API to look up patients and write approved claim data.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "written to the electronic health record"
+          }
+        },
+        {
+          "id": "D-2",
+          "text": "Receipt of scanned claim forms as image or PDF files uploaded by clinic staff from clinic scanners and workstations.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "scan and read insurance claim forms"
+          }
+        },
+        {
+          "id": "D-3",
+          "text": "Integration with the clinics' existing staff identity provider through single sign-on to authenticate the 250 staff users.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "A group of clinics with 250 staff"
+          }
+        },
+        {
+          "id": "D-4",
+          "text": "Access to a maintained reference list of valid procedure and diagnosis codes, loaded as a file, for use in claim validation.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "validate them before submission"
+          }
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "A-1",
+          "text": "The cloud provider, region and environments given in the request header are binding constraints.",
+          "reason": "They were stated outside the use case and NFR text, so no quote can be cited."
+        },
+        {
+          "id": "A-2",
+          "text": "Claim forms are in English and follow a small set of standard insurer layouts.",
+          "reason": "Sizing and accuracy targets are based on standard printed claim forms."
+        }
+      ]
+    }
+  }
+}

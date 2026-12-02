@@ -1,0 +1,578 @@
+{
+  "@context": {
+    "@vocab": "https://example.invalid/agentic-bom#"
+  },
+  "@type": "Agent1Output",
+  "@id": "urn:run:a6cecd7329c5451391414fef414825e1:requirements-and-flow",
+  "schema_version": "1.0",
+  "agent": {
+    "name": "requirements-and-flow",
+    "version": "1.0.0",
+    "model": "claude-sonnet-5-5"
+  },
+  "request_id": "a6cecd7329c5451391414fef414825e1",
+  "version": 1,
+  "status": "draft",
+  "created_at": "2026-11-30T10:24:01+00:00",
+  "inputs_digest": "sha256:b11b2f09551ebb432f40c1bb5ee352821c710fc3eec993621f75378954151d48",
+  "depends_on": [],
+  "cloud_provider": "aws",
+  "region": "us-east-1",
+  "environments": [
+    "Dev",
+    "SIT",
+    "UAT",
+    "Perf",
+    "Prod"
+  ],
+  "validation": {
+    "status": "valid",
+    "issues": [],
+    "llm_calls": 2
+  },
+  "content": {
+    "requirements": {
+      "summary": "Build one governed commerce API platform on AWS (us-east-1; Dev, SIT, UAT, Perf, Prod) offering product, price, stock, order and payment services to the stores, apps and web sites of a retailer with 500,000 employees and 40 million customers. Internal teams and partners publish and consume APIs through a governed catalogue, with PCI-DSS compliance and 99.99% availability.",
+      "functional": [
+        {
+          "id": "FR-1",
+          "text": "Provide a product API that returns a product by identifier and searches products by name, category and attributes.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "product, price, stock, order and payment services"
+          }
+        },
+        {
+          "id": "FR-2",
+          "text": "Provide a price API that returns the current price of a product for a given store or channel and currency.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "product, price, stock, order and payment services"
+          }
+        },
+        {
+          "id": "FR-3",
+          "text": "Provide a stock API that returns available stock of a product per store and for online fulfilment.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "product, price, stock, order and payment services"
+          }
+        },
+        {
+          "id": "FR-4",
+          "text": "Provide an order API that creates, retrieves, updates and cancels customer orders.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "product, price, stock, order and payment services"
+          }
+        },
+        {
+          "id": "FR-5",
+          "text": "Provide a payment API that authorises, captures and refunds card payments for an order.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "product, price, stock, order and payment services"
+          }
+        },
+        {
+          "id": "FR-6",
+          "text": "Let internal teams and partners publish an API to the catalogue with an owner, description, version and machine-readable specification.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "publish and consume APIs through a governed catalogue"
+          }
+        },
+        {
+          "id": "FR-7",
+          "text": "Let consumers browse and search the catalogue by name, domain, owner and status, and read the documentation of each API.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "consume APIs through a governed catalogue"
+          }
+        },
+        {
+          "id": "FR-8",
+          "text": "Require an approval by a designated API governance reviewer before any API or new API version is released to Prod.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "through a governed catalogue"
+          }
+        },
+        {
+          "id": "FR-9",
+          "text": "Let partners register an organisation account and receive API credentials after approval by the platform team.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Internal teams and partners"
+          }
+        },
+        {
+          "id": "FR-10",
+          "text": "Let a consumer subscribe to an API under a named usage plan that defines its quota and allowed environments.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "publish and consume APIs"
+          }
+        },
+        {
+          "id": "FR-11",
+          "text": "Enforce a request rate limit and a daily quota per consumer and per API, and return a clear throttling response when a limit is reached.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "publish and consume APIs through a governed catalogue"
+          }
+        },
+        {
+          "id": "FR-12",
+          "text": "Authenticate every API call and authorise it against the scopes granted to the consumer's subscription.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Internal teams and partners publish and consume APIs"
+          }
+        },
+        {
+          "id": "FR-13",
+          "text": "Serve stores, mobile apps and web sites through the same APIs and record the calling channel on every request and order.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "used by its stores, apps and web sites"
+          }
+        },
+        {
+          "id": "FR-14",
+          "text": "Support at least two active major versions of each API at the same time, with the version chosen by the caller.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "publish and consume APIs through a governed catalogue"
+          }
+        },
+        {
+          "id": "FR-15",
+          "text": "Publish a stock change event whenever the available stock of a product changes at a store or online, and let subscribed consumers receive it.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "product, price, stock, order and payment services"
+          }
+        },
+        {
+          "id": "FR-16",
+          "text": "Publish an order status event on every order state change, such as created, paid, shipped, delivered and cancelled.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "product, price, stock, order and payment services"
+          }
+        },
+        {
+          "id": "FR-17",
+          "text": "Support price changes with a start date and end date so that promotions apply and expire without manual action.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "product, price, stock, order and payment services"
+          }
+        },
+        {
+          "id": "FR-18",
+          "text": "Accept an idempotency key on order creation and payment requests so that a repeated request never creates a duplicate order or charge.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "order and payment services"
+          }
+        },
+        {
+          "id": "FR-19",
+          "text": "Replace card numbers with tokens at the payment API so that no other API returns or stores a full card number.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "order and payment services"
+          }
+        },
+        {
+          "id": "FR-20",
+          "text": "Provide usage reports per API, consumer and channel showing call volume, error rate and latency for a chosen period.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Internal teams and partners publish and consume APIs"
+          }
+        },
+        {
+          "id": "FR-21",
+          "text": "Provide a sandbox with synthetic test data in non-production environments so that consumers can test an API without touching real customer data.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Internal teams and partners publish and consume APIs"
+          }
+        },
+        {
+          "id": "FR-22",
+          "text": "Record every catalogue change, approval and subscription change with the user, time and previous value.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "through a governed catalogue"
+          }
+        },
+        {
+          "id": "FR-23",
+          "text": "Let an API owner mark a version as deprecated with a retirement date and notify all subscribed consumers automatically.",
+          "priority": "could",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "governed catalogue"
+          }
+        },
+        {
+          "id": "FR-24",
+          "text": "Reserve stock for an order at creation and release the reservation when the order is cancelled or payment fails.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "stock, order and payment services"
+          }
+        }
+      ],
+      "non_functional": [
+        {
+          "id": "NFR-1",
+          "text": "Availability of the order, payment, price, stock and product APIs in Prod is at least 99.99% per calendar month, which allows at most 4.4 minutes of downtime, across the primary and secondary regions.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "stores, apps and web sites"
+          }
+        },
+        {
+          "id": "NFR-2",
+          "text": "The p95 latency measured at the platform edge is at most 150 ms for product, price and stock reads and at most 400 ms for order creation and payment authorisation, at peak load.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "40 million customers"
+          }
+        },
+        {
+          "id": "NFR-3",
+          "text": "Sustain 25,000 API requests per second at peak and absorb bursts of 40,000 requests per second for 5 minutes with an error rate below 0.1%.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "40 million customers"
+          }
+        },
+        {
+          "id": "NFR-4",
+          "text": "Support 100,000 concurrent end users across stores, apps and web sites, drawn from the 40 million customer base, plus 5,000 concurrent internal and partner API consumers.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "500,000 employees and 40 million customers"
+          }
+        },
+        {
+          "id": "NFR-5",
+          "text": "Scale out automatically from baseline load to peak load within 5 minutes and keep 100% headroom above the forecast peak, with no manual action.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "40 million customers"
+          }
+        },
+        {
+          "id": "NFR-6",
+          "text": "Store up to 1 PB of operational and archived data at launch, with growth of up to 100 TB per year, and keep order and payment records for 7 years.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "product, price, stock, order and payment services"
+          }
+        },
+        {
+          "id": "NFR-7",
+          "text": "Encrypt all traffic with TLS 1.2 or higher and all stored data with AES-256, use mutual TLS between internal services, and require OAuth 2.0 access tokens for every consumer call.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "payment services"
+          }
+        },
+        {
+          "id": "NFR-8",
+          "text": "Meet PCI-DSS v4.0 for all components that store, process or transmit card data, and pass an annual assessment by a qualified assessor.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "payment services"
+          }
+        },
+        {
+          "id": "NFR-9",
+          "text": "Replicate committed order and payment data to the secondary region with a recovery point objective of at most 5 seconds and a recovery time objective of at most 5 minutes, and test regional failover every quarter.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "order and payment services"
+          }
+        },
+        {
+          "id": "NFR-10",
+          "text": "Take backups of all persistent data every 24 hours, keep them for 35 days and run a restore test every month that completes within 4 hours.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "order and payment services"
+          }
+        },
+        {
+          "id": "NFR-11",
+          "text": "Emit distributed traces for every request, with 100% of failed requests and 10% of successful requests retained, plus metrics and structured logs per API, consumer and channel, with alerts raised within 1 minute of a breach of the availability or latency targets.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "stores, apps and web sites"
+          }
+        },
+        {
+          "id": "NFR-12",
+          "text": "Keep audit logs for 13 months, with the most recent 3 months immediately searchable, and keep them free of full card numbers and unmasked personal data.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "payment services"
+          }
+        },
+        {
+          "id": "NFR-13",
+          "text": "Keep the total monthly run cost of all environments at or below USD 2.5 million, with the cost of each environment other than Prod and Perf at or below 5% of Prod and a cost per million API calls of at most USD 20 in Prod.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "one API platform"
+          }
+        },
+        {
+          "id": "NFR-14",
+          "text": "Release changes to Prod with zero downtime, at least weekly, through an automated pipeline with at least 80% automated test coverage, and support each major API version for at least 12 months after its deprecation notice.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "one API platform"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "id": "C-1",
+          "text": "Deploy on AWS.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-2",
+          "text": "Use the us-east-1 region as the primary region.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-3",
+          "text": "Provide a Dev environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-4",
+          "text": "Provide a SIT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-5",
+          "text": "Provide a UAT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-6",
+          "text": "Provide a Perf environment sized to reproduce the Prod peak load of 25,000 requests per second.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-7",
+          "text": "Provide a Prod environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-8",
+          "text": "Comply with PCI-DSS for all handling of payment card data.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "payment services"
+          }
+        },
+        {
+          "id": "C-9",
+          "text": "Store cardholder data and order records only in the primary region and one secondary region located in the United States, and never use real cardholder data in Dev, SIT, UAT or Perf.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "order and payment services"
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "D-1",
+          "text": "Integrate with Salesforce Commerce Cloud through its REST API so that web and app orders and product content flow in both directions with the platform's product and order APIs.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "stores, apps and web sites"
+          }
+        },
+        {
+          "id": "D-2",
+          "text": "Integrate with SAP S/4HANA through its OData API to read product master data, prices and stock levels and to post confirmed orders for fulfilment and finance.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "product, price, stock, order and payment services"
+          }
+        },
+        {
+          "id": "D-3",
+          "text": "Receive store stock movements from SAP S/4HANA as events and as a nightly reconciliation file.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "product, price, stock, order and payment services"
+          }
+        },
+        {
+          "id": "D-4",
+          "text": "Connect to the retailer's external card payment processor through its API to authorise, capture and refund card payments.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "order and payment services"
+          }
+        },
+        {
+          "id": "D-5",
+          "text": "Connect to the retailer's existing corporate identity directory through OpenID Connect so that employees sign in to the catalogue with their company accounts.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Internal teams and partners"
+          }
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "A-1",
+          "text": "The cloud provider, region and environments given in the request header are binding constraints.",
+          "reason": "They were stated outside the use case and NFR text, so no quote can be cited."
+        },
+        {
+          "id": "A-2",
+          "text": "Salesforce Commerce Cloud and SAP S/4HANA are the existing systems of record for web commerce and for product, price, stock and finance data.",
+          "reason": "The retailer already uses both products and the platform exposes their data through common APIs."
+        }
+      ]
+    }
+  }
+}

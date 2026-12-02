@@ -1,0 +1,345 @@
+{
+  "@context": {
+    "@vocab": "https://example.invalid/agentic-bom#"
+  },
+  "@type": "Agent1Output",
+  "@id": "urn:run:43a64dca714747d3ba45074aa8570e2d:requirements-and-flow",
+  "schema_version": "1.0",
+  "agent": {
+    "name": "requirements-and-flow",
+    "version": "1.0.0",
+    "model": "claude-sonnet-5-5"
+  },
+  "request_id": "43a64dca714747d3ba45074aa8570e2d",
+  "version": 1,
+  "status": "draft",
+  "created_at": "2026-11-30T10:08:26+00:00",
+  "inputs_digest": "sha256:e1fe1f6f21f0f708ba24f1570cf4039572c3412004e8aa52b3f1faf2bbead4c6",
+  "depends_on": [],
+  "cloud_provider": "gcp",
+  "region": "europe-west1",
+  "environments": [
+    "Dev",
+    "Prod"
+  ],
+  "validation": {
+    "status": "valid",
+    "issues": [],
+    "llm_calls": 2
+  },
+  "content": {
+    "requirements": {
+      "summary": "Build the server side of a habit-tracking mobile app for a 50-person SaaS start-up with 200,000 registered users across Europe, covering sign-up, habit logs, reminders, subscription billing and in-app support chat. It runs on GCP in europe-west1 with Dev and Prod environments and keeps personal data in Europe.",
+      "functional": [
+        {
+          "id": "FR-1",
+          "text": "Allow a new user to sign up with an email address and password and require email address verification before the account becomes active.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "handles sign-up"
+          }
+        },
+        {
+          "id": "FR-2",
+          "text": "Allow a registered user to sign in from the mobile app and receive a session token that expires after 30 days of inactivity.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "handles sign-up"
+          }
+        },
+        {
+          "id": "FR-3",
+          "text": "Let a user create, rename, pause and archive habits, each with a name, a target frequency and an optional reminder time.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "habit logs"
+          }
+        },
+        {
+          "id": "FR-4",
+          "text": "Record a habit log entry with timestamp and status each time a user completes a habit, and accept entries recorded offline in the app once the device reconnects.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "habit logs"
+          }
+        },
+        {
+          "id": "FR-5",
+          "text": "Return a user's habit history and current and longest streak for each habit on request from the mobile app.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "habit logs"
+          }
+        },
+        {
+          "id": "FR-6",
+          "text": "Send a push notification reminder to the user's device at the reminder time set for a habit, based on the user's own time zone, and skip it if the habit is already logged for that day.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "reminders"
+          }
+        },
+        {
+          "id": "FR-7",
+          "text": "Let a user start, change and cancel a paid subscription through Stripe, and update the user's premium access in the app within 1 minute of a confirmed payment event.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "subscription billing"
+          }
+        },
+        {
+          "id": "FR-8",
+          "text": "Let a user open an in-app support chat with the support team in Intercom, and link each conversation to the user's account.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "in-app support chat"
+          }
+        },
+        {
+          "id": "FR-9",
+          "text": "Let a user export all personal data as a downloadable file and delete the account, which removes all personal data from the live system within 30 days.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "keeping personal data in Europe"
+          }
+        }
+      ],
+      "non_functional": [
+        {
+          "id": "NFR-1",
+          "text": "Availability of the Prod API of at least 99.5% per calendar month, which allows about 3.6 hours of downtime.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "server side of its habit-tracking mobile app"
+          }
+        },
+        {
+          "id": "NFR-2",
+          "text": "Response time for habit log and habit read requests of at most 400 ms at p95, measured at the API boundary under peak load.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "habit logs"
+          }
+        },
+        {
+          "id": "NFR-3",
+          "text": "Sustained peak throughput of 100 requests per second with 3,000 concurrent users, and delivery of 20,000 reminder notifications within 5 minutes of the common reminder times.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "200,000 registered users"
+          }
+        },
+        {
+          "id": "NFR-4",
+          "text": "Capacity grows automatically to 3 times the peak load (300 requests per second, 9,000 concurrent users) within 10 minutes without manual action, and shrinks when load falls.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "200,000 registered users across Europe"
+          }
+        },
+        {
+          "id": "NFR-5",
+          "text": "All traffic is encrypted in transit with TLS 1.2 or higher and all stored personal data is encrypted at rest. Passwords are stored only as salted hashes. Staff access to Prod data requires multi-factor authentication and is limited by role.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "keeping personal data in Europe"
+          }
+        },
+        {
+          "id": "NFR-6",
+          "text": "The system complies with GDPR, including lawful processing records, user data export and erasure, and breach notification to the supervisory authority within 72 hours.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "keeping personal data in Europe"
+          }
+        },
+        {
+          "id": "NFR-7",
+          "text": "Prod data starts at 40 GB, grows by about 5 GB per month and stays under 100 GB over the first 12 months. Habit logs are kept while the account is active and deleted within 30 days of account deletion, and backups are kept for 30 days.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "habit logs"
+          }
+        },
+        {
+          "id": "NFR-8",
+          "text": "Recovery point objective of 24 hours and recovery time objective of 8 hours for Prod, using daily backups restored in the same region.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "server side of its habit-tracking mobile app"
+          }
+        },
+        {
+          "id": "NFR-9",
+          "text": "Request logs, error rates, latency metrics and request traces are collected for every API call and kept for 30 days. An alert goes to the on-call engineer when the 5xx error rate exceeds 2% for 5 minutes.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "server side of its habit-tracking mobile app"
+          }
+        },
+        {
+          "id": "NFR-10",
+          "text": "Total monthly cloud cost for Dev and Prod stays under USD 3,000, with Dev at most USD 400 of that amount.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "A 50-person start-up"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "id": "C-1",
+          "text": "Deploy on GCP.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-2",
+          "text": "Use the europe-west1 region.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-3",
+          "text": "Provide a Dev environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-4",
+          "text": "Provide a Prod environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-5",
+          "text": "Store and process all personal data of users only in Europe, in Dev and in Prod.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "keeping personal data in Europe"
+          }
+        },
+        {
+          "id": "C-6",
+          "text": "Meet the requirements of GDPR.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "personal data in Europe"
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "D-1",
+          "text": "The backend calls the Stripe API to create and cancel subscriptions and receives Stripe payment webhook events to update subscription status.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "subscription billing"
+          }
+        },
+        {
+          "id": "D-2",
+          "text": "The backend connects to Intercom through its API to open and link support conversations, and receives Intercom webhook events for new support replies.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "in-app support chat"
+          }
+        },
+        {
+          "id": "D-3",
+          "text": "The existing iOS and Android habit-tracking app calls the backend over an HTTPS API for sign-up, sign-in, habit logs and subscription status.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "server side of its habit-tracking mobile app"
+          }
+        },
+        {
+          "id": "D-4",
+          "text": "The backend sends reminder messages to iOS and Android devices through the push notification services of the two mobile platforms using their APIs.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "reminders"
+          }
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "A-1",
+          "text": "The cloud provider, region and environments given in the request header are binding constraints.",
+          "reason": "They were stated outside the use case and NFR text, so no quote can be cited."
+        },
+        {
+          "id": "A-2",
+          "text": "About 1.5% of the 200,000 registered users, which is 3,000 users, are active at the same time at peak.",
+          "reason": "This ratio sets the concurrency and throughput targets for a consumer habit-tracking app."
+        }
+      ]
+    }
+  }
+}

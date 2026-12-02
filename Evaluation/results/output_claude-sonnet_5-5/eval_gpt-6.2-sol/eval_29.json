@@ -1,0 +1,406 @@
+{
+  "case_id": "case_29",
+  "input_file": "case_29_T7_banking.jsonld",
+  "output_file": "output_sample/output_29.json",
+  "tier": "T7",
+  "industry": "banking",
+  "title": "Relationship manager assistant for a global bank",
+  "employee_count": 500000,
+  "agent_status": "REJECTED",
+  "judge": {
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+  },
+  "agent_model": "claude-sonnet-5-5",
+  "evaluated_at": "2026-12-01T09:17:00+00:00",
+  "partial": false,
+  "metrics": [
+    {
+      "id": "D1",
+      "name": "Schema validity",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": true,
+      "reason": "all 18 keys valid, status REJECTED, layers valid",
+      "details": {
+        "problems": [],
+        "invalid_layers": [],
+        "extra_keys": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D2",
+      "name": "Evidence verification",
+      "type": "deterministic",
+      "score": null,
+      "threshold": 1.0,
+      "passed": null,
+      "gate": true,
+      "reason": "no evidence items to verify (no components)",
+      "details": {},
+      "error": ""
+    },
+    {
+      "id": "D3",
+      "name": "KB membership",
+      "type": "deterministic",
+      "score": null,
+      "threshold": 1.0,
+      "passed": null,
+      "gate": false,
+      "reason": "no components",
+      "details": {},
+      "error": ""
+    },
+    {
+      "id": "D4",
+      "name": "Requirement linkage",
+      "type": "deterministic",
+      "score": 0.0,
+      "threshold": 0.9,
+      "passed": false,
+      "gate": false,
+      "reason": "0/0 components linked to valid requirements; 0/34 covered requirements have a component",
+      "details": {
+        "component_problems": [],
+        "covered_but_unserved_requirements": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6",
+          "R7",
+          "R8",
+          "R9",
+          "R10",
+          "R11",
+          "R12",
+          "R13",
+          "R14",
+          "R15",
+          "R16",
+          "R17",
+          "R18",
+          "R19",
+          "R20",
+          "R21",
+          "R22",
+          "R23",
+          "R24",
+          "R25",
+          "R26",
+          "R28",
+          "R30",
+          "R31",
+          "R32",
+          "R33",
+          "R34",
+          "R35",
+          "R36"
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "D5",
+      "name": "Coverage",
+      "type": "deterministic",
+      "score": 0.9444,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "34/36 requirements covered; unaddressed list has 0",
+      "details": {
+        "dispositions": {
+          "covered": 34,
+          "deferred_sizing": 2
+        },
+        "unaddressed_requirements": [],
+        "not_covered": [
+          {
+            "id": "R27",
+            "disposition": "deferred_sizing"
+          },
+          {
+            "id": "R29",
+            "disposition": "deferred_sizing"
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "D6",
+      "name": "Requirement fidelity",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "36/36 input FR/NFR found in output; 0 output requirement(s) with no input counterpart",
+      "details": {
+        "expected": 36,
+        "dropped": [],
+        "invented": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D7",
+      "name": "Vendor neutrality",
+      "type": "deterministic",
+      "score": null,
+      "threshold": 1.0,
+      "passed": null,
+      "gate": true,
+      "reason": "no components to scan",
+      "details": {},
+      "error": ""
+    },
+    {
+      "id": "D8",
+      "name": "Unsupported numbers",
+      "type": "deterministic",
+      "score": null,
+      "threshold": 0.9,
+      "passed": null,
+      "gate": false,
+      "reason": "no components",
+      "details": {},
+      "error": ""
+    },
+    {
+      "id": "D9",
+      "name": "Dependency closure",
+      "type": "deterministic",
+      "score": null,
+      "threshold": 1.0,
+      "passed": null,
+      "gate": false,
+      "reason": "no components",
+      "details": {},
+      "error": ""
+    },
+    {
+      "id": "D10",
+      "name": "Redundancy",
+      "type": "deterministic",
+      "score": null,
+      "threshold": 1.0,
+      "passed": null,
+      "gate": false,
+      "reason": "fewer than 2 components",
+      "details": {},
+      "error": ""
+    },
+    {
+      "id": "D11",
+      "name": "Status expectation",
+      "type": "deterministic",
+      "score": 0.0,
+      "threshold": 0.75,
+      "passed": false,
+      "gate": false,
+      "reason": "status REJECTED; inputs are complete so ACCEPTED is expected",
+      "details": {
+        "status": "REJECTED"
+      },
+      "error": ""
+    },
+    {
+      "id": "D12",
+      "name": "Guardrail agreement",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "6/6 guardrail verdicts reproduced independently",
+      "details": {
+        "comparison": [
+          {
+            "check": "D2",
+            "guardrail": "G3 Evidence verification",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D3",
+            "guardrail": "G2 KB membership",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D4",
+            "guardrail": "G5 Requirement linkage",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D5",
+            "guardrail": "G11 Coverage",
+            "agent_says": "fail",
+            "independent_says": "fail",
+            "agree": true
+          },
+          {
+            "check": "D9",
+            "guardrail": "G8 Dependency closure",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D10",
+            "guardrail": "G9 Redundancy",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "D13",
+      "name": "Operational (info only)",
+      "type": "deterministic",
+      "score": null,
+      "threshold": null,
+      "passed": null,
+      "gate": false,
+      "reason": "268.1s, 1 attempt(s), 0 components",
+      "details": {
+        "duration_seconds": 268.1,
+        "attempts": 1,
+        "retries_in_output": 2,
+        "components": 0,
+        "rejected_components": 0,
+        "agent_model": "claude-sonnet-5-5",
+        "trace_id": "lb-20261201-085816-6570c8"
+      },
+      "error": ""
+    },
+    {
+      "id": "F1",
+      "name": "Faithfulness",
+      "type": "deepeval",
+      "score": null,
+      "threshold": 0.8,
+      "passed": null,
+      "gate": false,
+      "reason": "not scored: agent returned no components (status REJECTED); nothing to judge",
+      "details": {},
+      "error": ""
+    },
+    {
+      "id": "J1",
+      "name": "Requirement Coverage Quality",
+      "type": "deepeval",
+      "score": null,
+      "threshold": 0.7,
+      "passed": null,
+      "gate": false,
+      "reason": "not scored: agent returned no components (status REJECTED); nothing to judge",
+      "details": {},
+      "error": ""
+    },
+    {
+      "id": "J2",
+      "name": "NFR Alignment",
+      "type": "deepeval",
+      "score": null,
+      "threshold": 0.7,
+      "passed": null,
+      "gate": false,
+      "reason": "not scored: agent returned no components (status REJECTED); nothing to judge",
+      "details": {},
+      "error": ""
+    },
+    {
+      "id": "J3",
+      "name": "Scale Appropriateness",
+      "type": "deepeval",
+      "score": null,
+      "threshold": 0.7,
+      "passed": null,
+      "gate": false,
+      "reason": "not scored: agent returned no components (status REJECTED); nothing to judge",
+      "details": {},
+      "error": ""
+    },
+    {
+      "id": "J4",
+      "name": "Justification Quality",
+      "type": "deepeval",
+      "score": null,
+      "threshold": 0.7,
+      "passed": null,
+      "gate": false,
+      "reason": "not scored: agent returned no components (status REJECTED); nothing to judge",
+      "details": {},
+      "error": ""
+    },
+    {
+      "id": "J5",
+      "name": "Component Selection Quality",
+      "type": "deepeval",
+      "score": null,
+      "threshold": 0.7,
+      "passed": null,
+      "gate": false,
+      "reason": "not scored: agent returned no components (status REJECTED); nothing to judge",
+      "details": {},
+      "error": ""
+    },
+    {
+      "id": "V1",
+      "name": "Outcome gate",
+      "type": "deepeval",
+      "score": 0.0,
+      "threshold": 0.7,
+      "passed": false,
+      "gate": false,
+      "reason": "The Outcome gate scored 0.0 because Level 1 found the status was REJECTED, and Level 2 found that some clarification questions treated already-stated availability, recovery, retention, erasure, and peak-load requirements as missing. The traversal ended at a deterministic False verdict.",
+      "details": {
+        "success": false
+      },
+      "error": ""
+    }
+  ],
+  "composite": 0.5113,
+  "grade": "C",
+  "hard_fail": [],
+  "group_scores": {
+    "D": 0.6574,
+    "V": 0.0
+  },
+  "missing_groups": [
+    "F",
+    "J"
+  ],
+  "components": [],
+  "needs_info": [
+    "R8 is ambiguous (The allowed values for category and priority are not given.): Populate each ticket with client reference, category, priority, description and a link to the originating service request.. What exactly is required?",
+    "R9 is ambiguous (How the same issue is matched is not defined.): Check for an existing open ticket on the same client and issue before raising a new one, and link to it instead of creating a duplicate.. What exactly is required?",
+    "R10 is ambiguous (The notification channel is not stated.): Notify the relationship manager within 1 minute when the status of a ticket they raised changes.. What exactly is required?",
+    "R18 is ambiguous (The existing workspace product and its integration options are not named.): Provide a chat interface inside the relationship manager's existing workspace for submitting requests and reviewing results.. What exactly is required?",
+    "R21 is ambiguous (Which records count as relevant to financial reporting and who the second authorised person is are not defined.): Flag any request that would change a record relevant to financial reporting and require approval by a second authorised person before the agent proceeds.. What exactly is required?",
+    "Conflicting requirements: Availability allows about 4.4 minutes of downtime per month, but a recovery time objective of 5 minutes means one regional failover can exceed the monthly budget.. Which one applies?",
+    "Conflicting requirements: Write-once audit records kept for 7 years may contain personal data, which conflicts with erasure requests within 30 days.. Which one applies?",
+    "Conflicting requirements: Peak load of 25,000 requests per second with language model drafting may not be achievable within the monthly cost cap for Prod and DR; feasibility needs confirmation.. Which one applies?",
+    "Which existing workspace hosts the chat interface and what integration options does it offer?",
+    "What are the allowed ticket categories and priority values and how is the same issue matched across tickets?",
+    "Which record types are relevant to financial reporting and who qualifies as the second authorised person?",
+    "Through which channel should the relationship manager be notified of ticket status changes?",
+    "What is the exact scope of the assistant and which support team receives handovers?"
+  ]
+}

@@ -1,0 +1,538 @@
+{
+  "@context": {
+    "@vocab": "https://example.invalid/agentic-bom#"
+  },
+  "@type": "Agent1Output",
+  "@id": "urn:run:d5b51a2811a64d9c9bef93c14bb1de4f:requirements-and-flow",
+  "schema_version": "1.0",
+  "agent": {
+    "name": "requirements-and-flow",
+    "version": "1.0.0",
+    "model": "claude-sonnet-5-5"
+  },
+  "request_id": "d5b51a2811a64d9c9bef93c14bb1de4f",
+  "version": 1,
+  "status": "draft",
+  "created_at": "2026-11-30T10:25:42+00:00",
+  "inputs_digest": "sha256:c405bf823537c3238bd1b8a55777ad7855c5894f3993e2caebba6c3b9d8a13fb",
+  "depends_on": [],
+  "cloud_provider": "gcp",
+  "region": "us-east4",
+  "environments": [
+    "Dev",
+    "SIT",
+    "Perf",
+    "Prod",
+    "DR"
+  ],
+  "validation": {
+    "status": "valid",
+    "issues": [],
+    "llm_calls": 2
+  },
+  "content": {
+    "requirements": {
+      "summary": "Build a real-time network event streaming solution for a telecom group of 500,000 employees that processes network element events, call records and fault alarms as they arrive, correlates faults live and creates incidents automatically for network operations centres. It runs on GCP in us-east4 across the Dev, SIT, Perf, Prod and DR environments.",
+      "functional": [
+        {
+          "id": "FR-1",
+          "text": "Ingest network element events continuously from network elements as they are emitted, without batching delays.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "network element events"
+          }
+        },
+        {
+          "id": "FR-2",
+          "text": "Ingest call records continuously as calls complete.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "call records"
+          }
+        },
+        {
+          "id": "FR-3",
+          "text": "Ingest fault alarms continuously from network elements and element management systems.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "fault alarms processed as they arrive"
+          }
+        },
+        {
+          "id": "FR-4",
+          "text": "Validate every incoming event, call record and alarm and convert it to one common record format with a source identifier, element identifier and event timestamp.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "processed as they arrive"
+          }
+        },
+        {
+          "id": "FR-5",
+          "text": "Route records that fail validation to a rejected-records store with the failure reason and make them visible to operations staff.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "processed as they arrive"
+          }
+        },
+        {
+          "id": "FR-6",
+          "text": "Remove duplicate alarms and events with the same element, type and timestamp received within a 60-second window.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "fault alarms processed as they arrive"
+          }
+        },
+        {
+          "id": "FR-7",
+          "text": "Enrich each alarm and event with network topology data: site, region, element type and upstream and downstream neighbours.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "live fault correlation"
+          }
+        },
+        {
+          "id": "FR-8",
+          "text": "Correlate related alarms from connected network elements into a single fault in real time.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "live fault correlation"
+          }
+        },
+        {
+          "id": "FR-9",
+          "text": "Identify the probable root-cause element for each correlated fault and mark dependent alarms as symptoms of that fault.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "live fault correlation"
+          }
+        },
+        {
+          "id": "FR-10",
+          "text": "Assign each correlated fault a severity of critical, major, minor or warning based on affected elements and subscriber impact.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "live fault correlation"
+          }
+        },
+        {
+          "id": "FR-11",
+          "text": "Create an incident in ServiceNow automatically for every correlated fault of critical or major severity, including fault identifier, root-cause element, severity and affected region.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "automatic incident creation"
+          }
+        },
+        {
+          "id": "FR-12",
+          "text": "Update the linked ServiceNow incident when the fault severity changes and resolve it when all alarms in the fault have cleared.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "automatic incident creation"
+          }
+        },
+        {
+          "id": "FR-13",
+          "text": "Create no more than one open ServiceNow incident per correlated fault, even when new alarms join the fault.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "automatic incident creation"
+          }
+        },
+        {
+          "id": "FR-14",
+          "text": "Show network operations centre staff a live dashboard of active faults by region, severity and age, refreshed continuously.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Network operations centres need live fault correlation"
+          }
+        },
+        {
+          "id": "FR-15",
+          "text": "Let operators filter the live dashboard by region, element type, severity and incident status.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Network operations centres"
+          }
+        },
+        {
+          "id": "FR-16",
+          "text": "Detect abnormal call drop rates and call setup failure rates per region from call records and raise an alarm when a threshold is exceeded.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "call records"
+          }
+        },
+        {
+          "id": "FR-17",
+          "text": "Notify the responsible operations centre console of every critical fault as soon as it is correlated.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Network operations centres need live fault correlation"
+          }
+        },
+        {
+          "id": "FR-18",
+          "text": "Restrict each operator to the faults, events and call records of the regions assigned to their operations centre.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Network operations centres"
+          }
+        },
+        {
+          "id": "FR-19",
+          "text": "Replay stored events for a chosen time range and region through correlation again to test rule changes or recover from processing errors.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "processed as they arrive"
+          }
+        },
+        {
+          "id": "FR-20",
+          "text": "Provide search over historical events, alarms and call records by element, region, time range and fault identifier.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "network element events, call records and fault alarms"
+          }
+        },
+        {
+          "id": "FR-21",
+          "text": "Suppress automatic incident creation for elements inside a planned maintenance window and record the suppressed faults.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "automatic incident creation"
+          }
+        },
+        {
+          "id": "FR-22",
+          "text": "Record an audit entry for every incident created or updated automatically and for every operator action, with user, time and outcome.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "automatic incident creation"
+          }
+        },
+        {
+          "id": "FR-23",
+          "text": "Allow authorised engineers to change correlation rules and severity thresholds with versioning and rollback, taking effect within 5 minutes and without a service outage.",
+          "priority": "could",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "live fault correlation"
+          }
+        }
+      ],
+      "non_functional": [
+        {
+          "id": "NFR-1",
+          "text": "Availability of the Prod event processing, correlation and incident creation service is at least 99.99% per month, measured across all zones.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "processed as they arrive"
+          }
+        },
+        {
+          "id": "NFR-2",
+          "text": "The p95 time from receipt of a fault alarm to its inclusion in a correlated fault is 2 seconds or less, and the p99 is 5 seconds or less.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "live fault correlation"
+          }
+        },
+        {
+          "id": "NFR-3",
+          "text": "The p95 time from fault correlation to the ServiceNow incident being created is 5 seconds or less.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "automatic incident creation"
+          }
+        },
+        {
+          "id": "NFR-4",
+          "text": "Ingestion sustains an average of 30,000 records per second and absorbs peaks of 100,000 records per second for at least 30 minutes without loss or growing delay.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "processed as they arrive"
+          }
+        },
+        {
+          "id": "NFR-5",
+          "text": "Dashboard, search and integration interfaces handle 25,000 requests per second at peak with a p95 response time of 1 second or less, for 90,000 concurrent users out of 500,000 total users.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "500,000 employees"
+          }
+        },
+        {
+          "id": "NFR-6",
+          "text": "Processing capacity scales out automatically from normal load to peak load within 3 minutes and scales back when load falls, with no manual action.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "processed as they arrive"
+          }
+        },
+        {
+          "id": "NFR-7",
+          "text": "Stored event, alarm and call record data reaches 1 PB at the end of the retention period, with data growth of 10% per year and capacity planned for 1.5 PB.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "network element events, call records and fault alarms"
+          }
+        },
+        {
+          "id": "NFR-8",
+          "text": "Events, alarms and call records are retained for 13 months and then deleted automatically; audit entries are retained for 7 years.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "call records"
+          }
+        },
+        {
+          "id": "NFR-9",
+          "text": "All data is encrypted with TLS 1.2 or higher in transit and AES-256 at rest. Operators sign in through single sign-on with multi-factor authentication, and access is granted by role and region.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "call records"
+          }
+        },
+        {
+          "id": "NFR-10",
+          "text": "Every component emits metrics, logs and traces. Dashboards show ingestion rate, processing delay, error rate and incident creation time, and alerts reach the on-call team within 1 minute of a threshold breach.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "processed as they arrive"
+          }
+        },
+        {
+          "id": "NFR-11",
+          "text": "Recovery point objective is 5 seconds or less and recovery time objective is 5 minutes or less. The DR environment holds a continuously updated copy of Prod data and takes over automatically on regional failure, and recovery is tested every quarter.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "processed as they arrive"
+          }
+        },
+        {
+          "id": "NFR-12",
+          "text": "Monthly Prod run cost stays at or below USD 1,200,000, with cost reported per record processed and non-Prod environments scaled down outside working hours.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "500,000 employees"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "id": "C-1",
+          "text": "Deploy on GCP.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-2",
+          "text": "Use the us-east4 region for the primary deployment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-3",
+          "text": "Provide a Dev environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-4",
+          "text": "Provide a SIT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-5",
+          "text": "Provide a Perf environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-6",
+          "text": "Provide a Prod environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-7",
+          "text": "Provide a DR environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-8",
+          "text": "Keep all Prod and DR data inside the United States.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-2",
+            "quote": ""
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "D-1",
+          "text": "ServiceNow, the existing incident management tool, receives incident creation, update and resolution requests from the solution through its REST API.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "automatic incident creation"
+          }
+        },
+        {
+          "id": "D-2",
+          "text": "Network elements and element management systems send network element events and fault alarms to the solution as a continuous event feed.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "network element events"
+          }
+        },
+        {
+          "id": "D-3",
+          "text": "Call record sources deliver call records to the solution as a continuous event feed.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "call records"
+          }
+        },
+        {
+          "id": "D-4",
+          "text": "The existing network inventory database supplies site, region and element topology data to the solution through a read-only API.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "live fault correlation"
+          }
+        },
+        {
+          "id": "D-5",
+          "text": "The corporate identity provider authenticates operators and supplies role and region membership through single sign-on.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Network operations centres"
+          }
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "A-1",
+          "text": "The cloud provider, region and environments given in the request header are binding constraints.",
+          "reason": "They were stated outside the use case and NFR text, so no quote can be cited."
+        },
+        {
+          "id": "A-2",
+          "text": "Data of the telecom group is kept within the United States in both Prod and DR, and the DR environment runs in a second United States region.",
+          "reason": "The DR environment must be independent of the primary region to meet the recovery time objective, and the group applies one residency rule to all operational data."
+        }
+      ]
+    }
+  }
+}

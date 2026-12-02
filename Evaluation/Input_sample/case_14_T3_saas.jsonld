@@ -1,0 +1,427 @@
+{
+  "@context": {
+    "@vocab": "https://example.invalid/agentic-bom#"
+  },
+  "@type": "Agent1Output",
+  "@id": "urn:run:ed30975dbbec4412a0e60b7034fbdd40:requirements-and-flow",
+  "schema_version": "1.0",
+  "agent": {
+    "name": "requirements-and-flow",
+    "version": "1.0.0",
+    "model": "claude-sonnet-5-5"
+  },
+  "request_id": "ed30975dbbec4412a0e60b7034fbdd40",
+  "version": 1,
+  "status": "draft",
+  "created_at": "2026-11-30T10:13:44+00:00",
+  "inputs_digest": "sha256:6323b008f54e9fa3a684d0c4fbaa879f691eca0374f7b5722907db1418f82724",
+  "depends_on": [],
+  "cloud_provider": "azure",
+  "region": "southeastasia",
+  "environments": [
+    "Dev",
+    "SIT",
+    "UAT",
+    "Prod"
+  ],
+  "validation": {
+    "status": "valid",
+    "issues": [],
+    "llm_calls": 2
+  },
+  "content": {
+    "requirements": {
+      "summary": "Build a nightly customer data ETL for a 1,000-employee B2B software vendor that loads clean product usage, billing and CRM tables for finance and customer success, with every rejected record reported. It runs on Azure in southeastasia across Dev, SIT, UAT and Prod.",
+      "functional": [
+        {
+          "id": "FR-1",
+          "text": "Collect new and changed product usage records from the product usage database every night.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "collect product usage, billing and CRM data"
+          }
+        },
+        {
+          "id": "FR-2",
+          "text": "Collect new and changed billing records from NetSuite every night.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "collect product usage, billing and CRM data"
+          }
+        },
+        {
+          "id": "FR-3",
+          "text": "Collect new and changed account, contact and opportunity records from Salesforce every night.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "collect product usage, billing and CRM data"
+          }
+        },
+        {
+          "id": "FR-4",
+          "text": "Validate every record against defined rules for required fields, data types, value ranges and duplicate keys before loading.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "load clean tables"
+          }
+        },
+        {
+          "id": "FR-5",
+          "text": "Match customer identifiers across usage, billing and CRM records so each clean table row links to one customer account.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "load clean tables for finance and customer success"
+          }
+        },
+        {
+          "id": "FR-6",
+          "text": "Load clean billing and revenue tables for the finance team after validation.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "clean tables for finance"
+          }
+        },
+        {
+          "id": "FR-7",
+          "text": "Load clean product usage and account health tables for the customer success team after validation.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "clean tables for finance and customer success"
+          }
+        },
+        {
+          "id": "FR-8",
+          "text": "Start the full nightly run automatically on a fixed schedule without manual action.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "nightly jobs"
+          }
+        },
+        {
+          "id": "FR-9",
+          "text": "Complete the load of all clean tables inside the fixed nightly window.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "finish within a fixed window"
+          }
+        },
+        {
+          "id": "FR-10",
+          "text": "Write every rejected record to a rejection report with its source system, record key, failed rule and run date.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "every rejected record must be reported"
+          }
+        },
+        {
+          "id": "FR-11",
+          "text": "Email the rejection report and a run summary with record counts to the finance and customer success data owners after each run.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "every rejected record must be reported"
+          }
+        },
+        {
+          "id": "FR-12",
+          "text": "Allow a failed run to be restarted so that it loads each record exactly once with no duplicate rows.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "nightly jobs"
+          }
+        }
+      ],
+      "non_functional": [
+        {
+          "id": "NFR-1",
+          "text": "Throughput: process at least 1,500 records per second so that up to 20 million source records per night finish loading within a 4-hour window from 01:00 to 05:00 Singapore time.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "finish within a fixed window"
+          }
+        },
+        {
+          "id": "NFR-2",
+          "text": "Data volume: hold 1 TB of clean tables at launch and support growth of up to 30 GB per month, which keeps total volume under 2 TB through the 7-year retention period of finance data.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "load clean tables"
+          }
+        },
+        {
+          "id": "NFR-3",
+          "text": "Retention: keep billing and revenue tables for 7 years, product usage detail for 24 months and rejection reports for 24 months.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "every rejected record must be reported"
+          }
+        },
+        {
+          "id": "NFR-4",
+          "text": "Availability: keep the clean tables readable at 99.9% monthly availability in Prod, with the service spread across multiple availability zones.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "clean tables for finance and customer success"
+          }
+        },
+        {
+          "id": "NFR-5",
+          "text": "Backup and recovery: take recovery points at least every 4 hours (RPO 4 hours) and restore the clean tables and job state within 2 hours (RTO 2 hours).",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "load clean tables"
+          }
+        },
+        {
+          "id": "NFR-6",
+          "text": "Query capacity: serve about 200 concurrent finance and customer success users and about 50 read requests per second against the clean tables, with p95 query time under 3 seconds, outside the load window.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "finance and customer success"
+          }
+        },
+        {
+          "id": "NFR-7",
+          "text": "Security: encrypt data in transit with TLS 1.2 or higher and at rest with AES-256, grant access by named roles with multi-factor sign-in, and store source system credentials in a managed secret vault rotated every 90 days.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "billing and CRM data"
+          }
+        },
+        {
+          "id": "NFR-8",
+          "text": "Compliance: meet SOC 2 controls, including an audit log of every data access and job change kept for 12 months.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "SOC 2"
+          }
+        },
+        {
+          "id": "NFR-9",
+          "text": "Observability: show run status, duration and record counts per source on a dashboard and alert the data team within 5 minutes of a failed job or a projected window overrun.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "finish within a fixed window"
+          }
+        },
+        {
+          "id": "NFR-10",
+          "text": "Maintainability: allow a new source field or validation rule to be added and released within 5 working days without changes to unrelated jobs, with automated tests covering at least 80% of validation rules.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "nightly jobs"
+          }
+        },
+        {
+          "id": "NFR-11",
+          "text": "Cost: keep the total monthly run cost of Prod under USD 8,000 and the combined run cost of Dev, SIT and UAT under USD 2,400 per month, with compute that scales down outside the load window.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "software vendor with 1,000 employees"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "id": "C-1",
+          "text": "Deploy on Azure.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-2",
+          "text": "Use the southeastasia region.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-3",
+          "text": "Provide a Dev environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-4",
+          "text": "Provide a SIT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-5",
+          "text": "Provide a UAT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-6",
+          "text": "Provide a Prod environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-7",
+          "text": "Comply with the SOC 2 regime for all customer, billing and CRM data handled by the pipeline.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "SOC 2"
+          }
+        },
+        {
+          "id": "C-8",
+          "text": "Store and process all customer data, backups and rejection reports only in the southeastasia region.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-9",
+          "text": "Use non-production data that is masked or synthetic in Dev, SIT and UAT.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "SOC 2"
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "D-1",
+          "text": "Salesforce supplies account, contact and opportunity data to the nightly jobs through its API using a read-only integration account.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "CRM data"
+          }
+        },
+        {
+          "id": "D-2",
+          "text": "NetSuite supplies invoices, subscriptions and payments to the nightly jobs through its API using a read-only integration account.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "billing"
+          }
+        },
+        {
+          "id": "D-3",
+          "text": "The vendor's product usage database supplies usage records through a read-only database connection to a replica.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "product usage"
+          }
+        },
+        {
+          "id": "D-4",
+          "text": "Finance and customer success reporting tools read the clean tables through SQL queries using named user roles.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "clean tables for finance and customer success"
+          }
+        },
+        {
+          "id": "D-5",
+          "text": "The company email system delivers the rejection report and run summary to the data owners as an attached file.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "every rejected record must be reported"
+          }
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "A-1",
+          "text": "The cloud provider, region and environments given in the request header are binding constraints.",
+          "reason": "They were stated outside the use case and NFR text, so no quote can be cited."
+        },
+        {
+          "id": "A-2",
+          "text": "Up to 20 million source records are produced across all three sources in one night.",
+          "reason": "This peak volume sizes the nightly throughput and load window targets."
+        }
+      ]
+    }
+  }
+}

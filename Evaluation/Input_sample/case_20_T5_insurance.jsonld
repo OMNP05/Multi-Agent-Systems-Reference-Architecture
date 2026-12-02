@@ -1,0 +1,528 @@
+{
+  "@context": {
+    "@vocab": "https://example.invalid/agentic-bom#"
+  },
+  "@type": "Agent1Output",
+  "@id": "urn:run:0ce3890fee3b44fbb1b6c9b7dd6ae9f6:requirements-and-flow",
+  "schema_version": "1.0",
+  "agent": {
+    "name": "requirements-and-flow",
+    "version": "1.0.0",
+    "model": "claude-sonnet-5-5"
+  },
+  "request_id": "0ce3890fee3b44fbb1b6c9b7dd6ae9f6",
+  "version": 1,
+  "status": "draft",
+  "created_at": "2026-11-30T10:17:18+00:00",
+  "inputs_digest": "sha256:7f712ed3a656d59e9689e0afd2387451701cfe763d6c6db487c92d50f5cd5cc5",
+  "depends_on": [],
+  "cloud_provider": "gcp",
+  "region": "europe-west2",
+  "environments": [
+    "Dev",
+    "SIT",
+    "UAT",
+    "Prod",
+    "DR"
+  ],
+  "validation": {
+    "status": "valid",
+    "issues": [],
+    "llm_calls": 2
+  },
+  "content": {
+    "requirements": {
+      "summary": "Build a multi-agent claims handling assistant for an insurer with 25,000 employees that reads new claims, checks policy cover, requests missing evidence from customers and proposes settlements for human approval. It runs on gcp in europe-west2 across Dev, SIT, UAT, Prod and DR environments, with all data kept in the United Kingdom.",
+      "functional": [
+        {
+          "id": "FR-1",
+          "text": "Read each new claim as it is registered and create a structured claim record within 60 seconds of registration.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "read new claims"
+          }
+        },
+        {
+          "id": "FR-2",
+          "text": "Extract the policy number, claimant, loss date, loss type and claimed amount from the claim submission and flag any field that cannot be extracted.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "read new claims"
+          }
+        },
+        {
+          "id": "FR-3",
+          "text": "Retrieve the matching policy from Duck Creek and check that the policy was in force on the loss date.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "check policy cover"
+          }
+        },
+        {
+          "id": "FR-4",
+          "text": "Produce a cover decision of covered, partly covered or not covered, citing the policy clauses and exclusions that support it.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "check policy cover"
+          }
+        },
+        {
+          "id": "FR-5",
+          "text": "Identify the evidence required for the claim type, such as photos, invoices, police reports or medical reports, and list the items still missing.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "request missing evidence from customers"
+          }
+        },
+        {
+          "id": "FR-6",
+          "text": "Send the customer an email that lists the missing evidence and provides a secure upload link.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "request missing evidence from customers"
+          }
+        },
+        {
+          "id": "FR-7",
+          "text": "Send a reminder to the customer when requested evidence has not arrived after 5 business days and notify the adjuster after a second reminder.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "request missing evidence from customers"
+          }
+        },
+        {
+          "id": "FR-8",
+          "text": "Attach received evidence to the correct claim and confirm that each requested item is present and readable.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "request missing evidence"
+          }
+        },
+        {
+          "id": "FR-9",
+          "text": "Propose a settlement amount for each covered claim with a line-by-line calculation based on the policy terms, excess and evidence.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "propose settlements"
+          }
+        },
+        {
+          "id": "FR-10",
+          "text": "Require approval by a human adjuster for every payment and prevent any payment instruction from being released without a recorded approval.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Human adjusters approve every payment"
+          }
+        },
+        {
+          "id": "FR-11",
+          "text": "Let the adjuster accept, amend or reject a proposed settlement and record a reason for every amendment or rejection.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Human adjusters approve every payment"
+          }
+        },
+        {
+          "id": "FR-12",
+          "text": "Coordinate the intake, cover, evidence and settlement agents through an orchestrating agent that assigns work and tracks the status of each claim.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "cooperating AI agents"
+          }
+        },
+        {
+          "id": "FR-13",
+          "text": "Create and update a ServiceNow case for each claim with its status, cover decision, evidence list and settlement proposal.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "cooperating AI agents that read new claims"
+          }
+        },
+        {
+          "id": "FR-14",
+          "text": "Show adjusters a claim summary that contains the claim facts, cover decision, evidence status and proposed settlement in one view.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "propose settlements"
+          }
+        },
+        {
+          "id": "FR-15",
+          "text": "Record every agent action, input source and output for each claim in an audit trail that adjusters and auditors can search.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Human adjusters approve every payment"
+          }
+        },
+        {
+          "id": "FR-16",
+          "text": "Escalate a claim to a senior adjuster when the proposed settlement exceeds 50,000 pounds or when the cover decision has low confidence.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "propose settlements"
+          }
+        },
+        {
+          "id": "FR-17",
+          "text": "Send the customer an email notification when the claim is received, when evidence is requested and when a settlement decision is made.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "request missing evidence from customers"
+          }
+        },
+        {
+          "id": "FR-18",
+          "text": "Flag claims that show fraud indicators, such as repeated claims on the same policy or a loss date close to the policy start, for adjuster review.",
+          "priority": "could",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "check policy cover"
+          }
+        }
+      ],
+      "non_functional": [
+        {
+          "id": "NFR-1",
+          "text": "Availability of 99.95% per month for the Prod environment, excluding agreed maintenance windows of at most 2 hours per month.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "25,000 employees"
+          }
+        },
+        {
+          "id": "NFR-2",
+          "text": "Adjuster-facing screens respond in under 2 seconds at p95, and an agent produces a cover decision for a standard claim in under 90 seconds at p95.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "cooperating AI agents"
+          }
+        },
+        {
+          "id": "NFR-3",
+          "text": "Support 5,000 concurrent users and a peak of 1,000 requests per second, with total users of 25,000.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "25,000 employees"
+          }
+        },
+        {
+          "id": "NFR-4",
+          "text": "Scale capacity up and down automatically with load, reaching peak capacity within 5 minutes of a load increase without manual action.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "25,000 employees"
+          }
+        },
+        {
+          "id": "NFR-5",
+          "text": "Store 25 TB of claim data, documents and audit records at launch, with growth of 4 TB per year.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "read new claims"
+          }
+        },
+        {
+          "id": "NFR-6",
+          "text": "Recover from a Prod failure to the DR environment with a recovery point objective of 15 minutes and a recovery time objective of 30 minutes.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "Human adjusters approve every payment"
+          }
+        },
+        {
+          "id": "NFR-7",
+          "text": "Encrypt all data in transit and at rest, authenticate every user with single sign-on and multi-factor authentication, and restrict access by role so that adjusters see only claims assigned to their team.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "all data must stay in the United Kingdom"
+          }
+        },
+        {
+          "id": "NFR-8",
+          "text": "Comply with GDPR, including a lawful basis record for each processing purpose, support for data subject access and erasure requests within 30 days, and a data protection impact assessment before Prod release.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "GDPR"
+          }
+        },
+        {
+          "id": "NFR-9",
+          "text": "Keep 100% of data, including backups, logs, model prompts and model outputs, within the United Kingdom, and run all model processing inside the United Kingdom.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "all data must stay in the United Kingdom"
+          }
+        },
+        {
+          "id": "NFR-10",
+          "text": "Provide distributed traces, structured logs and metrics for every claim workflow, retain them for 13 months, and raise an alert within 5 minutes when error rate exceeds 2% over 10 minutes.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "cooperating AI agents"
+          }
+        },
+        {
+          "id": "NFR-11",
+          "text": "Keep the total run cost of Prod at or below 250,000 pounds per month and the model cost per claim at or below 1.50 pounds.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "An insurer with 25,000 employees"
+          }
+        },
+        {
+          "id": "NFR-12",
+          "text": "Retain claim records, evidence and audit trails for 7 years after claim closure, then delete them automatically within 30 days.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "read new claims"
+          }
+        },
+        {
+          "id": "NFR-13",
+          "text": "Allow agent prompts, policy rules and connector settings to be changed through versioned configuration and released to Prod within 1 working day after passing automated regression tests that cover at least 90% of agent scenarios.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "cooperating AI agents"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "id": "C-1",
+          "text": "Deploy on GCP.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-2",
+          "text": "Use the europe-west2 region.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-3",
+          "text": "Provide a Dev environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-4",
+          "text": "Provide a SIT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-5",
+          "text": "Provide a UAT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-6",
+          "text": "Provide a Prod environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-7",
+          "text": "Provide a DR environment located in the United Kingdom.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-8",
+          "text": "All data must stay in the United Kingdom.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "all data must stay in the United Kingdom"
+          }
+        },
+        {
+          "id": "C-9",
+          "text": "Processing of personal data must follow GDPR.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "GDPR"
+          }
+        },
+        {
+          "id": "C-10",
+          "text": "No payment may be made without approval from a human adjuster.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Human adjusters approve every payment"
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "D-1",
+          "text": "Integration with Duck Creek through its REST API to read policy, cover and claim data and to write claim status updates.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "check policy cover"
+          }
+        },
+        {
+          "id": "D-2",
+          "text": "Integration with ServiceNow through its REST API to create and update claim cases and to assign cases to adjusters.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "cooperating AI agents that read new claims"
+          }
+        },
+        {
+          "id": "D-3",
+          "text": "Integration with the insurer's claims intake channel through an event feed that delivers each new claim and its attachments.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "read new claims"
+          }
+        },
+        {
+          "id": "D-4",
+          "text": "Integration with the insurer's email service through an API to send evidence requests, reminders and status notifications to customers.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "request missing evidence from customers"
+          }
+        },
+        {
+          "id": "D-5",
+          "text": "Integration with the insurer's payment system through an approval event that carries the adjuster's approval and the approved amount.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Human adjusters approve every payment"
+          }
+        },
+        {
+          "id": "D-6",
+          "text": "Integration with the insurer's single sign-on directory through a standard identity protocol to authenticate adjusters and assign roles.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Human adjusters approve every payment"
+          }
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "A-1",
+          "text": "The cloud provider, region and environments given in the request header are binding constraints.",
+          "reason": "They were stated outside the use case and NFR text, so no quote can be cited."
+        },
+        {
+          "id": "A-2",
+          "text": "The insurer already uses Duck Creek for policy and claim records and ServiceNow for case management.",
+          "reason": "Both products are named in the request as existing business tools."
+        }
+      ]
+    }
+  }
+}

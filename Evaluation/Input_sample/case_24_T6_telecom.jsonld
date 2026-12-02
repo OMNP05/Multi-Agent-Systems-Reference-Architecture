@@ -1,0 +1,543 @@
+{
+  "@context": {
+    "@vocab": "https://example.invalid/agentic-bom#"
+  },
+  "@type": "Agent1Output",
+  "@id": "urn:run:ec228f6416374048a3eb4629f91ae355:requirements-and-flow",
+  "schema_version": "1.0",
+  "agent": {
+    "name": "requirements-and-flow",
+    "version": "1.0.0",
+    "model": "claude-sonnet-5-5"
+  },
+  "request_id": "ec228f6416374048a3eb4629f91ae355",
+  "version": 1,
+  "status": "draft",
+  "created_at": "2026-11-30T10:20:41+00:00",
+  "inputs_digest": "sha256:909753961a7f120e7afb50cbb66a95ed7cef736e1f83058f67acd9c929ba2344",
+  "depends_on": [],
+  "cloud_provider": "aws",
+  "region": "us-east-2",
+  "environments": [
+    "Dev",
+    "SIT",
+    "UAT",
+    "Perf",
+    "Prod"
+  ],
+  "validation": {
+    "status": "valid",
+    "issues": [],
+    "llm_calls": 2
+  },
+  "content": {
+    "requirements": {
+      "summary": "Build one analytics data lake for network performance, usage and billing data for a national telecom operator with 100,000 employees and users, on AWS in us-east-2 across Dev, SIT, UAT, Perf and Prod. Engineers, finance and marketing run reports and models on it, and finance data is held under SOX controls.",
+      "functional": [
+        {
+          "id": "FR-1",
+          "text": "Ingest network performance measurements from network elements as continuous event streams into the analytics store.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "network performance"
+          }
+        },
+        {
+          "id": "FR-2",
+          "text": "Ingest subscriber usage records for voice, messaging and mobile data sessions as both streams and daily batch files.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "network performance, usage and billing data"
+          }
+        },
+        {
+          "id": "FR-3",
+          "text": "Load billing data from the Amdocs billing system into the analytics store once per day, with a record count check against the source.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "usage and billing data"
+          }
+        },
+        {
+          "id": "FR-4",
+          "text": "Validate every incoming record against its registered schema and move malformed records to a quarantine area with a recorded rejection reason.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "one analytics store"
+          }
+        },
+        {
+          "id": "FR-5",
+          "text": "Maintain a data catalog that lists every dataset with its owner, schema, data classification and refresh schedule, searchable by all users.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "one analytics store"
+          }
+        },
+        {
+          "id": "FR-6",
+          "text": "Let network engineers query network performance data with SQL and save the queries for reuse.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Engineers, finance and marketing run reports"
+          }
+        },
+        {
+          "id": "FR-7",
+          "text": "Let finance users run reconciliation reports that compare usage records with billed amounts per billing cycle.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "finance"
+          }
+        },
+        {
+          "id": "FR-8",
+          "text": "Let marketing users build customer segments from usage data using pseudonymised subscriber identifiers.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "marketing run reports and models"
+          }
+        },
+        {
+          "id": "FR-9",
+          "text": "Provide a workspace where data scientists train, evaluate and run models on data in the analytics store.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "run reports and models on it"
+          }
+        },
+        {
+          "id": "FR-10",
+          "text": "Provide dashboards for network key performance indicators that refresh at least every 5 minutes.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "network performance"
+          }
+        },
+        {
+          "id": "FR-11",
+          "text": "Deliver scheduled reports to named recipient lists as CSV or PDF files by email at the configured time.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "run reports"
+          }
+        },
+        {
+          "id": "FR-12",
+          "text": "Allow authorised users to export query results as files, with each export recorded in the audit log.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "run reports and models"
+          }
+        },
+        {
+          "id": "FR-13",
+          "text": "Enforce role-based access so that engineering, finance and marketing users see only the datasets granted to their role.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Engineers, finance and marketing"
+          }
+        },
+        {
+          "id": "FR-14",
+          "text": "Authenticate all users through the operator's corporate identity provider with single sign-on.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "100,000 employees"
+          }
+        },
+        {
+          "id": "FR-15",
+          "text": "Keep finance datasets in a restricted zone that only users in the finance role and designated auditors can read.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "finance data is subject to financial reporting controls"
+          }
+        },
+        {
+          "id": "FR-16",
+          "text": "Replace subscriber identifiers such as phone numbers with pseudonymous keys in all datasets available to engineering and marketing users.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "usage and billing data"
+          }
+        },
+        {
+          "id": "FR-17",
+          "text": "Record an audit entry for every change to finance data, including user, time, old value and new value.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "financial reporting controls"
+          }
+        },
+        {
+          "id": "FR-18",
+          "text": "Track data lineage from source system to report so that any figure in a finance report can be traced to its source records.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "financial reporting controls"
+          }
+        },
+        {
+          "id": "FR-19",
+          "text": "Apply retention rules per dataset that archive and then delete data automatically when its retention period ends.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "one analytics store"
+          }
+        },
+        {
+          "id": "FR-20",
+          "text": "Support reprocessing of historical data to correct errors, keeping the previous version of each corrected dataset.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "billing data"
+          }
+        },
+        {
+          "id": "FR-21",
+          "text": "Run automated data quality checks for completeness and duplicates on each dataset daily and publish the results to data owners.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "one analytics store"
+          }
+        }
+      ],
+      "non_functional": [
+        {
+          "id": "NFR-1",
+          "text": "Hold 100 TB of data at go-live, accept growth of 4 TB per month, and provide capacity for 400 TB within five years.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "network performance, usage and billing data"
+          }
+        },
+        {
+          "id": "NFR-2",
+          "text": "Retain raw network performance data for 13 months, usage data for 36 months, and billing and finance data for 7 years, and delete expired data within 30 days of expiry.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "financial reporting controls"
+          }
+        },
+        {
+          "id": "NFR-3",
+          "text": "Ingest a sustained 10,000 records per second and a peak of 20,000 records per second with no data loss, and make each record queryable within 5 minutes of arrival.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "network performance, usage and billing data"
+          }
+        },
+        {
+          "id": "NFR-4",
+          "text": "Support 20,000 concurrent users and 5,000 requests per second at peak, with p95 response time under 3 seconds for dashboard queries and under 60 seconds for ad hoc analytical queries.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "100,000 employees"
+          }
+        },
+        {
+          "id": "NFR-5",
+          "text": "Scale compute automatically to twice the normal peak load within 10 minutes and scale back down when load falls, with no manual intervention.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "Engineers, finance and marketing run reports and models"
+          }
+        },
+        {
+          "id": "NFR-6",
+          "text": "Provide 99.95% monthly availability for the Prod environment for querying and ingestion.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "one analytics store"
+          }
+        },
+        {
+          "id": "NFR-7",
+          "text": "Meet a recovery point objective of 5 minutes and a recovery time objective of 15 minutes by replicating Prod data to a second US region, keep backups for 35 days, and test failover twice per year.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "one analytics store"
+          }
+        },
+        {
+          "id": "NFR-8",
+          "text": "Encrypt all data at rest with AES-256 and in transit with TLS 1.2 or higher, require multi-factor authentication for all users, and review access rights every quarter.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "usage and billing data"
+          }
+        },
+        {
+          "id": "NFR-9",
+          "text": "Meet SOX requirements for finance data: segregation of duties between data loaders and report approvers, and tamper-evident audit logs of finance data access and changes kept for 7 years.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "financial reporting controls"
+          }
+        },
+        {
+          "id": "NFR-10",
+          "text": "Collect logs, metrics and traces from all platform components, raise an alert within 2 minutes of an ingestion failure or a breach of the availability target, and keep operational logs for 13 months.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "one analytics store"
+          }
+        },
+        {
+          "id": "NFR-11",
+          "text": "Keep total run cost across all environments within USD 600,000 per month, with non-production environments at or below 20% of that amount, and alert owners when spend reaches 80% of the ceiling.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "one analytics store"
+          }
+        },
+        {
+          "id": "NFR-12",
+          "text": "Make the Perf environment able to reproduce the Prod peak load of 20,000 concurrent users and 5,000 requests per second for load tests before each major release.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "Engineers, finance and marketing run reports and models"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "id": "C-1",
+          "text": "Deploy on AWS.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-2",
+          "text": "Use the us-east-2 region as the primary region.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-3",
+          "text": "Provide a Dev environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-4",
+          "text": "Provide a SIT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-5",
+          "text": "Provide a UAT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-6",
+          "text": "Provide a Perf environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-7",
+          "text": "Provide a Prod environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-8",
+          "text": "Comply with SOX controls for all finance data held in the analytics store.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "subject to financial reporting controls"
+          }
+        },
+        {
+          "id": "C-9",
+          "text": "Keep all subscriber, usage and billing data, including backups and the second recovery region, within the United States.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-2",
+            "quote": ""
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "D-1",
+          "text": "Daily billing extracts are received from the existing Amdocs billing system as files delivered over secure file transfer.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "usage and billing data"
+          }
+        },
+        {
+          "id": "D-2",
+          "text": "Network performance measurements are received from the operator's existing network element management systems as event streams over a messaging interface.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "network performance"
+          }
+        },
+        {
+          "id": "D-3",
+          "text": "User sign-in and role membership come from the operator's corporate identity provider through a standards-based single sign-on API.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "100,000 employees"
+          }
+        },
+        {
+          "id": "D-4",
+          "text": "The operator's existing business intelligence and reporting tools connect to the analytics store through standard SQL database connections.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "run reports and models"
+          }
+        },
+        {
+          "id": "D-5",
+          "text": "Monthly reconciled finance summary files are sent to the existing financial reporting system by secure file transfer.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "financial reporting controls"
+          }
+        },
+        {
+          "id": "D-6",
+          "text": "Marketing segment lists are delivered as files to the existing marketing campaign tool.",
+          "priority": "could",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "marketing run reports and models"
+          }
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "A-1",
+          "text": "The cloud provider, region and environments given in the request header are binding constraints.",
+          "reason": "They were stated outside the use case and NFR text, so no quote can be cited."
+        },
+        {
+          "id": "A-2",
+          "text": "Subscriber, usage and billing data must stay within the United States.",
+          "reason": "The operator is a national operator and data residency was not stated in the brief text, so no quote can be cited."
+        },
+        {
+          "id": "A-3",
+          "text": "All 100,000 employees are potential users of the platform, and the peak of 20,000 concurrent users is drawn from this group.",
+          "reason": "The brief states the employee count and that engineers, finance and marketing use the store."
+        }
+      ]
+    }
+  }
+}

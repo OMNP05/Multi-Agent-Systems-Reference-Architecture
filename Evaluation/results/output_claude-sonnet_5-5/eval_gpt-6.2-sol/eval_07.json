@@ -1,0 +1,601 @@
+{
+  "case_id": "case_07",
+  "input_file": "case_07_T2_healthcare.jsonld",
+  "output_file": "output_sample/output_07.json",
+  "tier": "T2",
+  "industry": "healthcare",
+  "title": "Insurance claim form processing for a medical clinic group",
+  "employee_count": 250,
+  "agent_status": "NEEDS_INFO",
+  "judge": {
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+  },
+  "agent_model": "claude-sonnet-5-5",
+  "evaluated_at": "2026-12-01T06:27:00+00:00",
+  "partial": false,
+  "metrics": [
+    {
+      "id": "D1",
+      "name": "Schema validity",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": true,
+      "reason": "all 18 keys valid, status NEEDS_INFO, layers valid",
+      "details": {
+        "problems": [],
+        "invalid_layers": [],
+        "extra_keys": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D2",
+      "name": "Evidence verification",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": true,
+      "reason": "19/19 evidence items verified against KB lines",
+      "details": {
+        "checked": 19,
+        "bad": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D3",
+      "name": "KB membership",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": false,
+      "reason": "19/19 components found in catalog and KB",
+      "details": {
+        "bad": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D4",
+      "name": "Requirement linkage",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "19/19 components linked to valid requirements; 22/22 covered requirements have a component",
+      "details": {
+        "component_problems": [],
+        "covered_but_unserved_requirements": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D5",
+      "name": "Coverage",
+      "type": "deterministic",
+      "score": 0.9167,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "22/24 requirements covered; unaddressed list has 1",
+      "details": {
+        "dispositions": {
+          "covered": 22,
+          "deferred_sizing": 1,
+          "unaddressed": 1
+        },
+        "unaddressed_requirements": [
+          {
+            "id": "R22",
+            "reason": "Traces, structured logs, operational metrics (processing time, queue depth, error rate) and on-call alerting have no matching allowed component; only extraction accuracy monitoring is partly covered by Responsible AI & Quality."
+          }
+        ],
+        "not_covered": [
+          {
+            "id": "R16",
+            "disposition": "deferred_sizing"
+          },
+          {
+            "id": "R22",
+            "disposition": "unaddressed"
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "D6",
+      "name": "Requirement fidelity",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "24/24 input FR/NFR found in output; 0 output requirement(s) with no input counterpart",
+      "details": {
+        "expected": 24,
+        "dropped": [],
+        "invented": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D7",
+      "name": "Vendor neutrality",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": true,
+      "reason": "no vendor or product names found",
+      "details": {
+        "hits": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D8",
+      "name": "Unsupported numbers",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "0 of 8 numbers not found in input or evidence",
+      "details": {
+        "numbers_checked": 8,
+        "unsupported": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D9",
+      "name": "Dependency closure",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": false,
+      "reason": "6/6 dependency items closed",
+      "details": {
+        "blocking": [],
+        "recommended_but_missing": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D10",
+      "name": "Redundancy",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": false,
+      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 26",
+      "details": {
+        "duplicate_names": [],
+        "similar_pairs": [],
+        "same_layer_pairs": 26
+      },
+      "error": ""
+    },
+    {
+      "id": "D11",
+      "name": "Status expectation",
+      "type": "deterministic",
+      "score": 0.25,
+      "threshold": 0.75,
+      "passed": false,
+      "gate": false,
+      "reason": "status NEEDS_INFO; inputs are complete so ACCEPTED is expected",
+      "details": {
+        "status": "NEEDS_INFO"
+      },
+      "error": ""
+    },
+    {
+      "id": "D12",
+      "name": "Guardrail agreement",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "6/6 guardrail verdicts reproduced independently",
+      "details": {
+        "comparison": [
+          {
+            "check": "D2",
+            "guardrail": "G3 Evidence verification",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D3",
+            "guardrail": "G2 KB membership",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D4",
+            "guardrail": "G5 Requirement linkage",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D5",
+            "guardrail": "G11 Coverage",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D9",
+            "guardrail": "G8 Dependency closure",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D10",
+            "guardrail": "G9 Redundancy",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "D13",
+      "name": "Operational (info only)",
+      "type": "deterministic",
+      "score": null,
+      "threshold": null,
+      "passed": null,
+      "gate": false,
+      "reason": "85.2s, 1 attempt(s), 19 components",
+      "details": {
+        "duration_seconds": 85.2,
+        "attempts": 1,
+        "retries_in_output": 0,
+        "components": 19,
+        "rejected_components": 25,
+        "agent_model": "claude-sonnet-5-5",
+        "trace_id": "lb-20261130-114919-db794e"
+      },
+      "error": ""
+    },
+    {
+      "id": "F1",
+      "name": "Faithfulness",
+      "type": "deepeval",
+      "score": 1.0,
+      "threshold": 0.8,
+      "passed": true,
+      "gate": false,
+      "reason": "The score is 1.00 because the output aligns with the retrieval context with no contradictions.",
+      "details": {
+        "success": true,
+        "context_items": 20
+      },
+      "error": ""
+    },
+    {
+      "id": "J1",
+      "name": "Requirement Coverage Quality",
+      "type": "deepeval",
+      "score": 0.8,
+      "threshold": 0.7,
+      "passed": true,
+      "gate": false,
+      "reason": "All 12 FRs and 12 NFRs map to R1–R24, with fitting links for OCR and field extraction, below-90% review routing, Epic lookup and writes, and the 95% accuracy gate on 500 forms. The output sensibly flags the tension between 200 GB, 5 GB/month growth, and seven-year retention, and explicitly leaves R22 observability and alerting open. Some links overclaim coverage: browsers do not establish the 2-second p95 target, generic hosting does not establish 99.9% availability during Pacific clinic hours, and lifecycle controls do not show a four-hour RTO or quarterly restore testing. Upload limits and detailed validation checks are also underspecified.",
+      "details": {
+        "success": true,
+        "context_items": 20
+      },
+      "error": ""
+    },
+    {
+      "id": "J2",
+      "name": "NFR Alignment",
+      "type": "deepeval",
+      "score": 0.7,
+      "threshold": 0.7,
+      "passed": true,
+      "gate": false,
+      "reason": "The BOM preserves the input’s numeric targets and maps queue-depth scaling, encryption, clinic-scoped access, HIPAA auditing, retention, and extraction-quality testing to relevant components. It also flags the tension between the 200 GB cap, 5 GB/month growth, and seven-year retention, and asks for clarification on monitoring rather than claiming coverage. However, generic deployment and lifecycle entries do not show how the design would meet 99.9% availability, the 30-second and 2-second p95 targets, the four-hour RTO, or the $6,000 Prod budget and off-hours Dev/UAT scaling. US residency is stated but not tied to concrete controls for us-west-2, including model processing, logs, and backups.",
+      "details": {
+        "success": true,
+        "context_items": 20
+      },
+      "error": ""
+    },
+    {
+      "id": "J3",
+      "name": "Scale Appropriateness",
+      "type": "deepeval",
+      "score": 0.5,
+      "threshold": 0.7,
+      "passed": false,
+      "gate": false,
+      "reason": "For a T2 clinic group with 250 employees, 250 end users, 50 concurrent users, and a 10 RPS peak, the response appropriately avoids multi-region deployment and includes queue-based scaling and backups justified by explicit requirements. However, separate BPM and agent orchestration, a generative model, MCP connectors, and a data lake or warehouse make the BOM heavier than the fixed claims workflow warrants. It also leaves required monitoring and alerting unaddressed and does not specify how the generic components would be deployed across Dev, UAT, and Prod in us-west-2.",
+      "details": {
+        "success": false,
+        "context_items": 20
+      },
+      "error": ""
+    },
+    {
+      "id": "J4",
+      "name": "Justification Quality",
+      "type": "deepeval",
+      "score": 0.8,
+      "threshold": 0.7,
+      "passed": true,
+      "gate": false,
+      "reason": "Most justifications tie components to concrete needs, including staff review below 90% confidence or after ambiguous Epic matches, six-year HIPAA audit retention, and 95% extraction accuracy on 500 labelled forms. Some merely restate their purpose, notably Identity & Delegation, while others assume without evidence that an LLM, agent orchestration, or MCP is necessary. The GCP references support several logical roles but do not substantiate deployment on AWS in us-west-2 across Dev, UAT, and Prod.",
+      "details": {
+        "success": true,
+        "context_items": 20
+      },
+      "error": ""
+    },
+    {
+      "id": "J5",
+      "name": "Component Selection Quality",
+      "type": "deepeval",
+      "score": 0.6,
+      "threshold": 0.7,
+      "passed": false,
+      "gate": false,
+      "reason": "The selection covers staff SSO/MFA and clinic-level access, encryption and secrets, HIPAA auditing, retention, and backup and recovery. Most rejections are justified, and deferring the 200 GB sizing is reasonable given 5 GB/month growth and seven-year retention. However, mandatory PHI-free telemetry and five-minute on-call alerting are left unaddressed. The fixed workflow and Epic web API do not justify separate agent orchestration or MCP, and the need for a generative model and warehouse is not established. The retrieval context confirms the logical component names through GCP examples, but does not validate an AWS us-west-2 deployment across Dev, UAT, and Prod.",
+      "details": {
+        "success": false,
+        "context_items": 20
+      },
+      "error": ""
+    },
+    {
+      "id": "V1",
+      "name": "Outcome gate",
+      "type": "deepeval",
+      "score": 0.0,
+      "threshold": 0.7,
+      "passed": false,
+      "gate": false,
+      "reason": "Outcome gate scored 0.0 because both judgment nodes returned False. First, the status was NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, with R16 deferred and R22 unaddressed. Second, although some questions concerned genuinely missing details, the input already specified Epic’s web API for patient lookup and claim writes and confirmed an existing SSO provider. R22 was also specified in the input, so leaving it unaddressed was an output gap. The traversal ended at the deterministic False verdict.",
+      "details": {
+        "success": false
+      },
+      "error": ""
+    }
+  ],
+  "composite": 0.7637,
+  "grade": "B",
+  "hard_fail": [],
+  "group_scores": {
+    "D": 0.9306,
+    "F": 1.0,
+    "J": 0.68,
+    "V": 0.0
+  },
+  "missing_groups": [],
+  "components": [
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "layer": "User",
+      "satisfies": [
+        "R1",
+        "R8",
+        "R17"
+      ]
+    },
+    {
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "layer": "Channels",
+      "satisfies": [
+        "R1",
+        "R8",
+        "R11",
+        "R12",
+        "R14"
+      ]
+    },
+    {
+      "id": "document-processing",
+      "name": "Document Processing",
+      "layer": "Business Process – Workflows & Applications",
+      "satisfies": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R12",
+        "R14"
+      ]
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "layer": "Business Process – Workflows & Applications",
+      "satisfies": [
+        "R7",
+        "R9",
+        "R11",
+        "R12"
+      ]
+    },
+    {
+      "id": "agent-orchestration",
+      "name": "Agent Orchestration",
+      "layer": "Agentic Orchestration",
+      "satisfies": [
+        "R7",
+        "R10",
+        "R14"
+      ]
+    },
+    {
+      "id": "generative-ai-model",
+      "name": "Generative AI Model",
+      "layer": "AI Model",
+      "satisfies": [
+        "R3",
+        "R4",
+        "R5",
+        "R6"
+      ]
+    },
+    {
+      "id": "skill-mgmt-hitl-gateway",
+      "name": "Skill Mgmt / HITL Gateway",
+      "layer": "Agentic Orchestration",
+      "satisfies": [
+        "R6",
+        "R8",
+        "R10"
+      ]
+    },
+    {
+      "id": "model-tool-connectors-mcp",
+      "name": "Model-Tool Connectors (MCP)",
+      "layer": "Tool & Integration",
+      "satisfies": [
+        "R9",
+        "R10"
+      ]
+    },
+    {
+      "id": "erp-crm-itsm",
+      "name": "ERP / CRM / ITSM",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R9",
+        "R10"
+      ]
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R6",
+        "R11",
+        "R14",
+        "R18"
+      ]
+    },
+    {
+      "id": "data-lake-warehouse",
+      "name": "Data Lake / Warehouse",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R1",
+        "R16",
+        "R19"
+      ]
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "layer": "Deployment Layer",
+      "satisfies": [
+        "R13",
+        "R14",
+        "R15",
+        "R21",
+        "R24"
+      ]
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R17"
+      ]
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R17"
+      ]
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R17",
+        "R18",
+        "R21"
+      ]
+    },
+    {
+      "id": "perimeter-threat-posture",
+      "name": "Perimeter & Threat Posture",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R17",
+        "R21"
+      ]
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R17",
+        "R18"
+      ]
+    },
+    {
+      "id": "responsible-ai-quality",
+      "name": "Responsible AI & Quality",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R23"
+      ]
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R19",
+        "R20",
+        "R24"
+      ]
+    }
+  ],
+  "needs_info": [
+    "R2 is ambiguous (The target format of the machine-readable representation is not stated.): Read the text of each scanned claim form, including printed and handwritten entries, and produce a machine-readable representation of the page.. What exactly is required?",
+    "R7 is ambiguous (The list of required fields and the accepted code formats are not specified.): Validate extracted data before submission by checking required fields are present, dates are valid, procedure and diagnosis codes are in valid code formats, and line amounts sum to the total.. What exactly is required?",
+    "R9 is ambiguous (The interface used to write to the record system is not stated.): Write approved claim data to the patient's record in Epic and store the returned Epic record reference against the claim.. What exactly is required?",
+    "R12 is ambiguous (The criteria for unreadable or incomplete are not defined.): Reject unreadable or incomplete scans with a stated reason and let staff rescan and resubmit the form.. What exactly is required?",
+    "Conflicting requirements: Storage is capped at 200 GB in total while growing by about 5 GB per month, yet claim images and extracted data must be kept for 7 years after submission, so retained data would exceed the 200 GB cap over the retention period.. Which one applies?",
+    "Which interface does the clinical record system expose for patient search and for writing claim data and returning a record reference, and is a test environment available?",
+    "What is the authoritative source that maps each staff member to their clinic and role?",
+    "Is there an existing workforce identity provider with multi-factor authentication to integrate for single sign-on?",
+    "What quality or completeness criteria define an unreadable or incomplete scan that must be rejected?",
+    "Which fields are mandatory and which procedure and diagnosis code formats are valid for validation?",
+    "Which existing monitoring and alerting capability should record traces, logs and metrics and notify the on-call team?"
+  ]
+}

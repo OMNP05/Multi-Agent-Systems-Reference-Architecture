@@ -1,0 +1,1924 @@
+{
+  "schema_version": "1.0",
+  "request_id": "a95187b005ec4ce8bfcd63cbd9c1a551",
+  "trace_id": "lb-20261202-055405-893523",
+  "status": "NEEDS_INFO",
+  "versions": {
+    "module": "1.0.0",
+    "prompt": "478328013c2a",
+    "kb": "sha256:eae56908bfb7"
+  },
+  "requirements": [
+    {
+      "id": "R1",
+      "type": "FR",
+      "category": "policy",
+      "text": "Answer employee questions about company leave and HR policies in plain language.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R2",
+      "type": "FR",
+      "category": "citation",
+      "text": "Cite the policy document used for each policy answer.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R3",
+      "type": "FR",
+      "category": "balance",
+      "text": "Report the employee's current leave balance from their HR record.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R4",
+      "type": "FR",
+      "category": "filing",
+      "text": "File a leave request in the HR system on behalf of the employee.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R5",
+      "type": "FR",
+      "category": "confirmation",
+      "text": "Require the employee to confirm the dates and leave type before filing.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R6",
+      "type": "FR",
+      "category": "notification",
+      "text": "Notify the employee's manager in chat when a leave request is filed.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R7",
+      "type": "FR",
+      "category": "notification",
+      "text": "Include the employee name, dates, leave type and remaining balance in the manager notification.",
+      "ambiguous": true,
+      "ambiguity_note": "It is not specified whether remaining balance should reflect the newly filed request.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R8",
+      "type": "FR",
+      "category": "approval",
+      "text": "Let the manager approve or reject a leave request using a chat button.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R9",
+      "type": "FR",
+      "category": "approval",
+      "text": "Record the manager's decision in the HR system.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R10",
+      "type": "FR",
+      "category": "notification",
+      "text": "Notify the employee in chat of the approval or rejection.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R11",
+      "type": "NFR",
+      "category": "latency",
+      "text": "Notify the employee within one minute of the manager's decision.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R12",
+      "type": "FR",
+      "category": "orchestration",
+      "text": "Use cooperating agents to coordinate policy answers, request filing and notifications.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R13",
+      "type": "FR",
+      "category": "routing",
+      "text": "Use a routing agent to dispatch each employee message to the appropriate specialist agent.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R14",
+      "type": "FR",
+      "category": "escalation",
+      "text": "Hand the conversation over in chat to the two-person HR team when the policy documents do not support an answer.",
+      "ambiguous": true,
+      "ambiguity_note": "The handoff destination and how HR takes ownership are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R15",
+      "type": "FR",
+      "category": "validation",
+      "text": "Reject requests before filing when the requested days exceed the employee's balance.",
+      "ambiguous": true,
+      "ambiguity_note": "The rules for counting requested days and accounting for pending leave are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R16",
+      "type": "FR",
+      "category": "explanation",
+      "text": "Explain an insufficient-balance rejection to the employee.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R17",
+      "type": "NFR",
+      "category": "availability",
+      "text": "Maintain 99.5% availability in Prod each calendar month.",
+      "ambiguous": true,
+      "ambiguity_note": "The availability measurement boundary and treatment of upstream outages are unspecified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R18",
+      "type": "NFR",
+      "category": "latency",
+      "text": "Return policy answers within 8 seconds at p95.",
+      "ambiguous": true,
+      "ambiguity_note": "The start and end events for measuring response time are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R19",
+      "type": "NFR",
+      "category": "latency",
+      "text": "Complete leave request filing within 15 seconds at p95.",
+      "ambiguous": true,
+      "ambiguity_note": "The timing boundary, including whether employee confirmation time is excluded, is not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R20",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Support 15 concurrent users.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R21",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Support a peak of 3 requests per second.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R22",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Support a total population of 50 employees.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R23",
+      "type": "NFR",
+      "category": "security",
+      "text": "Encrypt employee data in transit.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R24",
+      "type": "NFR",
+      "category": "security",
+      "text": "Encrypt employee data at rest.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R25",
+      "type": "NFR",
+      "category": "identity",
+      "text": "Restrict access to employees authenticated through single sign-on.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R26",
+      "type": "NFR",
+      "category": "authorization",
+      "text": "Allow employees to view only their own leave data.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R27",
+      "type": "NFR",
+      "category": "authorization",
+      "text": "Allow managers to view only requests from their direct reports.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R28",
+      "type": "NFR",
+      "category": "cost",
+      "text": "Keep recurring cloud and model usage cost below 800 USD per month in Prod.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R29",
+      "type": "NFR",
+      "category": "cost",
+      "text": "Keep recurring cloud and model usage cost below 150 USD per month in Dev.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R30",
+      "type": "NFR",
+      "category": "audit",
+      "text": "Log every agent action, tool call and error with a trace identifier.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R31",
+      "type": "NFR",
+      "category": "retention",
+      "text": "Retain the trace logs for 12 months.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R32",
+      "type": "NFR",
+      "category": "alerting",
+      "text": "Alert the HR team when the error rate exceeds 5% over 15 minutes.",
+      "ambiguous": true,
+      "ambiguity_note": "The error-rate denominator and the HR alert destination are unspecified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R33",
+      "type": "NFR",
+      "category": "backup",
+      "text": "Back up conversation history, audit logs and policy documents daily.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R34",
+      "type": "NFR",
+      "category": "recovery",
+      "text": "Meet a recovery point objective of 24 hours for the backed-up data.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R35",
+      "type": "NFR",
+      "category": "recovery",
+      "text": "Meet a recovery time objective of 8 hours for the backed-up data.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R36",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Keep total stored data below 20 GB.",
+      "ambiguous": true,
+      "ambiguity_note": "It is not specified whether backups and derived indexes count toward the total.",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R37",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Keep stored-data growth below 5 GB per year.",
+      "ambiguous": true,
+      "ambiguity_note": "It is not specified which copies count or how annual growth is measured.",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R38",
+      "type": "NFR",
+      "category": "retention",
+      "text": "Retain conversation records for 24 months.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    }
+  ],
+  "components": [
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "layer": "User",
+      "purpose": "Represent the employees, managers and HR staff who use the assistant.",
+      "justification": "The application serves internal employees whose roles determine which interactions and records they can access.",
+      "satisfies": [
+        "R8",
+        "R14",
+        "R22",
+        "R25",
+        "R26",
+        "R27"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:20",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Layer: User",
+          "quote": "| Enterprise Users | → Cloud Identity + Workforce IDP + IAP. Examples: Marketing, Finance, HR |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "co-pilot-chat",
+      "name": "Co-pilot Chat",
+      "layer": "Channels",
+      "purpose": "Provide the chat interface for employee questions, filing confirmations, manager decisions, notifications and HR handoffs.",
+      "justification": "The required chat channel must both render messages and accept authenticated button interactions from managers.",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R10",
+        "R14",
+        "R16"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:37",
+          "source": "03_GCP_BOM.md",
+          "section": "Table A (left)",
+          "quote": "| Co-pilot Chat | Vertex AI Agent Builder |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Verify that the required chat integration supports interactive callbacks and HR handoff."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "layer": "Business Process – Workflows & Applications",
+      "purpose": "Enforce the order of balance validation, confirmed filing, manager notification, decision writeback and employee notification.",
+      "justification": "Agent routing does not replace the business workflow that prevents invalid writes and triggers notifications from recorded outcomes.",
+      "satisfies": [
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R10",
+        "R11",
+        "R15",
+        "R19"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:38",
+          "source": "03_GCP_BOM.md",
+          "section": "Table A (left)",
+          "quote": "| BPM / RPA | Cloud Workflows / App Integration |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Confirm filing succeeds before notifying the manager.",
+        "Test the decision-to-notification path against the stated timing target."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "hr-talent",
+      "name": "HR & Talent",
+      "layer": "Business Process – Workflows & Applications",
+      "purpose": "Represent the existing HR application integration for employee records, leave balances, requests and decisions.",
+      "justification": "The specified HR application is the source for balance reads and the destination for request and decision writes.",
+      "satisfies": [
+        "R3",
+        "R4",
+        "R7",
+        "R9",
+        "R15"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:67",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Layer: Business Process – Workflows & Applications",
+          "quote": "| Workday on GCP | HR & Talent |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "The reference establishes the logical HR capability, not a replacement for the existing system."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "agent-orchestration",
+      "name": "Agent Orchestration",
+      "layer": "Agentic Orchestration",
+      "purpose": "Route employee messages to specialist agents and coordinate their work with the leave workflow.",
+      "justification": "The requirements explicitly call for cooperating agents and a dedicated routing agent.",
+      "satisfies": [
+        "R12",
+        "R13",
+        "R14"
+      ],
+      "required_by": [
+        "skill-mgmt-hitl-gateway"
+      ],
+      "evidence": [
+        {
+          "id": "03:40",
+          "source": "03_GCP_BOM.md",
+          "section": "Table A (left)",
+          "quote": "| Agent Orchestration | Vertex AI Agent Builder / Agent Engine |"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "generative-ai-model",
+          "kind": "requires"
+        }
+      ],
+      "constraints_assumptions": [],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "skill-mgmt-hitl-gateway",
+      "name": "Skill Mgmt / HITL Gateway",
+      "layer": "Agentic Orchestration",
+      "purpose": "Pause automation for employee confirmation and manager decisions, and pass unanswered policy conversations to HR.",
+      "justification": "The application needs explicit human checkpoints before filing and recording decisions, plus a way to hand off work that the assistant cannot complete.",
+      "satisfies": [
+        "R5",
+        "R8",
+        "R14"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:43",
+          "source": "03_GCP_BOM.md",
+          "section": "Table A (left)",
+          "quote": "| Skill Mgmt / HITL Gateway | Agent Tools / Workflows + Pub/Sub |"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "agent-orchestration",
+          "kind": "requires"
+        }
+      ],
+      "constraints_assumptions": [
+        "Recheck the manager's authorization when the decision button is used."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "model-tool-connectors-mcp",
+      "name": "Model-Tool Connectors (MCP)",
+      "layer": "Tool & Integration",
+      "purpose": "Expose controlled HR record operations and chat messaging operations to the specialist agents.",
+      "justification": "The agents need governed tool calls to read balances, file requests, write decisions, send notifications and initiate handoffs.",
+      "satisfies": [
+        "R3",
+        "R4",
+        "R6",
+        "R7",
+        "R9",
+        "R10",
+        "R14",
+        "R15",
+        "R30"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:44",
+          "source": "03_GCP_BOM.md",
+          "section": "Table A (left)",
+          "quote": "| Model-Tool Connectors (MCP) | Custom MCP server (Cloud Run) |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Verify supported operations and credential scopes in both existing services.",
+        "Propagate trace identifiers across tool calls."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "context-engineering",
+      "name": "Context Engineering",
+      "layer": "Knowledge & Memory",
+      "purpose": "Supply the answering agent with retrieved policy passages and their document identifiers.",
+      "justification": "Plain-language answers must be grounded in identifiable sources, and unsupported questions must be distinguishable from answerable ones.",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R14"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:136",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Layer: Knowledge & Memory",
+          "quote": "| Core | Context Engineering | Core capability |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Keep source identifiers attached to retrieved passages through answer generation."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "vector-db-rag-pipeline",
+      "name": "Vector DB / RAG Pipeline",
+      "layer": "Knowledge & Memory",
+      "purpose": "Retrieve relevant company policy passages and their source metadata.",
+      "justification": "The assistant needs to find evidence for employee questions in the policy corpus, cite the source document and escalate when the corpus does not support an answer.",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R14",
+        "R18"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:54",
+          "source": "03_GCP_BOM.md",
+          "section": "Table B (right)",
+          "quote": "| Vector DB / RAG Pipeline | Vertex AI Search / Vector Search |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Measure retrieval as part of end-to-end policy-answer latency."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "long-term-knowledge-memory",
+      "name": "Long-Term Knowledge Memory",
+      "layer": "Knowledge & Memory",
+      "purpose": "Persist conversation records beyond an active chat so they remain available for HR handoff, backup and retention.",
+      "justification": "Conversation records must outlast live sessions and be recoverable from backup.",
+      "satisfies": [
+        "R14",
+        "R33",
+        "R38"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:53",
+          "source": "03_GCP_BOM.md",
+          "section": "Table B (right)",
+          "quote": "| Long-Term Knowledge Memory | Firestore |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Persist required conversation records without copying authoritative leave balances into agent memory."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "generative-ai-model",
+      "name": "Generative AI Model",
+      "layer": "AI Model",
+      "purpose": "Generate plain-language policy answers and explain insufficient-balance rejections using supplied facts.",
+      "justification": "The assistant needs natural-language generation; policy evidence and the balance validation result come from retrieval and the workflow, not from the model.",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R16",
+        "R18"
+      ],
+      "required_by": [
+        "agent-orchestration"
+      ],
+      "evidence": [
+        {
+          "id": "03:56",
+          "source": "03_GCP_BOM.md",
+          "section": "Table B (right)",
+          "quote": "| Generative AI Model | Vertex AI (Gemini) |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Benchmark inference latency as part of the end-to-end answer path."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "layer": "Deployment Layer",
+      "purpose": "Run the assistant and its integration workloads against the required availability, latency and load targets.",
+      "justification": "The agentic workloads need a runtime, and the availability and latency targets depend on the runtime and its upstream dependencies.",
+      "satisfies": [
+        "R11",
+        "R17",
+        "R18",
+        "R19",
+        "R20",
+        "R21",
+        "R22"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:64",
+          "source": "03_GCP_BOM.md",
+          "section": "Table B (right)",
+          "quote": "| Deployment Layer | GKE / Cloud Run / Distributed Cloud |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Validate end-to-end availability and latency under the stated load; hosting alone does not guarantee them."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "layer": "Security & Governance",
+      "purpose": "Authenticate employees through workforce single sign-on and preserve caller identity across delegated actions.",
+      "justification": "The application must identify the employee filing a request and the manager acting on it before applying record-level access rules.",
+      "satisfies": [
+        "R4",
+        "R8",
+        "R25",
+        "R26",
+        "R27"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:233",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Security",
+          "quote": "| IDENTITY & DELEGATION (Engagement & Multi-Agent) | Cloud Identity + Workload Identity Federation |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "layer": "Security & Governance",
+      "purpose": "Enforce employee ownership and manager direct-report authorization when leave records are disclosed or acted on.",
+      "justification": "Authentication alone does not enforce these record-level restrictions; access checks must also apply to chat notifications and decision callbacks.",
+      "satisfies": [
+        "R6",
+        "R7",
+        "R8",
+        "R25",
+        "R26",
+        "R27"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:242",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Governance",
+          "quote": "| ACCESS & MODEL REGISTRY (Users & AI Model) | Cloud IAM; Apigee / API Hub (Agent Registry); Vertex AI Model Registry; Cloud IAM (RBAC/ABAC) |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Select the access-control capability only; a model registry is not required by these requirements."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "layer": "Security & Governance",
+      "purpose": "Protect employee data in transit and at rest and safeguard credentials for connected systems.",
+      "justification": "Encryption must cover employee data exchanged across integration boundaries and copies persisted in application stores, logs and backups.",
+      "satisfies": [
+        "R23",
+        "R24"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:236",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Security",
+          "quote": "| DATA, SECRETS & PRIVACY (Knowledge & Enterprise Data) | Cloud KMS + Secret Manager; Cloud Sensitive Data Protection (DLP); Vertex Search Access Controls & GCS ACLs |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Verify transport encryption at each integration boundary, including callback ingress."
+      ],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "layer": "Security & Governance",
+      "purpose": "Correlate audit events across agents and tools and alert the HR team when the application error threshold is breached.",
+      "justification": "The reference describes cross-layer transaction traces and threshold evaluation; this application must extend those controls to all specified events and the HR alert.",
+      "satisfies": [
+        "R30",
+        "R32"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "01:64",
+          "source": "01_Architecture_Overview.md",
+          "section": "3. Layer purposes (as stated on the L3 pages)",
+          "quote": "| Security & Governance | Cross-cutting security and governance concerns (identity, adversarial defense, sandboxing, data privacy, perimeter, access/model registry, responsible AI, FinOps). |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Configure application error-rate evaluation and alert delivery; the reference does not specify this alert rule."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "layer": "Security & Governance",
+      "purpose": "Track recurring spend by environment and govern storage growth, retention, backups and recovery.",
+      "justification": "The application needs separate cost controls for Prod and Dev and lifecycle controls for logs, conversations and policy documents.",
+      "satisfies": [
+        "R28",
+        "R29",
+        "R31",
+        "R33",
+        "R34",
+        "R35",
+        "R36",
+        "R37",
+        "R38"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:244",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Governance",
+          "quote": "| FINOPS & DATA LIFECYCLE (Data & Infra) | Cloud Billing / Recommender; Data Catalog / Lifecycle; Backup and DR Service |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Validate the cost caps against measured usage and prove recovery objectives through restore tests.",
+        "Track storage volume and growth without shortening required retention periods."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    }
+  ],
+  "rejected_components": [
+    {
+      "id": "a2a-protocol",
+      "name": "A2A Protocol",
+      "reason": "Routing and specialist collaboration can occur within the orchestrator; no independently hosted agents or interoperable agent endpoints are specified.",
+      "detail": ""
+    },
+    {
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "reason": "The specified integrations can use scoped connectors without a separate gateway or discovery registry.",
+      "detail": ""
+    },
+    {
+      "id": "task-decomposition-planning",
+      "name": "Task Decomposition & Planning",
+      "reason": "The router dispatches known intents and the workflow controls known steps; dynamic planning is not required.",
+      "detail": ""
+    },
+    {
+      "id": "reasoning-action",
+      "name": "Reasoning & Action",
+      "reason": "Grounded answer generation, explicit orchestration and controlled tool calls cover the required behavior without a separate autonomous action loop.",
+      "detail": ""
+    },
+    {
+      "id": "reflection",
+      "name": "Reflection",
+      "reason": "No agent self-evaluation loop is required; insufficient policy evidence triggers HR handoff.",
+      "detail": ""
+    },
+    {
+      "id": "short-term-session-memory",
+      "name": "Short-Term Session Memory",
+      "reason": "Conversation records and handoff context can use the selected persistent memory; a separate session cache is not required.",
+      "detail": ""
+    },
+    {
+      "id": "erp-crm-itsm",
+      "name": "ERP / CRM / ITSM",
+      "reason": "The specified system of record is covered by HR & Talent; no separate system in this category is required.",
+      "detail": ""
+    },
+    {
+      "id": "document-processing",
+      "name": "Document Processing",
+      "reason": "Retrieval from policy documents is required, but scanned documents, OCR and separate document extraction are not specified.",
+      "detail": ""
+    },
+    {
+      "id": "knowledge-graph-vector-db",
+      "name": "Knowledge Graph / Vector DB",
+      "reason": "The selected RAG pipeline covers policy retrieval without requiring a separate graph or vector store.",
+      "detail": ""
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "reason": "Leave transactions stay in the existing HR system, and persistent conversation records are covered by Long-Term Knowledge Memory.",
+      "detail": ""
+    },
+    {
+      "id": "guardrail-routing",
+      "name": "Guardrail & Routing",
+      "reason": "The routing requirement concerns specialist agents, not foundation models; the requested business checks are enforced by the workflow and access controls.",
+      "detail": ""
+    },
+    {
+      "id": "code-execution-sandbox",
+      "name": "Code Execution Sandbox",
+      "reason": "The assistant invokes approved integrations and does not execute arbitrary code.",
+      "detail": ""
+    }
+  ],
+  "unaddressed_requirements": [],
+  "needs_info": [
+    {
+      "key": "clarify_R7",
+      "question": "R7 is ambiguous (It is not specified whether remaining balance should reflect the newly filed request.): Include the employee name, dates, leave type and remaining balance in the manager notification.. What exactly is required?",
+      "requirement_ids": [
+        "R7"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R14",
+      "question": "R14 is ambiguous (The handoff destination and how HR takes ownership are not specified.): Hand the conversation over in chat to the two-person HR team when the policy documents do not support an answer.. What exactly is required?",
+      "requirement_ids": [
+        "R14"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R15",
+      "question": "R15 is ambiguous (The rules for counting requested days and accounting for pending leave are not specified.): Reject requests before filing when the requested days exceed the employee's balance.. What exactly is required?",
+      "requirement_ids": [
+        "R15"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R17",
+      "question": "R17 is ambiguous (The availability measurement boundary and treatment of upstream outages are unspecified.): Maintain 99.5% availability in Prod each calendar month.. What exactly is required?",
+      "requirement_ids": [
+        "R17"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R18",
+      "question": "R18 is ambiguous (The start and end events for measuring response time are not specified.): Return policy answers within 8 seconds at p95.. What exactly is required?",
+      "requirement_ids": [
+        "R18"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R19",
+      "question": "R19 is ambiguous (The timing boundary, including whether employee confirmation time is excluded, is not specified.): Complete leave request filing within 15 seconds at p95.. What exactly is required?",
+      "requirement_ids": [
+        "R19"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R32",
+      "question": "R32 is ambiguous (The error-rate denominator and the HR alert destination are unspecified.): Alert the HR team when the error rate exceeds 5% over 15 minutes.. What exactly is required?",
+      "requirement_ids": [
+        "R32"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R36",
+      "question": "R36 is ambiguous (It is not specified whether backups and derived indexes count toward the total.): Keep total stored data below 20 GB.. What exactly is required?",
+      "requirement_ids": [
+        "R36"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R37",
+      "question": "R37 is ambiguous (It is not specified which copies count or how annual growth is measured.): Keep stored-data growth below 5 GB per year.. What exactly is required?",
+      "requirement_ids": [
+        "R37"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "policy_corpus",
+      "question": "Where are the authoritative policy documents, how are current versions identified, and what citation format is expected?",
+      "requirement_ids": [
+        "R1",
+        "R2",
+        "R14",
+        "R33"
+      ],
+      "blocks": [
+        "Context Engineering",
+        "Vector DB / RAG Pipeline",
+        "FinOps & Data Lifecycle"
+      ]
+    },
+    {
+      "key": "hr_integration",
+      "question": "Which HR interfaces support balance reads, request creation and decision writeback, and what is the authoritative source for current reporting relationships?",
+      "requirement_ids": [
+        "R3",
+        "R4",
+        "R6",
+        "R7",
+        "R9",
+        "R15",
+        "R27"
+      ],
+      "blocks": [
+        "HR & Talent",
+        "Model-Tool Connectors (MCP)",
+        "Access & Model Registry"
+      ]
+    },
+    {
+      "key": "leave_balance_rules",
+      "question": "How are requested days counted, how do pending requests affect availability, and should the manager notification show the balance before or after the new request?",
+      "requirement_ids": [
+        "R7",
+        "R15",
+        "R16"
+      ],
+      "blocks": [
+        "BPM / RPA"
+      ]
+    },
+    {
+      "key": "chat_and_identity",
+      "question": "What workforce identity provider and account mapping are used, and which chat destination and ownership process should HR use for handoffs and alerts?",
+      "requirement_ids": [
+        "R8",
+        "R14",
+        "R25",
+        "R26",
+        "R27",
+        "R32"
+      ],
+      "blocks": [
+        "Co-pilot Chat",
+        "Identity & Delegation",
+        "Skill Mgmt / HITL Gateway",
+        "Security & Governance"
+      ]
+    },
+    {
+      "key": "service_measurement",
+      "question": "Which events start and stop the latency measurements, and which user-facing operations and upstream outages count toward Prod availability?",
+      "requirement_ids": [
+        "R11",
+        "R17",
+        "R18",
+        "R19"
+      ],
+      "blocks": [
+        "Deployment Layer",
+        "BPM / RPA"
+      ]
+    },
+    {
+      "key": "error_rate_definition",
+      "question": "Which events count as errors, what is the denominator, and should the error window be rolling or fixed?",
+      "requirement_ids": [
+        "R32"
+      ],
+      "blocks": [
+        "Security & Governance"
+      ]
+    },
+    {
+      "key": "monthly_usage_profile",
+      "question": "What monthly request mix, model usage and environment operating hours should be used to validate recurring cost?",
+      "requirement_ids": [
+        "R28",
+        "R29"
+      ],
+      "blocks": [
+        "FinOps & Data Lifecycle"
+      ]
+    },
+    {
+      "key": "storage_accounting",
+      "question": "Which primary stores, backups, replicas and indexes count toward the storage limits, and how is annual growth measured?",
+      "requirement_ids": [
+        "R31",
+        "R33",
+        "R36",
+        "R37",
+        "R38"
+      ],
+      "blocks": [
+        "FinOps & Data Lifecycle"
+      ]
+    }
+  ],
+  "assumptions": [],
+  "human_review": [
+    "enterprise-users",
+    "co-pilot-chat",
+    "bpm-rpa",
+    "hr-talent",
+    "agent-orchestration",
+    "skill-mgmt-hitl-gateway",
+    "model-tool-connectors-mcp",
+    "context-engineering",
+    "vector-db-rag-pipeline",
+    "long-term-knowledge-memory",
+    "generative-ai-model",
+    "deployment-layer",
+    "identity-delegation",
+    "access-model-registry",
+    "security-governance",
+    "finops-data-lifecycle"
+  ],
+  "warnings": [],
+  "errors": [],
+  "guardrail_summary": {
+    "G1 Structured output": "pass",
+    "G2 KB membership": "pass",
+    "G3 Evidence verification": "pass",
+    "G4 Evidence presence": "pass",
+    "G5 Requirement linkage": "pass",
+    "G6 Requirement id validity": "pass",
+    "G7 Layer validity": "pass",
+    "G8 Dependency closure": "pass",
+    "G9 Redundancy": "pass",
+    "G10 Unsupported specification": "pass",
+    "G11 Coverage": "pass",
+    "G12 Selection consistency": "pass",
+    "G13 Ambiguity gate": "pass",
+    "G14 Justification quality": "pass",
+    "G15 Requirement grounding": "pass"
+  },
+  "summary": {
+    "requirements": 38,
+    "covered": 33,
+    "unaddressed": 0,
+    "components": 17,
+    "rejected": 12,
+    "retries": 0
+  },
+  "catalog": [
+    {
+      "id": "a2a-protocol",
+      "name": "A2A Protocol",
+      "evidence": {
+        "id": "03:18",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Tool & Integration | MCP Connectors, A2A Protocol, API Gateway, Tool Registry, Sandbox | Cloud Run (MCP/A2A), Apigee, Apigee API Hub, Vertex AI Code Interpreter |"
+      }
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "evidence": {
+        "id": "02:242",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Governance",
+        "quote": "| ACCESS & MODEL REGISTRY (Users & AI Model) | Cloud IAM; Apigee / API Hub (Agent Registry); Vertex AI Model Registry; Cloud IAM (RBAC/ABAC) |"
+      }
+    },
+    {
+      "id": "adversarial-ai-model-defense",
+      "name": "Adversarial AI & Model Defense",
+      "evidence": {
+        "id": "02:234",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| ADVERSARIAL AI & MODEL DEFENSE (Agentic & AI Model) | Vertex AI Safety Filter & Model Armor; Vertex AI Agent Policy Gating |"
+      }
+    },
+    {
+      "id": "agent-orchestration",
+      "name": "Agent Orchestration",
+      "evidence": {
+        "id": "03:40",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Agent Orchestration | Vertex AI Agent Builder / Agent Engine |"
+      }
+    },
+    {
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "evidence": {
+        "id": "03:46",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| API Gateway / Tool Registry | Apigee / Apigee API Hub |"
+      }
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "evidence": {
+        "id": "03:38",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| BPM / RPA | Cloud Workflows / App Integration |"
+      }
+    },
+    {
+      "id": "classical-ml-model",
+      "name": "Classical ML Model",
+      "evidence": {
+        "id": "03:57",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Classical ML Model | Vertex AI AutoML / Custom Training |"
+      }
+    },
+    {
+      "id": "co-pilot-chat",
+      "name": "Co-pilot Chat",
+      "evidence": {
+        "id": "03:15",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Engagement — Channels | Web, Mobile, Voice, Co-pilot Chat | Firebase Hosting, Firebase Cloud Messaging, Speech-to-Text/TTS, Vertex AI Agent Builder |"
+      }
+    },
+    {
+      "id": "code-execution-sandbox",
+      "name": "Code Execution Sandbox",
+      "evidence": {
+        "id": "03:47",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Code Execution Sandbox | Cloud Run / Vertex AI Code Interpreter |"
+      }
+    },
+    {
+      "id": "code-generation-models",
+      "name": "Code Generation Models",
+      "evidence": {
+        "id": "03:55",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Code Generation Models | Gemini Code Assist |"
+      }
+    },
+    {
+      "id": "coding-agent",
+      "name": "Coding Agent",
+      "evidence": {
+        "id": "03:17",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Agentic Framework | Coding Agent, Orchestration, Planning, Reasoning, Reflection, Skills, HITL | Gemini Code Assist, Vertex AI Agent Builder, Vertex AI (Gemini), Workflows + Pub/Sub (HITL) |"
+      }
+    },
+    {
+      "id": "context-engineering",
+      "name": "Context Engineering",
+      "evidence": {
+        "id": "03:19",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Knowledge & Memory | Context Engineering, Session Memory, Long-Term Memory, RAG | Memorystore, Firestore, Vertex AI Search / Vector Search |"
+      }
+    },
+    {
+      "id": "data-lake-warehouse",
+      "name": "Data Lake / Warehouse",
+      "evidence": {
+        "id": "03:63",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Data Lake / Warehouse | Cloud Storage + BigQuery |"
+      }
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "evidence": {
+        "id": "02:236",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| DATA, SECRETS & PRIVACY (Knowledge & Enterprise Data) | Cloud KMS + Secret Manager; Cloud Sensitive Data Protection (DLP); Vertex Search Access Controls & GCS ACLs |"
+      }
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "evidence": {
+        "id": "03:64",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Deployment Layer | GKE / Cloud Run / Distributed Cloud |"
+      }
+    },
+    {
+      "id": "document-processing",
+      "name": "Document Processing",
+      "evidence": {
+        "id": "02:66",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: Business Process – Workflows & Applications",
+        "quote": "| Document AI | Document Processing |"
+      }
+    },
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "evidence": {
+        "id": "02:20",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: User",
+        "quote": "| Enterprise Users | → Cloud Identity + Workforce IDP + IAP. Examples: Marketing, Finance, HR |"
+      }
+    },
+    {
+      "id": "erp-crm-itsm",
+      "name": "ERP / CRM / ITSM",
+      "evidence": {
+        "id": "03:62",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| ERP / CRM / ITSM | SAP / Salesforce on GCP |"
+      }
+    },
+    {
+      "id": "external-users",
+      "name": "External Users",
+      "evidence": {
+        "id": "02:19",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: User",
+        "quote": "| External Users | → Firebase Auth (Identity Platform). Examples: Customer, Suppliers, Others |"
+      }
+    },
+    {
+      "id": "finance-transformation",
+      "name": "Finance Transformation",
+      "evidence": {
+        "id": "02:65",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: Business Process – Workflows & Applications",
+        "quote": "| Looker (Finance) | Finance Transformation |"
+      }
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "evidence": {
+        "id": "02:244",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Governance",
+        "quote": "| FINOPS & DATA LIFECYCLE (Data & Infra) | Cloud Billing / Recommender; Data Catalog / Lifecycle; Backup and DR Service |"
+      }
+    },
+    {
+      "id": "foundation-model-gateway",
+      "name": "Foundation Model Gateway",
+      "evidence": {
+        "id": "03:58",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Foundation Model Gateway | Vertex AI Model Garden |"
+      }
+    },
+    {
+      "id": "generative-ai-model",
+      "name": "Generative AI Model",
+      "evidence": {
+        "id": "03:56",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Generative AI Model | Vertex AI (Gemini) |"
+      }
+    },
+    {
+      "id": "guardrail-routing",
+      "name": "Guardrail & Routing",
+      "evidence": {
+        "id": "03:59",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Guardrail & Routing | Vertex AI Safety Filters + Apigee |"
+      }
+    },
+    {
+      "id": "hr-talent",
+      "name": "HR & Talent",
+      "evidence": {
+        "id": "02:67",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: Business Process – Workflows & Applications",
+        "quote": "| Workday on GCP | HR & Talent |"
+      }
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "evidence": {
+        "id": "02:233",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| IDENTITY & DELEGATION (Engagement & Multi-Agent) | Cloud Identity + Workload Identity Federation |"
+      }
+    },
+    {
+      "id": "it-users",
+      "name": "IT Users",
+      "evidence": {
+        "id": "03:14",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Users | External, Enterprise & IT Users | Identity Platform, Cloud Identity |"
+      }
+    },
+    {
+      "id": "knowledge-graph-vector-db",
+      "name": "Knowledge Graph / Vector DB",
+      "evidence": {
+        "id": "03:61",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Knowledge Graph / Vector DB | Spanner Graph / Vector Search |"
+      }
+    },
+    {
+      "id": "long-term-knowledge-memory",
+      "name": "Long-Term Knowledge Memory",
+      "evidence": {
+        "id": "03:53",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Long-Term Knowledge Memory | Firestore |"
+      }
+    },
+    {
+      "id": "mobile-applications",
+      "name": "Mobile Applications",
+      "evidence": {
+        "id": "03:35",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Mobile Applications | Firebase Cloud Messaging |"
+      }
+    },
+    {
+      "id": "model-tool-connectors-mcp",
+      "name": "Model-Tool Connectors (MCP)",
+      "evidence": {
+        "id": "03:44",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Model-Tool Connectors (MCP) | Custom MCP server (Cloud Run) |"
+      }
+    },
+    {
+      "id": "perimeter-threat-posture",
+      "name": "Perimeter & Threat Posture",
+      "evidence": {
+        "id": "02:237",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| PERIMETER & THREAT POSTURE (Deployment Infra) | Private Service Connect & VPC-SC; Artifact Analysis (SBOM & Binary Authorization); SCC (Security Command Center) |"
+      }
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "evidence": {
+        "id": "03:60",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| RDBMS / No-SQL | Cloud SQL/AlloyDB / Firestore |"
+      }
+    },
+    {
+      "id": "reasoning-action",
+      "name": "Reasoning & Action",
+      "evidence": {
+        "id": "03:42",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Reasoning & Action | Vertex AI (Gemini models) |"
+      }
+    },
+    {
+      "id": "reflection",
+      "name": "Reflection",
+      "evidence": {
+        "id": "03:17",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Agentic Framework | Coding Agent, Orchestration, Planning, Reasoning, Reflection, Skills, HITL | Gemini Code Assist, Vertex AI Agent Builder, Vertex AI (Gemini), Workflows + Pub/Sub (HITL) |"
+      }
+    },
+    {
+      "id": "responsible-ai-quality",
+      "name": "Responsible AI & Quality",
+      "evidence": {
+        "id": "02:243",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Governance",
+        "quote": "| RESPONSIBLE AI & QUALITY (Multi-Agent AI & Knowledge) | Vertex AI Model Cards; Fairness Indicators; Vertex AI Model Monitoring; Vertex AI Safety Filters; Dataplex AI Governance & Risk Assessment |"
+      }
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "evidence": {
+        "id": "03:23",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Security & Governance | Auth, Data/Model/Network/Perimeter Security, RBAC, FinOps, Guardrails | Cloud Identity, Cloud KMS, Sensitive Data Protection, Cloud Armor, Cloud Billing, Vertex AI Safety Filters |"
+      }
+    },
+    {
+      "id": "short-term-session-memory",
+      "name": "Short-Term Session Memory",
+      "evidence": {
+        "id": "03:52",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Short-Term Session Memory | Memorystore (Redis) |"
+      }
+    },
+    {
+      "id": "skill-mgmt-hitl-gateway",
+      "name": "Skill Mgmt / HITL Gateway",
+      "evidence": {
+        "id": "03:43",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Skill Mgmt / HITL Gateway | Agent Tools / Workflows + Pub/Sub |"
+      }
+    },
+    {
+      "id": "task-decomposition-planning",
+      "name": "Task Decomposition & Planning",
+      "evidence": {
+        "id": "03:41",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Task Decomposition & Planning | Agent Builder Planner (custom) |"
+      }
+    },
+    {
+      "id": "tool-runtime-sandboxing",
+      "name": "Tool & Runtime Sandboxing",
+      "evidence": {
+        "id": "02:235",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| TOOL & RUNTIME SANDBOXING (Tool & Integration) | gVisor / Cloud Run Isolated Sandbox |"
+      }
+    },
+    {
+      "id": "vector-db-rag-pipeline",
+      "name": "Vector DB / RAG Pipeline",
+      "evidence": {
+        "id": "03:54",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Vector DB / RAG Pipeline | Vertex AI Search / Vector Search |"
+      }
+    },
+    {
+      "id": "voice-interaction",
+      "name": "Voice Interaction",
+      "evidence": {
+        "id": "03:36",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Voice Interaction | Speech-to-Text / Text-to-Speech |"
+      }
+    },
+    {
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "evidence": {
+        "id": "03:34",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Web Browsers | Firebase Hosting / Cloud CDN |"
+      }
+    }
+  ],
+  "dependency_rules": [
+    {
+      "subject": "agent-orchestration",
+      "object": "generative-ai-model",
+      "kind": "requires"
+    },
+    {
+      "subject": "reasoning-action",
+      "object": "generative-ai-model",
+      "kind": "requires"
+    },
+    {
+      "subject": "foundation-model-gateway",
+      "object": "generative-ai-model",
+      "kind": "requires"
+    },
+    {
+      "subject": "task-decomposition-planning",
+      "object": "agent-orchestration",
+      "kind": "requires"
+    },
+    {
+      "subject": "skill-mgmt-hitl-gateway",
+      "object": "agent-orchestration",
+      "kind": "requires"
+    },
+    {
+      "subject": "agent-orchestration",
+      "object": "short-term-session-memory",
+      "kind": "recommends"
+    },
+    {
+      "subject": "model-tool-connectors-mcp",
+      "object": "api-gateway-tool-registry",
+      "kind": "recommends"
+    }
+  ]
+}

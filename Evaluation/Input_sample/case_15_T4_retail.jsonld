@@ -1,0 +1,407 @@
+{
+  "@context": {
+    "@vocab": "https://example.invalid/agentic-bom#"
+  },
+  "@type": "Agent1Output",
+  "@id": "urn:run:212c12f125a34f5fbf602fe46b51649c:requirements-and-flow",
+  "schema_version": "1.0",
+  "agent": {
+    "name": "requirements-and-flow",
+    "version": "1.0.0",
+    "model": "claude-sonnet-5-5"
+  },
+  "request_id": "212c12f125a34f5fbf602fe46b51649c",
+  "version": 1,
+  "status": "draft",
+  "created_at": "2026-11-30T10:14:10+00:00",
+  "inputs_digest": "sha256:0223e58f3ad1c99e6d26dfbd043a692e7dae051357666d6fb40a01ed19832c2b",
+  "depends_on": [],
+  "cloud_provider": "aws",
+  "region": "us-east-1",
+  "environments": [
+    "Dev",
+    "SIT",
+    "UAT",
+    "Prod"
+  ],
+  "validation": {
+    "status": "valid",
+    "issues": [],
+    "llm_calls": 2
+  },
+  "content": {
+    "requirements": {
+      "summary": "Build a product recommendation service for an online retailer with 5,000 employees and 2.5 million customers, retrained weekly from purchase history and serving personalised recommendations to the web store and e-mail, on AWS in us-east-1 across Dev, SIT, UAT and Prod.",
+      "functional": [
+        {
+          "id": "FR-1",
+          "text": "Show personalised product recommendations to each signed-in customer on the web store home page.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "personalised product recommendations on its web store"
+          }
+        },
+        {
+          "id": "FR-2",
+          "text": "Show personalised product recommendations on product detail pages and in the shopping cart based on the items viewed or added.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "personalised product recommendations on its web store"
+          }
+        },
+        {
+          "id": "FR-3",
+          "text": "Provide recommended products for each customer to the e-mail campaign process so that e-mails contain personalised product lists.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "personalised product recommendations on its web store and in e-mail"
+          }
+        },
+        {
+          "id": "FR-4",
+          "text": "Retrain the recommendation models once every week from the full purchase history.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Models must be retrained weekly from purchase history"
+          }
+        },
+        {
+          "id": "FR-5",
+          "text": "Ingest new orders from the retailer's commerce platform into the training data store at least once per day.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "retrained weekly from purchase history"
+          }
+        },
+        {
+          "id": "FR-6",
+          "text": "Evaluate each newly trained model against the current production model on a held-out dataset and promote it only if it meets the agreed quality metrics.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Models must be retrained weekly"
+          }
+        },
+        {
+          "id": "FR-7",
+          "text": "Serve recommendations to the storefront through a request interface that returns a ranked list of products for a given customer.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "served to the storefront within a strict response time"
+          }
+        },
+        {
+          "id": "FR-8",
+          "text": "Return a popular-products list for anonymous visitors and for customers without purchase history.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "personalised product recommendations on its web store"
+          }
+        },
+        {
+          "id": "FR-9",
+          "text": "Exclude out-of-stock and discontinued products from every recommendation list.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "personalised product recommendations"
+          }
+        },
+        {
+          "id": "FR-10",
+          "text": "Roll back to the previous model version within 15 minutes when a promoted model degrades recommendation quality.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Models must be retrained weekly"
+          }
+        },
+        {
+          "id": "FR-11",
+          "text": "Record customer impressions and clicks on recommendations so that they are available as training signals.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "personalised product recommendations on its web store and in e-mail"
+          }
+        },
+        {
+          "id": "FR-12",
+          "text": "Let merchandisers define business rules that pin or suppress specific products in recommendation lists.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "personalised product recommendations"
+          }
+        },
+        {
+          "id": "FR-13",
+          "text": "Support A/B testing so that two model versions can be served to separate customer groups and compared on click-through rate.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Models must be retrained weekly"
+          }
+        },
+        {
+          "id": "FR-14",
+          "text": "Delete a customer's purchase history from training data and recommendation outputs within 30 days of a deletion request.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "2.5 million customers"
+          }
+        },
+        {
+          "id": "FR-15",
+          "text": "Provide data scientists with a report after each training run showing quality metrics, training duration and data volume used.",
+          "priority": "could",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "retrained weekly from purchase history"
+          }
+        }
+      ],
+      "non_functional": [
+        {
+          "id": "NFR-1",
+          "text": "The recommendation request interface responds in under 100 ms at p95 and under 250 ms at p99, measured at the service boundary.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "within a strict response time"
+          }
+        },
+        {
+          "id": "NFR-2",
+          "text": "The serving layer sustains 200 requests per second at peak and handles bursts of 400 requests per second for 10 minutes without breaching the latency target.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "served to the storefront"
+          }
+        },
+        {
+          "id": "NFR-3",
+          "text": "The serving layer supports 1,000 concurrent storefront sessions out of 2.5 million customers and scales out automatically when load exceeds 70% of capacity, adding capacity within 5 minutes.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "2.5 million customers"
+          }
+        },
+        {
+          "id": "NFR-4",
+          "text": "The serving layer in Prod is available 99.9% of each month, runs across at least two availability zones, and has an RPO of 1 hour and an RTO of 1 hour.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "served to the storefront within a strict response time"
+          }
+        },
+        {
+          "id": "NFR-5",
+          "text": "The platform stores up to 5 TB of purchase history, interaction events and model artefacts, with growth of up to 1 TB per year.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "retrained weekly from purchase history"
+          }
+        },
+        {
+          "id": "NFR-6",
+          "text": "Purchase history and interaction events are retained for 5 years, model versions for 12 months and operational logs for 90 days, after which they are deleted automatically.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "purchase history"
+          }
+        },
+        {
+          "id": "NFR-7",
+          "text": "Each weekly training run finishes within 8 hours so that new models are live before the next business day begins.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "Models must be retrained weekly"
+          }
+        },
+        {
+          "id": "NFR-8",
+          "text": "Customer data is encrypted in transit with TLS 1.2 or higher and at rest with AES-256, access follows least privilege with role-based access control and multi-factor authentication for staff, and customer identifiers are pseudonymised in training data.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "2.5 million customers"
+          }
+        },
+        {
+          "id": "NFR-9",
+          "text": "The service emits request traces, structured logs and metrics for latency, error rate, throughput and model quality, retains them for 90 days, and raises an alert within 5 minutes when p95 latency exceeds 100 ms or the error rate exceeds 1%.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "within a strict response time"
+          }
+        },
+        {
+          "id": "NFR-10",
+          "text": "Total monthly running cost of the service in Prod stays below USD 40,000, and non-production environments are scaled down outside working hours to keep their combined cost below USD 10,000 per month.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "5,000 employees and 2.5 million customers"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "id": "C-1",
+          "text": "Deploy on AWS.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-2",
+          "text": "Use the us-east-1 region.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-3",
+          "text": "Provide a Dev environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-4",
+          "text": "Provide a SIT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-5",
+          "text": "Provide a UAT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-6",
+          "text": "Provide a Prod environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "D-1",
+          "text": "Daily order and customer export from Salesforce Commerce Cloud, delivered as files or through its API, feeds the purchase history used for training.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "retrained weekly from purchase history"
+          }
+        },
+        {
+          "id": "D-2",
+          "text": "The Salesforce Commerce Cloud storefront calls the recommendation request interface over HTTPS to display recommendations.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "served to the storefront"
+          }
+        },
+        {
+          "id": "D-3",
+          "text": "Product catalog and stock level data are read from Salesforce Commerce Cloud at least hourly through its API to filter recommendations.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "personalised product recommendations on its web store"
+          }
+        },
+        {
+          "id": "D-4",
+          "text": "The existing e-mail campaign process receives a daily file of recommended products per customer for inclusion in e-mails.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "personalised product recommendations on its web store and in e-mail"
+          }
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "A-1",
+          "text": "The cloud provider, region and environments given in the request header are binding constraints.",
+          "reason": "They were stated outside the use case and NFR text, so no quote can be cited."
+        },
+        {
+          "id": "A-2",
+          "text": "Salesforce Commerce Cloud is the existing commerce platform of the retailer and remains in use.",
+          "reason": "The business brief names it as the current web store tool."
+        }
+      ]
+    }
+  }
+}

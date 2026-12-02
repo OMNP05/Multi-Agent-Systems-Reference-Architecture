@@ -1,0 +1,52 @@
+"""All paths, weights, thresholds and cut-offs for the evaluation. Edit here, not in code."""
+from pathlib import Path
+
+EVAL_ROOT = Path(__file__).resolve().parents[1]          # .../Evaluation
+PROJECT = EVAL_ROOT.parent
+INPUT_DIR = EVAL_ROOT / 'Input_sample'
+OUTPUT_DIR = EVAL_ROOT / 'output_sample'
+SCENARIOS = EVAL_ROOT / 'scenarios.json'
+MANIFEST_NAME = 'run_manifest.json'   # lives inside each output_<generator-model>/ folder
+DEFAULT_RUN = 'output_claude-sonnet_5-5'   # generator-model folder under output_sample/ and results/
+RESULTS_DIR = EVAL_ROOT / 'results'
+CACHE_DIR = RESULTS_DIR / '.cache'
+REPORT_DIR = EVAL_ROOT / 'report'
+
+
+def judge_folder(model):
+    """Folder name for one judge model, e.g. eval_gpt-6.2-sol."""
+    return 'eval_' + str(model or 'unknown').replace('/', '_').replace(' ', '_')
+KB_DIR = PROJECT / 'KnowledgeBase'
+VENDOR_TERMS = Path(__file__).resolve().parent / 'vendor_terms.txt'
+
+ALLOWED_STATUS = ['ACCEPTED', 'ACCEPTED_WITH_WARNINGS', 'NEEDS_INFO', 'REJECTED', 'ERROR']
+TOP_LEVEL_KEYS = {  # key -> allowed python types
+    'schema_version': (str,), 'request_id': (str, type(None)), 'trace_id': (str,), 'status': (str,),
+    'versions': (dict,), 'requirements': (list,), 'components': (list,), 'rejected_components': (list,),
+    'unaddressed_requirements': (list,), 'needs_info': (list,), 'assumptions': (list,), 'human_review': (list,),
+    'warnings': (list,), 'errors': (list,), 'guardrail_summary': (dict,), 'summary': (dict,),
+    'catalog': (list,), 'dependency_rules': (list,),
+}
+
+# Fuzzy-match cut-offs
+REQ_MATCH_CUTOFF = 0.6          # D6: similarity for "same requirement"
+REDUNDANCY_CUTOFF = 0.9         # D10: same-layer purpose similarity treated as duplicate
+
+# D11 status expectation
+STATUS_SCORE = {'ACCEPTED': 1.0, 'ACCEPTED_WITH_WARNINGS': 0.75, 'NEEDS_INFO': 0.25, 'REJECTED': 0.0, 'ERROR': 0.0}
+
+# D12: our check id -> guardrail key in guardrail_summary
+GUARDRAIL_MAP = {'D2': 'G3 Evidence verification', 'D3': 'G2 KB membership', 'D4': 'G5 Requirement linkage',
+                 'D5': 'G11 Coverage', 'D9': 'G8 Dependency closure', 'D10': 'G9 Redundancy'}
+
+# Metric thresholds (pass/fail) and hard gates
+THRESHOLDS = {'D1': 1.0, 'D2': 1.0, 'D3': 1.0, 'D4': 0.9, 'D5': 0.9, 'D6': 0.9, 'D7': 1.0, 'D8': 0.9, 'D9': 1.0,
+              'D10': 1.0, 'D11': 0.75, 'D12': 0.9, 'F1': 0.8, 'J1': 0.7, 'J2': 0.7, 'J3': 0.7, 'J4': 0.7,
+              'J5': 0.7, 'V1': 0.7}
+HARD_GATES = ['D1', 'D2', 'D7']
+
+WEIGHTS = {'D': 0.35, 'F': 0.20, 'J': 0.35, 'V': 0.10}
+GRADES = [('A', 0.85), ('B', 0.70), ('C', 0.50), ('D', 0.0)]
+
+# Judge (used from Task 2)
+JUDGE_ENV = {'provider': 'EVAL_JUDGE_PROVIDER', 'model': 'EVAL_JUDGE_MODEL', 'api_key': 'EVAL_JUDGE_API_KEY'}

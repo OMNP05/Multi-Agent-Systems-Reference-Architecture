@@ -1,0 +1,583 @@
+{
+  "@context": {
+    "@vocab": "https://example.invalid/agentic-bom#"
+  },
+  "@type": "Agent1Output",
+  "@id": "urn:run:35f3a59173954745b929e75b20661379:requirements-and-flow",
+  "schema_version": "1.0",
+  "agent": {
+    "name": "requirements-and-flow",
+    "version": "1.0.0",
+    "model": "claude-sonnet-5-5"
+  },
+  "request_id": "35f3a59173954745b929e75b20661379",
+  "version": 1,
+  "status": "draft",
+  "created_at": "2026-11-30T10:24:51+00:00",
+  "inputs_digest": "sha256:0513ccfbcc847aceb854dfe4d43089e7b35480b0c7843bf5281b74520eec0fab",
+  "depends_on": [],
+  "cloud_provider": "azure",
+  "region": "westeurope",
+  "environments": [
+    "Dev",
+    "SIT",
+    "UAT",
+    "Prod",
+    "DR"
+  ],
+  "validation": {
+    "status": "valid",
+    "issues": [],
+    "llm_calls": 2
+  },
+  "content": {
+    "requirements": {
+      "summary": "Build a multi-agent LLM relationship manager assistant for a global bank with 500,000 employees that prepares client meeting briefs, drafts responses to service requests and raises internal tickets, with every agent action logged for audit and customer data kept in the European Union. It runs on Azure in westeurope across Dev, SIT, UAT, Prod and DR environments.",
+      "functional": [
+        {
+          "id": "FR-1",
+          "text": "Generate a client meeting brief on request from a relationship manager, for a client in that manager's own portfolio.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "prepare client meeting briefs"
+          }
+        },
+        {
+          "id": "FR-2",
+          "text": "Include in each brief the client profile, current product holdings, the last 10 recorded interactions and all open service requests for the client.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "prepare client meeting briefs"
+          }
+        },
+        {
+          "id": "FR-3",
+          "text": "Cite the source record in the bank's systems for every fact stated in a brief so the relationship manager can verify it.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "briefs must be traceable to source records"
+          }
+        },
+        {
+          "id": "FR-4",
+          "text": "Draft a response to a client service request using the request details and the client's history.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "draft responses to service requests"
+          }
+        },
+        {
+          "id": "FR-5",
+          "text": "Present each drafted response to the relationship manager for review, editing and approval before it is released to the client.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "relationship managers stay in control of client communication"
+          }
+        },
+        {
+          "id": "FR-6",
+          "text": "Block any outbound client communication that has not been approved by a named relationship manager.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "relationship managers stay in control of client communication"
+          }
+        },
+        {
+          "id": "FR-7",
+          "text": "Raise an internal ticket on request or when a drafted response requires action by another team.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "raise internal tickets"
+          }
+        },
+        {
+          "id": "FR-8",
+          "text": "Populate each ticket with client reference, category, priority, description and a link to the originating service request.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "raise internal tickets"
+          }
+        },
+        {
+          "id": "FR-9",
+          "text": "Check for an existing open ticket on the same client and issue before raising a new one, and link to it instead of creating a duplicate.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "raise internal tickets"
+          }
+        },
+        {
+          "id": "FR-10",
+          "text": "Notify the relationship manager within 1 minute when the status of a ticket they raised changes.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "raise internal tickets"
+          }
+        },
+        {
+          "id": "FR-11",
+          "text": "Route each user request through an orchestrating agent that delegates to specialist agents for briefs, responses and tickets and combines their results into one answer.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "cooperating AI agents"
+          }
+        },
+        {
+          "id": "FR-12",
+          "text": "Record every agent action, including user, agent, timestamp, inputs, tool calls and outputs, in an audit log.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Every agent action is logged for audit"
+          }
+        },
+        {
+          "id": "FR-13",
+          "text": "Let authorised compliance officers search and export audit records by user, client, agent, action type and date range.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Every agent action is logged for audit"
+          }
+        },
+        {
+          "id": "FR-14",
+          "text": "Limit each user to data of the clients assigned to them, using the assignments held in the client relationship system.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "only see their own clients"
+          }
+        },
+        {
+          "id": "FR-15",
+          "text": "Determine each user's role, business unit and reporting line from the HR system and apply role-based permissions to agent actions.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "permissions follow each employee's role"
+          }
+        },
+        {
+          "id": "FR-16",
+          "text": "Keep all customer data processing and storage inside the European Union, including data sent to language models.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "customer data stays in the European Union"
+          }
+        },
+        {
+          "id": "FR-17",
+          "text": "Mask client personal identifiers such as account numbers and national IDs in application logs and diagnostic traces.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "customer data stays in the European Union"
+          }
+        },
+        {
+          "id": "FR-18",
+          "text": "Provide a chat interface inside the relationship manager's existing workspace for submitting requests and reviewing results.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "available where relationship managers already work"
+          }
+        },
+        {
+          "id": "FR-19",
+          "text": "Accept requests and produce briefs and drafts in English, German, French and Spanish.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "global bank with 500,000 employees"
+          }
+        },
+        {
+          "id": "FR-20",
+          "text": "Draft meeting notes and follow-up actions after a client meeting and, once approved by the relationship manager, save them to the client record.",
+          "priority": "could",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "prepare client meeting briefs"
+          }
+        },
+        {
+          "id": "FR-21",
+          "text": "Flag any request that would change a record relevant to financial reporting and require approval by a second authorised person before the agent proceeds.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "comply with SOX"
+          }
+        },
+        {
+          "id": "FR-22",
+          "text": "Decline requests outside the assistant's scope, state the reason to the user and offer a handover to the responsible support team.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "cooperating AI agents"
+          }
+        },
+        {
+          "id": "FR-23",
+          "text": "Let users rate each brief and draft and add a comment, and store the rating with the related audit record.",
+          "priority": "could",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "improve quality over time"
+          }
+        },
+        {
+          "id": "FR-24",
+          "text": "Let platform administrators disable any individual agent or connected tool within 1 minute without a new release.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "cooperating AI agents"
+          }
+        }
+      ],
+      "non_functional": [
+        {
+          "id": "NFR-1",
+          "text": "Availability of the production assistant is at least 99.99% per calendar month, which allows no more than about 4.4 minutes of unplanned downtime per month.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "available 99.99% of the time"
+          }
+        },
+        {
+          "id": "NFR-2",
+          "text": "Interactive requests return the first response token within 2 seconds at p95, and a complete meeting brief is delivered within 20 seconds at p95 under peak load.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "responses within seconds"
+          }
+        },
+        {
+          "id": "NFR-3",
+          "text": "Support 90,000 concurrent users and a peak of 25,000 requests per second in production, out of 500,000 potential users.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "500,000 employees"
+          }
+        },
+        {
+          "id": "NFR-4",
+          "text": "Scale capacity automatically from baseline to peak load within 5 minutes and back down when load drops, without dropping in-flight requests.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "handle peaks at the start of the working day"
+          }
+        },
+        {
+          "id": "NFR-5",
+          "text": "Hold up to 1 PB of data at launch, including audit records, conversation history and indexed client content, and absorb growth of 150 TB per year without redesign.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "audit records for every agent action"
+          }
+        },
+        {
+          "id": "NFR-6",
+          "text": "Retain audit records for 7 years in tamper-evident, write-once storage, and delete conversation content after 13 months unless a legal hold applies.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "audit records kept for seven years"
+          }
+        },
+        {
+          "id": "NFR-7",
+          "text": "Encrypt all data in transit with TLS 1.2 or higher and at rest with customer-managed keys, authenticate every user through single sign-on with multi-factor authentication, and enforce least-privilege access for every agent and tool.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "bank-grade security for client data"
+          }
+        },
+        {
+          "id": "NFR-8",
+          "text": "Meet GDPR requirements, including data subject access and erasure requests fulfilled within 30 days, and SOX requirements, including access reviews every quarter and approval evidence for relevant changes.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "comply with GDPR and SOX"
+          }
+        },
+        {
+          "id": "NFR-9",
+          "text": "Process and store all customer data, backups and logs only in EU locations, with no transfer of customer data outside the European Union.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "customer data stays in the European Union"
+          }
+        },
+        {
+          "id": "NFR-10",
+          "text": "Provide near-zero data loss with a recovery point objective of 5 seconds or less and a recovery time objective of 5 minutes or less, using a second EU region for the DR environment, with failover tested every quarter.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "recover quickly from any outage"
+          }
+        },
+        {
+          "id": "NFR-11",
+          "text": "Emit traces, metrics and structured logs for 100% of requests and agent actions, make them searchable within 60 seconds, and raise an alert within 2 minutes when error rate exceeds 1% over 5 minutes.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "full visibility of agent behaviour"
+          }
+        },
+        {
+          "id": "NFR-12",
+          "text": "Keep total run cost in Prod and DR at or below 1.8 million euros per month, and report cost per request and per business unit every month.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "predictable running costs"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "id": "C-1",
+          "text": "Deploy on Azure.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-2",
+          "text": "Use the westeurope region as the primary region.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-3",
+          "text": "Provide a Dev environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-4",
+          "text": "Provide a SIT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-5",
+          "text": "Provide a UAT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-6",
+          "text": "Provide a Prod environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-7",
+          "text": "Provide a DR environment in a second EU region.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-8",
+          "text": "Customer data must stay in the European Union in every environment.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "customer data stays in the European Union"
+          }
+        },
+        {
+          "id": "C-9",
+          "text": "The solution must comply with GDPR.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "comply with GDPR"
+          }
+        },
+        {
+          "id": "C-10",
+          "text": "The solution must comply with SOX.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "comply with SOX"
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "D-1",
+          "text": "Read client profiles, holdings, interactions, portfolio assignments and service requests from Salesforce through its REST API using a service account limited to read access, and write approved notes back through the same API.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Salesforce holds our client records"
+          }
+        },
+        {
+          "id": "D-2",
+          "text": "Receive new and updated service request events from Salesforce through an event subscription so drafts can start within 10 seconds of a request arriving.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "draft responses to service requests"
+          }
+        },
+        {
+          "id": "D-3",
+          "text": "Create, update and read internal tickets in ServiceNow through its REST API, and receive ticket status change events through a webhook.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "ServiceNow for internal tickets"
+          }
+        },
+        {
+          "id": "D-4",
+          "text": "Read employee role, business unit and reporting line from Workday through its API, refreshed at least every 24 hours.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Workday for employee and organisation data"
+          }
+        },
+        {
+          "id": "D-5",
+          "text": "Send audit records to the bank's existing compliance archive through a streaming event interface, so compliance officers can query them with the bank's current audit tooling.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Every agent action is logged for audit"
+          }
+        },
+        {
+          "id": "D-6",
+          "text": "Authenticate users through the bank's corporate identity provider using OIDC single sign-on.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "permissions follow each employee's role"
+          }
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "A-1",
+          "text": "The cloud provider, region and environments given in the request header are binding constraints.",
+          "reason": "They were stated outside the use case and NFR text, so no quote can be cited."
+        },
+        {
+          "id": "A-2",
+          "text": "Salesforce, ServiceNow and Workday are existing bank tools that expose APIs usable by the assistant.",
+          "reason": "The bank already uses them for client records, internal tickets and employee data."
+        },
+        {
+          "id": "A-3",
+          "text": "All 500,000 employees are potential users, and 90,000 of them are active at the same time at peak.",
+          "reason": "The bank states a workforce of 500,000 and the peak concurrency target follows the scale of that workforce."
+        }
+      ]
+    }
+  }
+}

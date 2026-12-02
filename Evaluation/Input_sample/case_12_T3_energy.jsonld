@@ -1,0 +1,411 @@
+{
+  "@context": {
+    "@vocab": "https://example.invalid/agentic-bom#"
+  },
+  "@type": "Agent1Output",
+  "@id": "urn:run:f332026e7ea34c7b9fe77b5d9d57f770:requirements-and-flow",
+  "schema_version": "1.0",
+  "agent": {
+    "name": "requirements-and-flow",
+    "version": "1.0.0",
+    "model": "claude-sonnet-5-5"
+  },
+  "request_id": "f332026e7ea34c7b9fe77b5d9d57f770",
+  "version": 1,
+  "status": "draft",
+  "created_at": "2026-11-30T10:12:40+00:00",
+  "inputs_digest": "sha256:780548886315664e25f2bd2d8092693552702f12ebb33e4fdfba9ff5f9543ce3",
+  "depends_on": [],
+  "cloud_provider": "aws",
+  "region": "ca-central-1",
+  "environments": [
+    "Dev",
+    "SIT",
+    "Prod"
+  ],
+  "validation": {
+    "status": "valid",
+    "issues": [],
+    "llm_calls": 2
+  },
+  "content": {
+    "requirements": {
+      "summary": "Build a real-time smart meter streaming solution for a regional power utility (1,000 employees, 600,000 meters) that detects outages within one minute and produces validated hourly consumption for billing, on AWS in ca-central-1 across Dev, SIT and Prod.",
+      "functional": [
+        {
+          "id": "FR-1",
+          "text": "Ingest readings and events from all 600,000 smart meters continuously as they arrive, without batching delays.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "process readings from 600,000 smart meters as they arrive"
+          }
+        },
+        {
+          "id": "FR-2",
+          "text": "Validate every reading for a registered meter ID, correct message format, plausible timestamp and consumption value within the allowed range for the meter type.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "billing needs validated hourly consumption"
+          }
+        },
+        {
+          "id": "FR-3",
+          "text": "Move readings that fail validation to a quarantine list with a reason code, and make the list searchable by billing staff.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "billing needs validated hourly consumption"
+          }
+        },
+        {
+          "id": "FR-4",
+          "text": "Remove duplicate readings and correctly place late or out-of-order readings into the hour they belong to.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "process readings from 600,000 smart meters as they arrive"
+          }
+        },
+        {
+          "id": "FR-5",
+          "text": "Detect a meter outage within 60 seconds of the meter sending a power-loss event, or within 60 seconds of a meter missing its expected check-in time.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "outage detection within one minute"
+          }
+        },
+        {
+          "id": "FR-6",
+          "text": "Group meter outages that share the same feeder or neighbourhood into a single area incident that shows the number of affected meters.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Operations staff need outage detection"
+          }
+        },
+        {
+          "id": "FR-7",
+          "text": "Notify operations staff of each new outage or area incident with the affected meter count, location and detection time.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Operations staff need outage detection within one minute"
+          }
+        },
+        {
+          "id": "FR-8",
+          "text": "Detect power restoration from meter events and close the matching outage or incident with the restoration time and outage duration.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Operations staff need outage detection"
+          }
+        },
+        {
+          "id": "FR-9",
+          "text": "Calculate validated hourly consumption in kWh for each meter from its accepted readings.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "validated hourly consumption"
+          }
+        },
+        {
+          "id": "FR-10",
+          "text": "Mark any hour with a missing reading as estimated, using the average of the same hour over the previous 7 days, and keep estimated values distinguishable from measured values.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "validated hourly consumption"
+          }
+        },
+        {
+          "id": "FR-11",
+          "text": "Deliver validated hourly consumption for all meters to the billing system once per day by 02:00 local time for the previous day.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "billing needs validated hourly consumption"
+          }
+        },
+        {
+          "id": "FR-12",
+          "text": "Provide an operations view that shows current open outages and incidents, refreshed at least every 10 seconds.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Operations staff need outage detection"
+          }
+        },
+        {
+          "id": "FR-13",
+          "text": "Let billing staff look up hourly consumption for a single meter over a chosen date range, with each value shown as measured or estimated.",
+          "priority": "could",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "billing needs validated hourly consumption"
+          }
+        }
+      ],
+      "non_functional": [
+        {
+          "id": "NFR-1",
+          "text": "Availability of meter ingestion and outage detection is at least 99.9% per month in Prod (about 43 minutes of downtime per month), with the solution running across multiple availability zones.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "outage detection within one minute"
+          }
+        },
+        {
+          "id": "NFR-2",
+          "text": "Recovery point objective is 4 hours and recovery time objective is 2 hours after a zone or service failure in Prod. Streaming input is replayable so no accepted reading is lost within the 4-hour window.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "billing needs validated hourly consumption"
+          }
+        },
+        {
+          "id": "NFR-3",
+          "text": "End-to-end latency from a meter outage event arriving to the operations notification is under 60 seconds at p95 and under 45 seconds at p50. Operations view and billing lookup responses are under 2 seconds at p95.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "outage detection within one minute"
+          }
+        },
+        {
+          "id": "NFR-4",
+          "text": "Ingestion sustains an average of 170 readings per second (600,000 meters reporting hourly) and a peak of 2,000 messages per second during top-of-hour bursts and wide-area outage event storms, with no message loss. User-facing requests are limited to about 50 requests per second from about 200 concurrent users out of 1,000 total.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "process readings from 600,000 smart meters as they arrive"
+          }
+        },
+        {
+          "id": "NFR-5",
+          "text": "Processing capacity scales automatically to 3 times the current peak load within 5 minutes, and scales back when load falls, while meeting the latency targets. The design supports meter growth of 10% per year, up to 720,000 meters, without redesign.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "600,000 smart meters"
+          }
+        },
+        {
+          "id": "NFR-6",
+          "text": "Data volume is about 14.4 million readings per day (about 3 GB per day), reaching about 1.2 TB of stored raw and aggregated data at the end of the retention period, with growth of about 10% per year in line with meter growth.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "readings from 600,000 smart meters"
+          }
+        },
+        {
+          "id": "NFR-7",
+          "text": "Raw meter readings are retained for 13 months, validated hourly consumption for 7 years, and outage records for 7 years. Data past its retention period is deleted automatically within 30 days.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "billing needs validated hourly consumption"
+          }
+        },
+        {
+          "id": "NFR-8",
+          "text": "All data is encrypted in transit with TLS 1.2 or higher and at rest with managed keys rotated every 12 months. Every meter and every internal service authenticates before sending data, and staff access uses single sign-on with role-based permissions: operations staff and billing staff see only their own views.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "1,000 employees"
+          }
+        },
+        {
+          "id": "NFR-9",
+          "text": "All meter and customer data is stored and processed in the ca-central-1 region only, and no copy leaves Canada.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "regional utility"
+          }
+        },
+        {
+          "id": "NFR-10",
+          "text": "Observability covers ingestion rate, end-to-end outage detection latency, validation rejection rate and consumer lag, with dashboards for each, logs and traces retained for 30 days, and alerts to on-call staff within 2 minutes when outage detection latency exceeds 60 seconds for 5 consecutive minutes or when ingestion drops more than 30% below the expected rate for the time of day.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "outage detection within one minute"
+          }
+        },
+        {
+          "id": "NFR-11",
+          "text": "Total run cost in Prod stays below 18,000 CAD per month, and Dev and SIT together stay below 20% of the Prod cost. Cost is reported per environment each month.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "regional utility with 1,000 employees"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "id": "C-1",
+          "text": "Deploy on AWS.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-2",
+          "text": "Use the ca-central-1 region.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-3",
+          "text": "Provide a Dev environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-4",
+          "text": "Provide a SIT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-5",
+          "text": "Provide a Prod environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-6",
+          "text": "Keep all meter and customer data inside the ca-central-1 region, including backups, logs and test copies.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "D-1",
+          "text": "The utility's existing meter communication network delivers meter readings and outage or restoration events to the solution as a continuous stream of messages over an authenticated event interface.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "readings from 600,000 smart meters as they arrive"
+          }
+        },
+        {
+          "id": "D-2",
+          "text": "The utility's existing billing system receives validated hourly consumption as a daily file export and returns a receipt confirmation for each file.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "billing needs validated hourly consumption"
+          }
+        },
+        {
+          "id": "D-3",
+          "text": "The utility's meter and customer registry provides meter IDs, meter types, feeder and neighbourhood locations through a read-only API, refreshed at least every 24 hours.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "600,000 smart meters"
+          }
+        },
+        {
+          "id": "D-4",
+          "text": "The utility's existing staff identity directory provides single sign-on and role membership for operations and billing staff.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "regional utility with 1,000 employees"
+          }
+        },
+        {
+          "id": "D-5",
+          "text": "The utility's existing email and paging channels deliver outage notifications to operations staff through an outbound message interface.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Operations staff need outage detection"
+          }
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "A-1",
+          "text": "The cloud provider, region and environments given in the request header are binding constraints.",
+          "reason": "They were stated outside the use case and NFR text, so no quote can be cited."
+        },
+        {
+          "id": "A-2",
+          "text": "Each meter sends one consumption reading per hour and sends an event immediately when it loses or regains power.",
+          "reason": "This reporting pattern is the basis for the ingestion rate and the one-minute outage detection target."
+        },
+        {
+          "id": "A-3",
+          "text": "Operations staff and billing staff together make up the user base of about 1,000 people, with about 200 using the solution at the same time at peak.",
+          "reason": "This sets the concurrent user figure used for the user-facing load targets."
+        }
+      ]
+    }
+  }
+}

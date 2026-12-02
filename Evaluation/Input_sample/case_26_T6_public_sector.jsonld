@@ -1,0 +1,558 @@
+{
+  "@context": {
+    "@vocab": "https://example.invalid/agentic-bom#"
+  },
+  "@type": "Agent1Output",
+  "@id": "urn:run:3d0743535fc043d6928f900c427d3fc7:requirements-and-flow",
+  "schema_version": "1.0",
+  "agent": {
+    "name": "requirements-and-flow",
+    "version": "1.0.0",
+    "model": "claude-sonnet-5-5"
+  },
+  "request_id": "3d0743535fc043d6928f900c427d3fc7",
+  "version": 1,
+  "status": "draft",
+  "created_at": "2026-11-30T10:22:21+00:00",
+  "inputs_digest": "sha256:e00d2bf9f76f6963fbc43b7e6897103e3244b9dd06dc5fb9ff875d84b12c620d",
+  "depends_on": [],
+  "cloud_provider": "aws",
+  "region": "eu-west-2",
+  "environments": [
+    "Dev",
+    "SIT",
+    "UAT",
+    "Perf",
+    "Prod"
+  ],
+  "validation": {
+    "status": "valid",
+    "issues": [],
+    "llm_calls": 2
+  },
+  "content": {
+    "requirements": {
+      "summary": "Build an automated tax return document processing service for a revenue authority with 100,000 employees and 30 million taxpayers that classifies, reads and matches every document to the taxpayer record, hosted on AWS in eu-west-2 across Dev, SIT, UAT, Perf and Prod, with all data kept in the United Kingdom.",
+      "functional": [
+        {
+          "id": "FR-1",
+          "text": "Accept tax returns and supporting documents uploaded by taxpayers through the online portal in PDF, JPEG, PNG and TIFF formats up to 50 MB per file.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "receives tax returns and supporting documents from 30 million taxpayers"
+          }
+        },
+        {
+          "id": "FR-2",
+          "text": "Accept scanned paper returns and supporting documents delivered as daily batch files from the authority's paper scanning centres.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "receives tax returns and supporting documents"
+          }
+        },
+        {
+          "id": "FR-3",
+          "text": "Issue a receipt acknowledgement with a unique document reference to the submitter within 60 seconds of a document being received.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "receives tax returns and supporting documents"
+          }
+        },
+        {
+          "id": "FR-4",
+          "text": "Scan every received file for malicious content and quarantine infected files before any further processing.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "receives tax returns and supporting documents from 30 million taxpayers"
+          }
+        },
+        {
+          "id": "FR-5",
+          "text": "Classify every document automatically into a document type such as tax return, employer income statement, bank interest certificate, pension statement, expense receipt or other, with a confidence score, at 98% or higher accuracy on a labelled test set.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "every document classified"
+          }
+        },
+        {
+          "id": "FR-6",
+          "text": "Read printed text and handwritten entries from each document and extract the fields defined for its document type, including names, amounts, dates, tax year and taxpayer identifiers.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "classified, read and matched"
+          }
+        },
+        {
+          "id": "FR-7",
+          "text": "Match each document automatically to the correct taxpayer record using the extracted taxpayer identifier, name, date of birth and address, with at least 99% of matches correct on a labelled test set.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "matched to the taxpayer record automatically"
+          }
+        },
+        {
+          "id": "FR-8",
+          "text": "Attach each matched document and its extracted data to the taxpayer record for the correct tax year.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "matched to the taxpayer record"
+          }
+        },
+        {
+          "id": "FR-9",
+          "text": "Route any document with classification, extraction or matching confidence below 90% to a human review queue.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "classified, read and matched to the taxpayer record automatically"
+          }
+        },
+        {
+          "id": "FR-10",
+          "text": "Let authorised reviewers view the original document beside the extracted data, correct any field and confirm the match.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "read and matched to the taxpayer record"
+          }
+        },
+        {
+          "id": "FR-11",
+          "text": "Record reviewer corrections and use them as labelled examples to measure and improve classification and extraction accuracy.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "every document classified, read and matched"
+          }
+        },
+        {
+          "id": "FR-12",
+          "text": "Detect duplicate submissions of the same document for the same taxpayer and tax year and link them to the first submission.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "every document classified"
+          }
+        },
+        {
+          "id": "FR-13",
+          "text": "Detect illegible, incomplete or unsupported documents and send the taxpayer a resubmission request that states the reason.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "every document classified, read and matched"
+          }
+        },
+        {
+          "id": "FR-14",
+          "text": "Check extracted income and tax figures on supporting documents against the totals declared in the tax return and flag discrepancies for review.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "supporting documents"
+          }
+        },
+        {
+          "id": "FR-15",
+          "text": "Show taxpayers the processing status of each submitted document, from received to matched or resubmission requested, in the online portal.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "30 million taxpayers"
+          }
+        },
+        {
+          "id": "FR-16",
+          "text": "Process documents in order of receipt and hold excess documents in a durable queue during the pre-deadline peak so that no document is lost.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "a large peak before the filing deadline"
+          }
+        },
+        {
+          "id": "FR-17",
+          "text": "Give staff a search by taxpayer reference, tax year, document type and processing status that returns the document and its extracted data.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "100,000 employees"
+          }
+        },
+        {
+          "id": "FR-18",
+          "text": "Restrict access to documents and extracted data by staff role, so that only staff assigned to a taxpayer's case can open that taxpayer's documents.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "100,000 employees"
+          }
+        },
+        {
+          "id": "FR-19",
+          "text": "Write an audit record for every receipt, processing step, match decision, view, correction and deletion of a document, including who or what acted and when.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "every document classified, read and matched"
+          }
+        },
+        {
+          "id": "FR-20",
+          "text": "Delete documents and extracted data automatically when the retention period ends, unless a legal hold is set on the taxpayer's case.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "all data kept in the United Kingdom"
+          }
+        },
+        {
+          "id": "FR-21",
+          "text": "Provide managers with a daily report of documents received, processed, awaiting review and rejected, broken down by document type and channel.",
+          "priority": "could",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "every document classified, read and matched"
+          }
+        },
+        {
+          "id": "FR-22",
+          "text": "Export all documents and extracted data held for a taxpayer in a structured file within 5 working days of an authorised data subject access request.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "all data kept in the United Kingdom"
+          }
+        }
+      ],
+      "non_functional": [
+        {
+          "id": "NFR-1",
+          "text": "Availability of document intake and processing is at least 99.95% per calendar month in Prod, measured at the intake interface.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "large peak before the filing deadline"
+          }
+        },
+        {
+          "id": "NFR-2",
+          "text": "The service sustains a peak intake of 5,000 documents per second during the filing deadline period and an average of 200 documents per second outside it.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "a large peak before the filing deadline"
+          }
+        },
+        {
+          "id": "NFR-3",
+          "text": "At peak load, 95% of documents complete classification, extraction and matching within 60 seconds of receipt, and the receipt acknowledgement is returned within 2 seconds at p95.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "classified, read and matched to the taxpayer record automatically"
+          }
+        },
+        {
+          "id": "NFR-4",
+          "text": "The service supports 50,000 concurrent taxpayer upload sessions and 5,000 concurrent staff users, with no degradation of the targets in NFR-3.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "30 million taxpayers"
+          }
+        },
+        {
+          "id": "NFR-5",
+          "text": "Capacity scales automatically from the average load to the 5,000 documents per second peak within 10 minutes and back to average load within 60 minutes after the peak, without manual action.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "a large peak before the filing deadline"
+          }
+        },
+        {
+          "id": "NFR-6",
+          "text": "The service stores up to 100 TB of documents and extracted data online, with annual intake of about 17 TB from roughly 90 million documents per year, and the Perf environment can hold a full-scale copy of synthetic data of that size.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "tax returns and supporting documents from 30 million taxpayers"
+          }
+        },
+        {
+          "id": "NFR-7",
+          "text": "Documents and extracted data are retained for 6 years from the end of the tax year and deleted within 30 days after expiry; audit records are retained for 7 years.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "all data kept in the United Kingdom"
+          }
+        },
+        {
+          "id": "NFR-8",
+          "text": "All data is encrypted with AES-256 at rest and TLS 1.2 or higher in transit, staff sign in with multi-factor authentication, access follows least privilege, and encryption keys are managed by the authority and rotated every 12 months.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "tax returns and supporting documents"
+          }
+        },
+        {
+          "id": "NFR-9",
+          "text": "The service complies with UK GDPR, including a completed data protection impact assessment before go-live, data minimisation in non-Prod environments by using only synthetic or masked data, and breach reporting to the regulator within 72 hours.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "UK GDPR"
+          }
+        },
+        {
+          "id": "NFR-10",
+          "text": "All documents, extracted data, backups, logs and model processing stay within the United Kingdom, and no data leaves the United Kingdom at any time.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "all data kept in the United Kingdom"
+          }
+        },
+        {
+          "id": "NFR-11",
+          "text": "Backup and recovery meet an RPO of 5 minutes and an RTO of 15 minutes, using a second recovery site located in the United Kingdom, with a failover test twice a year.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "a large peak before the filing deadline"
+          }
+        },
+        {
+          "id": "NFR-12",
+          "text": "Every document is traceable end to end by a distributed trace, with metrics for intake rate, queue depth, processing latency, error rate and review queue size, and alerts raised within 1 minute when availability, latency or queue depth targets are at risk; logs and metrics are kept for 13 months and contain no taxpayer personal data.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "every document classified, read and matched"
+          }
+        },
+        {
+          "id": "NFR-13",
+          "text": "The run cost of automated processing stays at or below GBP 0.03 per document, including peak capacity.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "30 million taxpayers"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "id": "C-1",
+          "text": "Deploy on AWS.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-2",
+          "text": "Use the eu-west-2 region.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-3",
+          "text": "Provide a Dev environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-4",
+          "text": "Provide a SIT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-5",
+          "text": "Provide a UAT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-6",
+          "text": "Provide a Perf environment for load testing at the full peak volume.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-7",
+          "text": "Provide a Prod environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-8",
+          "text": "Keep all data, including backups and recovery copies, in the United Kingdom.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "all data kept in the United Kingdom"
+          }
+        },
+        {
+          "id": "C-9",
+          "text": "Comply with UK GDPR when processing taxpayer personal data.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "UK GDPR"
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "D-1",
+          "text": "Integration with the authority's taxpayer record system through a secure API to look up candidate taxpayers and to attach matched documents and extracted data to the record.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "matched to the taxpayer record"
+          }
+        },
+        {
+          "id": "D-2",
+          "text": "Integration with the authority's online taxpayer portal through an API for document upload, receipt acknowledgements, status display and resubmission requests.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "receives tax returns and supporting documents from 30 million taxpayers"
+          }
+        },
+        {
+          "id": "D-3",
+          "text": "Integration with the paper scanning centres through a daily batch file transfer of scanned images and index files.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "receives tax returns and supporting documents"
+          }
+        },
+        {
+          "id": "D-4",
+          "text": "Integration with the authority's staff identity directory for staff sign-in and role information, using a standard single sign-on protocol.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "100,000 employees"
+          }
+        },
+        {
+          "id": "D-5",
+          "text": "Integration with the authority's case management system through an event feed that creates review tasks for documents routed to human review and returns the review outcome.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "classified, read and matched to the taxpayer record automatically"
+          }
+        },
+        {
+          "id": "D-6",
+          "text": "Integration with the authority's notification service through an API to send resubmission requests and status messages to taxpayers.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "30 million taxpayers"
+          }
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "A-1",
+          "text": "The cloud provider, region and environments given in the request header are binding constraints.",
+          "reason": "They were stated outside the use case and NFR text, so no quote can be cited."
+        },
+        {
+          "id": "A-2",
+          "text": "Each taxpayer record holds a unique taxpayer reference that can be used as the primary key when matching documents.",
+          "reason": "Matching against 30 million taxpayer records requires a unique identifier held by the authority."
+        }
+      ]
+    }
+  }
+}

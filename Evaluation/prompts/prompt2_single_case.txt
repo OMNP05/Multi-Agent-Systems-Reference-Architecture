@@ -1,0 +1,46 @@
+You are generating ONE test input file. Generate exactly this one file and nothing else.
+
+GOAL
+Create a complete, clean, internally consistent Agent1Output JSON-LD file for the scenario below. It simulates the output of an upstream requirements agent. Nothing is missing, vague or conflicting. Describe only WHAT the organisation needs, never which technology components to build it with.
+
+REFERENCE FILE (copy its structure, key names, nesting, ID formats and writing style; do NOT copy its content):
+{{SAMPLE_JSON}}
+
+SCENARIO (implement this one only):
+{{SCENARIO_JSON}}
+
+STRUCTURE
+- Keep: @context, @type, @id, schema_version, agent, request_id, version, status, created_at, inputs_digest, depends_on, cloud_provider, region, environments, validation, content.requirements.
+- content.requirements keeps only: summary, functional, non_functional, constraints, dependencies, assumptions.
+- These keys must NOT exist anywhere: flow, missing_info, clarification_questions, contradictions.
+- Set @id, request_id, created_at and inputs_digest to 'PLACEHOLDER' (a script fills them).
+- cloud_provider, region and environments: copy from the scenario exactly.
+- agent, schema_version, version, status, depends_on, validation: same as the reference file.
+
+CONTENT
+1. First imagine a business brief of 150-300 words for the organisation, built from use_case_seed. Do not output it. Derive every requirement from it, and make each source.quote a short phrase that could appear in that brief (source kind 'use_case', or 'nfr' for NFRs).
+2. functional: as many as functional_requirement_target (+/- 2), never fewer than 8. Each one concrete and testable. IDs FR-1, FR-2, ...
+3. non_functional: at least 6, each explicit and quantified for the scale tier, covering the scenario's nfr_themes (for example availability %, p95 latency, peak requests per second, concurrent users, data volume and growth, retention period, RPO and RTO, scaling behaviour, security controls, compliance regime, data residency, observability, cost ceiling). Same item shape as functional items. IDs NFR-1, NFR-2, ...
+4. constraints: cloud provider, region and each environment as C-n items (source kind 'assumption', ref 'A-1', empty quote, as in the reference), plus any compliance or data residency rule.
+5. dependencies: concrete (what connects to what, and how: API, file, event, database). Use the scenario's named_products_in_text as existing business tools the organisation already uses. Never name cloud services or infrastructure products anywhere.
+6. assumptions: A-1 as in the reference, plus others only if they state a clear fact.
+7. priority: only 'must', 'should' or 'could'. Never 'unspecified'.
+8. summary: 1-2 sentences covering the use case, scale, provider, region and environments.
+
+COMPLETENESS AND CONSISTENCY
+- No TBD, unknown, not specified, to be decided or hedging wording anywhere.
+- Numbers must agree with each other: concurrent users <= total users; RPO and RTO fit the availability target; data volume fits retention and growth; cost posture fits the scale.
+- Every ID referenced anywhere must exist, and all IDs are unique.
+
+SCALE GUIDE (ranges; scale to end_user_count when it differs from employee_count)
+T1 (50): 10-20 concurrent, under 5 req/s, under 50 GB, 99.5% availability, RPO 24h, RTO 8h, one region, 1-2 environments
+T2 (250): about 50 concurrent, about 10 req/s, about 200 GB, 99.5-99.9%, RPO 12h, RTO 4h
+T3 (1,000): about 200 concurrent, about 50 req/s, about 1 TB, 99.9%, RPO 4h, RTO 2h, multi-zone
+T4 (5,000): about 1k concurrent, about 200 req/s, about 5 TB, 99.9%, RPO 1h, RTO 1h
+T5 (25,000): about 5k concurrent, about 1k req/s, about 25 TB, 99.95%, RPO 15 min, RTO 30 min, DR region
+T6 (100,000): about 20k concurrent, about 5k req/s, about 100 TB, 99.95-99.99%, RPO 5 min, RTO 15 min, two regions
+T7 (500,000): 80-100k concurrent, about 25k req/s, about 1 PB, 99.99%, near-zero RPO, RTO 5 min or less, multi-region
+
+OUTPUT
+Return ONE JSON object, the complete file, with no markdown fences and no commentary.
+Before answering, check: valid JSON; forbidden keys absent; all IDs resolve; no 'unspecified' priorities; no hedging words; numbers consistent; cloud_provider, region and environments match the scenario.

@@ -1,0 +1,2262 @@
+{
+  "schema_version": "1.0",
+  "request_id": "e1af0e36cb01409eb951aeea0bbb3552",
+  "trace_id": "lb-20261202-061234-1b8194",
+  "status": "NEEDS_INFO",
+  "versions": {
+    "module": "1.0.0",
+    "prompt": "478328013c2a",
+    "kb": "sha256:eae56908bfb7"
+  },
+  "requirements": [
+    {
+      "id": "R1",
+      "type": "FR",
+      "category": "channel",
+      "text": "Provide a developer portal for third-party providers.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R2",
+      "type": "FR",
+      "category": "onboarding",
+      "text": "Let third-party providers register through the developer portal.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R3",
+      "type": "FR",
+      "category": "onboarding",
+      "text": "Let third-party providers submit their licence details through the developer portal.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R4",
+      "type": "FR",
+      "category": "onboarding",
+      "text": "Approve a provider only after confirming that its licence is valid.",
+      "ambiguous": true,
+      "ambiguity_note": "The authoritative source and validation rules are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R5",
+      "type": "FR",
+      "category": "identity",
+      "text": "Issue API credentials to each approved partner through the developer portal.",
+      "ambiguous": true,
+      "ambiguity_note": "The credential format and its relationship to mutual TLS are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R6",
+      "type": "FR",
+      "category": "testing",
+      "text": "Provide each approved partner with a test environment through the developer portal.",
+      "ambiguous": true,
+      "ambiguity_note": "Whether the environment is shared or dedicated is not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R7",
+      "type": "FR",
+      "category": "testing",
+      "text": "Provide sample data in the partner test environment.",
+      "ambiguous": true,
+      "ambiguity_note": "The sample dataset and required scenarios are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R8",
+      "type": "FR",
+      "category": "accounts",
+      "text": "Return account lists through the account information API.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R9",
+      "type": "FR",
+      "category": "accounts",
+      "text": "Return balances through the account information API.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R10",
+      "type": "FR",
+      "category": "accounts",
+      "text": "Return transaction history through the account information API.",
+      "ambiguous": true,
+      "ambiguity_note": "The transaction history window is not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R11",
+      "type": "FR",
+      "category": "consent",
+      "text": "Restrict account information to accounts the customer has consented to share.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R12",
+      "type": "FR",
+      "category": "payments",
+      "text": "Expose a payment initiation API that accepts single payment requests from a partner.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R13",
+      "type": "FR",
+      "category": "consent",
+      "text": "Accept payment initiation only on behalf of a consenting customer.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R14",
+      "type": "FR",
+      "category": "payments",
+      "text": "Return a payment reference from the payment initiation API.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R15",
+      "type": "FR",
+      "category": "payments",
+      "text": "Expose a payment status API that returns the current state of a previously initiated payment, from accepted to settled or rejected.",
+      "ambiguous": true,
+      "ambiguity_note": "Intermediate states and their authoritative source are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R16",
+      "type": "FR",
+      "category": "consent",
+      "text": "Let a partner create a consent request through the consent API.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R17",
+      "type": "FR",
+      "category": "consent",
+      "text": "Require defined scopes on each consent request.",
+      "ambiguous": true,
+      "ambiguity_note": "The scope catalogue is not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R18",
+      "type": "FR",
+      "category": "consent",
+      "text": "Require an expiry date on each consent request.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R19",
+      "type": "FR",
+      "category": "consent",
+      "text": "Let the customer approve a consent request through the consent API.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R20",
+      "type": "FR",
+      "category": "consent",
+      "text": "Let the customer view consent through the consent API.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R21",
+      "type": "FR",
+      "category": "consent",
+      "text": "Let the customer revoke consent through the consent API.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R22",
+      "type": "FR",
+      "category": "authorisation",
+      "text": "Check every account or payment call for active consent covering the requested scope.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R23",
+      "type": "FR",
+      "category": "authorisation",
+      "text": "Reject account or payment calls lacking active consent for the requested scope with an authorisation error.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R24",
+      "type": "FR",
+      "category": "authentication",
+      "text": "Authenticate every API call using the partner credentials.",
+      "ambiguous": true,
+      "ambiguity_note": "It is unclear how the customer identity is established on customer consent calls while partner authentication remains mandatory.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R25",
+      "type": "FR",
+      "category": "authentication",
+      "text": "Reject unauthenticated API calls with an authentication error.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R26",
+      "type": "FR",
+      "category": "throttling",
+      "text": "Apply a configurable rate limit per partner.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R27",
+      "type": "FR",
+      "category": "throttling",
+      "text": "Return a too-many-requests response when a partner exceeds its rate limit.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R28",
+      "type": "FR",
+      "category": "throttling",
+      "text": "Include a retry interval in the rate-limit response.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R29",
+      "type": "FR",
+      "category": "audit",
+      "text": "Audit every API call with partner, customer, consent, endpoint, timestamp and outcome.",
+      "ambiguous": true,
+      "ambiguity_note": "The representation of identifiers unavailable on failed or inapplicable calls is not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R30",
+      "type": "FR",
+      "category": "access",
+      "text": "Let bank operations staff suspend partner access.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R31",
+      "type": "FR",
+      "category": "access",
+      "text": "Let bank operations staff revoke partner access.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R32",
+      "type": "NFR",
+      "category": "access",
+      "text": "Make suspension and revocation effective across all API calls within 5 minutes.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R33",
+      "type": "FR",
+      "category": "documentation",
+      "text": "Publish versioned API documentation in the developer portal.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R34",
+      "type": "FR",
+      "category": "versioning",
+      "text": "Keep each previous API version available for at least 12 months after a new version is released.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R35",
+      "type": "FR",
+      "category": "reporting",
+      "text": "Show each partner only its own call volumes in the developer portal.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R36",
+      "type": "FR",
+      "category": "reporting",
+      "text": "Show each partner only its own error rates in the developer portal.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R37",
+      "type": "FR",
+      "category": "reporting",
+      "text": "Show each partner only its own rate limit usage in the developer portal.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R38",
+      "type": "NFR",
+      "category": "availability",
+      "text": "Achieve 99.9% Prod API availability per calendar month at the platform entry point, excluding agreed maintenance windows.",
+      "ambiguous": true,
+      "ambiguity_note": "The agreed maintenance windows are not provided.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R39",
+      "type": "NFR",
+      "category": "latency",
+      "text": "Keep account information p95 response time at or below 300 ms at peak load, measured at the platform entry point.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R40",
+      "type": "NFR",
+      "category": "latency",
+      "text": "Keep payment initiation p95 response time at or below 800 ms at peak load, measured at the platform entry point.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R41",
+      "type": "NFR",
+      "category": "throughput",
+      "text": "Sustain 300 requests per second at peak for at least 15 minutes.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R42",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Support 2,000 concurrent partner connections at peak.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R43",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Serve up to 400,000 customers.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R44",
+      "type": "NFR",
+      "category": "scaling",
+      "text": "Scale out automatically to 900 requests per second within 5 minutes.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R45",
+      "type": "NFR",
+      "category": "reliability",
+      "text": "Do not drop accepted calls during scale-out.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R46",
+      "type": "NFR",
+      "category": "scaling",
+      "text": "Scale back automatically when load falls.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R47",
+      "type": "NFR",
+      "category": "encryption",
+      "text": "Encrypt all traffic with TLS 1.2 or higher.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R48",
+      "type": "NFR",
+      "category": "authentication",
+      "text": "Require mutual TLS for partner connections.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R49",
+      "type": "NFR",
+      "category": "encryption",
+      "text": "Encrypt stored data with AES-256.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R50",
+      "type": "NFR",
+      "category": "privacy",
+      "text": "Protect card and payment data under PCI-DSS controls.",
+      "ambiguous": true,
+      "ambiguity_note": "The card data handled by the platform and the resulting control scope are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R51",
+      "type": "NFR",
+      "category": "compliance",
+      "text": "Meet PCI-DSS requirements.",
+      "ambiguous": true,
+      "ambiguity_note": "The applicable assessment scope and responsibilities are not specified.",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R52",
+      "type": "NFR",
+      "category": "compliance",
+      "text": "Meet GDPR requirements.",
+      "ambiguous": true,
+      "ambiguity_note": "The processing roles and allocation of compliance responsibilities are not specified.",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R53",
+      "type": "FR",
+      "category": "privacy",
+      "text": "Support customer access to their personal data.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R54",
+      "type": "FR",
+      "category": "privacy",
+      "text": "Support erasure of customer personal data.",
+      "ambiguous": true,
+      "ambiguity_note": "The treatment of information subject to mandatory audit retention is not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R55",
+      "type": "NFR",
+      "category": "compliance",
+      "text": "Pass an annual independent compliance assessment.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R56",
+      "type": "NFR",
+      "category": "residency",
+      "text": "Store all customer and payment data only within the northeurope region.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R57",
+      "type": "NFR",
+      "category": "residency",
+      "text": "Process all customer and payment data only within the northeurope region.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R58",
+      "type": "NFR",
+      "category": "residency",
+      "text": "Keep no copies, backups or logs for customer and payment data outside the northeurope region.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R59",
+      "type": "NFR",
+      "category": "retention",
+      "text": "Retain audit records for 7 years.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R60",
+      "type": "NFR",
+      "category": "audit",
+      "text": "Keep audit records in tamper-evident storage.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R61",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Use about 650 GB per year as the audit volume.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R62",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Plan 5 TB of capacity for audit and platform data.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R63",
+      "type": "FR",
+      "category": "observability",
+      "text": "Emit traces for every API call.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R64",
+      "type": "FR",
+      "category": "observability",
+      "text": "Emit structured logs for every API call.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R65",
+      "type": "FR",
+      "category": "observability",
+      "text": "Emit metrics for every API call.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R66",
+      "type": "FR",
+      "category": "observability",
+      "text": "Include a correlation identifier in the telemetry for every API call.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R67",
+      "type": "NFR",
+      "category": "retention",
+      "text": "Retain operational logs for 90 days.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R68",
+      "type": "NFR",
+      "category": "alerting",
+      "text": "Alert on-call staff within 2 minutes of an availability or latency target breach.",
+      "ambiguous": true,
+      "ambiguity_note": "The evaluation window and breach rule for each alert are not specified.",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R69",
+      "type": "NFR",
+      "category": "backup",
+      "text": "Back up platform and consent data at least every 15 minutes.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R70",
+      "type": "NFR",
+      "category": "recovery",
+      "text": "Meet a Prod RPO of 15 minutes.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R71",
+      "type": "NFR",
+      "category": "recovery",
+      "text": "Meet a Prod RTO of 30 minutes.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R72",
+      "type": "NFR",
+      "category": "resilience",
+      "text": "Spread backup and recovery across multiple availability zones.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R73",
+      "type": "NFR",
+      "category": "recovery",
+      "text": "Test restores every quarter.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R74",
+      "type": "NFR",
+      "category": "cost",
+      "text": "Keep total monthly running cost for all four environments below EUR 45,000.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    }
+  ],
+  "components": [
+    {
+      "id": "external-users",
+      "name": "External Users",
+      "layer": "User",
+      "purpose": "Represents third-party providers and the customers who act on consent requests.",
+      "justification": "Partner onboarding and customer approval, viewing and revocation involve distinct external actors.",
+      "satisfies": [
+        "R2",
+        "R3",
+        "R19",
+        "R20",
+        "R21"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:19",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Layer: User",
+          "quote": "| External Users | → Firebase Auth (Identity Platform). Examples: Customer, Suppliers, Others |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "The customer interaction channel is not specified."
+      ],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "layer": "User",
+      "purpose": "Represents bank operations staff authorised to manage partner access.",
+      "justification": "The application explicitly gives internal bank staff authority to suspend or revoke access.",
+      "satisfies": [
+        "R30",
+        "R31"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:20",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Layer: User",
+          "quote": "| Enterprise Users | → Cloud Identity + Workforce IDP + IAP. Examples: Marketing, Finance, HR |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "layer": "Channels",
+      "purpose": "Provides the developer portal channel for onboarding, provisioning, API documentation and partner reporting.",
+      "justification": "The portal is the specified place for partners to register, submit details, obtain access and see their own usage.",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R3",
+        "R5",
+        "R6",
+        "R33",
+        "R35",
+        "R36",
+        "R37"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:34",
+          "source": "03_GCP_BOM.md",
+          "section": "Table A (left)",
+          "quote": "| Web Browsers | Firebase Hosting / Cloud CDN |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "No separate customer portal or staff portal is inferred."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "layer": "Business Process – Workflows & Applications",
+      "purpose": "Runs the onboarding, consent, payment and privacy workflows behind the portal and APIs.",
+      "justification": "Licence validity must gate approval and provisioning, and consent and payment operations must follow controlled state transitions. The workflow also applies staff access decisions and coordinates customer data access and erasure.",
+      "satisfies": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "R20",
+        "R21",
+        "R30",
+        "R31",
+        "R53",
+        "R54"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:38",
+          "source": "03_GCP_BOM.md",
+          "section": "Table A (left)",
+          "quote": "| BPM / RPA | Cloud Workflows / App Integration |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Selects workflow capability; robotic automation is not required.",
+        "The licence authority and banking interfaces are not specified."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "layer": "Tool & Integration",
+      "purpose": "Provides the partner API entry point for version routing, request policy enforcement and per-partner usage measurement.",
+      "justification": "Every call needs a consistent entry point for authentication, consent enforcement, rate limiting and telemetry. The entry point also routes supported API versions and measures availability and latency.",
+      "satisfies": [
+        "R8",
+        "R9",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16",
+        "R19",
+        "R20",
+        "R21",
+        "R22",
+        "R23",
+        "R24",
+        "R25",
+        "R26",
+        "R27",
+        "R28",
+        "R29",
+        "R32",
+        "R34",
+        "R35",
+        "R36",
+        "R37",
+        "R38",
+        "R39",
+        "R40",
+        "R41",
+        "R47",
+        "R48",
+        "R63",
+        "R64",
+        "R65",
+        "R66"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:46",
+          "source": "03_GCP_BOM.md",
+          "section": "Table A (left)",
+          "quote": "| API Gateway / Tool Registry | Apigee / Apigee API Hub |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Selects the gateway capability; no separate tool registry is required.",
+        "Account and payment results depend on banking backends.",
+        "End-to-end availability, latency and throughput targets require validation."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "layer": "Security & Governance",
+      "purpose": "Establishes authenticated partner, customer and staff identities and binds partner credentials to API calls.",
+      "justification": "Only approved partners receive credentials, partner connections require mutual TLS, and customer and staff actions must be attributable to the right actor.",
+      "satisfies": [
+        "R5",
+        "R19",
+        "R20",
+        "R21",
+        "R24",
+        "R25",
+        "R30",
+        "R31",
+        "R48",
+        "R53",
+        "R54"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:233",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Security",
+          "quote": "| IDENTITY & DELEGATION (Engagement & Multi-Agent) | Cloud Identity + Workload Identity Federation |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Confirm how customer identity is established on consent calls that also require partner credentials."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "layer": "Security & Governance",
+      "purpose": "Enforces staff permissions, partner access status, consent-based entitlements and partner isolation in reporting.",
+      "justification": "Authentication does not establish consent or current partner access. Authorisation must enforce scoped consent on each protected call and apply staff suspension or revocation across the API estate.",
+      "satisfies": [
+        "R11",
+        "R13",
+        "R22",
+        "R23",
+        "R30",
+        "R31",
+        "R32",
+        "R35",
+        "R36",
+        "R37"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:242",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Governance",
+          "quote": "| ACCESS & MODEL REGISTRY (Users & AI Model) | Cloud IAM; Apigee / API Hub (Agent Registry); Vertex AI Model Registry; Cloud IAM (RBAC/ABAC) |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Selects access control only; no model or agent registry is required."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "layer": "Enterprise Data & Systems",
+      "purpose": "Persists partner onboarding and access status, consent state and scopes, and payment references and status used by the APIs.",
+      "justification": "Approval and revocation must survive requests and remain available to subsequent authorisation checks. Payment status also requires a durable link from a payment reference to its authoritative state.",
+      "satisfies": [
+        "R2",
+        "R3",
+        "R4",
+        "R11",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "R20",
+        "R21",
+        "R22",
+        "R30",
+        "R31",
+        "R32",
+        "R53",
+        "R54",
+        "R56"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:60",
+          "source": "03_GCP_BOM.md",
+          "section": "Table B (right)",
+          "quote": "| RDBMS / No-SQL | Cloud SQL/AlloyDB / Firestore |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "No replacement for existing account or payment systems of record is inferred."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "data-lake-warehouse",
+      "name": "Data Lake / Warehouse",
+      "layer": "Enterprise Data & Systems",
+      "purpose": "Stores retained API audit and operational records and supports aggregation of partner usage metrics.",
+      "justification": "Audit and operational records have different retention obligations, and portal reporting needs partner-scoped aggregates for volumes, errors and rate limit usage.",
+      "satisfies": [
+        "R29",
+        "R35",
+        "R36",
+        "R37",
+        "R56",
+        "R58",
+        "R59",
+        "R60",
+        "R67"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:63",
+          "source": "03_GCP_BOM.md",
+          "section": "Table B (right)",
+          "quote": "| Data Lake / Warehouse | Cloud Storage + BigQuery |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "The storage implementation must enforce tamper evidence; the warehouse role alone does not provide it.",
+        "Audit and operational records require separate retention policies."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "layer": "Deployment Layer",
+      "purpose": "Hosts the portal, APIs and partner test environment and provides the runtime for regional placement, scaling and recovery.",
+      "justification": "The API needs a runtime that can sustain peak load, scale in both directions without losing accepted calls during scale-out, and support regional and zonal recovery constraints.",
+      "satisfies": [
+        "R1",
+        "R6",
+        "R7",
+        "R38",
+        "R39",
+        "R40",
+        "R41",
+        "R44",
+        "R45",
+        "R46",
+        "R56",
+        "R57",
+        "R58",
+        "R65",
+        "R71",
+        "R72"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:64",
+          "source": "03_GCP_BOM.md",
+          "section": "Table B (right)",
+          "quote": "| Deployment Layer | GKE / Cloud Run / Distributed Cloud |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Environment topology, scaling behaviour, regional boundaries and recovery targets must be verified in the implementation."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "layer": "Security & Governance",
+      "purpose": "Protects credentials and regulated data through key management, secrets management, privacy controls and data access controls.",
+      "justification": "Stored platform data must be encrypted, card and payment data must be protected, and customer data access and erasure must be controlled. Data protection boundaries apply to primary data, copies, backups and logs.",
+      "satisfies": [
+        "R5",
+        "R49",
+        "R50",
+        "R53",
+        "R54",
+        "R56",
+        "R58"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:236",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Security",
+          "quote": "| DATA, SECRETS & PRIVACY (Knowledge & Enterprise Data) | Cloud KMS + Secret Manager; Cloud Sensitive Data Protection (DLP); Vertex Search Access Controls & GCS ACLs |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Verify the required encryption algorithm for every store, backup and log sink.",
+        "This component supplies technical controls, not a PCI-DSS or GDPR compliance determination."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "perimeter-threat-posture",
+      "name": "Perimeter & Threat Posture",
+      "layer": "Security & Governance",
+      "purpose": "Applies network boundaries to partner ingress and internal traffic carrying customer or payment data.",
+      "justification": "The gateway must enforce partner transport policy, while internal paths also need encrypted transport and boundaries that prevent out-of-region data movement.",
+      "satisfies": [
+        "R47",
+        "R48",
+        "R57",
+        "R58"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:237",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Security",
+          "quote": "| PERIMETER & THREAT POSTURE (Deployment Infra) | Private Service Connect & VPC-SC; Artifact Analysis (SBOM & Binary Authorization); SCC (Security Command Center) |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "The perimeter does not itself prove TLS settings or regional confinement; verify both across all paths."
+      ],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "layer": "Security & Governance",
+      "purpose": "Applies a consistent audit policy to every API call and protects the integrity of the resulting records.",
+      "justification": "Auditing must cover rejected as well as successful calls across all endpoints. Cross-cutting policy defines the audit fields, the relationship to correlated API telemetry and the integrity controls for retained records.",
+      "satisfies": [
+        "R29",
+        "R60",
+        "R63",
+        "R64",
+        "R66"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "01:30",
+          "source": "01_Architecture_Overview.md",
+          "section": "2. Layer stack (top → bottom)",
+          "quote": "| *(cross-cutting, right side, full height — purple block)* | **Security & Governance** | Spans every layer above |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Capture denials at the entry point so calls that never reach a backend are audited.",
+        "Define how unavailable audit identifiers are represented without fabricating values."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "layer": "Security & Governance",
+      "purpose": "Governs running cost, record retention, erasure and region-bound backup and recovery.",
+      "justification": "The application needs distinct audit and operational retention policies, periodic backups and restore tests, and consolidated cost control across environments.",
+      "satisfies": [
+        "R54",
+        "R58",
+        "R59",
+        "R67",
+        "R69",
+        "R70",
+        "R71",
+        "R72",
+        "R73",
+        "R74"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:244",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Governance",
+          "quote": "| FINOPS & DATA LIFECYCLE (Data & Infra) | Cloud Billing / Recommender; Data Catalog / Lifecycle; Backup and DR Service |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Validate recovery targets through restore tests.",
+        "Cost management tracks the cap; actual compliance requires deployment and usage cost validation."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    }
+  ],
+  "rejected_components": [
+    {
+      "id": "agent-orchestration",
+      "name": "Agent Orchestration",
+      "reason": "The requirements describe deterministic banking APIs and workflows, not an agentic solution.",
+      "detail": ""
+    },
+    {
+      "id": "generative-ai-model",
+      "name": "Generative AI Model",
+      "reason": "No generative inference is required.",
+      "detail": ""
+    },
+    {
+      "id": "task-decomposition-planning",
+      "name": "Task Decomposition & Planning",
+      "reason": "No autonomous task planning is required.",
+      "detail": ""
+    },
+    {
+      "id": "skill-mgmt-hitl-gateway",
+      "name": "Skill Mgmt / HITL Gateway",
+      "reason": "Staff access actions and consent approval are business workflow steps, not agent execution checkpoints.",
+      "detail": ""
+    },
+    {
+      "id": "model-tool-connectors-mcp",
+      "name": "Model-Tool Connectors (MCP)",
+      "reason": "Partner API integration does not require model-to-tool calls.",
+      "detail": ""
+    },
+    {
+      "id": "a2a-protocol",
+      "name": "A2A Protocol",
+      "reason": "No agent-to-agent communication is required.",
+      "detail": ""
+    },
+    {
+      "id": "code-execution-sandbox",
+      "name": "Code Execution Sandbox",
+      "reason": "The partner test environment exercises APIs and does not require execution of partner code.",
+      "detail": ""
+    },
+    {
+      "id": "document-processing",
+      "name": "Document Processing",
+      "reason": "Licence details must be submitted and validated, but no document ingestion or extraction is stated.",
+      "detail": ""
+    },
+    {
+      "id": "erp-crm-itsm",
+      "name": "ERP / CRM / ITSM",
+      "reason": "Account and payment data are required, but no system in this reference category is specified.",
+      "detail": ""
+    },
+    {
+      "id": "it-users",
+      "name": "IT Users",
+      "reason": "The specified internal actor manages partner access as a business operation; no separate engineering or platform support actor is required.",
+      "detail": ""
+    },
+    {
+      "id": "responsible-ai-quality",
+      "name": "Responsible AI & Quality",
+      "reason": "The stated availability and latency alerts concern API operations, not model quality or monitoring.",
+      "detail": ""
+    }
+  ],
+  "unaddressed_requirements": [
+    {
+      "id": "R51",
+      "reason": "The selected controls contribute to PCI-DSS compliance, but no allowed component covers the full compliance obligations."
+    },
+    {
+      "id": "R52",
+      "reason": "The selected controls support privacy and data rights, but no allowed component covers the full GDPR obligations."
+    },
+    {
+      "id": "R55",
+      "reason": "The reference supports audit evidence and governance but does not provide an independent assessor or establish a passing result."
+    },
+    {
+      "id": "R68",
+      "reason": "The reference supports API and runtime telemetry but does not identify an allowed component for operational breach evaluation and timed on-call notification."
+    }
+  ],
+  "needs_info": [
+    {
+      "key": "clarify_R4",
+      "question": "R4 is ambiguous (The authoritative source and validation rules are not specified.): Approve a provider only after confirming that its licence is valid.. What exactly is required?",
+      "requirement_ids": [
+        "R4"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R5",
+      "question": "R5 is ambiguous (The credential format and its relationship to mutual TLS are not specified.): Issue API credentials to each approved partner through the developer portal.. What exactly is required?",
+      "requirement_ids": [
+        "R5"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R6",
+      "question": "R6 is ambiguous (Whether the environment is shared or dedicated is not specified.): Provide each approved partner with a test environment through the developer portal.. What exactly is required?",
+      "requirement_ids": [
+        "R6"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R7",
+      "question": "R7 is ambiguous (The sample dataset and required scenarios are not specified.): Provide sample data in the partner test environment.. What exactly is required?",
+      "requirement_ids": [
+        "R7"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R10",
+      "question": "R10 is ambiguous (The transaction history window is not specified.): Return transaction history through the account information API.. What exactly is required?",
+      "requirement_ids": [
+        "R10"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R15",
+      "question": "R15 is ambiguous (Intermediate states and their authoritative source are not specified.): Expose a payment status API that returns the current state of a previously initiated payment, from accepted to settled or rejected.. What exactly is required?",
+      "requirement_ids": [
+        "R15"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R17",
+      "question": "R17 is ambiguous (The scope catalogue is not specified.): Require defined scopes on each consent request.. What exactly is required?",
+      "requirement_ids": [
+        "R17"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R24",
+      "question": "R24 is ambiguous (It is unclear how the customer identity is established on customer consent calls while partner authentication remains mandatory.): Authenticate every API call using the partner credentials.. What exactly is required?",
+      "requirement_ids": [
+        "R24"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R29",
+      "question": "R29 is ambiguous (The representation of identifiers unavailable on failed or inapplicable calls is not specified.): Audit every API call with partner, customer, consent, endpoint, timestamp and outcome.. What exactly is required?",
+      "requirement_ids": [
+        "R29"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R38",
+      "question": "R38 is ambiguous (The agreed maintenance windows are not provided.): Achieve 99.9% Prod API availability per calendar month at the platform entry point, excluding agreed maintenance windows.. What exactly is required?",
+      "requirement_ids": [
+        "R38"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R50",
+      "question": "R50 is ambiguous (The card data handled by the platform and the resulting control scope are not specified.): Protect card and payment data under PCI-DSS controls.. What exactly is required?",
+      "requirement_ids": [
+        "R50"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R51",
+      "question": "R51 is ambiguous (The applicable assessment scope and responsibilities are not specified.): Meet PCI-DSS requirements.. What exactly is required?",
+      "requirement_ids": [
+        "R51"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R52",
+      "question": "R52 is ambiguous (The processing roles and allocation of compliance responsibilities are not specified.): Meet GDPR requirements.. What exactly is required?",
+      "requirement_ids": [
+        "R52"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R54",
+      "question": "R54 is ambiguous (The treatment of information subject to mandatory audit retention is not specified.): Support erasure of customer personal data.. What exactly is required?",
+      "requirement_ids": [
+        "R54"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R68",
+      "question": "R68 is ambiguous (The evaluation window and breach rule for each alert are not specified.): Alert on-call staff within 2 minutes of an availability or latency target breach.. What exactly is required?",
+      "requirement_ids": [
+        "R68"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "licence_validation_authority",
+      "question": "Which source is authoritative for licence validity, and what checks must pass before approval?",
+      "requirement_ids": [
+        "R4"
+      ],
+      "blocks": [
+        "BPM / RPA"
+      ]
+    },
+    {
+      "key": "partner_and_customer_identity",
+      "question": "Which partner credentials are issued in addition to mutual TLS, and how is customer identity conveyed on consent API calls?",
+      "requirement_ids": [
+        "R5",
+        "R19",
+        "R20",
+        "R21",
+        "R24",
+        "R48"
+      ],
+      "blocks": [
+        "Identity & Delegation",
+        "API Gateway / Tool Registry"
+      ]
+    },
+    {
+      "key": "partner_test_environment",
+      "question": "Is the partner test environment shared or dedicated, and which scenarios must its sample data cover?",
+      "requirement_ids": [
+        "R6",
+        "R7"
+      ],
+      "blocks": [
+        "Deployment Layer",
+        "BPM / RPA"
+      ]
+    },
+    {
+      "key": "banking_interfaces",
+      "question": "Which systems supply accounts, balances, transaction history and payment status, what history window is needed, and which payment states must be published?",
+      "requirement_ids": [
+        "R8",
+        "R9",
+        "R10",
+        "R12",
+        "R14",
+        "R15",
+        "R39",
+        "R40"
+      ],
+      "blocks": [
+        "API Gateway / Tool Registry",
+        "BPM / RPA",
+        "RDBMS / No-SQL"
+      ]
+    },
+    {
+      "key": "consent_scope_catalogue",
+      "question": "Which consent scopes and account bindings must be enforced for each endpoint?",
+      "requirement_ids": [
+        "R11",
+        "R13",
+        "R17",
+        "R22",
+        "R23"
+      ],
+      "blocks": [
+        "BPM / RPA",
+        "Access & Model Registry"
+      ]
+    },
+    {
+      "key": "audit_missing_identifiers",
+      "question": "How should audit records represent partner, customer or consent identifiers that are unknown or inapplicable when a request is rejected?",
+      "requirement_ids": [
+        "R25",
+        "R27",
+        "R29"
+      ],
+      "blocks": [
+        "Security & Governance",
+        "API Gateway / Tool Registry"
+      ]
+    },
+    {
+      "key": "slo_measurement_rules",
+      "question": "Which maintenance windows are excluded, and which measurement windows and breach rules apply to operational alerts?",
+      "requirement_ids": [
+        "R38",
+        "R39",
+        "R40",
+        "R68"
+      ],
+      "blocks": [
+        "API Gateway / Tool Registry"
+      ]
+    },
+    {
+      "key": "regulated_data_scope",
+      "question": "What card and payment data does the platform handle, and what PCI-DSS scope and GDPR processing responsibilities apply?",
+      "requirement_ids": [
+        "R50",
+        "R51",
+        "R52",
+        "R55"
+      ],
+      "blocks": [
+        "Data, Secrets & Privacy",
+        "Security & Governance"
+      ]
+    },
+    {
+      "key": "erasure_and_audit_retention",
+      "question": "Which personal identifiers must remain in retained audit records, and which can be erased or de-identified without breaking audit integrity?",
+      "requirement_ids": [
+        "R29",
+        "R54",
+        "R59",
+        "R60"
+      ],
+      "blocks": [
+        "Data, Secrets & Privacy",
+        "FinOps & Data Lifecycle",
+        "Security & Governance"
+      ]
+    }
+  ],
+  "assumptions": [],
+  "human_review": [
+    "web-browsers",
+    "bpm-rpa",
+    "api-gateway-tool-registry",
+    "identity-delegation",
+    "access-model-registry",
+    "rdbms-no-sql",
+    "data-lake-warehouse",
+    "deployment-layer",
+    "data-secrets-privacy",
+    "security-governance",
+    "finops-data-lifecycle"
+  ],
+  "warnings": [],
+  "errors": [],
+  "guardrail_summary": {
+    "G1 Structured output": "pass",
+    "G2 KB membership": "pass",
+    "G3 Evidence verification": "pass",
+    "G4 Evidence presence": "pass",
+    "G5 Requirement linkage": "pass",
+    "G6 Requirement id validity": "pass",
+    "G7 Layer validity": "pass",
+    "G8 Dependency closure": "pass",
+    "G9 Redundancy": "pass",
+    "G10 Unsupported specification": "pass",
+    "G11 Coverage": "pass",
+    "G12 Selection consistency": "pass",
+    "G13 Ambiguity gate": "pass",
+    "G14 Justification quality": "pass",
+    "G15 Requirement grounding": "pass"
+  },
+  "summary": {
+    "requirements": 74,
+    "covered": 66,
+    "unaddressed": 4,
+    "components": 14,
+    "rejected": 11,
+    "retries": 1
+  },
+  "catalog": [
+    {
+      "id": "a2a-protocol",
+      "name": "A2A Protocol",
+      "evidence": {
+        "id": "03:18",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Tool & Integration | MCP Connectors, A2A Protocol, API Gateway, Tool Registry, Sandbox | Cloud Run (MCP/A2A), Apigee, Apigee API Hub, Vertex AI Code Interpreter |"
+      }
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "evidence": {
+        "id": "02:242",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Governance",
+        "quote": "| ACCESS & MODEL REGISTRY (Users & AI Model) | Cloud IAM; Apigee / API Hub (Agent Registry); Vertex AI Model Registry; Cloud IAM (RBAC/ABAC) |"
+      }
+    },
+    {
+      "id": "adversarial-ai-model-defense",
+      "name": "Adversarial AI & Model Defense",
+      "evidence": {
+        "id": "02:234",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| ADVERSARIAL AI & MODEL DEFENSE (Agentic & AI Model) | Vertex AI Safety Filter & Model Armor; Vertex AI Agent Policy Gating |"
+      }
+    },
+    {
+      "id": "agent-orchestration",
+      "name": "Agent Orchestration",
+      "evidence": {
+        "id": "03:40",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Agent Orchestration | Vertex AI Agent Builder / Agent Engine |"
+      }
+    },
+    {
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "evidence": {
+        "id": "03:46",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| API Gateway / Tool Registry | Apigee / Apigee API Hub |"
+      }
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "evidence": {
+        "id": "03:38",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| BPM / RPA | Cloud Workflows / App Integration |"
+      }
+    },
+    {
+      "id": "classical-ml-model",
+      "name": "Classical ML Model",
+      "evidence": {
+        "id": "03:57",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Classical ML Model | Vertex AI AutoML / Custom Training |"
+      }
+    },
+    {
+      "id": "co-pilot-chat",
+      "name": "Co-pilot Chat",
+      "evidence": {
+        "id": "03:15",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Engagement — Channels | Web, Mobile, Voice, Co-pilot Chat | Firebase Hosting, Firebase Cloud Messaging, Speech-to-Text/TTS, Vertex AI Agent Builder |"
+      }
+    },
+    {
+      "id": "code-execution-sandbox",
+      "name": "Code Execution Sandbox",
+      "evidence": {
+        "id": "03:47",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Code Execution Sandbox | Cloud Run / Vertex AI Code Interpreter |"
+      }
+    },
+    {
+      "id": "code-generation-models",
+      "name": "Code Generation Models",
+      "evidence": {
+        "id": "03:55",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Code Generation Models | Gemini Code Assist |"
+      }
+    },
+    {
+      "id": "coding-agent",
+      "name": "Coding Agent",
+      "evidence": {
+        "id": "03:17",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Agentic Framework | Coding Agent, Orchestration, Planning, Reasoning, Reflection, Skills, HITL | Gemini Code Assist, Vertex AI Agent Builder, Vertex AI (Gemini), Workflows + Pub/Sub (HITL) |"
+      }
+    },
+    {
+      "id": "context-engineering",
+      "name": "Context Engineering",
+      "evidence": {
+        "id": "03:19",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Knowledge & Memory | Context Engineering, Session Memory, Long-Term Memory, RAG | Memorystore, Firestore, Vertex AI Search / Vector Search |"
+      }
+    },
+    {
+      "id": "data-lake-warehouse",
+      "name": "Data Lake / Warehouse",
+      "evidence": {
+        "id": "03:63",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Data Lake / Warehouse | Cloud Storage + BigQuery |"
+      }
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "evidence": {
+        "id": "02:236",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| DATA, SECRETS & PRIVACY (Knowledge & Enterprise Data) | Cloud KMS + Secret Manager; Cloud Sensitive Data Protection (DLP); Vertex Search Access Controls & GCS ACLs |"
+      }
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "evidence": {
+        "id": "03:64",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Deployment Layer | GKE / Cloud Run / Distributed Cloud |"
+      }
+    },
+    {
+      "id": "document-processing",
+      "name": "Document Processing",
+      "evidence": {
+        "id": "02:66",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: Business Process – Workflows & Applications",
+        "quote": "| Document AI | Document Processing |"
+      }
+    },
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "evidence": {
+        "id": "02:20",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: User",
+        "quote": "| Enterprise Users | → Cloud Identity + Workforce IDP + IAP. Examples: Marketing, Finance, HR |"
+      }
+    },
+    {
+      "id": "erp-crm-itsm",
+      "name": "ERP / CRM / ITSM",
+      "evidence": {
+        "id": "03:62",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| ERP / CRM / ITSM | SAP / Salesforce on GCP |"
+      }
+    },
+    {
+      "id": "external-users",
+      "name": "External Users",
+      "evidence": {
+        "id": "02:19",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: User",
+        "quote": "| External Users | → Firebase Auth (Identity Platform). Examples: Customer, Suppliers, Others |"
+      }
+    },
+    {
+      "id": "finance-transformation",
+      "name": "Finance Transformation",
+      "evidence": {
+        "id": "02:65",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: Business Process – Workflows & Applications",
+        "quote": "| Looker (Finance) | Finance Transformation |"
+      }
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "evidence": {
+        "id": "02:244",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Governance",
+        "quote": "| FINOPS & DATA LIFECYCLE (Data & Infra) | Cloud Billing / Recommender; Data Catalog / Lifecycle; Backup and DR Service |"
+      }
+    },
+    {
+      "id": "foundation-model-gateway",
+      "name": "Foundation Model Gateway",
+      "evidence": {
+        "id": "03:58",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Foundation Model Gateway | Vertex AI Model Garden |"
+      }
+    },
+    {
+      "id": "generative-ai-model",
+      "name": "Generative AI Model",
+      "evidence": {
+        "id": "03:56",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Generative AI Model | Vertex AI (Gemini) |"
+      }
+    },
+    {
+      "id": "guardrail-routing",
+      "name": "Guardrail & Routing",
+      "evidence": {
+        "id": "03:59",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Guardrail & Routing | Vertex AI Safety Filters + Apigee |"
+      }
+    },
+    {
+      "id": "hr-talent",
+      "name": "HR & Talent",
+      "evidence": {
+        "id": "02:67",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: Business Process – Workflows & Applications",
+        "quote": "| Workday on GCP | HR & Talent |"
+      }
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "evidence": {
+        "id": "02:233",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| IDENTITY & DELEGATION (Engagement & Multi-Agent) | Cloud Identity + Workload Identity Federation |"
+      }
+    },
+    {
+      "id": "it-users",
+      "name": "IT Users",
+      "evidence": {
+        "id": "03:14",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Users | External, Enterprise & IT Users | Identity Platform, Cloud Identity |"
+      }
+    },
+    {
+      "id": "knowledge-graph-vector-db",
+      "name": "Knowledge Graph / Vector DB",
+      "evidence": {
+        "id": "03:61",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Knowledge Graph / Vector DB | Spanner Graph / Vector Search |"
+      }
+    },
+    {
+      "id": "long-term-knowledge-memory",
+      "name": "Long-Term Knowledge Memory",
+      "evidence": {
+        "id": "03:53",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Long-Term Knowledge Memory | Firestore |"
+      }
+    },
+    {
+      "id": "mobile-applications",
+      "name": "Mobile Applications",
+      "evidence": {
+        "id": "03:35",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Mobile Applications | Firebase Cloud Messaging |"
+      }
+    },
+    {
+      "id": "model-tool-connectors-mcp",
+      "name": "Model-Tool Connectors (MCP)",
+      "evidence": {
+        "id": "03:44",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Model-Tool Connectors (MCP) | Custom MCP server (Cloud Run) |"
+      }
+    },
+    {
+      "id": "perimeter-threat-posture",
+      "name": "Perimeter & Threat Posture",
+      "evidence": {
+        "id": "02:237",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| PERIMETER & THREAT POSTURE (Deployment Infra) | Private Service Connect & VPC-SC; Artifact Analysis (SBOM & Binary Authorization); SCC (Security Command Center) |"
+      }
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "evidence": {
+        "id": "03:60",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| RDBMS / No-SQL | Cloud SQL/AlloyDB / Firestore |"
+      }
+    },
+    {
+      "id": "reasoning-action",
+      "name": "Reasoning & Action",
+      "evidence": {
+        "id": "03:42",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Reasoning & Action | Vertex AI (Gemini models) |"
+      }
+    },
+    {
+      "id": "reflection",
+      "name": "Reflection",
+      "evidence": {
+        "id": "03:17",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Agentic Framework | Coding Agent, Orchestration, Planning, Reasoning, Reflection, Skills, HITL | Gemini Code Assist, Vertex AI Agent Builder, Vertex AI (Gemini), Workflows + Pub/Sub (HITL) |"
+      }
+    },
+    {
+      "id": "responsible-ai-quality",
+      "name": "Responsible AI & Quality",
+      "evidence": {
+        "id": "02:243",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Governance",
+        "quote": "| RESPONSIBLE AI & QUALITY (Multi-Agent AI & Knowledge) | Vertex AI Model Cards; Fairness Indicators; Vertex AI Model Monitoring; Vertex AI Safety Filters; Dataplex AI Governance & Risk Assessment |"
+      }
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "evidence": {
+        "id": "03:23",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Security & Governance | Auth, Data/Model/Network/Perimeter Security, RBAC, FinOps, Guardrails | Cloud Identity, Cloud KMS, Sensitive Data Protection, Cloud Armor, Cloud Billing, Vertex AI Safety Filters |"
+      }
+    },
+    {
+      "id": "short-term-session-memory",
+      "name": "Short-Term Session Memory",
+      "evidence": {
+        "id": "03:52",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Short-Term Session Memory | Memorystore (Redis) |"
+      }
+    },
+    {
+      "id": "skill-mgmt-hitl-gateway",
+      "name": "Skill Mgmt / HITL Gateway",
+      "evidence": {
+        "id": "03:43",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Skill Mgmt / HITL Gateway | Agent Tools / Workflows + Pub/Sub |"
+      }
+    },
+    {
+      "id": "task-decomposition-planning",
+      "name": "Task Decomposition & Planning",
+      "evidence": {
+        "id": "03:41",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Task Decomposition & Planning | Agent Builder Planner (custom) |"
+      }
+    },
+    {
+      "id": "tool-runtime-sandboxing",
+      "name": "Tool & Runtime Sandboxing",
+      "evidence": {
+        "id": "02:235",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| TOOL & RUNTIME SANDBOXING (Tool & Integration) | gVisor / Cloud Run Isolated Sandbox |"
+      }
+    },
+    {
+      "id": "vector-db-rag-pipeline",
+      "name": "Vector DB / RAG Pipeline",
+      "evidence": {
+        "id": "03:54",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Vector DB / RAG Pipeline | Vertex AI Search / Vector Search |"
+      }
+    },
+    {
+      "id": "voice-interaction",
+      "name": "Voice Interaction",
+      "evidence": {
+        "id": "03:36",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Voice Interaction | Speech-to-Text / Text-to-Speech |"
+      }
+    },
+    {
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "evidence": {
+        "id": "03:34",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Web Browsers | Firebase Hosting / Cloud CDN |"
+      }
+    }
+  ],
+  "dependency_rules": [
+    {
+      "subject": "agent-orchestration",
+      "object": "generative-ai-model",
+      "kind": "requires"
+    },
+    {
+      "subject": "reasoning-action",
+      "object": "generative-ai-model",
+      "kind": "requires"
+    },
+    {
+      "subject": "foundation-model-gateway",
+      "object": "generative-ai-model",
+      "kind": "requires"
+    },
+    {
+      "subject": "task-decomposition-planning",
+      "object": "agent-orchestration",
+      "kind": "requires"
+    },
+    {
+      "subject": "skill-mgmt-hitl-gateway",
+      "object": "agent-orchestration",
+      "kind": "requires"
+    },
+    {
+      "subject": "agent-orchestration",
+      "object": "short-term-session-memory",
+      "kind": "recommends"
+    },
+    {
+      "subject": "model-tool-connectors-mcp",
+      "object": "api-gateway-tool-registry",
+      "kind": "recommends"
+    }
+  ]
+}

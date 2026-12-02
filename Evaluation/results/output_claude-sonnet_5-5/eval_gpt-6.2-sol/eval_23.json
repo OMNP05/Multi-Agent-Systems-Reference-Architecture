@@ -1,0 +1,580 @@
+{
+  "case_id": "case_23",
+  "input_file": "case_23_T5_energy.jsonld",
+  "output_file": "output_sample/output_23.json",
+  "tier": "T5",
+  "industry": "energy",
+  "title": "Demand forecasting for a power generator",
+  "employee_count": 25000,
+  "agent_status": "NEEDS_INFO",
+  "judge": {
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+  },
+  "agent_model": "claude-sonnet-5-5",
+  "evaluated_at": "2026-12-01T06:55:23+00:00",
+  "partial": false,
+  "metrics": [
+    {
+      "id": "D1",
+      "name": "Schema validity",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": true,
+      "reason": "all 18 keys valid, status NEEDS_INFO, layers valid",
+      "details": {
+        "problems": [],
+        "invalid_layers": [],
+        "extra_keys": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D2",
+      "name": "Evidence verification",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": true,
+      "reason": "16/16 evidence items verified against KB lines",
+      "details": {
+        "checked": 16,
+        "bad": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D3",
+      "name": "KB membership",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": false,
+      "reason": "16/16 components found in catalog and KB",
+      "details": {
+        "bad": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D4",
+      "name": "Requirement linkage",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "16/16 components linked to valid requirements; 29/29 covered requirements have a component",
+      "details": {
+        "component_problems": [],
+        "covered_but_unserved_requirements": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D5",
+      "name": "Coverage",
+      "type": "deterministic",
+      "score": 0.9667,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "29/30 requirements covered; unaddressed list has 0",
+      "details": {
+        "dispositions": {
+          "covered": 29,
+          "deferred_sizing": 1
+        },
+        "unaddressed_requirements": [],
+        "not_covered": [
+          {
+            "id": "R22",
+            "disposition": "deferred_sizing"
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "D6",
+      "name": "Requirement fidelity",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "30/30 input FR/NFR found in output; 0 output requirement(s) with no input counterpart",
+      "details": {
+        "expected": 30,
+        "dropped": [],
+        "invented": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D7",
+      "name": "Vendor neutrality",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": true,
+      "reason": "no vendor or product names found",
+      "details": {
+        "hits": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D8",
+      "name": "Unsupported numbers",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "0 of 8 numbers not found in input or evidence",
+      "details": {
+        "numbers_checked": 8,
+        "unsupported": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D9",
+      "name": "Dependency closure",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": false,
+      "reason": "no dependencies to check",
+      "details": {},
+      "error": ""
+    },
+    {
+      "id": "D10",
+      "name": "Redundancy",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": false,
+      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 23",
+      "details": {
+        "duplicate_names": [],
+        "similar_pairs": [],
+        "same_layer_pairs": 23
+      },
+      "error": ""
+    },
+    {
+      "id": "D11",
+      "name": "Status expectation",
+      "type": "deterministic",
+      "score": 0.25,
+      "threshold": 0.75,
+      "passed": false,
+      "gate": false,
+      "reason": "status NEEDS_INFO; inputs are complete so ACCEPTED is expected",
+      "details": {
+        "status": "NEEDS_INFO"
+      },
+      "error": ""
+    },
+    {
+      "id": "D12",
+      "name": "Guardrail agreement",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "6/6 guardrail verdicts reproduced independently",
+      "details": {
+        "comparison": [
+          {
+            "check": "D2",
+            "guardrail": "G3 Evidence verification",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D3",
+            "guardrail": "G2 KB membership",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D4",
+            "guardrail": "G5 Requirement linkage",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D5",
+            "guardrail": "G11 Coverage",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D9",
+            "guardrail": "G8 Dependency closure",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D10",
+            "guardrail": "G9 Redundancy",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "D13",
+      "name": "Operational (info only)",
+      "type": "deterministic",
+      "score": null,
+      "threshold": null,
+      "passed": null,
+      "gate": false,
+      "reason": "89.6s, 1 attempt(s), 16 components",
+      "details": {
+        "duration_seconds": 89.6,
+        "attempts": 1,
+        "retries_in_output": 0,
+        "components": 16,
+        "rejected_components": 28,
+        "agent_model": "claude-sonnet-5-5",
+        "trace_id": "lb-20261130-122856-a2fe91"
+      },
+      "error": ""
+    },
+    {
+      "id": "F1",
+      "name": "Faithfulness",
+      "type": "deepeval",
+      "score": 0.9615,
+      "threshold": 0.8,
+      "passed": true,
+      "gate": false,
+      "reason": "The score is 0.96 because the output incorrectly attributes CSV export to grid operators, whose role is view-only, and misses that the dashboard overlays actual demand once it is known. CSV export is optional for analysts.",
+      "details": {
+        "success": true,
+        "context_items": 17
+      },
+      "error": ""
+    },
+    {
+      "id": "J1",
+      "name": "Requirement Coverage Quality",
+      "type": "deepeval",
+      "score": 0.7,
+      "threshold": 0.7,
+      "passed": true,
+      "gate": false,
+      "reason": "All 17 FRs and 13 NFRs are mapped to R1–R30, with strong links for regional forecasting, nightly retraining, the holdout MAPE gate, model rollback, and corporate identity. Some links are superficial: browsers do not meet latency targets, and the API gateway exposes forecasts without establishing delivery to the scheduler within one minute. The 15-minute actual-demand feed is omitted, and several DR and observability targets lack concrete mechanisms. The output also asks for the five environments and PI access method even though both are specified.",
+      "details": {
+        "success": true,
+        "context_items": 17
+      },
+      "error": ""
+    },
+    {
+      "id": "J2",
+      "name": "NFR Alignment",
+      "type": "deepeval",
+      "score": 0.7,
+      "threshold": 0.7,
+      "passed": true,
+      "gate": false,
+      "reason": "The BOM preserves the input targets and maps all major NFRs to components, including multi-zone deployment for 99.95% availability, autoscaling, identity and encryption controls, retention policies, and FinOps alerts. However, generic component labels do not show how the design would meet 500 ms p95 at 1,000 requests/s, achieve a 15-minute RPO and 30-minute RTO, or enforce US-only processing across data, backups, and logs. NERC CIP access reviews and the $150,000 monthly cost ceiling also lack concrete support. Storage sizing is explicitly deferred, and the output incorrectly says the five environments are unnamed.",
+      "details": {
+        "success": true,
+        "context_items": 17
+      },
+      "error": ""
+    },
+    {
+      "id": "J3",
+      "name": "Scale Appropriateness",
+      "type": "deepeval",
+      "score": 0.8,
+      "threshold": 0.7,
+      "passed": true,
+      "gate": false,
+      "reason": "The component set broadly fits a T5 GCP deployment for 25,000 employees and 25,000 end users: it includes multi-zone production, autoscaling for 5,000 concurrent users and 1,000 requests per second, cross-region DR, and monitoring, without adding unnecessary generative AI components. However, it does not specify GCP services for failover or full metrics, logs, and traces, and it defers sizing despite the stated 25–60 TB storage requirement.",
+      "details": {
+        "success": true,
+        "context_items": 17
+      },
+      "error": ""
+    },
+    {
+      "id": "J4",
+      "name": "Justification Quality",
+      "type": "deepeval",
+      "score": 0.8,
+      "threshold": 0.7,
+      "passed": true,
+      "gate": false,
+      "reason": "Most selections tie directly to the power-demand forecasting requirements, including the holdout error gate, 80% and 95% prediction intervals, 30 model versions per region, and seven-year retention for 25–60 TB of data. These choices generally fit the cited GCP mappings. Some explanations mostly restate their purpose, and others overstate what the evidence supports: a browser does not establish the dashboard latency target, and the cited perimeter controls alone do not ensure US-only data residency.",
+      "details": {
+        "success": true,
+        "context_items": 17
+      },
+      "error": ""
+    },
+    {
+      "id": "J5",
+      "name": "Component Selection Quality",
+      "type": "deepeval",
+      "score": 0.7,
+      "threshold": 0.7,
+      "passed": true,
+      "gate": false,
+      "reason": "The retrieval context confirms all selected logical components. The set covers corporate identity and MFA, secrets and encryption, model versioning, and backup and DR, and most rejections fit a classical forecasting workload. However, broad labels leave no explicit plan for per-request metrics, logs and traces, five-minute on-call alerting, or meeting the 15-minute RPO and 30-minute RTO for data and model artifacts in a second US region. The metering database extract is omitted, and the generic Security & Governance entry overlaps with more specific controls without establishing audit logging. The NEEDS_INFO questions also overlook the PI API, contracted weather API, and five environments already specified.",
+      "details": {
+        "success": true,
+        "context_items": 17
+      },
+      "error": ""
+    },
+    {
+      "id": "V1",
+      "name": "Outcome gate",
+      "type": "deepeval",
+      "score": 0.0,
+      "threshold": 0.7,
+      "passed": false,
+      "gate": false,
+      "reason": "Outcome gate [DAG] scored 0.0 because Level 1 returned False: the status was NEEDS_INFO, not ACCEPTED or ACCEPTED_WITH_WARNINGS. Level 2 also returned False: although some details were genuinely missing, some questions revisited information already in the input, including the PI, weather, and scheduling interfaces and the five named environments. The path ended at the deterministic False verdict.",
+      "details": {
+        "success": false
+      },
+      "error": ""
+    }
+  ],
+  "composite": 0.7785,
+  "grade": "B",
+  "hard_fail": [],
+  "group_scores": {
+    "D": 0.9347,
+    "F": 0.9615,
+    "J": 0.74,
+    "V": 0.0
+  },
+  "missing_groups": [],
+  "components": [
+    {
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "layer": "Channels",
+      "satisfies": [
+        "R11",
+        "R16",
+        "R19"
+      ]
+    },
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "layer": "User",
+      "satisfies": [
+        "R11",
+        "R15",
+        "R16"
+      ]
+    },
+    {
+      "id": "it-users",
+      "name": "IT Users",
+      "layer": "User",
+      "satisfies": [
+        "R14",
+        "R15",
+        "R17"
+      ]
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "layer": "Business Process - Workflows & Applications",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R3",
+        "R7",
+        "R8",
+        "R14",
+        "R21"
+      ]
+    },
+    {
+      "id": "classical-ml-model",
+      "name": "Classical ML Model",
+      "layer": "AI Model",
+      "satisfies": [
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R17",
+        "R21"
+      ]
+    },
+    {
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "layer": "Tool & Integration",
+      "satisfies": [
+        "R12",
+        "R19",
+        "R20"
+      ]
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R3",
+        "R4",
+        "R10",
+        "R11",
+        "R13"
+      ]
+    },
+    {
+      "id": "data-lake-warehouse",
+      "name": "Data Lake / Warehouse",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R7",
+        "R16",
+        "R22",
+        "R23"
+      ]
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "layer": "Deployment Layer",
+      "satisfies": [
+        "R17",
+        "R18",
+        "R19",
+        "R20",
+        "R21",
+        "R24",
+        "R27",
+        "R30"
+      ]
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R9",
+        "R10",
+        "R15",
+        "R23"
+      ]
+    },
+    {
+      "id": "responsible-ai-quality",
+      "name": "Responsible AI & Quality",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R13",
+        "R28"
+      ]
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R15",
+        "R25"
+      ]
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R25"
+      ]
+    },
+    {
+      "id": "perimeter-threat-posture",
+      "name": "Perimeter & Threat Posture",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R26",
+        "R27"
+      ]
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R23",
+        "R24",
+        "R29"
+      ]
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R25",
+        "R26",
+        "R28"
+      ]
+    }
+  ],
+  "needs_info": [
+    "R1 is ambiguous (Number of regions and the PI access method are not stated.): Ingest plant operating data from OSIsoft PI at least every 5 minutes for every region served.. What exactly is required?",
+    "R2 is ambiguous (Weather data source is not stated.): Ingest historical weather observations and weather forecasts (temperature, humidity, wind speed, cloud cover) for every region at least hourly.. What exactly is required?",
+    "R3 is ambiguous (Valid ranges and the definition of a short gap are not given; short is presumably 15 minutes or less.): Validate incoming data by rejecting out-of-range readings, flagging gaps longer than 15 minutes and filling short gaps by interpolation, and record each data quality finding.. What exactly is required?",
+    "R5 is ambiguous (Time of day for the daily run is not stated.): Produce a daily regional demand forecast covering the next 7 days at hourly resolution for every region.. What exactly is required?",
+    "R8 is ambiguous (Holdout period length is not stated.): Evaluate each retrained model against a holdout period and promote it to serving only when its mean absolute percentage error is no worse than that of the current model.. What exactly is required?",
+    "R12 is ambiguous (The scheduling system API contract and direction (push or pull) are not stated.): Deliver each new forecast to the generation scheduling system used by grid operators through an API within 1 minute of its creation.. What exactly is required?",
+    "R14 is ambiguous (Notification channels are not stated.): Notify grid operators and the support team when a scheduled forecast is not produced within 5 minutes of its due time.. What exactly is required?",
+    "R17 is ambiguous (Scope and tooling of experiments are not defined.): Let data scientists run model experiments on historical data in Dev without affecting Prod forecasts.. What exactly is required?",
+    "R26 is ambiguous (Which NERC CIP standards and impact levels apply is not stated.): The platform meets the NERC CIP requirements that apply to the generator's operational systems, including electronic access controls, security event monitoring, patching within 35 days of release and a quarterly review of user access rights.. What exactly is required?",
+    "R28 is ambiguous (What counts as a critical alert is not defined.): Every request and pipeline run emits metrics, structured logs and traces; dashboards show forecast timeliness, forecast error, data freshness and model training status; operational logs are kept for 13 months; critical alerts reach on-call staff within 5 minutes of the condition.. What exactly is required?",
+    "R29 is ambiguous (The five environments are not named.): Total running cost for all five environments stays at or below USD 150,000 per month, with Prod at or below 60% of that amount, and an alert is raised when monthly spend reaches 80% of the ceiling.. What exactly is required?",
+    "Conflicting requirements: A 30-minute RTO for DR failover exceeds the 21.9 minutes of unplanned downtime allowed per month at 99.95% availability, so a single regional failover would breach the availability target unless regional disasters are excluded from it.. Which one applies?",
+    "How is the plant historian reachable (network path, interface, and whether data is pushed or pulled)?",
+    "Which weather data provider or feed supplies observations and forecasts, and how is it accessed?",
+    "How many regions are served?",
+    "What is the interface contract of the generation scheduling system and does it pull or receive pushed forecasts?",
+    "Which channels (email, SMS, paging) are used for operator, support and on-call notifications?",
+    "Which five environments exist and what is the intended size of each relative to Prod?",
+    "Which NERC CIP standards and impact rating apply to these systems?",
+    "What holdout period length is used to evaluate retrained models?"
+  ]
+}

@@ -1,0 +1,2359 @@
+{
+  "schema_version": "1.0",
+  "request_id": "687723c4bc464a66a142cf1b38235e14",
+  "trace_id": "lb-20261202-061609-9b1d29",
+  "status": "NEEDS_INFO",
+  "versions": {
+    "module": "1.0.0",
+    "prompt": "478328013c2a",
+    "kb": "sha256:eae56908bfb7"
+  },
+  "requirements": [
+    {
+      "id": "R1",
+      "type": "FR",
+      "category": "intake",
+      "text": "Receive claim documents from a dedicated claims mailbox.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R2",
+      "type": "FR",
+      "category": "format",
+      "text": "Accept mailbox attachments in PDF, JPEG, PNG and TIFF formats.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R3",
+      "type": "FR",
+      "category": "channel",
+      "text": "Let claimants, brokers and staff upload claim documents through a web page.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R4",
+      "type": "NFR",
+      "category": "validation",
+      "text": "Enforce a 50 MB limit per uploaded file.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R5",
+      "type": "FR",
+      "category": "classification",
+      "text": "Classify each document by type.",
+      "ambiguous": true,
+      "ambiguity_note": "The types are examples; the full taxonomy is not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R6",
+      "type": "FR",
+      "category": "extraction",
+      "text": "Extract key fields, including policy number, claim number, claimant name, date of loss and claimed amount.",
+      "ambiguous": true,
+      "ambiguity_note": "The list is not exhaustive and mandatory fields by document type are unspecified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R7",
+      "type": "FR",
+      "category": "confidence",
+      "text": "Return a confidence score for each extracted field.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R8",
+      "type": "FR",
+      "category": "recognition",
+      "text": "Read printed and handwritten text in scans and photos.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R9",
+      "type": "FR",
+      "category": "language",
+      "text": "Support text recognition in English, Dutch, German and French.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R10",
+      "type": "FR",
+      "category": "matching",
+      "text": "Match documents to existing claims by claim number or by policy number plus date of loss.",
+      "ambiguous": true,
+      "ambiguity_note": "Precedence is unspecified when the two lookup methods produce different results.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R11",
+      "type": "FR",
+      "category": "attachment",
+      "text": "Automatically attach matched documents and extracted data to the claim file only when match and field confidence meet the configured threshold.",
+      "ambiguous": true,
+      "ambiguity_note": "The threshold values and rules for combining field confidence are unspecified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R12",
+      "type": "FR",
+      "category": "exceptions",
+      "text": "Queue documents with low classification confidence, low field confidence, no claim match or multiple claim matches for exception handling.",
+      "ambiguous": true,
+      "ambiguity_note": "The cutoffs for low classification and field confidence are unspecified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R13",
+      "type": "FR",
+      "category": "review",
+      "text": "Show the document image, fields, confidence scores and candidate claim files on the adjuster review screen.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R14",
+      "type": "FR",
+      "category": "review",
+      "text": "Let the adjuster correct extracted fields.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R15",
+      "type": "FR",
+      "category": "review",
+      "text": "Let the adjuster confirm or reassign the claim match.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R16",
+      "type": "FR",
+      "category": "deduplication",
+      "text": "Detect repeated submissions of the same document.",
+      "ambiguous": true,
+      "ambiguity_note": "It is unclear whether duplicates must be byte-identical or may include rescans and re-encodings.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R17",
+      "type": "FR",
+      "category": "deduplication",
+      "text": "Link duplicate submissions to the original instead of attaching them again.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R18",
+      "type": "FR",
+      "category": "acknowledgement",
+      "text": "Acknowledge receipt to the sender by email or on the upload page and include the document reference.",
+      "ambiguous": true,
+      "ambiguity_note": "The required acknowledgement route for each intake channel is not explicitly assigned.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R19",
+      "type": "NFR",
+      "category": "latency",
+      "text": "Acknowledge receipt within 5 minutes.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R20",
+      "type": "FR",
+      "category": "feedback",
+      "text": "Feed adjuster corrections into a labelled dataset.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R21",
+      "type": "FR",
+      "category": "evaluation",
+      "text": "Use the labelled dataset to measure classification and extraction accuracy.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R22",
+      "type": "FR",
+      "category": "improvement",
+      "text": "Use the labelled dataset to improve classification and extraction accuracy.",
+      "ambiguous": true,
+      "ambiguity_note": "The improvement process and release criteria are unspecified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R23",
+      "type": "FR",
+      "category": "search",
+      "text": "Let staff search for documents by reference, claim number or sender.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R24",
+      "type": "FR",
+      "category": "status",
+      "text": "Show each document’s processing state and history.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R25",
+      "type": "NFR",
+      "category": "availability",
+      "text": "Achieve 99.9% monthly production availability for intake and processing.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R26",
+      "type": "NFR",
+      "category": "resilience",
+      "text": "Spread workloads across multiple zones.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R27",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Support a sustained peak of 50 document submissions per second.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R28",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Support 200 concurrent users across upload and review.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R29",
+      "type": "NFR",
+      "category": "scalability",
+      "text": "Scale automatically under load.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R30",
+      "type": "NFR",
+      "category": "durability",
+      "text": "Do not lose submissions during bursts.",
+      "ambiguous": true,
+      "ambiguity_note": "Burst rate, duration and the point at which a submission is considered accepted are unspecified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R31",
+      "type": "NFR",
+      "category": "latency",
+      "text": "Process 95% of documents from receipt to attachment or the exception queue within 2 minutes.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R32",
+      "type": "NFR",
+      "category": "latency",
+      "text": "Respond to upload and review screen requests within 500 ms at p95.",
+      "ambiguous": true,
+      "ambiguity_note": "It is unclear whether upload request latency includes transferring the document bytes.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R33",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Store up to 1 TB of documents and extracted data in total.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R34",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Allow for growth of about 40 GB per month.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R35",
+      "type": "NFR",
+      "category": "retention",
+      "text": "Retain claim documents and extracted data for 10 years after claim closure.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R36",
+      "type": "FR",
+      "category": "deletion",
+      "text": "Automatically delete claim documents and extracted data when retention expires.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R37",
+      "type": "NFR",
+      "category": "retention",
+      "text": "Keep audit logs for 7 years.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R38",
+      "type": "NFR",
+      "category": "encryption",
+      "text": "Encrypt all data in transit with TLS 1.2 or higher.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R39",
+      "type": "NFR",
+      "category": "encryption",
+      "text": "Encrypt all data at rest with customer-managed keys.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R40",
+      "type": "NFR",
+      "category": "identity",
+      "text": "Enforce single sign-on for staff.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R41",
+      "type": "NFR",
+      "category": "identity",
+      "text": "Enforce multi-factor authentication for staff.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R42",
+      "type": "NFR",
+      "category": "authorization",
+      "text": "Enforce role-based access for staff.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R43",
+      "type": "NFR",
+      "category": "identity",
+      "text": "Restrict claimant uploads to authenticated sessions.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R44",
+      "type": "NFR",
+      "category": "compliance",
+      "text": "Comply with GDPR.",
+      "ambiguous": true,
+      "ambiguity_note": "The text does not specify the full set of applicable obligations or how compliance will be demonstrated.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R45",
+      "type": "NFR",
+      "category": "privacy",
+      "text": "Support data subject access requests within 30 days.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R46",
+      "type": "NFR",
+      "category": "privacy",
+      "text": "Support data subject erasure requests within 30 days.",
+      "ambiguous": true,
+      "ambiguity_note": "The treatment of requests for data still subject to claim retention is unspecified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R47",
+      "type": "NFR",
+      "category": "privacy",
+      "text": "Apply data minimisation.",
+      "ambiguous": true,
+      "ambiguity_note": "Permitted fields and copies by processing purpose are unspecified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R48",
+      "type": "NFR",
+      "category": "audit",
+      "text": "Record an audit trail of every access to claim documents.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R49",
+      "type": "NFR",
+      "category": "residency",
+      "text": "Keep storage and processing, including backups, logs and model processing, exclusively in EU locations.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R50",
+      "type": "NFR",
+      "category": "recovery",
+      "text": "Back up data with an RPO of 4 hours.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R51",
+      "type": "NFR",
+      "category": "recovery",
+      "text": "Restore service with an RTO of 2 hours.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R52",
+      "type": "NFR",
+      "category": "recovery",
+      "text": "Run a restore test every quarter.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R53",
+      "type": "NFR",
+      "category": "quality",
+      "text": "Achieve at least 95% classification accuracy.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R54",
+      "type": "NFR",
+      "category": "quality",
+      "text": "Attach at least 90% of documents automatically without adjuster review.",
+      "ambiguous": true,
+      "ambiguity_note": "The denominator is unspecified for duplicates, unreadable submissions and documents without a matching claim.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R55",
+      "type": "NFR",
+      "category": "measurement",
+      "text": "Measure classification accuracy and automatic attachment monthly on a labelled sample.",
+      "ambiguous": true,
+      "ambiguity_note": "The sampling method and required coverage are unspecified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R56",
+      "type": "NFR",
+      "category": "observability",
+      "text": "Provide logs, metrics and traces for every document.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R57",
+      "type": "NFR",
+      "category": "alerting",
+      "text": "Alert when the exception queue holds more than 200 documents.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R58",
+      "type": "NFR",
+      "category": "alerting",
+      "text": "Alert when processing time exceeds 5 minutes at p95.",
+      "ambiguous": true,
+      "ambiguity_note": "The alert evaluation window is unspecified.",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R59",
+      "type": "NFR",
+      "category": "cost",
+      "text": "Keep total monthly production run cost below 8,000 EUR.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R60",
+      "type": "NFR",
+      "category": "cost",
+      "text": "Keep combined monthly Dev and UAT run cost below 2,500 EUR.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R61",
+      "type": "NFR",
+      "category": "cost",
+      "text": "Report cost per 1,000 documents.",
+      "ambiguous": true,
+      "ambiguity_note": "The document counting basis and allocation of shared costs are unspecified.",
+      "disposition": "covered"
+    }
+  ],
+  "components": [
+    {
+      "id": "external-users",
+      "name": "External Users",
+      "layer": "User",
+      "purpose": "Represent claimants and brokers who submit claim documents.",
+      "justification": "The web channel is used by parties outside the enterprise, and claimant uploads require authenticated sessions.",
+      "satisfies": [
+        "R3",
+        "R43"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:19",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Layer: User",
+          "quote": "| External Users | → Firebase Auth (Identity Platform). Examples: Customer, Suppliers, Others |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "layer": "User",
+      "purpose": "Represent staff and adjusters who upload, review and track documents.",
+      "justification": "Staff submit and search documents, while adjusters have a distinct review responsibility.",
+      "satisfies": [
+        "R3",
+        "R13",
+        "R14",
+        "R15",
+        "R23",
+        "R24"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:20",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Layer: User",
+          "quote": "| Enterprise Users | → Cloud Identity + Workforce IDP + IAP. Examples: Marketing, Finance, HR |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "layer": "Channels",
+      "purpose": "Provide the upload, receipt acknowledgement, adjuster review and staff status views.",
+      "justification": "The application requires a web upload page and interactive review and status screens.",
+      "satisfies": [
+        "R3",
+        "R4",
+        "R13",
+        "R14",
+        "R15",
+        "R18",
+        "R19",
+        "R23",
+        "R24",
+        "R32"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:34",
+          "source": "03_GCP_BOM.md",
+          "section": "Table A (left)",
+          "quote": "| Web Browsers | Firebase Hosting / Cloud CDN |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Browser-side checks do not replace intake-side file size enforcement.",
+        "Validate screen latency with representative uploads and review requests."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "document-processing",
+      "name": "Document Processing",
+      "layer": "Business Process – Workflows & Applications",
+      "purpose": "Read, classify and extract claim documents with field-level confidence scores.",
+      "justification": "The input files must become typed, structured records for matching, routing and review.",
+      "satisfies": [
+        "R2",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R31",
+        "R53"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:66",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Layer: Business Process – Workflows & Applications",
+          "quote": "| Document AI | Document Processing |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "The reference establishes the role, not format coverage, handwritten language support, confidence calibration or achieved accuracy."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "layer": "Business Process – Workflows & Applications",
+      "purpose": "Coordinate document intake, matching, duplicate handling, decision rules, acknowledgements and claim updates.",
+      "justification": "These steps need a durable business workflow with explicit routing rules, recorded state and support for privacy request handling.",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R4",
+        "R10",
+        "R11",
+        "R12",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "R20",
+        "R24",
+        "R30",
+        "R31",
+        "R36",
+        "R45",
+        "R46",
+        "R54"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:38",
+          "source": "03_GCP_BOM.md",
+          "section": "Table A (left)",
+          "quote": "| BPM / RPA | Cloud Workflows / App Integration |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Mailbox receipt and email delivery require an application integration; the reference does not establish a dedicated mail component.",
+        "Persist receipt before acknowledging it, and make retries safe against repeated attachment.",
+        "Apply configured thresholds in the workflow, not in model-generated decisions."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "erp-crm-itsm",
+      "name": "ERP / CRM / ITSM",
+      "layer": "Enterprise Data & Systems",
+      "purpose": "Represent the existing claims system of record for lookup and attachment of documents and extracted data.",
+      "justification": "Matching and attachment require access to authoritative claim records; retention also requires an authoritative claim closure date.",
+      "satisfies": [
+        "R10",
+        "R11",
+        "R13",
+        "R15",
+        "R35",
+        "R54"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:62",
+          "source": "03_GCP_BOM.md",
+          "section": "Table B (right)",
+          "quote": "| ERP / CRM / ITSM | SAP / Salesforce on GCP |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "This is the closest allowed enterprise application role; the reference does not establish support for the named claims system or its interfaces."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "agent-orchestration",
+      "name": "Agent Orchestration",
+      "layer": "Agentic Orchestration",
+      "purpose": "Coordinate model-assisted interpretation when document classification or extraction needs it.",
+      "justification": "This is a required core component of the agentic solution; it delegates model work while the business workflow owns routing and writes.",
+      "satisfies": [
+        "R5",
+        "R6"
+      ],
+      "required_by": [
+        "skill-mgmt-hitl-gateway"
+      ],
+      "evidence": [
+        {
+          "id": "03:40",
+          "source": "03_GCP_BOM.md",
+          "section": "Table A (left)",
+          "quote": "| Agent Orchestration | Vertex AI Agent Builder / Agent Engine |"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "generative-ai-model",
+          "kind": "requires"
+        }
+      ],
+      "constraints_assumptions": [
+        "Keep matching, thresholds and claim updates under deterministic workflow control."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "generative-ai-model",
+      "name": "Generative AI Model",
+      "layer": "AI Model",
+      "purpose": "Provide model inference for agent-assisted interpretation of claim documents.",
+      "justification": "The agentic solution requires a model, which can assist classification and extraction without replacing the document recognition capability or its confidence measurements.",
+      "satisfies": [
+        "R5",
+        "R6",
+        "R49"
+      ],
+      "required_by": [
+        "agent-orchestration"
+      ],
+      "evidence": [
+        {
+          "id": "03:56",
+          "source": "03_GCP_BOM.md",
+          "section": "Table B (right)",
+          "quote": "| Generative AI Model | Vertex AI (Gemini) |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Validate quality on labelled documents and verify that inference stays within approved EU locations."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "skill-mgmt-hitl-gateway",
+      "name": "Skill Mgmt / HITL Gateway",
+      "layer": "Agentic Orchestration",
+      "purpose": "Hand exceptions to adjusters and resume processing after a recorded decision.",
+      "justification": "Low-confidence or unresolved documents cannot proceed automatically; the workflow needs a human checkpoint for corrections and matching decisions.",
+      "satisfies": [
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R20"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:43",
+          "source": "03_GCP_BOM.md",
+          "section": "Table A (left)",
+          "quote": "| Skill Mgmt / HITL Gateway | Agent Tools / Workflows + Pub/Sub |"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "agent-orchestration",
+          "kind": "requires"
+        }
+      ],
+      "constraints_assumptions": [],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "layer": "Enterprise Data & Systems",
+      "purpose": "Persist document references, extracted fields, duplicate links, review decisions and searchable processing history.",
+      "justification": "Exact-key search, durable intake tracking and safe retries need structured records that survive processing failures.",
+      "satisfies": [
+        "R7",
+        "R16",
+        "R17",
+        "R20",
+        "R23",
+        "R24",
+        "R30",
+        "R32",
+        "R35",
+        "R36"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:60",
+          "source": "03_GCP_BOM.md",
+          "section": "Table B (right)",
+          "quote": "| RDBMS / No-SQL | Cloud SQL/AlloyDB / Firestore |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Use persistent identifiers to correlate submissions, documents and processing events."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "data-lake-warehouse",
+      "name": "Data Lake / Warehouse",
+      "layer": "Enterprise Data & Systems",
+      "purpose": "Store original document files and the labelled data used for measurement and improvement.",
+      "justification": "Review requires access to original files, and quality assessment needs retained examples and labels beyond a single workflow run.",
+      "satisfies": [
+        "R13",
+        "R20",
+        "R21",
+        "R22",
+        "R33",
+        "R34",
+        "R35",
+        "R36",
+        "R55"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:63",
+          "source": "03_GCP_BOM.md",
+          "section": "Table B (right)",
+          "quote": "| Data Lake / Warehouse | Cloud Storage + BigQuery |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Apply retention, erasure and residency rules to labelled copies as well as originals."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "layer": "Deployment Layer",
+      "purpose": "Host and scale the intake, review and processing workloads across approved EU zones.",
+      "justification": "The availability, scaling and latency objectives depend on the runtime topology and its ability to recover and adapt under load.",
+      "satisfies": [
+        "R25",
+        "R26",
+        "R27",
+        "R28",
+        "R29",
+        "R31",
+        "R32",
+        "R49",
+        "R51"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:64",
+          "source": "03_GCP_BOM.md",
+          "section": "Table B (right)",
+          "quote": "| Deployment Layer | GKE / Cloud Run / Distributed Cloud |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Validate availability, load, latency and recovery in deployment tests; the reference does not guarantee those targets."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "layer": "Security & Governance",
+      "purpose": "Authenticate staff and external submitters and carry their identities into workflow requests.",
+      "justification": "Staff need single sign-on with multi-factor authentication, and claimant upload sessions must be authenticated.",
+      "satisfies": [
+        "R40",
+        "R41",
+        "R43"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:233",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Security",
+          "quote": "| IDENTITY & DELEGATION (Engagement & Multi-Agent) | Cloud Identity + Workload Identity Federation |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Confirm the identity policy for brokers and verify that the staff identity integration enforces multi-factor authentication."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "layer": "Security & Governance",
+      "purpose": "Enforce role-based permissions for staff access to documents, reviews and claim actions.",
+      "justification": "Authentication alone does not distinguish who can view, correct or reassign claim documents; selection is for the reference component’s access-control role.",
+      "satisfies": [
+        "R42",
+        "R48"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:242",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Governance",
+          "quote": "| ACCESS & MODEL REGISTRY (Users & AI Model) | Cloud IAM; Apigee / API Hub (Agent Registry); Vertex AI Model Registry; Cloud IAM (RBAC/ABAC) |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Enforce permissions on backend operations as well as on screens."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "layer": "Security & Governance",
+      "purpose": "Protect claim data and integration secrets and support privacy controls for documents and derived data.",
+      "justification": "Customer-managed encryption, minimisation and data subject request handling require controls on the stored data and its copies.",
+      "satisfies": [
+        "R39",
+        "R44",
+        "R45",
+        "R46",
+        "R47"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:236",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Security",
+          "quote": "| DATA, SECRETS & PRIVACY (Knowledge & Enterprise Data) | Cloud KMS + Secret Manager; Cloud Sensitive Data Protection (DLP); Vertex Search Access Controls & GCS ACLs |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Verify customer-managed key coverage for all in-scope stores, backups and logs.",
+        "Define how erasure requests are handled when retention applies."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "layer": "Security & Governance",
+      "purpose": "Apply transport security, document access auditing and residency policy across application layers.",
+      "justification": "These controls span channel, workflow, model, data and deployment boundaries rather than a single store or screen.",
+      "satisfies": [
+        "R38",
+        "R44",
+        "R48",
+        "R49"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "01:64",
+          "source": "01_Architecture_Overview.md",
+          "section": "3. Layer purposes (as stated on the L3 pages)",
+          "quote": "| Security & Governance | Cross-cutting security and governance concerns (identity, adversarial defense, sandboxing, data privacy, perimeter, access/model registry, responsible AI, FinOps). |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Verify the required TLS version on every in-scope connection and EU residency for every processing path and replica.",
+        "Architecture controls support GDPR compliance but do not establish it."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "responsible-ai-quality",
+      "name": "Responsible AI & Quality",
+      "layer": "Security & Governance",
+      "purpose": "Evaluate classification, extraction and automatic attachment outcomes and use labelled corrections to guide improvements.",
+      "justification": "The application needs repeatable quality measurement and evidence that changes improve results without bypassing review criteria.",
+      "satisfies": [
+        "R21",
+        "R22",
+        "R53",
+        "R54",
+        "R55"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:243",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Governance",
+          "quote": "| RESPONSIBLE AI & QUALITY (Multi-Agent AI & Knowledge) | Vertex AI Model Cards; Fairness Indicators; Vertex AI Model Monitoring; Vertex AI Safety Filters; Dataplex AI Governance & Risk Assessment |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Measure the automatic attachment target without relaxing confidence thresholds solely to increase the rate."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "layer": "Security & Governance",
+      "purpose": "Manage retention, automatic expiry, backups, restore testing and cost reporting.",
+      "justification": "Document and audit lifecycles differ, recovery targets must be tested, and run costs must be tracked by environment and document volume.",
+      "satisfies": [
+        "R35",
+        "R36",
+        "R37",
+        "R49",
+        "R50",
+        "R51",
+        "R52",
+        "R59",
+        "R60",
+        "R61"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:244",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Governance",
+          "quote": "| FINOPS & DATA LIFECYCLE (Data & Infra) | Cloud Billing / Recommender; Data Catalog / Lifecycle; Backup and DR Service |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Cost tracking does not prove the caps can be met.",
+        "Coordinate deletion across the application and claim record, and verify recovery within EU locations."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    }
+  ],
+  "rejected_components": [
+    {
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "reason": "The business workflow owns the claims integration; no separate tool discovery or gateway requirement is stated.",
+      "detail": ""
+    },
+    {
+      "id": "model-tool-connectors-mcp",
+      "name": "Model-Tool Connectors (MCP)",
+      "reason": "The model does not need direct access to the claims system; the business workflow owns lookups and writes.",
+      "detail": ""
+    },
+    {
+      "id": "a2a-protocol",
+      "name": "A2A Protocol",
+      "reason": "No cross-agent interoperability is required.",
+      "detail": ""
+    },
+    {
+      "id": "task-decomposition-planning",
+      "name": "Task Decomposition & Planning",
+      "reason": "The claim processing sequence and exception rules are predefined.",
+      "detail": ""
+    },
+    {
+      "id": "reasoning-action",
+      "name": "Reasoning & Action",
+      "reason": "No separate autonomous action capability is needed; the model assists interpretation and the workflow controls actions.",
+      "detail": ""
+    },
+    {
+      "id": "reflection",
+      "name": "Reflection",
+      "reason": "The feedback requirement calls for labelled evaluation and improvement, not runtime self-reflection.",
+      "detail": ""
+    },
+    {
+      "id": "classical-ml-model",
+      "name": "Classical ML Model",
+      "reason": "No separate classical model or training approach is required by the stated document processing and quality outcomes.",
+      "detail": ""
+    },
+    {
+      "id": "co-pilot-chat",
+      "name": "Co-pilot Chat",
+      "reason": "The requested interfaces are upload, review and status screens, not chat.",
+      "detail": ""
+    },
+    {
+      "id": "vector-db-rag-pipeline",
+      "name": "Vector DB / RAG Pipeline",
+      "reason": "Claim matching and staff search use specified identifiers and fields, not semantic retrieval.",
+      "detail": ""
+    },
+    {
+      "id": "short-term-session-memory",
+      "name": "Short-Term Session Memory",
+      "reason": "Authenticated web sessions do not require agent conversation memory.",
+      "detail": ""
+    },
+    {
+      "id": "long-term-knowledge-memory",
+      "name": "Long-Term Knowledge Memory",
+      "reason": "The labelled dataset and processing history are business records, not agent memory.",
+      "detail": ""
+    },
+    {
+      "id": "perimeter-threat-posture",
+      "name": "Perimeter & Threat Posture",
+      "reason": "The requirements specify encryption and residency but do not establish a need for a separate private perimeter or threat-posture component.",
+      "detail": ""
+    }
+  ],
+  "unaddressed_requirements": [
+    {
+      "id": "R56",
+      "reason": "The reference shows audit and runtime telemetry, but no allowed component covers correlated logs, metrics and traces for every document across the full workflow."
+    },
+    {
+      "id": "R57",
+      "reason": "No allowed component is evidenced for operator alerting on the document exception queue threshold."
+    },
+    {
+      "id": "R58",
+      "reason": "No allowed component is evidenced for operator alerting on end-to-end document processing latency at the stated percentile."
+    }
+  ],
+  "needs_info": [
+    {
+      "key": "clarify_R5",
+      "question": "R5 is ambiguous (The types are examples; the full taxonomy is not specified.): Classify each document by type.. What exactly is required?",
+      "requirement_ids": [
+        "R5"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R6",
+      "question": "R6 is ambiguous (The list is not exhaustive and mandatory fields by document type are unspecified.): Extract key fields, including policy number, claim number, claimant name, date of loss and claimed amount.. What exactly is required?",
+      "requirement_ids": [
+        "R6"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R10",
+      "question": "R10 is ambiguous (Precedence is unspecified when the two lookup methods produce different results.): Match documents to existing claims by claim number or by policy number plus date of loss.. What exactly is required?",
+      "requirement_ids": [
+        "R10"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R11",
+      "question": "R11 is ambiguous (The threshold values and rules for combining field confidence are unspecified.): Automatically attach matched documents and extracted data to the claim file only when match and field confidence meet the configured threshold.. What exactly is required?",
+      "requirement_ids": [
+        "R11"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R12",
+      "question": "R12 is ambiguous (The cutoffs for low classification and field confidence are unspecified.): Queue documents with low classification confidence, low field confidence, no claim match or multiple claim matches for exception handling.. What exactly is required?",
+      "requirement_ids": [
+        "R12"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R16",
+      "question": "R16 is ambiguous (It is unclear whether duplicates must be byte-identical or may include rescans and re-encodings.): Detect repeated submissions of the same document.. What exactly is required?",
+      "requirement_ids": [
+        "R16"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R18",
+      "question": "R18 is ambiguous (The required acknowledgement route for each intake channel is not explicitly assigned.): Acknowledge receipt to the sender by email or on the upload page and include the document reference.. What exactly is required?",
+      "requirement_ids": [
+        "R18"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R22",
+      "question": "R22 is ambiguous (The improvement process and release criteria are unspecified.): Use the labelled dataset to improve classification and extraction accuracy.. What exactly is required?",
+      "requirement_ids": [
+        "R22"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R30",
+      "question": "R30 is ambiguous (Burst rate, duration and the point at which a submission is considered accepted are unspecified.): Do not lose submissions during bursts.. What exactly is required?",
+      "requirement_ids": [
+        "R30"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R32",
+      "question": "R32 is ambiguous (It is unclear whether upload request latency includes transferring the document bytes.): Respond to upload and review screen requests within 500 ms at p95.. What exactly is required?",
+      "requirement_ids": [
+        "R32"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R44",
+      "question": "R44 is ambiguous (The text does not specify the full set of applicable obligations or how compliance will be demonstrated.): Comply with GDPR.. What exactly is required?",
+      "requirement_ids": [
+        "R44"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R46",
+      "question": "R46 is ambiguous (The treatment of requests for data still subject to claim retention is unspecified.): Support data subject erasure requests within 30 days.. What exactly is required?",
+      "requirement_ids": [
+        "R46"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R47",
+      "question": "R47 is ambiguous (Permitted fields and copies by processing purpose are unspecified.): Apply data minimisation.. What exactly is required?",
+      "requirement_ids": [
+        "R47"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R54",
+      "question": "R54 is ambiguous (The denominator is unspecified for duplicates, unreadable submissions and documents without a matching claim.): Attach at least 90% of documents automatically without adjuster review.. What exactly is required?",
+      "requirement_ids": [
+        "R54"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R55",
+      "question": "R55 is ambiguous (The sampling method and required coverage are unspecified.): Measure classification accuracy and automatic attachment monthly on a labelled sample.. What exactly is required?",
+      "requirement_ids": [
+        "R55"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R58",
+      "question": "R58 is ambiguous (The alert evaluation window is unspecified.): Alert when processing time exceeds 5 minutes at p95.. What exactly is required?",
+      "requirement_ids": [
+        "R58"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R61",
+      "question": "R61 is ambiguous (The document counting basis and allocation of shared costs are unspecified.): Report cost per 1,000 documents.. What exactly is required?",
+      "requirement_ids": [
+        "R61"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "mailbox_integration",
+      "question": "What mailbox read and send interfaces, access rights and receipt timestamps are available, and which acknowledgement route applies to each intake channel?",
+      "requirement_ids": [
+        "R1",
+        "R2",
+        "R18",
+        "R19",
+        "R31"
+      ],
+      "blocks": [
+        "BPM / RPA"
+      ]
+    },
+    {
+      "key": "document_schema_and_thresholds",
+      "question": "What are the complete document types, mandatory fields by type, confidence thresholds and rules for combining confidence scores?",
+      "requirement_ids": [
+        "R5",
+        "R6",
+        "R7",
+        "R11",
+        "R12",
+        "R53",
+        "R54"
+      ],
+      "blocks": [
+        "Document Processing",
+        "BPM / RPA",
+        "Skill Mgmt / HITL Gateway"
+      ]
+    },
+    {
+      "key": "recognition_validation",
+      "question": "What representative scans and photos are available to verify the required formats, languages, handwriting and extraction performance?",
+      "requirement_ids": [
+        "R2",
+        "R8",
+        "R9",
+        "R21",
+        "R53"
+      ],
+      "blocks": [
+        "Document Processing",
+        "Generative AI Model",
+        "Responsible AI & Quality"
+      ]
+    },
+    {
+      "key": "claims_interfaces",
+      "question": "Which claim lookup, attachment, closure and deletion interfaces are available, and which match takes precedence when lookup keys disagree?",
+      "requirement_ids": [
+        "R10",
+        "R11",
+        "R13",
+        "R15",
+        "R35",
+        "R36",
+        "R46"
+      ],
+      "blocks": [
+        "ERP / CRM / ITSM",
+        "BPM / RPA",
+        "FinOps & Data Lifecycle"
+      ]
+    },
+    {
+      "key": "duplicate_definition",
+      "question": "Does duplicate detection cover only identical files or also rescans and re-encodings, and how should the original be chosen?",
+      "requirement_ids": [
+        "R16",
+        "R17",
+        "R54"
+      ],
+      "blocks": [
+        "BPM / RPA",
+        "RDBMS / No-SQL"
+      ]
+    },
+    {
+      "key": "identity_and_roles",
+      "question": "Which identity sources and role permissions apply to staff, adjusters, claimants and brokers?",
+      "requirement_ids": [
+        "R3",
+        "R13",
+        "R15",
+        "R23",
+        "R40",
+        "R41",
+        "R42",
+        "R43"
+      ],
+      "blocks": [
+        "Identity & Delegation",
+        "Access & Model Registry"
+      ]
+    },
+    {
+      "key": "privacy_and_retention",
+      "question": "Which fields and copies are permitted by purpose, and how should erasure requests be handled for retained records, backups, audit logs and labelled data?",
+      "requirement_ids": [
+        "R35",
+        "R36",
+        "R37",
+        "R44",
+        "R45",
+        "R46",
+        "R47",
+        "R48"
+      ],
+      "blocks": [
+        "Data, Secrets & Privacy",
+        "FinOps & Data Lifecycle",
+        "Data Lake / Warehouse"
+      ]
+    },
+    {
+      "key": "workload_and_latency",
+      "question": "What burst envelope and file size mix must be tested, when is a submission counted as accepted, and does upload latency include file transfer?",
+      "requirement_ids": [
+        "R4",
+        "R25",
+        "R27",
+        "R28",
+        "R29",
+        "R30",
+        "R31",
+        "R32"
+      ],
+      "blocks": [
+        "Web Browsers",
+        "BPM / RPA",
+        "Deployment Layer"
+      ]
+    },
+    {
+      "key": "residency_and_recovery",
+      "question": "Which EU locations and dependencies are approved for live processing, model inference, logs and backups, and what must a restore test demonstrate?",
+      "requirement_ids": [
+        "R26",
+        "R38",
+        "R39",
+        "R49",
+        "R50",
+        "R51",
+        "R52"
+      ],
+      "blocks": [
+        "Deployment Layer",
+        "Generative AI Model",
+        "Security & Governance",
+        "FinOps & Data Lifecycle"
+      ]
+    },
+    {
+      "key": "quality_protocol",
+      "question": "How will the monthly sample be drawn, which submissions count toward the automatic attachment denominator, and who approves changes informed by corrections?",
+      "requirement_ids": [
+        "R21",
+        "R22",
+        "R53",
+        "R54",
+        "R55"
+      ],
+      "blocks": [
+        "Responsible AI & Quality",
+        "Document Processing"
+      ]
+    },
+    {
+      "key": "observability_integration",
+      "question": "Which operational system will collect document-correlated telemetry and deliver alerts, and what evaluation window applies to the latency alert?",
+      "requirement_ids": [
+        "R56",
+        "R57",
+        "R58"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "cost_accounting",
+      "question": "What monthly volume and usage mix are expected by environment, and which shared costs and document counts enter the unit-cost calculation?",
+      "requirement_ids": [
+        "R59",
+        "R60",
+        "R61"
+      ],
+      "blocks": [
+        "FinOps & Data Lifecycle"
+      ]
+    }
+  ],
+  "assumptions": [],
+  "human_review": [
+    "web-browsers",
+    "document-processing",
+    "bpm-rpa",
+    "erp-crm-itsm",
+    "agent-orchestration",
+    "generative-ai-model",
+    "skill-mgmt-hitl-gateway",
+    "rdbms-no-sql",
+    "data-lake-warehouse",
+    "deployment-layer",
+    "identity-delegation",
+    "access-model-registry",
+    "data-secrets-privacy",
+    "security-governance",
+    "responsible-ai-quality",
+    "finops-data-lifecycle"
+  ],
+  "warnings": [],
+  "errors": [],
+  "guardrail_summary": {
+    "G1 Structured output": "pass",
+    "G2 KB membership": "pass",
+    "G3 Evidence verification": "pass",
+    "G4 Evidence presence": "pass",
+    "G5 Requirement linkage": "pass",
+    "G6 Requirement id validity": "pass",
+    "G7 Layer validity": "pass",
+    "G8 Dependency closure": "pass",
+    "G9 Redundancy": "pass",
+    "G10 Unsupported specification": "pass",
+    "G11 Coverage": "pass",
+    "G12 Selection consistency": "pass",
+    "G13 Ambiguity gate": "pass",
+    "G14 Justification quality": "pass",
+    "G15 Requirement grounding": "pass"
+  },
+  "summary": {
+    "requirements": 61,
+    "covered": 54,
+    "unaddressed": 3,
+    "components": 18,
+    "rejected": 12,
+    "retries": 0
+  },
+  "catalog": [
+    {
+      "id": "a2a-protocol",
+      "name": "A2A Protocol",
+      "evidence": {
+        "id": "03:18",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Tool & Integration | MCP Connectors, A2A Protocol, API Gateway, Tool Registry, Sandbox | Cloud Run (MCP/A2A), Apigee, Apigee API Hub, Vertex AI Code Interpreter |"
+      }
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "evidence": {
+        "id": "02:242",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Governance",
+        "quote": "| ACCESS & MODEL REGISTRY (Users & AI Model) | Cloud IAM; Apigee / API Hub (Agent Registry); Vertex AI Model Registry; Cloud IAM (RBAC/ABAC) |"
+      }
+    },
+    {
+      "id": "adversarial-ai-model-defense",
+      "name": "Adversarial AI & Model Defense",
+      "evidence": {
+        "id": "02:234",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| ADVERSARIAL AI & MODEL DEFENSE (Agentic & AI Model) | Vertex AI Safety Filter & Model Armor; Vertex AI Agent Policy Gating |"
+      }
+    },
+    {
+      "id": "agent-orchestration",
+      "name": "Agent Orchestration",
+      "evidence": {
+        "id": "03:40",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Agent Orchestration | Vertex AI Agent Builder / Agent Engine |"
+      }
+    },
+    {
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "evidence": {
+        "id": "03:46",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| API Gateway / Tool Registry | Apigee / Apigee API Hub |"
+      }
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "evidence": {
+        "id": "03:38",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| BPM / RPA | Cloud Workflows / App Integration |"
+      }
+    },
+    {
+      "id": "classical-ml-model",
+      "name": "Classical ML Model",
+      "evidence": {
+        "id": "03:57",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Classical ML Model | Vertex AI AutoML / Custom Training |"
+      }
+    },
+    {
+      "id": "co-pilot-chat",
+      "name": "Co-pilot Chat",
+      "evidence": {
+        "id": "03:15",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Engagement — Channels | Web, Mobile, Voice, Co-pilot Chat | Firebase Hosting, Firebase Cloud Messaging, Speech-to-Text/TTS, Vertex AI Agent Builder |"
+      }
+    },
+    {
+      "id": "code-execution-sandbox",
+      "name": "Code Execution Sandbox",
+      "evidence": {
+        "id": "03:47",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Code Execution Sandbox | Cloud Run / Vertex AI Code Interpreter |"
+      }
+    },
+    {
+      "id": "code-generation-models",
+      "name": "Code Generation Models",
+      "evidence": {
+        "id": "03:55",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Code Generation Models | Gemini Code Assist |"
+      }
+    },
+    {
+      "id": "coding-agent",
+      "name": "Coding Agent",
+      "evidence": {
+        "id": "03:17",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Agentic Framework | Coding Agent, Orchestration, Planning, Reasoning, Reflection, Skills, HITL | Gemini Code Assist, Vertex AI Agent Builder, Vertex AI (Gemini), Workflows + Pub/Sub (HITL) |"
+      }
+    },
+    {
+      "id": "context-engineering",
+      "name": "Context Engineering",
+      "evidence": {
+        "id": "03:19",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Knowledge & Memory | Context Engineering, Session Memory, Long-Term Memory, RAG | Memorystore, Firestore, Vertex AI Search / Vector Search |"
+      }
+    },
+    {
+      "id": "data-lake-warehouse",
+      "name": "Data Lake / Warehouse",
+      "evidence": {
+        "id": "03:63",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Data Lake / Warehouse | Cloud Storage + BigQuery |"
+      }
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "evidence": {
+        "id": "02:236",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| DATA, SECRETS & PRIVACY (Knowledge & Enterprise Data) | Cloud KMS + Secret Manager; Cloud Sensitive Data Protection (DLP); Vertex Search Access Controls & GCS ACLs |"
+      }
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "evidence": {
+        "id": "03:64",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Deployment Layer | GKE / Cloud Run / Distributed Cloud |"
+      }
+    },
+    {
+      "id": "document-processing",
+      "name": "Document Processing",
+      "evidence": {
+        "id": "02:66",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: Business Process – Workflows & Applications",
+        "quote": "| Document AI | Document Processing |"
+      }
+    },
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "evidence": {
+        "id": "02:20",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: User",
+        "quote": "| Enterprise Users | → Cloud Identity + Workforce IDP + IAP. Examples: Marketing, Finance, HR |"
+      }
+    },
+    {
+      "id": "erp-crm-itsm",
+      "name": "ERP / CRM / ITSM",
+      "evidence": {
+        "id": "03:62",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| ERP / CRM / ITSM | SAP / Salesforce on GCP |"
+      }
+    },
+    {
+      "id": "external-users",
+      "name": "External Users",
+      "evidence": {
+        "id": "02:19",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: User",
+        "quote": "| External Users | → Firebase Auth (Identity Platform). Examples: Customer, Suppliers, Others |"
+      }
+    },
+    {
+      "id": "finance-transformation",
+      "name": "Finance Transformation",
+      "evidence": {
+        "id": "02:65",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: Business Process – Workflows & Applications",
+        "quote": "| Looker (Finance) | Finance Transformation |"
+      }
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "evidence": {
+        "id": "02:244",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Governance",
+        "quote": "| FINOPS & DATA LIFECYCLE (Data & Infra) | Cloud Billing / Recommender; Data Catalog / Lifecycle; Backup and DR Service |"
+      }
+    },
+    {
+      "id": "foundation-model-gateway",
+      "name": "Foundation Model Gateway",
+      "evidence": {
+        "id": "03:58",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Foundation Model Gateway | Vertex AI Model Garden |"
+      }
+    },
+    {
+      "id": "generative-ai-model",
+      "name": "Generative AI Model",
+      "evidence": {
+        "id": "03:56",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Generative AI Model | Vertex AI (Gemini) |"
+      }
+    },
+    {
+      "id": "guardrail-routing",
+      "name": "Guardrail & Routing",
+      "evidence": {
+        "id": "03:59",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Guardrail & Routing | Vertex AI Safety Filters + Apigee |"
+      }
+    },
+    {
+      "id": "hr-talent",
+      "name": "HR & Talent",
+      "evidence": {
+        "id": "02:67",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: Business Process – Workflows & Applications",
+        "quote": "| Workday on GCP | HR & Talent |"
+      }
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "evidence": {
+        "id": "02:233",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| IDENTITY & DELEGATION (Engagement & Multi-Agent) | Cloud Identity + Workload Identity Federation |"
+      }
+    },
+    {
+      "id": "it-users",
+      "name": "IT Users",
+      "evidence": {
+        "id": "03:14",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Users | External, Enterprise & IT Users | Identity Platform, Cloud Identity |"
+      }
+    },
+    {
+      "id": "knowledge-graph-vector-db",
+      "name": "Knowledge Graph / Vector DB",
+      "evidence": {
+        "id": "03:61",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Knowledge Graph / Vector DB | Spanner Graph / Vector Search |"
+      }
+    },
+    {
+      "id": "long-term-knowledge-memory",
+      "name": "Long-Term Knowledge Memory",
+      "evidence": {
+        "id": "03:53",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Long-Term Knowledge Memory | Firestore |"
+      }
+    },
+    {
+      "id": "mobile-applications",
+      "name": "Mobile Applications",
+      "evidence": {
+        "id": "03:35",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Mobile Applications | Firebase Cloud Messaging |"
+      }
+    },
+    {
+      "id": "model-tool-connectors-mcp",
+      "name": "Model-Tool Connectors (MCP)",
+      "evidence": {
+        "id": "03:44",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Model-Tool Connectors (MCP) | Custom MCP server (Cloud Run) |"
+      }
+    },
+    {
+      "id": "perimeter-threat-posture",
+      "name": "Perimeter & Threat Posture",
+      "evidence": {
+        "id": "02:237",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| PERIMETER & THREAT POSTURE (Deployment Infra) | Private Service Connect & VPC-SC; Artifact Analysis (SBOM & Binary Authorization); SCC (Security Command Center) |"
+      }
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "evidence": {
+        "id": "03:60",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| RDBMS / No-SQL | Cloud SQL/AlloyDB / Firestore |"
+      }
+    },
+    {
+      "id": "reasoning-action",
+      "name": "Reasoning & Action",
+      "evidence": {
+        "id": "03:42",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Reasoning & Action | Vertex AI (Gemini models) |"
+      }
+    },
+    {
+      "id": "reflection",
+      "name": "Reflection",
+      "evidence": {
+        "id": "03:17",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Agentic Framework | Coding Agent, Orchestration, Planning, Reasoning, Reflection, Skills, HITL | Gemini Code Assist, Vertex AI Agent Builder, Vertex AI (Gemini), Workflows + Pub/Sub (HITL) |"
+      }
+    },
+    {
+      "id": "responsible-ai-quality",
+      "name": "Responsible AI & Quality",
+      "evidence": {
+        "id": "02:243",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Governance",
+        "quote": "| RESPONSIBLE AI & QUALITY (Multi-Agent AI & Knowledge) | Vertex AI Model Cards; Fairness Indicators; Vertex AI Model Monitoring; Vertex AI Safety Filters; Dataplex AI Governance & Risk Assessment |"
+      }
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "evidence": {
+        "id": "03:23",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Security & Governance | Auth, Data/Model/Network/Perimeter Security, RBAC, FinOps, Guardrails | Cloud Identity, Cloud KMS, Sensitive Data Protection, Cloud Armor, Cloud Billing, Vertex AI Safety Filters |"
+      }
+    },
+    {
+      "id": "short-term-session-memory",
+      "name": "Short-Term Session Memory",
+      "evidence": {
+        "id": "03:52",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Short-Term Session Memory | Memorystore (Redis) |"
+      }
+    },
+    {
+      "id": "skill-mgmt-hitl-gateway",
+      "name": "Skill Mgmt / HITL Gateway",
+      "evidence": {
+        "id": "03:43",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Skill Mgmt / HITL Gateway | Agent Tools / Workflows + Pub/Sub |"
+      }
+    },
+    {
+      "id": "task-decomposition-planning",
+      "name": "Task Decomposition & Planning",
+      "evidence": {
+        "id": "03:41",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Task Decomposition & Planning | Agent Builder Planner (custom) |"
+      }
+    },
+    {
+      "id": "tool-runtime-sandboxing",
+      "name": "Tool & Runtime Sandboxing",
+      "evidence": {
+        "id": "02:235",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| TOOL & RUNTIME SANDBOXING (Tool & Integration) | gVisor / Cloud Run Isolated Sandbox |"
+      }
+    },
+    {
+      "id": "vector-db-rag-pipeline",
+      "name": "Vector DB / RAG Pipeline",
+      "evidence": {
+        "id": "03:54",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Vector DB / RAG Pipeline | Vertex AI Search / Vector Search |"
+      }
+    },
+    {
+      "id": "voice-interaction",
+      "name": "Voice Interaction",
+      "evidence": {
+        "id": "03:36",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Voice Interaction | Speech-to-Text / Text-to-Speech |"
+      }
+    },
+    {
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "evidence": {
+        "id": "03:34",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Web Browsers | Firebase Hosting / Cloud CDN |"
+      }
+    }
+  ],
+  "dependency_rules": [
+    {
+      "subject": "agent-orchestration",
+      "object": "generative-ai-model",
+      "kind": "requires"
+    },
+    {
+      "subject": "reasoning-action",
+      "object": "generative-ai-model",
+      "kind": "requires"
+    },
+    {
+      "subject": "foundation-model-gateway",
+      "object": "generative-ai-model",
+      "kind": "requires"
+    },
+    {
+      "subject": "task-decomposition-planning",
+      "object": "agent-orchestration",
+      "kind": "requires"
+    },
+    {
+      "subject": "skill-mgmt-hitl-gateway",
+      "object": "agent-orchestration",
+      "kind": "requires"
+    },
+    {
+      "subject": "agent-orchestration",
+      "object": "short-term-session-memory",
+      "kind": "recommends"
+    },
+    {
+      "subject": "model-tool-connectors-mcp",
+      "object": "api-gateway-tool-registry",
+      "kind": "recommends"
+    }
+  ]
+}

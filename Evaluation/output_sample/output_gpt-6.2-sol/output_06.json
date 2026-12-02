@@ -1,0 +1,2100 @@
+{
+  "schema_version": "1.0",
+  "request_id": "03bd2eb27b984bb4a9d82baadfdbc821",
+  "trace_id": "lb-20261202-060255-1ffbbd",
+  "status": "NEEDS_INFO",
+  "versions": {
+    "module": "1.0.0",
+    "prompt": "478328013c2a",
+    "kb": "sha256:eae56908bfb7"
+  },
+  "requirements": [
+    {
+      "id": "R1",
+      "type": "FR",
+      "category": "ingestion",
+      "text": "Collect temperature, vibration and output readings from each of the 600 machines every 10 seconds.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R2",
+      "type": "FR",
+      "category": "ingestion",
+      "text": "Accept readings from both factory floors.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R3",
+      "type": "FR",
+      "category": "metadata",
+      "text": "Tag every reading with machine ID, floor, reading type and timestamp.",
+      "ambiguous": true,
+      "ambiguity_note": "The timestamp source and how floor and machine identity are verified are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R4",
+      "type": "FR",
+      "category": "validation",
+      "text": "Validate the format of each incoming reading.",
+      "ambiguous": true,
+      "ambiguity_note": "The input schema and encoding are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R5",
+      "type": "FR",
+      "category": "validation",
+      "text": "Validate each incoming reading against its plausible value range.",
+      "ambiguous": true,
+      "ambiguity_note": "Plausibility limits and their relationship to maintenance thresholds are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R6",
+      "type": "FR",
+      "category": "storage",
+      "text": "Store each rejected reading with its rejection reason for later review.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R7",
+      "type": "FR",
+      "category": "storage",
+      "text": "Store accepted readings as history queryable by machine, reading type and time range.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R8",
+      "type": "FR",
+      "category": "dashboard",
+      "text": "Show the latest value of each reading type for every machine on a live dashboard.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R9",
+      "type": "FR",
+      "category": "dashboard",
+      "text": "Update the live dashboard without manual refresh.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R10",
+      "type": "FR",
+      "category": "dashboard",
+      "text": "Let maintenance planners filter the dashboard by floor, machine and reading type.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R11",
+      "type": "FR",
+      "category": "dashboard",
+      "text": "Let maintenance planners view a trend chart for the last 24 hours.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R12",
+      "type": "FR",
+      "category": "configuration",
+      "text": "Let maintenance planners define and change allowed ranges by reading type and machine type.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R13",
+      "type": "NFR",
+      "category": "configurability",
+      "text": "Apply allowed-range changes without a software release.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R14",
+      "type": "FR",
+      "category": "detection",
+      "text": "Detect an out-of-range condition when 3 consecutive readings of the same type for a machine fall outside its allowed range.",
+      "ambiguous": true,
+      "ambiguity_note": "Ordering, duplicate handling and reset rules are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R15",
+      "type": "FR",
+      "category": "integration",
+      "text": "Automatically create a work order in the specified enterprise system for each detected condition, subject to the open-order rule.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R16",
+      "type": "FR",
+      "category": "integration",
+      "text": "Include machine ID, reading type, measured value, allowed range and detection time in the work order.",
+      "ambiguous": true,
+      "ambiguity_note": "The requirement does not identify which measured value to use when multiple readings trigger a detection.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R17",
+      "type": "FR",
+      "category": "consistency",
+      "text": "Allow at most one open work order per machine and reading type.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R18",
+      "type": "FR",
+      "category": "integration",
+      "text": "Attach further out-of-range detections to the existing open order.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R19",
+      "type": "FR",
+      "category": "dashboard",
+      "text": "Show the work order number and status on the dashboard for every machine with an open order.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R20",
+      "type": "FR",
+      "category": "detection",
+      "text": "Flag a machine as offline on the dashboard after 60 seconds without an arriving reading.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R21",
+      "type": "NFR",
+      "category": "availability",
+      "text": "Provide 99.5% monthly production availability for ingestion, dashboards and work order creation.",
+      "ambiguous": true,
+      "ambiguity_note": "The measurement boundary for work order creation and the treatment of dependency outages are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R22",
+      "type": "NFR",
+      "category": "recovery",
+      "text": "Meet a recovery point objective of 12 hours.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R23",
+      "type": "NFR",
+      "category": "recovery",
+      "text": "Meet a recovery time objective of 4 hours.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R24",
+      "type": "NFR",
+      "category": "throughput",
+      "text": "Sustain ingestion of 60 readings per second at the current fleet cadence.",
+      "ambiguous": true,
+      "ambiguity_note": "It is not clear whether a reading means one measurement or a complete reading set.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R25",
+      "type": "NFR",
+      "category": "resilience",
+      "text": "Absorb bursts of 300 readings per second for 5 minutes without losing data.",
+      "ambiguous": true,
+      "ambiguity_note": "The unit counted as a reading is not defined.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R26",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Support 50 concurrent dashboard users.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R27",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Support 10 dashboard requests per second.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R28",
+      "type": "NFR",
+      "category": "latency",
+      "text": "Load 95% of dashboard views in under 3 seconds.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R29",
+      "type": "NFR",
+      "category": "freshness",
+      "text": "Display 95% of readings within 10 seconds of the machine sending them.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R30",
+      "type": "NFR",
+      "category": "latency",
+      "text": "Create 95% of work orders in the specified enterprise system within 60 seconds of detection.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R31",
+      "type": "NFR",
+      "category": "scalability",
+      "text": "Scale automatically to 1,200 machines without redesign.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R32",
+      "type": "NFR",
+      "category": "scalability",
+      "text": "Scale automatically to 120 readings per second without redesign.",
+      "ambiguous": true,
+      "ambiguity_note": "The unit counted as a reading is not defined.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R33",
+      "type": "NFR",
+      "category": "scalability",
+      "text": "Scale back when load drops.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R34",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Plan for 1 GB per day, or about 5 million readings of 200 bytes each.",
+      "ambiguous": true,
+      "ambiguity_note": "It is not clear whether the count and size describe individual measurements or reading sets.",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R35",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Plan for 200 GB stored in production at steady state.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R36",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Plan for data growth of 20% per year as machines are added.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R37",
+      "type": "NFR",
+      "category": "retention",
+      "text": "Retain raw readings for 180 days.",
+      "ambiguous": true,
+      "ambiguity_note": "Whether rejected readings share the raw-reading retention period is not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R38",
+      "type": "NFR",
+      "category": "retention",
+      "text": "Retain hourly aggregates for 3 years.",
+      "ambiguous": true,
+      "ambiguity_note": "The aggregate measures and grouping keys are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R39",
+      "type": "FR",
+      "category": "lifecycle",
+      "text": "Automatically delete data past its retention period.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R40",
+      "type": "NFR",
+      "category": "security",
+      "text": "Encrypt all data in transit.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R41",
+      "type": "NFR",
+      "category": "security",
+      "text": "Encrypt all data at rest.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R42",
+      "type": "NFR",
+      "category": "identity",
+      "text": "Authenticate each machine gateway with its own credential.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R43",
+      "type": "NFR",
+      "category": "identity",
+      "text": "Sign planners in through the corporate identity provider.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R44",
+      "type": "NFR",
+      "category": "authorization",
+      "text": "Enforce role-based access for planner and administrator roles.",
+      "ambiguous": true,
+      "ambiguity_note": "The permissions for each role are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R45",
+      "type": "NFR",
+      "category": "audit",
+      "text": "Write every threshold change to the audit log.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R46",
+      "type": "NFR",
+      "category": "audit",
+      "text": "Write every work order action to the audit log.",
+      "ambiguous": true,
+      "ambiguity_note": "It is not clear whether this includes actions performed directly in the enterprise system.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R47",
+      "type": "NFR",
+      "category": "retention",
+      "text": "Retain the audit log for 1 year.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R48",
+      "type": "NFR",
+      "category": "observability",
+      "text": "Provide metrics, logs and traces for ingestion rate, rejected readings, end-to-end delay, work order failures and dashboard response time.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R49",
+      "type": "FR",
+      "category": "alerting",
+      "text": "Alert maintenance IT within 5 minutes when a floor stops sending readings.",
+      "ambiguous": true,
+      "ambiguity_note": "The silence interval that triggers the alert is not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R50",
+      "type": "FR",
+      "category": "alerting",
+      "text": "Alert maintenance IT within 5 minutes when work order creation fails 3 times in a row.",
+      "ambiguous": true,
+      "ambiguity_note": "The scope of the consecutive-failure count and whether retries count are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R51",
+      "type": "NFR",
+      "category": "cost",
+      "text": "Keep total running cost across the three environments under USD 3,000 per month.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R52",
+      "type": "NFR",
+      "category": "runtime",
+      "text": "Scale down Dev and UAT outside working hours.",
+      "ambiguous": true,
+      "ambiguity_note": "Working hours, time zone and minimum off-hours capacity are not specified.",
+      "disposition": "covered"
+    }
+  ],
+  "components": [
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "layer": "User",
+      "purpose": "Represent maintenance planners as internal users of the dashboard and threshold controls.",
+      "justification": "Planners use the application under their corporate identities to view machine data and manage allowed ranges.",
+      "satisfies": [
+        "R10",
+        "R11",
+        "R12",
+        "R43"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:20",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Layer: User",
+          "quote": "| Enterprise Users | → Cloud Identity + Workforce IDP + IAP. Examples: Marketing, Finance, HR |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "layer": "Channels",
+      "purpose": "Deliver the live dashboard, trend views and threshold editor.",
+      "justification": "Planners need an interactive channel that updates without a manual refresh and shows both machine and work order status.",
+      "satisfies": [
+        "R8",
+        "R9",
+        "R10",
+        "R11",
+        "R12",
+        "R19",
+        "R20",
+        "R21",
+        "R26",
+        "R27",
+        "R28",
+        "R29"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:34",
+          "source": "03_GCP_BOM.md",
+          "section": "Table A (left)",
+          "quote": "| Web Browsers | Firebase Hosting / Cloud CDN |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Browser delivery is an architecture choice, not a stated channel requirement."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "layer": "Tool & Integration",
+      "purpose": "Expose the authenticated gateway ingestion interface and register the work order operations available to the agent.",
+      "justification": "Machine gateways need a controlled ingress interface, and the agent needs a defined contract for the enterprise operations it can call.",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R21",
+        "R24",
+        "R25",
+        "R29",
+        "R42",
+        "R48"
+      ],
+      "required_by": [
+        "model-tool-connectors-mcp"
+      ],
+      "evidence": [
+        {
+          "id": "03:46",
+          "source": "03_GCP_BOM.md",
+          "section": "Table A (left)",
+          "quote": "| API Gateway / Tool Registry | Apigee / Apigee API Hub |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "The ingestion workflow, not the gateway alone, is responsible for durable acceptance and burst handling."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "layer": "Business Process – Workflows & Applications",
+      "purpose": "Run the deterministic ingestion, detection, work order and alert workflows.",
+      "justification": "Validation, counters, threshold evaluation and the create-or-attach rule need repeatable execution; the workflow delegates the authorized work order operations to the agent and handles failure escalation.",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R9",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R20",
+        "R21",
+        "R24",
+        "R25",
+        "R29",
+        "R30",
+        "R38",
+        "R45",
+        "R46",
+        "R48",
+        "R49",
+        "R50"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:38",
+          "source": "03_GCP_BOM.md",
+          "section": "Table A (left)",
+          "quote": "| BPM / RPA | Cloud Workflows / App Integration |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Acknowledge accepted input only after durable capture.",
+        "Keep format validation, plausible ranges, maintenance thresholds and order uniqueness deterministic."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "agent-orchestration",
+      "name": "Agent Orchestration",
+      "layer": "Agentic Orchestration",
+      "purpose": "Execute the work order tool sequence for a detected condition using the create-or-attach decision authorized by the workflow.",
+      "justification": "The work order workflow delegates the enterprise tool calls to this component, which invokes the authorized create or attach operation and returns the confirmed result or failure to the workflow.",
+      "satisfies": [
+        "R15",
+        "R16",
+        "R18",
+        "R30",
+        "R46"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:40",
+          "source": "03_GCP_BOM.md",
+          "section": "Table A (left)",
+          "quote": "| Agent Orchestration | Vertex AI Agent Builder / Agent Engine |"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "generative-ai-model",
+          "kind": "requires"
+        }
+      ],
+      "constraints_assumptions": [
+        "The workflow owns detection and order uniqueness; the agent cannot override either.",
+        "Use structured inputs and outputs for the work order handoff."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "model-tool-connectors-mcp",
+      "name": "Model-Tool Connectors (MCP)",
+      "layer": "Tool & Integration",
+      "purpose": "Give the orchestrator a structured interface for work order creation, attachment and status lookup.",
+      "justification": "The orchestrator needs a tool contract for calling the enterprise system and returning confirmed order details or failures.",
+      "satisfies": [
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "R30",
+        "R46",
+        "R48"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:44",
+          "source": "03_GCP_BOM.md",
+          "section": "Table A (left)",
+          "quote": "| Model-Tool Connectors (MCP) | Custom MCP server (Cloud Run) |"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "api-gateway-tool-registry",
+          "kind": "recommends"
+        }
+      ],
+      "constraints_assumptions": [
+        "Preserve error and commit status so retries do not blindly create another order."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "generative-ai-model",
+      "name": "Generative AI Model",
+      "layer": "AI Model",
+      "purpose": "Provide the orchestrator with model inference for selecting the authorized work order tool call and interpreting its result.",
+      "justification": "Agent Orchestration requires an underlying model in the reference architecture; the model supports the work order execution step without becoming the source of business decisions.",
+      "satisfies": [
+        "R15",
+        "R18"
+      ],
+      "required_by": [
+        "agent-orchestration"
+      ],
+      "evidence": [
+        {
+          "id": "03:56",
+          "source": "03_GCP_BOM.md",
+          "section": "Table B (right)",
+          "quote": "| Generative AI Model | Vertex AI (Gemini) |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Do not use model output as the source of thresholds, work order values, order status or authorization."
+      ],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "layer": "Enterprise Data & Systems",
+      "purpose": "Persist readings, rejection reasons, threshold configuration, processing state, aggregates and audit records.",
+      "justification": "Queryable history and dashboard views need durable data, while consecutive-reading detection and duplicate prevention need consistent state. Stored configuration lets planners change limits without releasing software.",
+      "satisfies": [
+        "R3",
+        "R6",
+        "R7",
+        "R8",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R17",
+        "R19",
+        "R20",
+        "R22",
+        "R25",
+        "R28",
+        "R29",
+        "R37",
+        "R38",
+        "R45",
+        "R46",
+        "R47"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:60",
+          "source": "03_GCP_BOM.md",
+          "section": "Table B (right)",
+          "quote": "| RDBMS / No-SQL | Cloud SQL/AlloyDB / Firestore |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Use transactional state for order coordination and reconcile it with the authoritative enterprise record."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "erp-crm-itsm",
+      "name": "ERP / CRM / ITSM",
+      "layer": "Enterprise Data & Systems",
+      "purpose": "Provide the authoritative work order record, status and detection attachments.",
+      "justification": "The requested order must be created in the existing enterprise system, and the dashboard must use confirmed order numbers and status rather than agent-generated values.",
+      "satisfies": [
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "R21",
+        "R30",
+        "R46"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:62",
+          "source": "03_GCP_BOM.md",
+          "section": "Table B (right)",
+          "quote": "| ERP / CRM / ITSM | SAP / Salesforce on GCP |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Availability, latency and duplicate prevention depend on the enterprise interface."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "layer": "Deployment Layer",
+      "purpose": "Host the ingestion, dashboard, workflow and agent workloads with capacity that adjusts to demand.",
+      "justification": "The ingestion and dashboard services need runtime capacity for steady traffic, bursts and fleet growth, while nonproduction workloads must scale down outside working hours.",
+      "satisfies": [
+        "R1",
+        "R9",
+        "R21",
+        "R23",
+        "R24",
+        "R25",
+        "R26",
+        "R27",
+        "R28",
+        "R29",
+        "R30",
+        "R31",
+        "R32",
+        "R33",
+        "R48",
+        "R51",
+        "R52"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:205",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Layer: Deployment Layer",
+          "quote": "### Layer: Deployment Layer"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Validate service targets under load and during recovery; autoscaling alone does not guarantee them."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "layer": "Security & Governance",
+      "purpose": "Authenticate each machine gateway independently and federate planner sign-in with the corporate identity provider.",
+      "justification": "Machine and human callers require distinct identities so requests and changes can be attributed to the correct caller.",
+      "satisfies": [
+        "R42",
+        "R43",
+        "R45",
+        "R46"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:233",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Security",
+          "quote": "| IDENTITY & DELEGATION (Engagement & Multi-Agent) | Cloud Identity + Workload Identity Federation |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "layer": "Security & Governance",
+      "purpose": "Enforce planner and administrator permissions on dashboard, configuration and administrative operations.",
+      "justification": "Corporate sign-in establishes identity but does not determine which operations each role may perform.",
+      "satisfies": [
+        "R44"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:242",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Governance",
+          "quote": "| ACCESS & MODEL REGISTRY (Users & AI Model) | Cloud IAM; Apigee / API Hub (Agent Registry); Vertex AI Model Registry; Cloud IAM (RBAC/ABAC) |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "The access control capability is selected; no separate model registry is required."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "layer": "Security & Governance",
+      "purpose": "Apply encryption controls to data paths and stores and protect application credentials.",
+      "justification": "Readings, configuration, audit records and work order data must be protected in transit and at rest, and gateway credentials must be protected.",
+      "satisfies": [
+        "R40",
+        "R41",
+        "R42"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:236",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Security",
+          "quote": "| DATA, SECRETS & PRIVACY (Knowledge & Enterprise Data) | Cloud KMS + Secret Manager; Cloud Sensitive Data Protection (DLP); Vertex Search Access Controls & GCS ACLs |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Enforce encrypted transport on gateway, user, internal and enterprise integration paths."
+      ],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "layer": "Security & Governance",
+      "purpose": "Provide cross-layer audit and trace controls for threshold changes and work order actions.",
+      "justification": "Threshold edits and order operations cross application and integration boundaries, so their audit records need consistent attribution and trace correlation.",
+      "satisfies": [
+        "R45",
+        "R46",
+        "R48"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:248",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Security & Governance drill-down page (flat lists)",
+          "quote": "### Security & Governance drill-down page (flat lists)"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Application and connector instrumentation must supply the required operational events; audit tracing alone is insufficient."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "layer": "Security & Governance",
+      "purpose": "Govern backup and recovery, data expiration and environment running costs.",
+      "justification": "Recovery targets require tested backup and restore, while readings, aggregates and audit records require distinct expiration policies and the environments share a cost ceiling.",
+      "satisfies": [
+        "R22",
+        "R23",
+        "R37",
+        "R38",
+        "R39",
+        "R47",
+        "R51",
+        "R52"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:244",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Governance",
+          "quote": "| FINOPS & DATA LIFECYCLE (Data & Infra) | Cloud Billing / Recommender; Data Catalog / Lifecycle; Backup and DR Service |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Verify recovery through restore tests and verify cost against measured usage."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    }
+  ],
+  "rejected_components": [
+    {
+      "id": "classical-ml-model",
+      "name": "Classical ML Model",
+      "reason": "Consecutive out-of-range detection is an explicit rule, not a prediction task.",
+      "detail": ""
+    },
+    {
+      "id": "co-pilot-chat",
+      "name": "Co-pilot Chat",
+      "reason": "The stated interface is a dashboard and threshold editor; no conversation is required.",
+      "detail": ""
+    },
+    {
+      "id": "data-lake-warehouse",
+      "name": "Data Lake / Warehouse",
+      "reason": "The stated history queries and hourly aggregates do not require a separate analytical store.",
+      "detail": ""
+    },
+    {
+      "id": "long-term-knowledge-memory",
+      "name": "Long-Term Knowledge Memory",
+      "reason": "Reading history and threshold settings are application records, not agent memory.",
+      "detail": ""
+    },
+    {
+      "id": "short-term-session-memory",
+      "name": "Short-Term Session Memory",
+      "reason": "Live readings and detection counters are machine state, not conversational state.",
+      "detail": ""
+    },
+    {
+      "id": "vector-db-rag-pipeline",
+      "name": "Vector DB / RAG Pipeline",
+      "reason": "The application needs keyed and time-range queries, not semantic retrieval.",
+      "detail": ""
+    },
+    {
+      "id": "a2a-protocol",
+      "name": "A2A Protocol",
+      "reason": "No interaction with an independently addressed agent is required.",
+      "detail": ""
+    },
+    {
+      "id": "skill-mgmt-hitl-gateway",
+      "name": "Skill Mgmt / HITL Gateway",
+      "reason": "Threshold editing is a business function, and work order creation is explicitly automatic.",
+      "detail": ""
+    },
+    {
+      "id": "task-decomposition-planning",
+      "name": "Task Decomposition & Planning",
+      "reason": "The work order task has a fixed sequence and does not need dynamic decomposition.",
+      "detail": ""
+    },
+    {
+      "id": "code-execution-sandbox",
+      "name": "Code Execution Sandbox",
+      "reason": "The order agent calls registered operations and does not execute generated code.",
+      "detail": ""
+    },
+    {
+      "id": "it-users",
+      "name": "IT Users",
+      "reason": "Maintenance IT receives alerts, but no direct interaction with the application is requested.",
+      "detail": ""
+    }
+  ],
+  "unaddressed_requirements": [],
+  "needs_info": [
+    {
+      "key": "clarify_R3",
+      "question": "R3 is ambiguous (The timestamp source and how floor and machine identity are verified are not specified.): Tag every reading with machine ID, floor, reading type and timestamp.. What exactly is required?",
+      "requirement_ids": [
+        "R3"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R4",
+      "question": "R4 is ambiguous (The input schema and encoding are not specified.): Validate the format of each incoming reading.. What exactly is required?",
+      "requirement_ids": [
+        "R4"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R5",
+      "question": "R5 is ambiguous (Plausibility limits and their relationship to maintenance thresholds are not specified.): Validate each incoming reading against its plausible value range.. What exactly is required?",
+      "requirement_ids": [
+        "R5"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R14",
+      "question": "R14 is ambiguous (Ordering, duplicate handling and reset rules are not specified.): Detect an out-of-range condition when 3 consecutive readings of the same type for a machine fall outside its allowed range.. What exactly is required?",
+      "requirement_ids": [
+        "R14"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R16",
+      "question": "R16 is ambiguous (The requirement does not identify which measured value to use when multiple readings trigger a detection.): Include machine ID, reading type, measured value, allowed range and detection time in the work order.. What exactly is required?",
+      "requirement_ids": [
+        "R16"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R21",
+      "question": "R21 is ambiguous (The measurement boundary for work order creation and the treatment of dependency outages are not specified.): Provide 99.5% monthly production availability for ingestion, dashboards and work order creation.. What exactly is required?",
+      "requirement_ids": [
+        "R21"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R24",
+      "question": "R24 is ambiguous (It is not clear whether a reading means one measurement or a complete reading set.): Sustain ingestion of 60 readings per second at the current fleet cadence.. What exactly is required?",
+      "requirement_ids": [
+        "R24"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R25",
+      "question": "R25 is ambiguous (The unit counted as a reading is not defined.): Absorb bursts of 300 readings per second for 5 minutes without losing data.. What exactly is required?",
+      "requirement_ids": [
+        "R25"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R32",
+      "question": "R32 is ambiguous (The unit counted as a reading is not defined.): Scale automatically to 120 readings per second without redesign.. What exactly is required?",
+      "requirement_ids": [
+        "R32"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R34",
+      "question": "R34 is ambiguous (It is not clear whether the count and size describe individual measurements or reading sets.): Plan for 1 GB per day, or about 5 million readings of 200 bytes each.. What exactly is required?",
+      "requirement_ids": [
+        "R34"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R37",
+      "question": "R37 is ambiguous (Whether rejected readings share the raw-reading retention period is not specified.): Retain raw readings for 180 days.. What exactly is required?",
+      "requirement_ids": [
+        "R37"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R38",
+      "question": "R38 is ambiguous (The aggregate measures and grouping keys are not specified.): Retain hourly aggregates for 3 years.. What exactly is required?",
+      "requirement_ids": [
+        "R38"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R44",
+      "question": "R44 is ambiguous (The permissions for each role are not specified.): Enforce role-based access for planner and administrator roles.. What exactly is required?",
+      "requirement_ids": [
+        "R44"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R46",
+      "question": "R46 is ambiguous (It is not clear whether this includes actions performed directly in the enterprise system.): Write every work order action to the audit log.. What exactly is required?",
+      "requirement_ids": [
+        "R46"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R49",
+      "question": "R49 is ambiguous (The silence interval that triggers the alert is not specified.): Alert maintenance IT within 5 minutes when a floor stops sending readings.. What exactly is required?",
+      "requirement_ids": [
+        "R49"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R50",
+      "question": "R50 is ambiguous (The scope of the consecutive-failure count and whether retries count are not specified.): Alert maintenance IT within 5 minutes when work order creation fails 3 times in a row.. What exactly is required?",
+      "requirement_ids": [
+        "R50"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R52",
+      "question": "R52 is ambiguous (Working hours, time zone and minimum off-hours capacity are not specified.): Scale down Dev and UAT outside working hours.. What exactly is required?",
+      "requirement_ids": [
+        "R52"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "conflict_1",
+      "question": "Conflicting requirements: If a reading means an individual typed measurement, the collection cadence produces more measurements than the stated steady rates and daily count describe. The figures can be reconciled if they count complete reading sets instead.. Which one applies?",
+      "requirement_ids": [
+        "R1",
+        "R24",
+        "R31",
+        "R32",
+        "R34"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "reading_unit",
+      "question": "Do throughput, burst and storage figures count complete machine payloads or individual typed measurements?",
+      "requirement_ids": [
+        "R1",
+        "R24",
+        "R25",
+        "R31",
+        "R32",
+        "R34"
+      ],
+      "blocks": [
+        "API Gateway / Tool Registry",
+        "BPM / RPA",
+        "Deployment Layer",
+        "RDBMS / No-SQL"
+      ]
+    },
+    {
+      "key": "gateway_contract",
+      "question": "What payload schema, transport, timestamp source, machine-to-floor mapping and credential scheme do the gateways use?",
+      "requirement_ids": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R29",
+        "R42"
+      ],
+      "blocks": [
+        "API Gateway / Tool Registry",
+        "BPM / RPA",
+        "Identity & Delegation"
+      ]
+    },
+    {
+      "key": "detection_rules",
+      "question": "What separates plausible values from maintenance limits, how do late, duplicate, missing or rejected readings affect a streak, and which measured value goes on the order?",
+      "requirement_ids": [
+        "R5",
+        "R14",
+        "R16"
+      ],
+      "blocks": [
+        "BPM / RPA",
+        "Agent Orchestration"
+      ]
+    },
+    {
+      "key": "work_order_contract",
+      "question": "Which interface supports status lookup, idempotent creation and detection attachments, and which statuses count as open?",
+      "requirement_ids": [
+        "R15",
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "R21",
+        "R30"
+      ],
+      "blocks": [
+        "ERP / CRM / ITSM",
+        "Model-Tool Connectors (MCP)",
+        "Agent Orchestration",
+        "BPM / RPA"
+      ]
+    },
+    {
+      "key": "service_measurement",
+      "question": "How are production availability, dashboard load time and recovery measured, including enterprise dependency outages and the scope of recovery?",
+      "requirement_ids": [
+        "R21",
+        "R22",
+        "R23",
+        "R28",
+        "R30"
+      ],
+      "blocks": [
+        "Deployment Layer",
+        "FinOps & Data Lifecycle",
+        "ERP / CRM / ITSM"
+      ]
+    },
+    {
+      "key": "retention_and_aggregates",
+      "question": "Which hourly measures and grouping keys are required, and do rejected readings follow the raw-reading retention policy?",
+      "requirement_ids": [
+        "R6",
+        "R37",
+        "R38",
+        "R39"
+      ],
+      "blocks": [
+        "BPM / RPA",
+        "RDBMS / No-SQL",
+        "FinOps & Data Lifecycle"
+      ]
+    },
+    {
+      "key": "role_and_audit_scope",
+      "question": "What permissions does each role have, and must the audit log include actions taken directly in the enterprise system as well as actions taken by this application?",
+      "requirement_ids": [
+        "R44",
+        "R45",
+        "R46"
+      ],
+      "blocks": [
+        "Access & Model Registry",
+        "Security & Governance",
+        "ERP / CRM / ITSM"
+      ]
+    },
+    {
+      "key": "alert_policy",
+      "question": "How long must a floor be silent, how are consecutive order failures counted, and where should maintenance IT receive alerts?",
+      "requirement_ids": [
+        "R49",
+        "R50"
+      ],
+      "blocks": [
+        "BPM / RPA"
+      ]
+    },
+    {
+      "key": "off_hours_policy",
+      "question": "What working-hours calendar, time zone and minimum service levels apply to Dev and UAT?",
+      "requirement_ids": [
+        "R51",
+        "R52"
+      ],
+      "blocks": [
+        "Deployment Layer",
+        "FinOps & Data Lifecycle"
+      ]
+    }
+  ],
+  "assumptions": [],
+  "human_review": [
+    "web-browsers",
+    "api-gateway-tool-registry",
+    "bpm-rpa",
+    "agent-orchestration",
+    "model-tool-connectors-mcp",
+    "rdbms-no-sql",
+    "erp-crm-itsm",
+    "deployment-layer",
+    "identity-delegation",
+    "access-model-registry",
+    "security-governance",
+    "finops-data-lifecycle"
+  ],
+  "warnings": [],
+  "errors": [],
+  "guardrail_summary": {
+    "G1 Structured output": "pass",
+    "G2 KB membership": "pass",
+    "G3 Evidence verification": "pass",
+    "G4 Evidence presence": "pass",
+    "G5 Requirement linkage": "pass",
+    "G6 Requirement id validity": "pass",
+    "G7 Layer validity": "pass",
+    "G8 Dependency closure": "pass",
+    "G9 Redundancy": "pass",
+    "G10 Unsupported specification": "pass",
+    "G11 Coverage": "pass",
+    "G12 Selection consistency": "pass",
+    "G13 Ambiguity gate": "pass",
+    "G14 Justification quality": "pass",
+    "G15 Requirement grounding": "pass"
+  },
+  "summary": {
+    "requirements": 52,
+    "covered": 47,
+    "unaddressed": 0,
+    "components": 15,
+    "rejected": 11,
+    "retries": 2
+  },
+  "catalog": [
+    {
+      "id": "a2a-protocol",
+      "name": "A2A Protocol",
+      "evidence": {
+        "id": "03:18",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Tool & Integration | MCP Connectors, A2A Protocol, API Gateway, Tool Registry, Sandbox | Cloud Run (MCP/A2A), Apigee, Apigee API Hub, Vertex AI Code Interpreter |"
+      }
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "evidence": {
+        "id": "02:242",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Governance",
+        "quote": "| ACCESS & MODEL REGISTRY (Users & AI Model) | Cloud IAM; Apigee / API Hub (Agent Registry); Vertex AI Model Registry; Cloud IAM (RBAC/ABAC) |"
+      }
+    },
+    {
+      "id": "adversarial-ai-model-defense",
+      "name": "Adversarial AI & Model Defense",
+      "evidence": {
+        "id": "02:234",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| ADVERSARIAL AI & MODEL DEFENSE (Agentic & AI Model) | Vertex AI Safety Filter & Model Armor; Vertex AI Agent Policy Gating |"
+      }
+    },
+    {
+      "id": "agent-orchestration",
+      "name": "Agent Orchestration",
+      "evidence": {
+        "id": "03:40",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Agent Orchestration | Vertex AI Agent Builder / Agent Engine |"
+      }
+    },
+    {
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "evidence": {
+        "id": "03:46",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| API Gateway / Tool Registry | Apigee / Apigee API Hub |"
+      }
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "evidence": {
+        "id": "03:38",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| BPM / RPA | Cloud Workflows / App Integration |"
+      }
+    },
+    {
+      "id": "classical-ml-model",
+      "name": "Classical ML Model",
+      "evidence": {
+        "id": "03:57",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Classical ML Model | Vertex AI AutoML / Custom Training |"
+      }
+    },
+    {
+      "id": "co-pilot-chat",
+      "name": "Co-pilot Chat",
+      "evidence": {
+        "id": "03:15",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Engagement — Channels | Web, Mobile, Voice, Co-pilot Chat | Firebase Hosting, Firebase Cloud Messaging, Speech-to-Text/TTS, Vertex AI Agent Builder |"
+      }
+    },
+    {
+      "id": "code-execution-sandbox",
+      "name": "Code Execution Sandbox",
+      "evidence": {
+        "id": "03:47",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Code Execution Sandbox | Cloud Run / Vertex AI Code Interpreter |"
+      }
+    },
+    {
+      "id": "code-generation-models",
+      "name": "Code Generation Models",
+      "evidence": {
+        "id": "03:55",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Code Generation Models | Gemini Code Assist |"
+      }
+    },
+    {
+      "id": "coding-agent",
+      "name": "Coding Agent",
+      "evidence": {
+        "id": "03:17",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Agentic Framework | Coding Agent, Orchestration, Planning, Reasoning, Reflection, Skills, HITL | Gemini Code Assist, Vertex AI Agent Builder, Vertex AI (Gemini), Workflows + Pub/Sub (HITL) |"
+      }
+    },
+    {
+      "id": "context-engineering",
+      "name": "Context Engineering",
+      "evidence": {
+        "id": "03:19",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Knowledge & Memory | Context Engineering, Session Memory, Long-Term Memory, RAG | Memorystore, Firestore, Vertex AI Search / Vector Search |"
+      }
+    },
+    {
+      "id": "data-lake-warehouse",
+      "name": "Data Lake / Warehouse",
+      "evidence": {
+        "id": "03:63",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Data Lake / Warehouse | Cloud Storage + BigQuery |"
+      }
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "evidence": {
+        "id": "02:236",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| DATA, SECRETS & PRIVACY (Knowledge & Enterprise Data) | Cloud KMS + Secret Manager; Cloud Sensitive Data Protection (DLP); Vertex Search Access Controls & GCS ACLs |"
+      }
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "evidence": {
+        "id": "03:64",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Deployment Layer | GKE / Cloud Run / Distributed Cloud |"
+      }
+    },
+    {
+      "id": "document-processing",
+      "name": "Document Processing",
+      "evidence": {
+        "id": "02:66",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: Business Process – Workflows & Applications",
+        "quote": "| Document AI | Document Processing |"
+      }
+    },
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "evidence": {
+        "id": "02:20",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: User",
+        "quote": "| Enterprise Users | → Cloud Identity + Workforce IDP + IAP. Examples: Marketing, Finance, HR |"
+      }
+    },
+    {
+      "id": "erp-crm-itsm",
+      "name": "ERP / CRM / ITSM",
+      "evidence": {
+        "id": "03:62",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| ERP / CRM / ITSM | SAP / Salesforce on GCP |"
+      }
+    },
+    {
+      "id": "external-users",
+      "name": "External Users",
+      "evidence": {
+        "id": "02:19",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: User",
+        "quote": "| External Users | → Firebase Auth (Identity Platform). Examples: Customer, Suppliers, Others |"
+      }
+    },
+    {
+      "id": "finance-transformation",
+      "name": "Finance Transformation",
+      "evidence": {
+        "id": "02:65",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: Business Process – Workflows & Applications",
+        "quote": "| Looker (Finance) | Finance Transformation |"
+      }
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "evidence": {
+        "id": "02:244",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Governance",
+        "quote": "| FINOPS & DATA LIFECYCLE (Data & Infra) | Cloud Billing / Recommender; Data Catalog / Lifecycle; Backup and DR Service |"
+      }
+    },
+    {
+      "id": "foundation-model-gateway",
+      "name": "Foundation Model Gateway",
+      "evidence": {
+        "id": "03:58",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Foundation Model Gateway | Vertex AI Model Garden |"
+      }
+    },
+    {
+      "id": "generative-ai-model",
+      "name": "Generative AI Model",
+      "evidence": {
+        "id": "03:56",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Generative AI Model | Vertex AI (Gemini) |"
+      }
+    },
+    {
+      "id": "guardrail-routing",
+      "name": "Guardrail & Routing",
+      "evidence": {
+        "id": "03:59",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Guardrail & Routing | Vertex AI Safety Filters + Apigee |"
+      }
+    },
+    {
+      "id": "hr-talent",
+      "name": "HR & Talent",
+      "evidence": {
+        "id": "02:67",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: Business Process – Workflows & Applications",
+        "quote": "| Workday on GCP | HR & Talent |"
+      }
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "evidence": {
+        "id": "02:233",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| IDENTITY & DELEGATION (Engagement & Multi-Agent) | Cloud Identity + Workload Identity Federation |"
+      }
+    },
+    {
+      "id": "it-users",
+      "name": "IT Users",
+      "evidence": {
+        "id": "03:14",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Users | External, Enterprise & IT Users | Identity Platform, Cloud Identity |"
+      }
+    },
+    {
+      "id": "knowledge-graph-vector-db",
+      "name": "Knowledge Graph / Vector DB",
+      "evidence": {
+        "id": "03:61",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Knowledge Graph / Vector DB | Spanner Graph / Vector Search |"
+      }
+    },
+    {
+      "id": "long-term-knowledge-memory",
+      "name": "Long-Term Knowledge Memory",
+      "evidence": {
+        "id": "03:53",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Long-Term Knowledge Memory | Firestore |"
+      }
+    },
+    {
+      "id": "mobile-applications",
+      "name": "Mobile Applications",
+      "evidence": {
+        "id": "03:35",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Mobile Applications | Firebase Cloud Messaging |"
+      }
+    },
+    {
+      "id": "model-tool-connectors-mcp",
+      "name": "Model-Tool Connectors (MCP)",
+      "evidence": {
+        "id": "03:44",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Model-Tool Connectors (MCP) | Custom MCP server (Cloud Run) |"
+      }
+    },
+    {
+      "id": "perimeter-threat-posture",
+      "name": "Perimeter & Threat Posture",
+      "evidence": {
+        "id": "02:237",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| PERIMETER & THREAT POSTURE (Deployment Infra) | Private Service Connect & VPC-SC; Artifact Analysis (SBOM & Binary Authorization); SCC (Security Command Center) |"
+      }
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "evidence": {
+        "id": "03:60",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| RDBMS / No-SQL | Cloud SQL/AlloyDB / Firestore |"
+      }
+    },
+    {
+      "id": "reasoning-action",
+      "name": "Reasoning & Action",
+      "evidence": {
+        "id": "03:42",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Reasoning & Action | Vertex AI (Gemini models) |"
+      }
+    },
+    {
+      "id": "reflection",
+      "name": "Reflection",
+      "evidence": {
+        "id": "03:17",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Agentic Framework | Coding Agent, Orchestration, Planning, Reasoning, Reflection, Skills, HITL | Gemini Code Assist, Vertex AI Agent Builder, Vertex AI (Gemini), Workflows + Pub/Sub (HITL) |"
+      }
+    },
+    {
+      "id": "responsible-ai-quality",
+      "name": "Responsible AI & Quality",
+      "evidence": {
+        "id": "02:243",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Governance",
+        "quote": "| RESPONSIBLE AI & QUALITY (Multi-Agent AI & Knowledge) | Vertex AI Model Cards; Fairness Indicators; Vertex AI Model Monitoring; Vertex AI Safety Filters; Dataplex AI Governance & Risk Assessment |"
+      }
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "evidence": {
+        "id": "03:23",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Security & Governance | Auth, Data/Model/Network/Perimeter Security, RBAC, FinOps, Guardrails | Cloud Identity, Cloud KMS, Sensitive Data Protection, Cloud Armor, Cloud Billing, Vertex AI Safety Filters |"
+      }
+    },
+    {
+      "id": "short-term-session-memory",
+      "name": "Short-Term Session Memory",
+      "evidence": {
+        "id": "03:52",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Short-Term Session Memory | Memorystore (Redis) |"
+      }
+    },
+    {
+      "id": "skill-mgmt-hitl-gateway",
+      "name": "Skill Mgmt / HITL Gateway",
+      "evidence": {
+        "id": "03:43",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Skill Mgmt / HITL Gateway | Agent Tools / Workflows + Pub/Sub |"
+      }
+    },
+    {
+      "id": "task-decomposition-planning",
+      "name": "Task Decomposition & Planning",
+      "evidence": {
+        "id": "03:41",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Task Decomposition & Planning | Agent Builder Planner (custom) |"
+      }
+    },
+    {
+      "id": "tool-runtime-sandboxing",
+      "name": "Tool & Runtime Sandboxing",
+      "evidence": {
+        "id": "02:235",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| TOOL & RUNTIME SANDBOXING (Tool & Integration) | gVisor / Cloud Run Isolated Sandbox |"
+      }
+    },
+    {
+      "id": "vector-db-rag-pipeline",
+      "name": "Vector DB / RAG Pipeline",
+      "evidence": {
+        "id": "03:54",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Vector DB / RAG Pipeline | Vertex AI Search / Vector Search |"
+      }
+    },
+    {
+      "id": "voice-interaction",
+      "name": "Voice Interaction",
+      "evidence": {
+        "id": "03:36",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Voice Interaction | Speech-to-Text / Text-to-Speech |"
+      }
+    },
+    {
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "evidence": {
+        "id": "03:34",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Web Browsers | Firebase Hosting / Cloud CDN |"
+      }
+    }
+  ],
+  "dependency_rules": [
+    {
+      "subject": "agent-orchestration",
+      "object": "generative-ai-model",
+      "kind": "requires"
+    },
+    {
+      "subject": "reasoning-action",
+      "object": "generative-ai-model",
+      "kind": "requires"
+    },
+    {
+      "subject": "foundation-model-gateway",
+      "object": "generative-ai-model",
+      "kind": "requires"
+    },
+    {
+      "subject": "task-decomposition-planning",
+      "object": "agent-orchestration",
+      "kind": "requires"
+    },
+    {
+      "subject": "skill-mgmt-hitl-gateway",
+      "object": "agent-orchestration",
+      "kind": "requires"
+    },
+    {
+      "subject": "agent-orchestration",
+      "object": "short-term-session-memory",
+      "kind": "recommends"
+    },
+    {
+      "subject": "model-tool-connectors-mcp",
+      "object": "api-gateway-tool-registry",
+      "kind": "recommends"
+    }
+  ]
+}

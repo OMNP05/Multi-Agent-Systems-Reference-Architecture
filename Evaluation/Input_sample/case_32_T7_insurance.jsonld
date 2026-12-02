@@ -1,0 +1,558 @@
+{
+  "@context": {
+    "@vocab": "https://example.invalid/agentic-bom#"
+  },
+  "@type": "Agent1Output",
+  "@id": "urn:run:bdf660407ba94a1c8024d8b9d5a0db80:requirements-and-flow",
+  "schema_version": "1.0",
+  "agent": {
+    "name": "requirements-and-flow",
+    "version": "1.0.0",
+    "model": "claude-sonnet-5-5"
+  },
+  "request_id": "bdf660407ba94a1c8024d8b9d5a0db80",
+  "version": 1,
+  "status": "draft",
+  "created_at": "2026-11-30T10:27:20+00:00",
+  "inputs_digest": "sha256:deedef8c5f7c719cda4b6349e4b359081cb61c75bd20868b8f30c97e43dc943e",
+  "depends_on": [],
+  "cloud_provider": "aws",
+  "region": "ap-south-1",
+  "environments": [
+    "Dev",
+    "SIT",
+    "UAT",
+    "Prod",
+    "DR"
+  ],
+  "validation": {
+    "status": "valid",
+    "issues": [],
+    "llm_calls": 2
+  },
+  "content": {
+    "requirements": {
+      "summary": "Train underwriting risk scoring and pricing models monthly from policy and claims history for an insurance group with 500,000 employees and agents, and serve scores in real time to the policy system, on AWS in ap-south-1 across Dev, SIT, UAT, Prod and DR environments with all data kept in India.",
+      "functional": [
+        {
+          "id": "FR-1",
+          "text": "Ingest the full policy history from the group's policy data extract every month before training starts.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "trained monthly from policy and claims history"
+          }
+        },
+        {
+          "id": "FR-2",
+          "text": "Ingest the full claims history from the group's claims data extract every month before training starts.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "policy and claims history"
+          }
+        },
+        {
+          "id": "FR-3",
+          "text": "Validate each ingested dataset for completeness, duplicate records and out-of-range values, and block training when more than 1% of records fail validation.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "trained monthly from policy and claims history"
+          }
+        },
+        {
+          "id": "FR-4",
+          "text": "Build underwriting features from policy and claims history and store them as versioned datasets that can be reproduced for any past training run.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "underwriting risk scores"
+          }
+        },
+        {
+          "id": "FR-5",
+          "text": "Train the underwriting risk scoring models automatically once a month on a fixed schedule, with a manual start option for authorised data scientists.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "risk scores and pricing models trained monthly"
+          }
+        },
+        {
+          "id": "FR-6",
+          "text": "Train the pricing models automatically once a month on the same schedule as the risk scoring models.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "pricing models trained monthly"
+          }
+        },
+        {
+          "id": "FR-7",
+          "text": "Evaluate each trained model against a holdout dataset and record accuracy, discrimination and calibration metrics with the model version.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "underwriting risk scores and pricing models"
+          }
+        },
+        {
+          "id": "FR-8",
+          "text": "Register every trained model with a version number, training data version, parameters and metrics so its lineage can be traced end to end.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "underwriting risk scores and pricing models"
+          }
+        },
+        {
+          "id": "FR-9",
+          "text": "Require recorded approval from an actuarial reviewer before any model version is promoted to Prod.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "underwriting risk scores"
+          }
+        },
+        {
+          "id": "FR-10",
+          "text": "Run a bias and fairness check on every candidate model and attach the result to the approval request.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "underwriting risk scores and pricing models"
+          }
+        },
+        {
+          "id": "FR-11",
+          "text": "Provide a real-time scoring interface that accepts an applicant and policy request from Guidewire PolicyCenter and returns an underwriting risk score.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "served to the policy system in real time"
+          }
+        },
+        {
+          "id": "FR-12",
+          "text": "Return a price recommendation from the pricing model in the same response as the risk score.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "scores are served to the policy system"
+          }
+        },
+        {
+          "id": "FR-13",
+          "text": "Return the top five reason codes with each score so underwriters can see the main drivers of the result.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "underwriting risk scores"
+          }
+        },
+        {
+          "id": "FR-14",
+          "text": "Serve the last approved model version automatically when a newly promoted version fails its health check.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "served to the policy system in real time"
+          }
+        },
+        {
+          "id": "FR-15",
+          "text": "Allow an authorised operator to roll back to any earlier approved model version in Prod within 15 minutes.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "served to the policy system in real time"
+          }
+        },
+        {
+          "id": "FR-16",
+          "text": "Record every scoring request with the model version, inputs, score, and timestamp for audit and replay.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "underwriting risk scores"
+          }
+        },
+        {
+          "id": "FR-17",
+          "text": "Monitor input data drift and score distribution drift daily against the training baseline for each model in Prod.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "trained monthly from policy and claims history"
+          }
+        },
+        {
+          "id": "FR-18",
+          "text": "Notify the model owners and start an unscheduled retraining review when drift exceeds the agreed threshold.",
+          "priority": "could",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "pricing models trained monthly"
+          }
+        },
+        {
+          "id": "FR-19",
+          "text": "Rescore the in-force policy portfolio in batch after each new model version is promoted to Prod and make the results available to PolicyCenter.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "served to the policy system"
+          }
+        },
+        {
+          "id": "FR-20",
+          "text": "Promote model versions through Dev, SIT, UAT and Prod in order, and block promotion to the next environment when its tests fail.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "underwriting risk scores and pricing models"
+          }
+        },
+        {
+          "id": "FR-21",
+          "text": "Restrict access by role so that only authorised data scientists can train models, only actuarial reviewers can approve them, and only underwriting staff can view scores.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "500,000 employees and agents"
+          }
+        },
+        {
+          "id": "FR-22",
+          "text": "Provide a dashboard for underwriting managers showing score distributions, model versions in use and score volumes by day.",
+          "priority": "could",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "underwriting risk scores"
+          }
+        },
+        {
+          "id": "FR-23",
+          "text": "Produce an audit report on request that lists the model versions, approvals, training data versions and scoring volumes for any chosen period.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "all data must stay in India"
+          }
+        }
+      ],
+      "non_functional": [
+        {
+          "id": "NFR-1",
+          "text": "The real-time scoring service must reach 99.99% monthly availability in Prod.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "served to the policy system in real time"
+          }
+        },
+        {
+          "id": "NFR-2",
+          "text": "Scoring requests must complete with p95 latency of 150 ms or less and p99 latency of 400 ms or less, measured at the service boundary.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "served to the policy system in real time"
+          }
+        },
+        {
+          "id": "NFR-3",
+          "text": "The scoring service must sustain 25,000 requests per second at peak and support 90,000 concurrent users of the policy system out of 500,000 total users.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "500,000 employees and agents"
+          }
+        },
+        {
+          "id": "NFR-4",
+          "text": "The scoring service must scale from 20% of peak load to full peak load within 5 minutes with an error rate below 0.1%, and scale back down when load falls.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "served to the policy system in real time"
+          }
+        },
+        {
+          "id": "NFR-5",
+          "text": "The monthly training run for all risk scoring and pricing models must finish within 24 hours of data ingestion completing.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "trained monthly from policy and claims history"
+          }
+        },
+        {
+          "id": "NFR-6",
+          "text": "The platform must hold 1 PB of policy, claims, feature, model and score log data at launch and accommodate growth of 100 TB per year.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "policy and claims history"
+          }
+        },
+        {
+          "id": "NFR-7",
+          "text": "Policy and claims history, model versions, approvals and score logs must be retained for 10 years and then deleted on a documented schedule.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "policy and claims history"
+          }
+        },
+        {
+          "id": "NFR-8",
+          "text": "The DR environment must hold a replica of Prod models and scoring data with RPO of 30 seconds or less and take over scoring within an RTO of 5 minutes or less.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "served to the policy system in real time"
+          }
+        },
+        {
+          "id": "NFR-9",
+          "text": "All data must be encrypted with AES-256 at rest and TLS 1.2 or higher in transit, all staff access must use multi-factor authentication, and access rights must follow least privilege with quarterly reviews.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "500,000 employees and agents"
+          }
+        },
+        {
+          "id": "NFR-10",
+          "text": "The platform must comply with IRDAI requirements for insurer data handling, model governance and audit, and must produce evidence of compliance within 5 working days of a request.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "IRDAI"
+          }
+        },
+        {
+          "id": "NFR-11",
+          "text": "All data, models, logs, backups and DR copies must be stored and processed only in India, and no policyholder data may leave the country.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "all data must stay in India"
+          }
+        },
+        {
+          "id": "NFR-12",
+          "text": "The platform must emit traces, metrics and logs for every scoring request and training run, retain operational telemetry for 13 months, and raise an alert within 2 minutes when availability or p95 latency targets are breached.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "served to the policy system in real time"
+          }
+        },
+        {
+          "id": "NFR-13",
+          "text": "The total monthly run cost of Prod, DR and non-production environments must stay at or below USD 1.2 million, with cost reported per environment each month.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "500,000 employees and agents"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "id": "C-1",
+          "text": "Deploy on AWS.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-2",
+          "text": "Use the ap-south-1 region.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-3",
+          "text": "Provide a Dev environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-4",
+          "text": "Provide a SIT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-5",
+          "text": "Provide a UAT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-6",
+          "text": "Provide a Prod environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-7",
+          "text": "Provide a DR environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-8",
+          "text": "All data must stay in India, including backups, logs and DR copies.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "all data must stay in India"
+          }
+        },
+        {
+          "id": "C-9",
+          "text": "The solution must comply with IRDAI regulations.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "insurance group"
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "D-1",
+          "text": "Guidewire PolicyCenter calls the scoring service over a secured REST API for each underwriting and pricing request and receives the score, price recommendation and reason codes in the response.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "served to the policy system in real time"
+          }
+        },
+        {
+          "id": "D-2",
+          "text": "Guidewire PolicyCenter supplies the monthly policy history to the training pipeline as scheduled bulk file extracts.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "trained monthly from policy and claims history"
+          }
+        },
+        {
+          "id": "D-3",
+          "text": "The group's existing claims system supplies the monthly claims history to the training pipeline from a read-only database extract.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "policy and claims history"
+          }
+        },
+        {
+          "id": "D-4",
+          "text": "The group's corporate identity provider authenticates staff and agents through SAML or OpenID Connect and supplies role information for access control.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "500,000 employees and agents"
+          }
+        },
+        {
+          "id": "D-5",
+          "text": "Guidewire PolicyCenter receives batch rescoring results for the in-force portfolio as files after each model promotion.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "served to the policy system"
+          }
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "A-1",
+          "text": "The cloud provider, region and environments given in the request header are binding constraints.",
+          "reason": "They were stated outside the use case and NFR text, so no quote can be cited."
+        },
+        {
+          "id": "A-2",
+          "text": "Guidewire PolicyCenter is already in use across the group and is the only consumer of real-time scores.",
+          "reason": "The brief names the policy system as the destination of served scores."
+        }
+      ]
+    }
+  }
+}

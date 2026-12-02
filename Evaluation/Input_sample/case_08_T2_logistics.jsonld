@@ -1,0 +1,416 @@
+{
+  "@context": {
+    "@vocab": "https://example.invalid/agentic-bom#"
+  },
+  "@type": "Agent1Output",
+  "@id": "urn:run:78d07f4649f345aea027532819842e96:requirements-and-flow",
+  "schema_version": "1.0",
+  "agent": {
+    "name": "requirements-and-flow",
+    "version": "1.0.0",
+    "model": "claude-sonnet-5-5"
+  },
+  "request_id": "78d07f4649f345aea027532819842e96",
+  "version": 1,
+  "status": "draft",
+  "created_at": "2026-11-30T10:10:34+00:00",
+  "inputs_digest": "sha256:3e2bbe20031444c8b77d28e968c6fddb63366ae0d3b4146dd312f34b8b766863",
+  "depends_on": [],
+  "cloud_provider": "azure",
+  "region": "westeurope",
+  "environments": [
+    "Dev",
+    "SIT",
+    "Prod"
+  ],
+  "validation": {
+    "status": "valid",
+    "issues": [],
+    "llm_calls": 2
+  },
+  "content": {
+    "requirements": {
+      "summary": "Build an event-driven shipment tracking platform for a 250-employee European courier whose 8,000 business customers track parcels in real time, hosted on Azure in westeurope across Dev, SIT and Prod. Every parcel scan, delay and delivery is published as an event that triggers customer notifications and exception handling, and all personal data stays in Europe.",
+      "functional": [
+        {
+          "id": "FR-1",
+          "text": "Publish an event for every parcel scan, including parcel identifier, scan location, scan type and timestamp.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "every parcel scan, delay and delivery to be published as an event"
+          }
+        },
+        {
+          "id": "FR-2",
+          "text": "Publish a delay event whenever a parcel is expected to arrive after its promised delivery time, including the reason code and the revised estimated arrival.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "every parcel scan, delay and delivery to be published as an event"
+          }
+        },
+        {
+          "id": "FR-3",
+          "text": "Publish a delivery event when a parcel is handed over, including recipient confirmation and delivery timestamp.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "every parcel scan, delay and delivery to be published as an event"
+          }
+        },
+        {
+          "id": "FR-4",
+          "text": "Send a customer notification by email within 60 seconds of each scan, delay or delivery event for customers who subscribed to that event type.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "triggers customer notifications"
+          }
+        },
+        {
+          "id": "FR-5",
+          "text": "Let each business customer choose which event types and which notification channels (email or webhook) apply to their shipments.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "triggers customer notifications"
+          }
+        },
+        {
+          "id": "FR-6",
+          "text": "Open an exception case automatically when a delay event exceeds 2 hours or a parcel has no scan for 24 hours.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "exception handling"
+          }
+        },
+        {
+          "id": "FR-7",
+          "text": "Assign each exception case to an operations agent queue by exception type and track its status until it is resolved.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "exception handling"
+          }
+        },
+        {
+          "id": "FR-8",
+          "text": "Provide business customers a real-time tracking view showing the current status and full event history of each of their parcels.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "8,000 business customers track shipments in real time"
+          }
+        },
+        {
+          "id": "FR-9",
+          "text": "Restrict each business customer to the shipments that belong to their own account.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "8,000 business customers track shipments"
+          }
+        },
+        {
+          "id": "FR-10",
+          "text": "Provide a tracking query interface so customers can retrieve shipment status by parcel identifier or by customer reference.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "track shipments in real time"
+          }
+        },
+        {
+          "id": "FR-11",
+          "text": "Replay stored events for a chosen parcel or time range so that failed notifications can be resent and downstream results rebuilt.",
+          "priority": "could",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "triggers customer notifications and exception handling"
+          }
+        }
+      ],
+      "non_functional": [
+        {
+          "id": "NFR-1",
+          "text": "The tracking view, query interface and event publishing achieve 99.9% monthly availability in Prod.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "track shipments in real time"
+          }
+        },
+        {
+          "id": "NFR-2",
+          "text": "A scan event appears in the customer tracking view within 5 seconds at p95 and the tracking query interface responds within 500 ms at p95.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "track shipments in real time"
+          }
+        },
+        {
+          "id": "NFR-3",
+          "text": "The platform sustains 30 events per second on average and 100 events per second at peak, and serves 20 tracking requests per second at peak.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "every parcel scan, delay and delivery"
+          }
+        },
+        {
+          "id": "NFR-4",
+          "text": "The platform supports 400 concurrent customer users out of 8,000 registered business customers and scales automatically to 3 times the peak event rate without manual intervention.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "8,000 business customers"
+          }
+        },
+        {
+          "id": "NFR-5",
+          "text": "Data volume is limited to 500 GB at launch with growth of 20 GB per month; event history is retained for 24 months and then deleted.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "every parcel scan, delay and delivery"
+          }
+        },
+        {
+          "id": "NFR-6",
+          "text": "Recovery point objective is 1 hour and recovery time objective is 4 hours for Prod, with no loss of already published events.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "published as an event"
+          }
+        },
+        {
+          "id": "NFR-7",
+          "text": "All data is encrypted in transit with TLS 1.2 or higher and at rest with AES-256; customers authenticate with multi-factor sign-in and access is role-based with least privilege.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "all personal data must stay in Europe"
+          }
+        },
+        {
+          "id": "NFR-8",
+          "text": "The platform complies with GDPR, including deletion of a data subject's personal data within 30 days of a verified request and a processing record for every personal data store.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "all personal data must stay in Europe"
+          }
+        },
+        {
+          "id": "NFR-9",
+          "text": "All personal data, backups and logs are stored and processed only within European regions, with no copy outside Europe.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "all personal data must stay in Europe"
+          }
+        },
+        {
+          "id": "NFR-10",
+          "text": "Every event, notification and exception case is traceable end to end with a correlation identifier; logs are kept for 12 months, and alerts reach the on-call engineer within 5 minutes when the event processing backlog exceeds 60 seconds or the notification failure rate exceeds 2%.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "triggers customer notifications and exception handling"
+          }
+        },
+        {
+          "id": "NFR-11",
+          "text": "Event formats are versioned so that a new event field can be released without downtime, and each component is deployed independently through an automated pipeline across Dev, SIT and Prod.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "250 employees"
+          }
+        },
+        {
+          "id": "NFR-12",
+          "text": "Total monthly run cost for Prod stays under 6,000 EUR, with Dev and SIT together under 1,500 EUR.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "courier company with 250 employees"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "id": "C-1",
+          "text": "Deploy on Azure.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-2",
+          "text": "Use the westeurope region.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-3",
+          "text": "Provide a Dev environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-4",
+          "text": "Provide a SIT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-5",
+          "text": "Provide a Prod environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-6",
+          "text": "Comply with GDPR for all personal data of customers, recipients and employees.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "all personal data must stay in Europe"
+          }
+        },
+        {
+          "id": "C-7",
+          "text": "Keep all personal data within Europe.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "all personal data must stay in Europe"
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "D-1",
+          "text": "Parcel scanning devices send scan data to the platform as events over a secured API.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "every parcel scan"
+          }
+        },
+        {
+          "id": "D-2",
+          "text": "The existing courier delivery planning system provides promised delivery times and route data to the platform through a scheduled file export and an API.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "delay and delivery"
+          }
+        },
+        {
+          "id": "D-3",
+          "text": "An email delivery service sends customer notifications, called by the platform through an API.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "triggers customer notifications"
+          }
+        },
+        {
+          "id": "D-4",
+          "text": "Customer systems receive notifications through webhook calls from the platform to endpoints each customer registers.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "triggers customer notifications"
+          }
+        },
+        {
+          "id": "D-5",
+          "text": "The customer account database provides business customer identities and shipment ownership to the platform through a database read.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "8,000 business customers track shipments"
+          }
+        },
+        {
+          "id": "D-6",
+          "text": "The operations team's case handling queue receives exception cases from the platform through an API.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "exception handling"
+          }
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "A-1",
+          "text": "The cloud provider, region and environments given in the request header are binding constraints.",
+          "reason": "They were stated outside the use case and NFR text, so no quote can be cited."
+        },
+        {
+          "id": "A-2",
+          "text": "Business customers are the only external users and parcel recipients do not sign in to the platform.",
+          "reason": "The brief names 8,000 business customers as the users who track shipments."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,563 @@
+{
+  "@context": {
+    "@vocab": "https://example.invalid/agentic-bom#"
+  },
+  "@type": "Agent1Output",
+  "@id": "urn:run:68ea3cc593b2419a8e995e43453f8f1f:requirements-and-flow",
+  "schema_version": "1.0",
+  "agent": {
+    "name": "requirements-and-flow",
+    "version": "1.0.0",
+    "model": "claude-sonnet-5-5"
+  },
+  "request_id": "68ea3cc593b2419a8e995e43453f8f1f",
+  "version": 1,
+  "status": "draft",
+  "created_at": "2026-11-30T10:16:35+00:00",
+  "inputs_digest": "sha256:95649fc93d667919e44e369230efbeea0f6ae582155ba8f9511f278f76fb26da",
+  "depends_on": [],
+  "cloud_provider": "aws",
+  "region": "eu-central-1",
+  "environments": [
+    "Dev",
+    "SIT",
+    "UAT",
+    "Prod",
+    "DR"
+  ],
+  "validation": {
+    "status": "valid",
+    "issues": [],
+    "llm_calls": 2
+  },
+  "content": {
+    "requirements": {
+      "summary": "Build a real-time card fraud detection solution for a retail bank with 25,000 employees and 6 million cardholders, scoring every card transaction within milliseconds and blocking or escalating suspicious ones. It runs on AWS in eu-central-1 across Dev, SIT, UAT, Prod and DR environments, with all data kept in the European Union.",
+      "functional": [
+        {
+          "id": "FR-1",
+          "text": "Score every card transaction for fraud risk at authorization time, producing a score between 0 and 1000 for each transaction.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "every card transaction scored for fraud"
+          }
+        },
+        {
+          "id": "FR-2",
+          "text": "Return one of three decisions for each scored transaction: approve, block or refer to an analyst.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "blocked or sent to analysts"
+          }
+        },
+        {
+          "id": "FR-3",
+          "text": "Block a transaction automatically when its score is at or above the configured block threshold.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Suspicious transactions are blocked"
+          }
+        },
+        {
+          "id": "FR-4",
+          "text": "Place a transaction in the analyst review queue when its score falls between the review threshold and the block threshold, ordered by risk score and transaction amount.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "sent to analysts"
+          }
+        },
+        {
+          "id": "FR-5",
+          "text": "Show the analyst a case view with transaction details, score, reason codes, the last 90 days of card activity and the customer's contact status.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "sent to analysts"
+          }
+        },
+        {
+          "id": "FR-6",
+          "text": "Let analysts record an outcome for each case (confirmed fraud or legitimate) and store the outcome with the analyst identity and timestamp.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "sent to analysts"
+          }
+        },
+        {
+          "id": "FR-7",
+          "text": "Send the cardholder an SMS or app notification within 30 seconds of a blocked or referred transaction, asking them to confirm or deny it.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Suspicious transactions are blocked"
+          }
+        },
+        {
+          "id": "FR-8",
+          "text": "Release a block and allow the retried transaction when the cardholder confirms the transaction as theirs, and escalate the case to an analyst when the cardholder denies it.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Suspicious transactions are blocked"
+          }
+        },
+        {
+          "id": "FR-9",
+          "text": "Compute scoring features from customer, account and card history held in Temenos, including spend pattern, merchant category, location, device and transaction velocity over 1 hour, 24 hours and 30 days.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "scored for fraud within milliseconds"
+          }
+        },
+        {
+          "id": "FR-10",
+          "text": "Let the fraud strategy team create, edit and activate fraud rules and thresholds, with every change versioned and requiring approval by a second authorised user before activation.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Suspicious transactions are blocked"
+          }
+        },
+        {
+          "id": "FR-11",
+          "text": "Retrain the fraud model at least monthly using analyst-confirmed outcomes, and run each new model version in shadow mode against live traffic before it replaces the active version.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "scored for fraud within milliseconds"
+          }
+        },
+        {
+          "id": "FR-12",
+          "text": "Apply a temporary card block or unblock in Temenos when an analyst or a confirmed-fraud outcome requires it.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "blocked or sent to analysts"
+          }
+        },
+        {
+          "id": "FR-13",
+          "text": "Apply a fallback rule set that approves or blocks transactions within 20 ms when the fraud scoring model cannot respond in time.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "within milliseconds"
+          }
+        },
+        {
+          "id": "FR-14",
+          "text": "Record every decision with transaction reference, score, decision, model version, rule version and timestamp in an immutable audit log.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "every card transaction scored"
+          }
+        },
+        {
+          "id": "FR-15",
+          "text": "Provide up to five reason codes with each block or referral decision so analysts can see why the transaction was flagged.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Suspicious transactions are blocked or sent to analysts"
+          }
+        },
+        {
+          "id": "FR-16",
+          "text": "Provide a fraud operations dashboard showing fraud rate, block rate, false-positive rate, review queue size and average case handling time, refreshed at least every 60 seconds.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "sent to analysts"
+          }
+        },
+        {
+          "id": "FR-17",
+          "text": "Generate a monthly fraud and false-positive report for the risk and compliance teams, exportable as a file.",
+          "priority": "could",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "retail bank with 25,000 employees"
+          }
+        },
+        {
+          "id": "FR-18",
+          "text": "Enforce role-based access so analysts, the fraud strategy team and auditors see only the functions they need, with card numbers masked except for the last four digits.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "PCI-DSS and GDPR compliance"
+          }
+        }
+      ],
+      "non_functional": [
+        {
+          "id": "NFR-1",
+          "text": "Scoring availability of 99.95% per month in Prod, measured on transactions that receive a model decision.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "every card transaction scored"
+          }
+        },
+        {
+          "id": "NFR-2",
+          "text": "End-to-end scoring latency of p95 at or below 50 ms and p99 at or below 100 ms, measured from receipt of the authorization request to return of the decision.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "within milliseconds"
+          }
+        },
+        {
+          "id": "NFR-3",
+          "text": "Sustain 3,000 transactions per second at peak, against an average of about 140 transactions per second (about 12 million transactions per day for 6 million cardholders).",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "6 million cardholders"
+          }
+        },
+        {
+          "id": "NFR-4",
+          "text": "Scale automatically from the average load to 6,000 transactions per second within 5 minutes, without breaching the latency target, and scale back when load falls.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "every card transaction"
+          }
+        },
+        {
+          "id": "NFR-5",
+          "text": "Support 1,500 concurrent bank users, including analysts, the fraud strategy team and operations staff, with case screens loading in under 2 seconds at p95.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "sent to analysts"
+          }
+        },
+        {
+          "id": "NFR-6",
+          "text": "Hold about 25 TB of transaction, feature, decision and case data in the first year, growing 20% per year.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "6 million cardholders"
+          }
+        },
+        {
+          "id": "NFR-7",
+          "text": "Encrypt all data in transit with TLS 1.2 or higher and at rest with AES-256, using bank-controlled keys rotated at least every 12 months, and authenticate all staff with multi-factor authentication.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "PCI-DSS and GDPR compliance"
+          }
+        },
+        {
+          "id": "NFR-8",
+          "text": "Meet PCI-DSS requirements for cardholder data, passing an annual external assessment with no open high-severity findings.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "PCI-DSS and GDPR compliance"
+          }
+        },
+        {
+          "id": "NFR-9",
+          "text": "Meet GDPR requirements, including data minimisation, a lawful basis for processing, and handling of access and erasure requests within 30 days.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "PCI-DSS and GDPR compliance"
+          }
+        },
+        {
+          "id": "NFR-10",
+          "text": "Store, process and back up all data, including logs and model training data, only within the European Union, and block any transfer outside it.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "all data must remain in the European Union"
+          }
+        },
+        {
+          "id": "NFR-11",
+          "text": "Recovery point objective of 15 minutes and recovery time objective of 30 minutes, with failover to the DR environment tested at least twice per year.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "every card transaction scored"
+          }
+        },
+        {
+          "id": "NFR-12",
+          "text": "Take backups of decision and case data at least every 15 minutes and keep them for 35 days, with a restore test every quarter.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "all data must remain in the European Union"
+          }
+        },
+        {
+          "id": "NFR-13",
+          "text": "Emit metrics, logs and traces for every scored transaction, with alerts raised within 60 seconds when p99 latency exceeds 100 ms or the error rate exceeds 0.1% over 5 minutes.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "within milliseconds"
+          }
+        },
+        {
+          "id": "NFR-14",
+          "text": "Keep decision records searchable for 24 months and archived for a total of 7 years, and keep audit logs for at least 7 years, then delete them within 30 days of expiry.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "PCI-DSS and GDPR compliance"
+          }
+        },
+        {
+          "id": "NFR-15",
+          "text": "Keep total run cost of Prod and DR at or below USD 150,000 per month at the 3,000 transactions per second peak design point.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "retail bank with 25,000 employees"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "id": "C-1",
+          "text": "Deploy on AWS.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-2",
+          "text": "Use the eu-central-1 region.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-3",
+          "text": "Provide a Dev environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-4",
+          "text": "Provide a SIT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-5",
+          "text": "Provide a UAT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-6",
+          "text": "Provide a Prod environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-7",
+          "text": "Provide a DR environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-8",
+          "text": "All data must remain within the European Union.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "all data must remain in the European Union"
+          }
+        },
+        {
+          "id": "C-9",
+          "text": "The solution must comply with PCI-DSS for cardholder data.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "PCI-DSS and GDPR compliance"
+          }
+        },
+        {
+          "id": "C-10",
+          "text": "The solution must comply with GDPR for personal data of cardholders and employees.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "PCI-DSS and GDPR compliance"
+          }
+        },
+        {
+          "id": "C-11",
+          "text": "Non-production environments must use masked or synthetic card data and no real card numbers.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "PCI-DSS and GDPR compliance"
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "D-1",
+          "text": "Temenos core banking supplies customer, account and card status data to the fraud solution through its API, and receives card block and unblock instructions through the same API.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "retail bank with 25,000 employees"
+          }
+        },
+        {
+          "id": "D-2",
+          "text": "The bank's existing card authorization system sends each authorization request to the fraud solution through a synchronous API call and receives the decision in the response.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "every card transaction scored"
+          }
+        },
+        {
+          "id": "D-3",
+          "text": "Completed card transactions and settlement events flow from Temenos to the fraud solution as an event stream, so features and history stay current within 5 seconds.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "every card transaction scored"
+          }
+        },
+        {
+          "id": "D-4",
+          "text": "The bank's existing customer messaging gateway receives notification requests from the fraud solution through an API and returns delivery and customer response events.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Suspicious transactions are blocked"
+          }
+        },
+        {
+          "id": "D-5",
+          "text": "The bank's existing staff identity directory provides analyst and administrator sign-in and role membership to the fraud solution.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "sent to analysts"
+          }
+        },
+        {
+          "id": "D-6",
+          "text": "The bank's existing compliance reporting store receives the monthly fraud report from the fraud solution as a file.",
+          "priority": "could",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "PCI-DSS and GDPR compliance"
+          }
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "A-1",
+          "text": "The cloud provider, region and environments given in the request header are binding constraints.",
+          "reason": "They were stated outside the use case and NFR text, so no quote can be cited."
+        },
+        {
+          "id": "A-2",
+          "text": "Temenos is the system of record for customer, account and card data.",
+          "reason": "The bank already runs Temenos as its core banking platform and the fraud solution reads from it rather than duplicating it."
+        },
+        {
+          "id": "A-3",
+          "text": "Daily volume is about 12 million card transactions, averaging 2 transactions per cardholder per day.",
+          "reason": "This volume is the basis for the throughput and data volume figures for 6 million cardholders."
+        }
+      ]
+    }
+  }
+}

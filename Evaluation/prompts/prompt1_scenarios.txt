@@ -1,0 +1,24 @@
+You are a senior cloud solution architect planning a test dataset. Design 32 scenarios for a dataset of INPUT files. Do not write the input files yet, only the plan.
+
+Each input file describes the requirements of one organisation that wants to build one IT solution: functional requirements, non-functional requirements, constraints, dependencies and assumptions. Every scenario must be fully specified and realistic, with no gaps, no ambiguity and no contradictions.
+
+Reference file (structure only; do not copy its content):
+{{SAMPLE_JSON}}
+
+SCALE TIERS (employees of the organisation). 4 scenarios per tier = 28, plus 4 extra placed wherever they add the most variety:
+T1 = 50, T2 = 250, T3 = 1,000, T4 = 5,000, T5 = 25,000, T6 = 100,000, T7 = 500,000
+Some scenarios serve external customers, so end_user_count can be larger than employee_count (for example a 50-person company with 200,000 app users).
+
+DIVERSITY RULES
+- At least 12 industries (for example HR, banking, insurance, healthcare, retail, telecom, manufacturing, public sector, media, logistics, education, energy, legal, SaaS).
+- At least 10 solution types (for example multi-agent LLM assistant, RAG chatbot, event-driven platform, batch ETL, real-time streaming, 3-tier web app, API platform, ML training and serving, IoT ingestion, data lake and analytics, mobile backend, document processing, internal portal).
+- No two scenarios share the same industry and solution type.
+- cloud_provider is aws, azure or gcp, at least 8 scenarios each. region must be a real region of that provider.
+- environments: 1 to 5 names from Dev, SIT, UAT, Prod, DR, Perf, Staging. Higher tiers have more environments.
+- functional_requirement_target is between 8 and 25 and rises with the tier.
+- nfr_themes: 6 to 10 per scenario, chosen from availability, latency, throughput, scalability, data volume, retention, backup and recovery, security, compliance, data residency, observability, cost, maintainability. Every theme appears in at least 5 scenarios.
+- compliance: none, GDPR, HIPAA, PCI-DSS, SOX or similar. At least 8 scenarios have a compliance regime.
+- named_products_in_text: in at least 6 scenarios, 1 to 3 existing business tools the organisation already uses and integrates with (for example an HR system, a CRM, an email service). Never cloud services or infrastructure products.
+
+OUTPUT: a JSON array only, 32 objects, no commentary. Each object has these keys:
+case_id (case_01 to case_32), title, scale_tier (T1 to T7), employee_count, end_user_count, industry, solution_type, cloud_provider, region, environments (array), functional_requirement_target (number), nfr_themes (array), compliance (array), named_products_in_text (array), use_case_seed (2 to 3 sentences on what the organisation wants to build and why).

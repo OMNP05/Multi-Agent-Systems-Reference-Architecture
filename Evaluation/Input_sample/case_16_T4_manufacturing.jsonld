@@ -1,0 +1,427 @@
+{
+  "@context": {
+    "@vocab": "https://example.invalid/agentic-bom#"
+  },
+  "@type": "Agent1Output",
+  "@id": "urn:run:ff0a175d239846db907d4158571097fe:requirements-and-flow",
+  "schema_version": "1.0",
+  "agent": {
+    "name": "requirements-and-flow",
+    "version": "1.0.0",
+    "model": "claude-sonnet-5-5"
+  },
+  "request_id": "ff0a175d239846db907d4158571097fe",
+  "version": 1,
+  "status": "draft",
+  "created_at": "2026-11-30T10:14:35+00:00",
+  "inputs_digest": "sha256:9a5cb6bc6b55c0d1b47d82f8df286a064d94214414ba6bccb6fccc83affcad37",
+  "depends_on": [],
+  "cloud_provider": "gcp",
+  "region": "asia-south1",
+  "environments": [
+    "Dev",
+    "SIT",
+    "UAT",
+    "Prod"
+  ],
+  "validation": {
+    "status": "valid",
+    "issues": [],
+    "llm_calls": 2
+  },
+  "content": {
+    "requirements": {
+      "summary": "Build a maintenance knowledge chatbot for a heavy equipment manufacturer with 5,000 employees that answers technician questions from service manuals, repair tickets and parts catalogues, cites manual pages and opens service tickets when it cannot resolve an issue. It runs on GCP in asia-south1 across Dev, SIT, UAT and Prod.",
+      "functional": [
+        {
+          "id": "FR-1",
+          "text": "Answer technician questions in natural language using content from service manuals.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "answers technician questions from service manuals"
+          }
+        },
+        {
+          "id": "FR-2",
+          "text": "Use historical repair tickets as a knowledge source when answering technician questions.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "service manuals, repair tickets and parts catalogues"
+          }
+        },
+        {
+          "id": "FR-3",
+          "text": "Use parts catalogues to identify part numbers, descriptions and compatible equipment models in answers.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "parts catalogues"
+          }
+        },
+        {
+          "id": "FR-4",
+          "text": "Cite the manual title, section and page number for every answer that draws on a service manual.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "cite the manual page"
+          }
+        },
+        {
+          "id": "FR-5",
+          "text": "Open a service ticket in the ticketing system when the assistant cannot resolve an issue.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "open a service ticket when it cannot resolve an issue"
+          }
+        },
+        {
+          "id": "FR-6",
+          "text": "Include the conversation summary, equipment model and fault description in each service ticket the assistant creates.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "open a service ticket"
+          }
+        },
+        {
+          "id": "FR-7",
+          "text": "Return the service ticket number to the technician in the chat after ticket creation.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "open a service ticket"
+          }
+        },
+        {
+          "id": "FR-8",
+          "text": "Provide a chat interface accessible from plant terminals in India.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "work from plant terminals"
+          }
+        },
+        {
+          "id": "FR-9",
+          "text": "Decline to answer and offer ticket creation when no retrieved source supports an answer.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "when it cannot resolve an issue"
+          }
+        },
+        {
+          "id": "FR-10",
+          "text": "Keep conversation context across follow-up questions within a single session.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "answers technician questions"
+          }
+        },
+        {
+          "id": "FR-11",
+          "text": "Authenticate technicians with the company sign-in before they can use the assistant.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "5,000 employees"
+          }
+        },
+        {
+          "id": "FR-12",
+          "text": "Ingest new and updated service manuals and parts catalogues into the knowledge base within 24 hours of publication.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "service manuals, repair tickets and parts catalogues"
+          }
+        },
+        {
+          "id": "FR-13",
+          "text": "Ingest closed repair tickets from the ticketing system into the knowledge base daily.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "repair tickets"
+          }
+        },
+        {
+          "id": "FR-14",
+          "text": "Let technicians rate each answer as helpful or not helpful and add a comment.",
+          "priority": "could",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "answers technician questions"
+          }
+        },
+        {
+          "id": "FR-15",
+          "text": "Look up parts availability and stock levels for a cited part number in the enterprise resource planning system.",
+          "priority": "could",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "parts catalogues"
+          }
+        }
+      ],
+      "non_functional": [
+        {
+          "id": "NFR-1",
+          "text": "Prod availability of at least 99.9% per month, with service across multiple zones in the region.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "technicians work from plant terminals"
+          }
+        },
+        {
+          "id": "NFR-2",
+          "text": "Recovery point objective of 1 hour and recovery time objective of 1 hour for Prod.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "technicians work from plant terminals"
+          }
+        },
+        {
+          "id": "NFR-3",
+          "text": "Answer latency of 6 seconds or less at p95 from question submission to the complete answer with citations, and the first response text appears within 2 seconds at p95.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "answers technician questions"
+          }
+        },
+        {
+          "id": "NFR-4",
+          "text": "Support 1,000 concurrent users and a peak of 200 requests per second, scaling automatically with load.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "5,000 employees"
+          }
+        },
+        {
+          "id": "NFR-5",
+          "text": "Encrypt all data in transit and at rest, enforce role-based access with least privilege, and keep audit logs of every access to the knowledge base and every ticket created.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "service manuals, repair tickets and parts catalogues"
+          }
+        },
+        {
+          "id": "NFR-6",
+          "text": "Hold a knowledge base of up to 5 TB at launch, with growth of up to 1 TB per year.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "service manuals, repair tickets and parts catalogues"
+          }
+        },
+        {
+          "id": "NFR-7",
+          "text": "Retain chat logs and audit records for 3 years, and keep source documents and repair ticket content for 10 years.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "repair tickets"
+          }
+        },
+        {
+          "id": "NFR-8",
+          "text": "Store and process all data in India, with no data copied outside the asia-south1 region.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "Technicians in India"
+          }
+        },
+        {
+          "id": "NFR-9",
+          "text": "Provide end-to-end tracing, centralized logs and dashboards covering latency, error rate, retrieval hit rate and ticket creation rate, with alerts sent to the support team within 5 minutes of an availability breach.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "cite the manual page"
+          }
+        },
+        {
+          "id": "NFR-10",
+          "text": "Deploy all environments from version-controlled infrastructure definitions, and let the support team update prompts and retrieval settings without a code release, with changes promoted from Dev to Prod through SIT and UAT.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "heavy equipment manufacturer"
+          }
+        },
+        {
+          "id": "NFR-11",
+          "text": "Keep total monthly run cost for Prod at or below USD 25,000, and run Dev, SIT and UAT at reduced capacity at or below USD 8,000 per month combined.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "5,000 employees"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "id": "C-1",
+          "text": "Deploy on GCP.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-2",
+          "text": "Use the asia-south1 region.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-3",
+          "text": "Provide a Dev environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-4",
+          "text": "Provide a SIT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-5",
+          "text": "Provide a UAT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-6",
+          "text": "Provide a Prod environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-7",
+          "text": "All data must stay within India.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Technicians in India"
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "D-1",
+          "text": "Integration with ServiceNow through its REST API to create service tickets and to read closed repair tickets for ingestion.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "open a service ticket"
+          }
+        },
+        {
+          "id": "D-2",
+          "text": "Integration with SAP S/4HANA through its OData API to read parts catalogue data and parts availability.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "parts catalogues"
+          }
+        },
+        {
+          "id": "D-3",
+          "text": "Service manuals are delivered as PDF files from the company document repository through a scheduled file transfer.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "service manuals"
+          }
+        },
+        {
+          "id": "D-4",
+          "text": "Integration with the company identity provider through single sign-on to authenticate technicians at plant terminals.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "work from plant terminals"
+          }
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "A-1",
+          "text": "The cloud provider, region and environments given in the request header are binding constraints.",
+          "reason": "They were stated outside the use case and NFR text, so no quote can be cited."
+        },
+        {
+          "id": "A-2",
+          "text": "Plant terminals reach the assistant over the corporate network using a standard web browser.",
+          "reason": "Technicians work from plant terminals in India."
+        }
+      ]
+    }
+  }
+}

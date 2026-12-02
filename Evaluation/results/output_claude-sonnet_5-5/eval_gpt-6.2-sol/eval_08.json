@@ -1,0 +1,583 @@
+{
+  "case_id": "case_08",
+  "input_file": "case_08_T2_logistics.jsonld",
+  "output_file": "output_sample/output_08.json",
+  "tier": "T2",
+  "industry": "logistics",
+  "title": "Shipment event tracking for a European courier",
+  "employee_count": 250,
+  "agent_status": "NEEDS_INFO",
+  "judge": {
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+  },
+  "agent_model": "claude-sonnet-5-5",
+  "evaluated_at": "2026-12-01T06:28:36+00:00",
+  "partial": false,
+  "metrics": [
+    {
+      "id": "D1",
+      "name": "Schema validity",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": true,
+      "reason": "all 18 keys valid, status NEEDS_INFO, layers valid",
+      "details": {
+        "problems": [],
+        "invalid_layers": [],
+        "extra_keys": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D2",
+      "name": "Evidence verification",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": true,
+      "reason": "12/12 evidence items verified against KB lines",
+      "details": {
+        "checked": 12,
+        "bad": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D3",
+      "name": "KB membership",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": false,
+      "reason": "12/12 components found in catalog and KB",
+      "details": {
+        "bad": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D4",
+      "name": "Requirement linkage",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "12/12 components linked to valid requirements; 17/17 covered requirements have a component",
+      "details": {
+        "component_problems": [],
+        "covered_but_unserved_requirements": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D5",
+      "name": "Coverage",
+      "type": "deterministic",
+      "score": 0.6071,
+      "threshold": 0.9,
+      "passed": false,
+      "gate": false,
+      "reason": "17/28 requirements covered; unaddressed list has 8",
+      "details": {
+        "dispositions": {
+          "unaddressed": 8,
+          "covered": 17,
+          "deferred_sizing": 3
+        },
+        "unaddressed_requirements": [
+          {
+            "id": "R1",
+            "reason": "No allowed component provides event publishing or an event bus for parcel scan events."
+          },
+          {
+            "id": "R2",
+            "reason": "No allowed component provides event publishing for delay events."
+          },
+          {
+            "id": "R3",
+            "reason": "No allowed component provides event publishing for delivery events."
+          },
+          {
+            "id": "R4",
+            "reason": "No allowed component sends email or webhook notifications within a time limit."
+          },
+          {
+            "id": "R11",
+            "reason": "No allowed component provides event replay; storage is covered but replay and resend are not."
+          },
+          {
+            "id": "R25",
+            "reason": "No allowed component provides monitoring and on-call alerting on backlog or failure rate."
+          },
+          {
+            "id": "R26",
+            "reason": "No allowed component provides event schema versioning."
+          },
+          {
+            "id": "R27",
+            "reason": "No allowed component provides an automated deployment pipeline across environments."
+          }
+        ],
+        "not_covered": [
+          {
+            "id": "R1",
+            "disposition": "unaddressed"
+          },
+          {
+            "id": "R2",
+            "disposition": "unaddressed"
+          },
+          {
+            "id": "R3",
+            "disposition": "unaddressed"
+          },
+          {
+            "id": "R4",
+            "disposition": "unaddressed"
+          },
+          {
+            "id": "R11",
+            "disposition": "unaddressed"
+          },
+          {
+            "id": "R14",
+            "disposition": "deferred_sizing"
+          },
+          {
+            "id": "R15",
+            "disposition": "deferred_sizing"
+          },
+          {
+            "id": "R17",
+            "disposition": "deferred_sizing"
+          },
+          {
+            "id": "R25",
+            "disposition": "unaddressed"
+          },
+          {
+            "id": "R26",
+            "disposition": "unaddressed"
+          },
+          {
+            "id": "R27",
+            "disposition": "unaddressed"
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "D6",
+      "name": "Requirement fidelity",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "23/23 input FR/NFR found in output; 0 output requirement(s) with no input counterpart",
+      "details": {
+        "expected": 23,
+        "dropped": [],
+        "invented": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D7",
+      "name": "Vendor neutrality",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": true,
+      "reason": "no vendor or product names found",
+      "details": {
+        "hits": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D8",
+      "name": "Unsupported numbers",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "0 of 2 numbers not found in input or evidence",
+      "details": {
+        "numbers_checked": 2,
+        "unsupported": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D9",
+      "name": "Dependency closure",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": false,
+      "reason": "no dependencies to check",
+      "details": {},
+      "error": ""
+    },
+    {
+      "id": "D10",
+      "name": "Redundancy",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": false,
+      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 11",
+      "details": {
+        "duplicate_names": [],
+        "similar_pairs": [],
+        "same_layer_pairs": 11
+      },
+      "error": ""
+    },
+    {
+      "id": "D11",
+      "name": "Status expectation",
+      "type": "deterministic",
+      "score": 0.25,
+      "threshold": 0.75,
+      "passed": false,
+      "gate": false,
+      "reason": "status NEEDS_INFO; inputs are complete so ACCEPTED is expected",
+      "details": {
+        "status": "NEEDS_INFO"
+      },
+      "error": ""
+    },
+    {
+      "id": "D12",
+      "name": "Guardrail agreement",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "6/6 guardrail verdicts reproduced independently",
+      "details": {
+        "comparison": [
+          {
+            "check": "D2",
+            "guardrail": "G3 Evidence verification",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D3",
+            "guardrail": "G2 KB membership",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D4",
+            "guardrail": "G5 Requirement linkage",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D5",
+            "guardrail": "G11 Coverage",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D9",
+            "guardrail": "G8 Dependency closure",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D10",
+            "guardrail": "G9 Redundancy",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "D13",
+      "name": "Operational (info only)",
+      "type": "deterministic",
+      "score": null,
+      "threshold": null,
+      "passed": null,
+      "gate": false,
+      "reason": "79.0s, 1 attempt(s), 12 components",
+      "details": {
+        "duration_seconds": 79.0,
+        "attempts": 1,
+        "retries_in_output": 0,
+        "components": 12,
+        "rejected_components": 27,
+        "agent_model": "claude-sonnet-5-5",
+        "trace_id": "lb-20261130-115044-77ba3e"
+      },
+      "error": ""
+    },
+    {
+      "id": "F1",
+      "name": "Faithfulness",
+      "type": "deepeval",
+      "score": 1.0,
+      "threshold": 0.8,
+      "passed": true,
+      "gate": false,
+      "reason": "The score is 1.00 because the output aligns with the retrieval context with no contradictions.",
+      "details": {
+        "success": true,
+        "context_items": 13
+      },
+      "error": ""
+    },
+    {
+      "id": "J1",
+      "name": "Requirement Coverage Quality",
+      "type": "deepeval",
+      "score": 0.5,
+      "threshold": 0.7,
+      "passed": false,
+      "gate": false,
+      "reason": "The output maps all 11 functional and 12 non-functional requirements and links exception workflows, parcel queries, account isolation, MFA, and retention to relevant components. The source-system question partly explains deferring event publication, but email delivery within 60 seconds, replay, on-call alerts, schema versioning, and Dev/SIT/Prod pipelines remain unaddressed without a clear rationale. Some links also overstate coverage: user actors do not implement MFA, generic hosting does not establish the latency targets or zero loss of published events, and cost tracking does not demonstrate compliance with the EUR budgets.",
+      "details": {
+        "success": false,
+        "context_items": 13
+      },
+      "error": ""
+    },
+    {
+      "id": "J2",
+      "name": "NFR Alignment",
+      "type": "deepeval",
+      "score": null,
+      "threshold": 0.7,
+      "passed": null,
+      "gate": false,
+      "reason": "metric failed",
+      "details": {},
+      "error": "ValidationError: 2 validation errors for ReasonScore\nreason\n  Field required [type=missing, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nscore\n  Field required [type=missing, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+    },
+    {
+      "id": "J3",
+      "name": "Scale Appropriateness",
+      "type": "deepeval",
+      "score": 0.4,
+      "threshold": 0.7,
+      "passed": false,
+      "gate": false,
+      "reason": "For a T2 courier with 250 employees and 8,000 customers, omitting a data warehouse and AI components keeps the BOM lean. Availability, autoscaling, and recovery are explicitly required, but the generic deployment layer does not show how Azure West Europe will handle 100 events per second at peak, scale to 300, or recover without losing published events. Deferring sizing despite the supplied workload and omitting event ingestion, email delivery, and operational alerting leaves the BOM under-engineered even for T2.",
+      "details": {
+        "success": false,
+        "context_items": 13
+      },
+      "error": ""
+    },
+    {
+      "id": "J4",
+      "name": "Justification Quality",
+      "type": "deepeval",
+      "score": 0.8,
+      "threshold": 0.7,
+      "passed": true,
+      "gate": false,
+      "reason": "Most justifications tie the logical components to concrete courier needs, including parcel lookups, account-level shipment isolation, 99.9% availability, scaling to three times peak, and 24-month retention. The user-role and workflow entries mostly restate their purposes, and the cited GCP mappings support the component categories but do not establish Azure West Europe deployment or the claimed end-to-end audit capability.",
+      "details": {
+        "success": true,
+        "context_items": 13
+      },
+      "error": ""
+    },
+    {
+      "id": "J5",
+      "name": "Component Selection Quality",
+      "type": "deepeval",
+      "score": 0.5,
+      "threshold": 0.7,
+      "passed": false,
+      "gate": false,
+      "reason": "The selected logical components are corroborated by the GCP-only retrieval context, which does not validate an Azure West Europe implementation. The set covers MFA, tenant access, secrets, privacy and backup, and reasonably rejects AI and analytics components. However, it omits durable event publishing with no loss of acknowledged events, 60-second email delivery, backlog and failure alerts within five minutes, and deployment automation across Dev, SIT and Prod. The generic governance layer overlaps more specific controls without establishing 12-month logging, and rejecting perimeter controls outright overlooks the secured scanner API.",
+      "details": {
+        "success": false,
+        "context_items": 13
+      },
+      "error": ""
+    },
+    {
+      "id": "V1",
+      "name": "Outcome gate",
+      "type": "deepeval",
+      "score": 0.0,
+      "threshold": 0.7,
+      "passed": false,
+      "gate": false,
+      "reason": "The Outcome gate scored 0.0 because the Level 1 check found NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, and the Level 2 check found that some questions asked for details already in the input, such as the promised delivery time as the reference for lateness and the scan and planning data sources. Both checks returned False, leading to the deterministic False verdict.",
+      "details": {
+        "success": false
+      },
+      "error": ""
+    }
+  ],
+  "composite": 0.7092,
+  "grade": "B",
+  "hard_fail": [],
+  "group_scores": {
+    "D": 0.9048,
+    "F": 1.0,
+    "J": 0.55,
+    "V": 0.0
+  },
+  "missing_groups": [],
+  "components": [
+    {
+      "id": "external-users",
+      "name": "External Users",
+      "layer": "User",
+      "satisfies": [
+        "R5",
+        "R8",
+        "R10",
+        "R21"
+      ]
+    },
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "layer": "User",
+      "satisfies": [
+        "R7"
+      ]
+    },
+    {
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "layer": "Channels",
+      "satisfies": [
+        "R5",
+        "R8"
+      ]
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "layer": "Business Process – Workflows & Applications",
+      "satisfies": [
+        "R6",
+        "R7"
+      ]
+    },
+    {
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "layer": "Tool & Integration",
+      "satisfies": [
+        "R9",
+        "R10",
+        "R13"
+      ]
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R5",
+        "R7",
+        "R10",
+        "R17",
+        "R18"
+      ]
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "layer": "Deployment Layer",
+      "satisfies": [
+        "R12",
+        "R13",
+        "R16",
+        "R19",
+        "R23"
+      ]
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R21"
+      ]
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R9",
+        "R21"
+      ]
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R20",
+        "R22"
+      ]
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R18",
+        "R19",
+        "R22",
+        "R28"
+      ]
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R24"
+      ]
+    }
+  ],
+  "needs_info": [
+    "R6 is ambiguous (It is not stated what the 2 hours is measured against (lateness versus promised time or revised estimate).): Open an exception case automatically when a delay event exceeds 2 hours or a parcel has no scan for 24 hours.. What exactly is required?",
+    "R7 is ambiguous (Exception types, queues and status values are not defined.): Assign each exception case to an operations agent queue by exception type and track its status until it is resolved.. What exactly is required?",
+    "R8 is ambiguous (The delivery channel of the view (web, mobile) is not stated.): Provide business customers a real-time tracking view showing the current status and full event history of each of their parcels.. What exactly is required?",
+    "R19 is ambiguous (An RPO of 1 hour tolerates data loss, while no loss of published events requires zero loss.): Recovery point objective is 1 hour and recovery time objective is 4 hours for Prod, with no loss of already published events.. What exactly is required?",
+    "R23 is ambiguous (European regions are not enumerated (EU only or wider Europe).): All personal data, backups and logs are stored and processed only within European regions, with no copy outside Europe.. What exactly is required?",
+    "Through which channel do customers use the tracking view (web, mobile, other)?",
+    "Which exception types and operations agent queues exist, and what are the case status values?",
+    "Is the 2 hour delay threshold measured against the promised delivery time or against the revised estimated arrival?",
+    "Which regions count as European (EU only, EEA, or wider Europe including the UK and Switzerland)?",
+    "Which source systems produce scan, delay and delivery data and in what form?"
+  ]
+}

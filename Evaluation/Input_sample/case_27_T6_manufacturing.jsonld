@@ -1,0 +1,513 @@
+{
+  "@context": {
+    "@vocab": "https://example.invalid/agentic-bom#"
+  },
+  "@type": "Agent1Output",
+  "@id": "urn:run:ffea6eaf6e27479b9ceac68c4a80a4fe:requirements-and-flow",
+  "schema_version": "1.0",
+  "agent": {
+    "name": "requirements-and-flow",
+    "version": "1.0.0",
+    "model": "claude-sonnet-5-5"
+  },
+  "request_id": "ffea6eaf6e27479b9ceac68c4a80a4fe",
+  "version": 1,
+  "status": "draft",
+  "created_at": "2026-11-30T10:23:07+00:00",
+  "inputs_digest": "sha256:3379e4d527eb92a123a54b3105e8f1c57dd1dde157a54e72facacdbabb8df51e",
+  "depends_on": [],
+  "cloud_provider": "gcp",
+  "region": "asia-northeast1",
+  "environments": [
+    "Dev",
+    "SIT",
+    "UAT",
+    "Prod",
+    "DR"
+  ],
+  "validation": {
+    "status": "valid",
+    "issues": [],
+    "llm_calls": 2
+  },
+  "content": {
+    "requirements": {
+      "summary": "Build an event-driven supply chain platform for a global manufacturer with 100,000 employees and 100,000 users, publishing purchase order, shipment, production change and stock movement events from plants and suppliers into a single live planner view that triggers re-planning on delays. It runs on GCP in asia-northeast1 across Dev, SIT, UAT, Prod and DR environments.",
+      "functional": [
+        {
+          "id": "FR-1",
+          "text": "Publish every purchase order created, changed or cancelled in SAP S/4HANA as an event.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "purchase orders ... published as events"
+          }
+        },
+        {
+          "id": "FR-2",
+          "text": "Accept shipment events from suppliers and carriers, including dispatch, in-transit, delay and delivery status changes.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "shipments ... from its plants and suppliers published as events"
+          }
+        },
+        {
+          "id": "FR-3",
+          "text": "Accept production change events from plants, including schedule changes, quantity changes and line stoppages.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "production changes ... published as events"
+          }
+        },
+        {
+          "id": "FR-4",
+          "text": "Accept stock movement events from plants and warehouses, including receipts, issues and transfers.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "stock movements from its plants"
+          }
+        },
+        {
+          "id": "FR-5",
+          "text": "Validate every incoming event against a versioned event schema and route invalid events to a review queue with the reason for rejection.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "published as events"
+          }
+        },
+        {
+          "id": "FR-6",
+          "text": "Discard duplicate events that carry an event ID already processed, so each event changes the live view once.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "a single live view"
+          }
+        },
+        {
+          "id": "FR-7",
+          "text": "Let suppliers send events through an authenticated API or by uploading a batch file.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "from its plants and suppliers"
+          }
+        },
+        {
+          "id": "FR-8",
+          "text": "Show planners one live view that combines purchase orders, shipments, production changes and stock levels for each material and order.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Planners see a single live view"
+          }
+        },
+        {
+          "id": "FR-9",
+          "text": "Let planners filter the live view by plant, supplier, material, order number and status.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Planners see a single live view"
+          }
+        },
+        {
+          "id": "FR-10",
+          "text": "Detect a delay when a shipment's expected arrival is later than its planned date by more than the configured threshold.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "when a delay is detected"
+          }
+        },
+        {
+          "id": "FR-11",
+          "text": "Detect a delay when a production change moves the completion date beyond the order due date.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "when a delay is detected"
+          }
+        },
+        {
+          "id": "FR-12",
+          "text": "Trigger re-planning in Kinaxis for the affected orders and materials within 60 seconds of a detected delay.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "triggers re-planning when a delay is detected"
+          }
+        },
+        {
+          "id": "FR-13",
+          "text": "Record the result of each re-planning request and show its status and outcome in the live view.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "triggers re-planning"
+          }
+        },
+        {
+          "id": "FR-14",
+          "text": "Notify the responsible planners by email and in-app alert when a delay is detected.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "when a delay is detected"
+          }
+        },
+        {
+          "id": "FR-15",
+          "text": "Let planners acknowledge or dismiss a delay alert and record a reason for the decision.",
+          "priority": "could",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Planners see a single live view"
+          }
+        },
+        {
+          "id": "FR-16",
+          "text": "Let administrators configure delay thresholds per plant, supplier and material group.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "when a delay is detected"
+          }
+        },
+        {
+          "id": "FR-17",
+          "text": "Let users search event history by order number, shipment number, material or time range.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "purchase orders, shipments, production changes and stock movements"
+          }
+        },
+        {
+          "id": "FR-18",
+          "text": "Replay stored events for a chosen time range to rebuild the live view after a correction.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "a single live view"
+          }
+        },
+        {
+          "id": "FR-19",
+          "text": "Restrict each user to the plants, regions and suppliers that match their role.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "plants and suppliers"
+          }
+        },
+        {
+          "id": "FR-20",
+          "text": "Keep an audit log of user actions, configuration changes and re-planning triggers.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "triggers re-planning"
+          }
+        },
+        {
+          "id": "FR-21",
+          "text": "Let analysts export event history for a chosen filter as a file.",
+          "priority": "could",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "published as events"
+          }
+        }
+      ],
+      "non_functional": [
+        {
+          "id": "NFR-1",
+          "text": "Availability: the production event ingestion and live view reach 99.95% monthly availability, which allows at most 22 minutes of downtime per month.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "a single live view"
+          }
+        },
+        {
+          "id": "NFR-2",
+          "text": "Latency: an event reaches the live view within 5 seconds at p95 and 10 seconds at p99 after it is received.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "single live view"
+          }
+        },
+        {
+          "id": "NFR-3",
+          "text": "Latency: live view queries respond within 800 ms at p95 at peak load.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "Planners see a single live view"
+          }
+        },
+        {
+          "id": "NFR-4",
+          "text": "Throughput: the platform ingests a peak of 5,000 events per second and a sustained average of 1,000 events per second without loss.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "published as events"
+          }
+        },
+        {
+          "id": "NFR-5",
+          "text": "Scalability: the platform supports 100,000 registered users and 20,000 concurrent users, and scales automatically to peak load within 5 minutes without manual action.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "100,000 employees"
+          }
+        },
+        {
+          "id": "NFR-6",
+          "text": "Data volume: the platform stores up to 100 TB of event and history data, growing by 30 TB per year, and keeps events for 3 years.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "stock movements from its plants and suppliers"
+          }
+        },
+        {
+          "id": "NFR-7",
+          "text": "Security: all users sign in with single sign-on and multi-factor authentication, and all data is encrypted in transit with TLS 1.2 or higher and at rest with AES-256.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "plants and suppliers"
+          }
+        },
+        {
+          "id": "NFR-8",
+          "text": "Security: each supplier and plant system authenticates with its own credential, and credentials are rotated every 90 days.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "from its plants and suppliers"
+          }
+        },
+        {
+          "id": "NFR-9",
+          "text": "Observability: every event carries a trace ID from receipt to live view, and dashboards show ingestion rate, end-to-end delay and error rate, with alerts raised within 2 minutes of a breach.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "a single live view"
+          }
+        },
+        {
+          "id": "NFR-10",
+          "text": "Maintainability: a new event type or schema version is added and released to all environments without downtime, and every release passes automated tests with at least 80% code coverage.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "published as events"
+          }
+        },
+        {
+          "id": "NFR-11",
+          "text": "Backup and recovery: recovery point objective is 5 minutes and recovery time objective is 15 minutes, with the DR environment in a second region and a failover test every 6 months.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "a single live view"
+          }
+        },
+        {
+          "id": "NFR-12",
+          "text": "Cost: total run cost for all environments stays under USD 250,000 per month, of which Prod and DR use at most USD 190,000, and non-Prod environments scale down outside working hours.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "manufacturer with 100,000 employees"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "id": "C-1",
+          "text": "Deploy on GCP.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-2",
+          "text": "Use the asia-northeast1 region.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-3",
+          "text": "Provide a Dev environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-4",
+          "text": "Provide a SIT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-5",
+          "text": "Provide a UAT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-6",
+          "text": "Provide a Prod environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-7",
+          "text": "Provide a DR environment located in a second region separate from asia-northeast1.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "D-1",
+          "text": "SAP S/4HANA sends purchase order, stock movement and production order changes to the platform as events through its published interfaces.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "purchase orders ... published as events"
+          }
+        },
+        {
+          "id": "D-2",
+          "text": "Kinaxis receives re-planning requests from the platform through its API and returns the re-planning status.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "triggers re-planning"
+          }
+        },
+        {
+          "id": "D-3",
+          "text": "Plant systems send production change and stock movement events to the platform as event messages.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "from its plants and suppliers"
+          }
+        },
+        {
+          "id": "D-4",
+          "text": "Supplier and carrier systems send shipment events to the platform through an authenticated API or batch files.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "shipments ... from its plants and suppliers"
+          }
+        },
+        {
+          "id": "D-5",
+          "text": "The corporate identity provider authenticates all planners and administrators through single sign-on.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "100,000 employees"
+          }
+        },
+        {
+          "id": "D-6",
+          "text": "The corporate email gateway delivers delay notifications to planners.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "when a delay is detected"
+          }
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "A-1",
+          "text": "The cloud provider, region and environments given in the request header are binding constraints.",
+          "reason": "They were stated outside the use case and NFR text, so no quote can be cited."
+        }
+      ]
+    }
+  }
+}

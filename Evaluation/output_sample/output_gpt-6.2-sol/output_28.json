@@ -1,0 +1,2659 @@
+{
+  "schema_version": "1.0",
+  "request_id": "a6cecd7329c5451391414fef414825e1",
+  "trace_id": "lb-20261202-070602-be3698",
+  "status": "NEEDS_INFO",
+  "versions": {
+    "module": "1.0.0",
+    "prompt": "478328013c2a",
+    "kb": "sha256:eae56908bfb7"
+  },
+  "requirements": [
+    {
+      "id": "R1",
+      "type": "FR",
+      "category": "product",
+      "text": "Return a product by identifier through the product API.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R2",
+      "type": "FR",
+      "category": "product",
+      "text": "Search products by name, category and attributes through the product API.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R3",
+      "type": "FR",
+      "category": "pricing",
+      "text": "Return the current product price for a given store or channel and currency.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R4",
+      "type": "FR",
+      "category": "stock",
+      "text": "Return available product stock per store through the stock API.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R5",
+      "type": "FR",
+      "category": "stock",
+      "text": "Return available product stock for online fulfilment through the stock API.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R6",
+      "type": "FR",
+      "category": "order",
+      "text": "Create customer orders through the order API.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R7",
+      "type": "FR",
+      "category": "order",
+      "text": "Retrieve customer orders through the order API.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R8",
+      "type": "FR",
+      "category": "order",
+      "text": "Update customer orders through the order API.",
+      "ambiguous": true,
+      "ambiguity_note": "The allowed changes and order states are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R9",
+      "type": "FR",
+      "category": "order",
+      "text": "Cancel customer orders through the order API.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R10",
+      "type": "FR",
+      "category": "payment",
+      "text": "Authorise card payments for an order through the payment API.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R11",
+      "type": "FR",
+      "category": "payment",
+      "text": "Capture card payments for an order through the payment API.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R12",
+      "type": "FR",
+      "category": "payment",
+      "text": "Refund card payments for an order through the payment API.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R13",
+      "type": "FR",
+      "category": "catalogue",
+      "text": "Allow internal teams and partners to publish APIs with an owner, description, version and machine-readable specification.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R14",
+      "type": "FR",
+      "category": "catalogue",
+      "text": "Allow consumers to browse the API catalogue.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R15",
+      "type": "FR",
+      "category": "catalogue",
+      "text": "Allow consumers to search the catalogue by name, domain, owner and status.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R16",
+      "type": "FR",
+      "category": "catalogue",
+      "text": "Allow consumers to read API documentation.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R17",
+      "type": "FR",
+      "category": "approval",
+      "text": "Require approval from a designated API governance reviewer before releasing an API to Prod.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R18",
+      "type": "FR",
+      "category": "approval",
+      "text": "Require the same approval before releasing any new API version to Prod.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R19",
+      "type": "FR",
+      "category": "identity",
+      "text": "Allow partners to register an organisation account.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R20",
+      "type": "FR",
+      "category": "identity",
+      "text": "Issue partner API credentials only after platform team approval.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R21",
+      "type": "FR",
+      "category": "subscription",
+      "text": "Allow consumers to subscribe to an API under a named plan defining its quota and allowed environments.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R22",
+      "type": "FR",
+      "category": "traffic",
+      "text": "Enforce a request rate limit per consumer and API.",
+      "ambiguous": true,
+      "ambiguity_note": "The rate and enforcement window are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R23",
+      "type": "FR",
+      "category": "traffic",
+      "text": "Enforce a daily quota per consumer and API.",
+      "ambiguous": true,
+      "ambiguity_note": "The quota values and daily reset boundary are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R24",
+      "type": "FR",
+      "category": "traffic",
+      "text": "Return a clear throttling response when either limit is reached.",
+      "ambiguous": true,
+      "ambiguity_note": "The response contract and retry guidance are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R25",
+      "type": "FR",
+      "category": "identity",
+      "text": "Authenticate every API call.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R26",
+      "type": "FR",
+      "category": "authorisation",
+      "text": "Authorise every call against the scopes granted to the consumer subscription.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R27",
+      "type": "FR",
+      "category": "channel",
+      "text": "Serve stores, mobile apps and web sites through the same APIs.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R28",
+      "type": "FR",
+      "category": "channel",
+      "text": "Record the calling channel on every request.",
+      "ambiguous": true,
+      "ambiguity_note": "The authoritative source for channel identity is not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R29",
+      "type": "FR",
+      "category": "channel",
+      "text": "Record the calling channel on every order.",
+      "ambiguous": true,
+      "ambiguity_note": "The authoritative source for channel identity is not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R30",
+      "type": "FR",
+      "category": "versioning",
+      "text": "Support at least two active major versions of each API simultaneously.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R31",
+      "type": "FR",
+      "category": "versioning",
+      "text": "Route API calls to the version chosen by the caller.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R32",
+      "type": "FR",
+      "category": "events",
+      "text": "Publish a stock change event whenever available stock changes at a store or online.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R33",
+      "type": "FR",
+      "category": "events",
+      "text": "Deliver stock change events to subscribed consumers.",
+      "ambiguous": true,
+      "ambiguity_note": "Delivery guarantees and replay expectations are not specified.",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R34",
+      "type": "FR",
+      "category": "events",
+      "text": "Publish an order status event on every order state change.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R35",
+      "type": "FR",
+      "category": "pricing",
+      "text": "Apply promotional prices automatically at their start date.",
+      "ambiguous": true,
+      "ambiguity_note": "The time zone and precedence for overlapping promotions are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R36",
+      "type": "FR",
+      "category": "pricing",
+      "text": "Expire promotional prices automatically at their end date.",
+      "ambiguous": true,
+      "ambiguity_note": "The time zone and whether the end date is inclusive are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R37",
+      "type": "FR",
+      "category": "idempotency",
+      "text": "Accept an idempotency key on order creation and prevent duplicate orders on retries.",
+      "ambiguous": true,
+      "ambiguity_note": "Key scope, lifetime and reuse with a different payload are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R38",
+      "type": "FR",
+      "category": "idempotency",
+      "text": "Accept an idempotency key on payment requests and prevent duplicate charges on retries.",
+      "ambiguous": true,
+      "ambiguity_note": "Key scope, lifetime and downstream payment retry guarantees are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R39",
+      "type": "FR",
+      "category": "payment",
+      "text": "Tokenise card numbers at the payment API.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R40",
+      "type": "NFR",
+      "category": "privacy",
+      "text": "Prevent all other APIs from returning full card numbers.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R41",
+      "type": "NFR",
+      "category": "privacy",
+      "text": "Prevent all other APIs from storing full card numbers.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R42",
+      "type": "FR",
+      "category": "reporting",
+      "text": "Report call volume, error rate and latency per API, consumer and channel for a chosen period.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R43",
+      "type": "FR",
+      "category": "testing",
+      "text": "Provide non-production API testing with synthetic data and no access to real customer data.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R44",
+      "type": "FR",
+      "category": "audit",
+      "text": "Audit every catalogue change with the user, time and previous value.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R45",
+      "type": "FR",
+      "category": "audit",
+      "text": "Audit every approval with the user, time and previous value.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R46",
+      "type": "FR",
+      "category": "audit",
+      "text": "Audit every subscription change with the user, time and previous value.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R47",
+      "type": "FR",
+      "category": "versioning",
+      "text": "Allow an API owner to deprecate a version and set its retirement date.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R48",
+      "type": "FR",
+      "category": "notification",
+      "text": "Automatically notify all subscribed consumers when a version is deprecated.",
+      "ambiguous": true,
+      "ambiguity_note": "The notification channel and delivery expectations are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R49",
+      "type": "FR",
+      "category": "stock",
+      "text": "Reserve stock when an order is created.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R50",
+      "type": "FR",
+      "category": "stock",
+      "text": "Release reserved stock when the order is cancelled.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R51",
+      "type": "FR",
+      "category": "stock",
+      "text": "Release reserved stock when payment fails.",
+      "ambiguous": true,
+      "ambiguity_note": "The payment outcomes that count as a failure are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R52",
+      "type": "NFR",
+      "category": "availability",
+      "text": "Meet at least 99.99% monthly Prod availability and at most 4.4 minutes of downtime for the named APIs across both regions.",
+      "ambiguous": true,
+      "ambiguity_note": "The availability indicator and treatment of individual regional failures are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R53",
+      "type": "NFR",
+      "category": "latency",
+      "text": "Keep peak-load edge p95 latency at or below 150 ms for product, price and stock reads.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R54",
+      "type": "NFR",
+      "category": "latency",
+      "text": "Keep peak-load edge p95 latency at or below 400 ms for order creation and payment authorisation.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R55",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Sustain 25,000 API requests per second at peak.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R56",
+      "type": "NFR",
+      "category": "capacity",
+      "text": "Absorb bursts of 40,000 requests per second for 5 minutes.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R57",
+      "type": "NFR",
+      "category": "reliability",
+      "text": "Keep the error rate below 0.1% under the stated load.",
+      "ambiguous": true,
+      "ambiguity_note": "It is unclear whether the target applies only to bursts or also to sustained peak load, and which responses count as errors.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R58",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Support 100,000 concurrent end users across channels from a customer base of 40 million.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R59",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Support 5,000 concurrent internal and partner API consumers.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R60",
+      "type": "NFR",
+      "category": "scaling",
+      "text": "Scale automatically from baseline load to peak load within 5 minutes.",
+      "ambiguous": true,
+      "ambiguity_note": "The baseline load and ramp profile are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R61",
+      "type": "NFR",
+      "category": "scaling",
+      "text": "Maintain 100% headroom over the forecast peak without manual action.",
+      "ambiguous": true,
+      "ambiguity_note": "The forecast horizon and whether headroom must be immediately available are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R62",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Store up to 1 PB of operational and archived data at launch.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R63",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Accommodate data growth of up to 100 TB per year.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R64",
+      "type": "NFR",
+      "category": "retention",
+      "text": "Retain order and payment records for 7 years.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R65",
+      "type": "NFR",
+      "category": "security",
+      "text": "Encrypt all traffic with TLS 1.2 or higher.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R66",
+      "type": "NFR",
+      "category": "security",
+      "text": "Encrypt all stored data with AES-256.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R67",
+      "type": "NFR",
+      "category": "security",
+      "text": "Require mutual TLS between internal services.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R68",
+      "type": "NFR",
+      "category": "identity",
+      "text": "Require OAuth 2.0 access tokens on every consumer call.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R69",
+      "type": "NFR",
+      "category": "compliance",
+      "text": "Meet PCI-DSS v4.0 for all components that store, process or transmit card data.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R70",
+      "type": "NFR",
+      "category": "compliance",
+      "text": "Pass an annual assessment by a qualified assessor.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R71",
+      "type": "NFR",
+      "category": "recovery",
+      "text": "Replicate committed order and payment data to the secondary region with a recovery point objective of at most 5 seconds.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R72",
+      "type": "NFR",
+      "category": "recovery",
+      "text": "Recover service within a recovery time objective of at most 5 minutes.",
+      "ambiguous": true,
+      "ambiguity_note": "The clock start and service restoration criteria are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R73",
+      "type": "NFR",
+      "category": "recovery",
+      "text": "Test regional failover every quarter.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R74",
+      "type": "NFR",
+      "category": "backup",
+      "text": "Back up all persistent data every 24 hours.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R75",
+      "type": "NFR",
+      "category": "backup",
+      "text": "Retain backups for 35 days.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R76",
+      "type": "NFR",
+      "category": "backup",
+      "text": "Run a restore test every month.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R77",
+      "type": "NFR",
+      "category": "backup",
+      "text": "Complete the restore test within 4 hours.",
+      "ambiguous": true,
+      "ambiguity_note": "The data volume and systems that must be restored during the test are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R78",
+      "type": "NFR",
+      "category": "observability",
+      "text": "Emit a distributed trace for every request.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R79",
+      "type": "NFR",
+      "category": "observability",
+      "text": "Retain traces for 100% of failed requests.",
+      "ambiguous": true,
+      "ambiguity_note": "The trace retention period and definition of a failed request are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R80",
+      "type": "NFR",
+      "category": "observability",
+      "text": "Retain traces for 10% of successful requests.",
+      "ambiguous": true,
+      "ambiguity_note": "The trace retention period and sampling window are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R81",
+      "type": "NFR",
+      "category": "observability",
+      "text": "Emit metrics per API, consumer and channel.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R82",
+      "type": "NFR",
+      "category": "observability",
+      "text": "Emit structured logs per API, consumer and channel.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R83",
+      "type": "NFR",
+      "category": "alerting",
+      "text": "Raise alerts within 1 minute of an availability target breach.",
+      "ambiguous": true,
+      "ambiguity_note": "The breach detection window for the monthly target is not specified.",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R84",
+      "type": "NFR",
+      "category": "alerting",
+      "text": "Raise alerts within 1 minute of a latency target breach.",
+      "ambiguous": true,
+      "ambiguity_note": "The latency measurement window and alert trigger are not specified.",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R85",
+      "type": "NFR",
+      "category": "audit",
+      "text": "Retain audit logs for 13 months.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R86",
+      "type": "NFR",
+      "category": "audit",
+      "text": "Keep the most recent 3 months of audit logs immediately searchable.",
+      "ambiguous": true,
+      "ambiguity_note": "The acceptable ingestion lag and query response time are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R87",
+      "type": "NFR",
+      "category": "privacy",
+      "text": "Exclude full card numbers from audit logs.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R88",
+      "type": "NFR",
+      "category": "privacy",
+      "text": "Exclude unmasked personal data from audit logs.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R89",
+      "type": "NFR",
+      "category": "cost",
+      "text": "Keep total monthly run cost across all environments at or below USD 2.5 million.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R90",
+      "type": "NFR",
+      "category": "cost",
+      "text": "Keep each environment other than Prod and Perf at or below 5% of Prod cost.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R91",
+      "type": "NFR",
+      "category": "cost",
+      "text": "Keep Prod cost per million API calls at or below USD 20.",
+      "ambiguous": true,
+      "ambiguity_note": "Cost allocation and which calls enter the denominator are not specified.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R92",
+      "type": "NFR",
+      "category": "release",
+      "text": "Release changes to Prod with zero downtime.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R93",
+      "type": "NFR",
+      "category": "release",
+      "text": "Release changes to Prod at least weekly.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R94",
+      "type": "NFR",
+      "category": "release",
+      "text": "Release changes to Prod through an automated pipeline.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R95",
+      "type": "NFR",
+      "category": "testing",
+      "text": "Achieve at least 80% automated test coverage.",
+      "ambiguous": true,
+      "ambiguity_note": "The coverage metric and code or interface scope are not specified.",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R96",
+      "type": "NFR",
+      "category": "versioning",
+      "text": "Support each major API version for at least 12 months after its deprecation notice.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    }
+  ],
+  "components": [
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "layer": "User",
+      "purpose": "Represents internal API publishers, consumers, reviewers and platform approvers.",
+      "justification": "The catalogue and approval processes have named internal participants, separate from partner organisations.",
+      "satisfies": [
+        "R13",
+        "R17",
+        "R18",
+        "R20"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:20",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Layer: User",
+          "quote": "| Enterprise Users | → Cloud Identity + Workforce IDP + IAP. Examples: Marketing, Finance, HR |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "external-users",
+      "name": "External Users",
+      "layer": "User",
+      "purpose": "Represents partner publishers and consumers acting on behalf of registered organisations.",
+      "justification": "Partners publish APIs and obtain credentials through an onboarding process distinct from internal access.",
+      "satisfies": [
+        "R13",
+        "R19",
+        "R20",
+        "R21"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:19",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Layer: User",
+          "quote": "| External Users | → Firebase Auth (Identity Platform). Examples: Customer, Suppliers, Others |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "layer": "Tool & Integration",
+      "purpose": "Exposes the shared versioned endpoints and manages API catalogue metadata, consumer access plans and traffic policies.",
+      "justification": "The reference places endpoint schemas and metadata in the registry and request enforcement at the platform boundary. This gives all calling channels the same entry point without requiring separate APIs or client implementations.",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R16",
+        "R21",
+        "R22",
+        "R23",
+        "R24",
+        "R25",
+        "R26",
+        "R27",
+        "R28",
+        "R30",
+        "R31",
+        "R42",
+        "R47",
+        "R53",
+        "R54",
+        "R56",
+        "R57",
+        "R68",
+        "R81",
+        "R82",
+        "R92",
+        "R96"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:46",
+          "source": "03_GCP_BOM.md",
+          "section": "Table A (left)",
+          "quote": "| API Gateway / Tool Registry | Apigee / Apigee API Hub |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Implement catalogue browsing, documentation, usage plans and version lifecycle rules around the gateway and registry.",
+        "Exposing payment endpoints does not execute card operations; R10 through R12 remain unaddressed at the processing layer.",
+        "Validate edge latency and overload behaviour under the required traffic mix."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "layer": "Business Process – Workflows & Applications",
+      "purpose": "Coordinates API release approvals, partner onboarding, deprecation notifications and order-related stock workflows.",
+      "justification": "The business-process layer supports multi-step workflows, human review gates and enterprise record updates. That separates release and credential approvals from automatic actions such as reservation release and deprecation notification.",
+      "satisfies": [
+        "R6",
+        "R8",
+        "R9",
+        "R17",
+        "R18",
+        "R20",
+        "R35",
+        "R36",
+        "R45",
+        "R48",
+        "R49",
+        "R50",
+        "R51"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:38",
+          "source": "03_GCP_BOM.md",
+          "section": "Table A (left)",
+          "quote": "| BPM / RPA | Cloud Workflows / App Integration |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Release approval must gate Prod promotion without removing the requirement for an automated pipeline.",
+        "Notification delivery and the handling of payment failure outcomes need defined interfaces.",
+        "Promotional validity can also be evaluated at read time so scheduled workflow delays do not change the price returned."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "layer": "Enterprise Data & Systems",
+      "purpose": "Stores and queries operational product, price, stock, order, payment-reference and idempotency records.",
+      "justification": "The reference describes transactional entity queries and persistent updates. These support order and stock consistency, effective-dated pricing and atomic recording of order idempotency keys.",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R29",
+        "R35",
+        "R36",
+        "R37",
+        "R38",
+        "R49",
+        "R50",
+        "R51",
+        "R53",
+        "R54",
+        "R64",
+        "R71"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:60",
+          "source": "03_GCP_BOM.md",
+          "section": "Table B (right)",
+          "quote": "| RDBMS / No-SQL | Cloud SQL/AlloyDB / Firestore |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Select transactional semantics for order creation, reservation changes and idempotency records.",
+        "A local idempotency record does not prevent duplicate charges after an uncertain external outcome without downstream deduplication or reconciliation.",
+        "Validate committed-data replication and failover against the recovery objectives."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "data-lake-warehouse",
+      "name": "Data Lake / Warehouse",
+      "layer": "Enterprise Data & Systems",
+      "purpose": "Supports historical usage reporting, searchable audit history and archived order and payment records.",
+      "justification": "Period-based analysis across APIs, consumers and channels needs a queryable history. The same logical layer can support archive queries without placing reporting workloads on transactional API stores.",
+      "satisfies": [
+        "R42",
+        "R64",
+        "R86",
+        "R91"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:63",
+          "source": "03_GCP_BOM.md",
+          "section": "Table B (right)",
+          "quote": "| Data Lake / Warehouse | Cloud Storage + BigQuery |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Measure audit ingestion lag and query latency against the agreed meaning of immediately searchable.",
+        "Apply masking before telemetry or audit data enters analytical storage."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "layer": "Deployment Layer",
+      "purpose": "Runs the API platform in both Prod regions and supports scaling, failover and releases without interruption.",
+      "justification": "The reference places runtime hosting, autoscaling and capacity rebalancing in this layer. Regional deployment and continuity during releases are runtime concerns even though this is not an agentic application.",
+      "satisfies": [
+        "R52",
+        "R53",
+        "R54",
+        "R56",
+        "R57",
+        "R60",
+        "R61",
+        "R72",
+        "R73",
+        "R92"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "03:64",
+          "source": "03_GCP_BOM.md",
+          "section": "Table B (right)",
+          "quote": "| Deployment Layer | GKE / Cloud Run / Distributed Cloud |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Prove availability, latency, error, scaling and recovery targets with tests; the reference does not guarantee them.",
+        "Runtime deployment supports release continuity but does not supply the automated release pipeline.",
+        "Environment isolation alone does not provision a synthetic consumer test sandbox."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "layer": "Security & Governance",
+      "purpose": "Establishes partner organisation, consumer and internal workload identities and supplies credentials for authenticated API calls.",
+      "justification": "The platform must bind each call to a known consumer and issue partner credentials only after approval. Internal mutual authentication also requires identifiable workloads.",
+      "satisfies": [
+        "R19",
+        "R20",
+        "R25",
+        "R26",
+        "R67",
+        "R68"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:233",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Security",
+          "quote": "| IDENTITY & DELEGATION (Engagement & Multi-Agent) | Cloud Identity + Workload Identity Federation |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Define how partner organisations, their consumers and issued credentials are linked."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "layer": "Security & Governance",
+      "purpose": "Enforces who may publish, approve or deprecate APIs and what operations a subscribed consumer may call.",
+      "justification": "Authentication alone does not establish reviewer authority, ownership rights or subscription scopes. The reference supplies role- and attribute-based access control for those decisions.",
+      "satisfies": [
+        "R13",
+        "R17",
+        "R18",
+        "R20",
+        "R21",
+        "R26",
+        "R47"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:242",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Governance",
+          "quote": "| ACCESS & MODEL REGISTRY (Users & AI Model) | Cloud IAM; Apigee / API Hub (Agent Registry); Vertex AI Model Registry; Cloud IAM (RBAC/ABAC) |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Select only the access-control role of this component; no model registry is required."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "layer": "Security & Governance",
+      "purpose": "Manages encryption keys and secrets and prevents prohibited card numbers and unmasked personal data from entering API output, storage or audit logs.",
+      "justification": "The reference supplies encryption key management, sensitive-data protection and access controls. Those capabilities support privacy enforcement at API, persistence and logging boundaries.",
+      "satisfies": [
+        "R40",
+        "R41",
+        "R66",
+        "R69",
+        "R87",
+        "R88"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:236",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Security",
+          "quote": "| DATA, SECRETS & PRIVACY (Knowledge & Enterprise Data) | Cloud KMS + Secret Manager; Cloud Sensitive Data Protection (DLP); Vertex Search Access Controls & GCS ACLs |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Sensitive-data masking is not a substitute for payment-card tokenisation.",
+        "Enforce the stated storage encryption requirement across operational, analytical, audit and backup stores."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "perimeter-threat-posture",
+      "name": "Perimeter & Threat Posture",
+      "layer": "Security & Governance",
+      "purpose": "Protects external and internal traffic boundaries and supplies the network controls for encrypted service communication.",
+      "justification": "The reference identifies private connectivity and service perimeter controls. Both the consumer edge and internal service paths need configured transport protections.",
+      "satisfies": [
+        "R65",
+        "R67",
+        "R69"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:237",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Security",
+          "quote": "| PERIMETER & THREAT POSTURE (Deployment Infra) | Private Service Connect & VPC-SC; Artifact Analysis (SBOM & Binary Authorization); SCC (Security Command Center) |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Configure and verify the stated TLS minimum and mutual authentication; private connectivity alone does not satisfy either."
+      ],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "layer": "Security & Governance",
+      "purpose": "Provides cross-layer policy enforcement, audit evidence and request telemetry for the API platform.",
+      "justification": "The reference describes immutable transaction traces and cross-layer policy checks. A common governance function is needed to capture catalogue, approval and subscription changes and to coordinate card-data control evidence.",
+      "satisfies": [
+        "R44",
+        "R45",
+        "R46",
+        "R69",
+        "R78",
+        "R79",
+        "R80",
+        "R81",
+        "R82"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "01:30",
+          "source": "01_Architecture_Overview.md",
+          "section": "2. Layer stack (top → bottom)",
+          "quote": "| *(cross-cutting, right side, full height — purple block)* | **Security & Governance** | Spans every layer above |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Instrument each request path and apply trace retention policies after the request outcome is known.",
+        "Capture actor, time and previous value at the point of change, subject to log masking.",
+        "Compliance evidence supports an assessment but does not establish a passing result."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "layer": "Security & Governance",
+      "purpose": "Applies record, audit and backup lifecycle policies and tracks run cost by environment and API usage.",
+      "justification": "The reference groups billing, lifecycle, backup and disaster recovery together. The solution needs those controls to manage retention, exercise recovery and track the aggregate, environment and unit cost limits.",
+      "satisfies": [
+        "R64",
+        "R71",
+        "R72",
+        "R73",
+        "R74",
+        "R75",
+        "R76",
+        "R77",
+        "R85",
+        "R89",
+        "R90",
+        "R91"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:244",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Governance",
+          "quote": "| FINOPS & DATA LIFECYCLE (Data & Infra) | Cloud Billing / Recommender; Data Catalog / Lifecycle; Backup and DR Service |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Schedule and verify failover and restore exercises; policy configuration alone does not meet recovery time targets.",
+        "Join allocated costs to call counts for the Prod unit cost metric.",
+        "Validate cost limits against measured workload rather than treating them as guaranteed."
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    }
+  ],
+  "rejected_components": [
+    {
+      "id": "agent-orchestration",
+      "name": "Agent Orchestration",
+      "reason": "This is an API management and transaction platform; it does not require agents or autonomous decisions.",
+      "detail": ""
+    },
+    {
+      "id": "generative-ai-model",
+      "name": "Generative AI Model",
+      "reason": "No requirement calls for generated content, model inference or agent reasoning.",
+      "detail": ""
+    },
+    {
+      "id": "a2a-protocol",
+      "name": "A2A Protocol",
+      "reason": "The requirements describe API consumers and services, not agent-to-agent communication.",
+      "detail": ""
+    },
+    {
+      "id": "model-tool-connectors-mcp",
+      "name": "Model-Tool Connectors (MCP)",
+      "reason": "Exposing business APIs does not require a model-to-tool protocol.",
+      "detail": ""
+    },
+    {
+      "id": "skill-mgmt-hitl-gateway",
+      "name": "Skill Mgmt / HITL Gateway",
+      "reason": "Governance and partner approvals are business workflow gates, not checkpoints in agent execution.",
+      "detail": ""
+    },
+    {
+      "id": "task-decomposition-planning",
+      "name": "Task Decomposition & Planning",
+      "reason": "The business operations are defined and do not need agent-generated plans.",
+      "detail": ""
+    },
+    {
+      "id": "reasoning-action",
+      "name": "Reasoning & Action",
+      "reason": "The APIs execute defined transaction and policy rules rather than model-selected actions.",
+      "detail": ""
+    },
+    {
+      "id": "reflection",
+      "name": "Reflection",
+      "reason": "No agent reflection or evaluation loop is required.",
+      "detail": ""
+    },
+    {
+      "id": "coding-agent",
+      "name": "Coding Agent",
+      "reason": "Automated releases and tests do not require agent-assisted coding.",
+      "detail": ""
+    },
+    {
+      "id": "code-generation-models",
+      "name": "Code Generation Models",
+      "reason": "The release and coverage requirements do not call for generated code.",
+      "detail": ""
+    },
+    {
+      "id": "code-execution-sandbox",
+      "name": "Code Execution Sandbox",
+      "reason": "The requested sandbox is a consumer API test environment with synthetic data, not an arbitrary code execution environment.",
+      "detail": ""
+    },
+    {
+      "id": "tool-runtime-sandboxing",
+      "name": "Tool & Runtime Sandboxing",
+      "reason": "Isolated agent tool execution does not provide a synthetic API test environment.",
+      "detail": ""
+    },
+    {
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "reason": "Web sites consume the shared APIs, but no browser-based catalogue or provider-hosted web channel is specified.",
+      "detail": ""
+    },
+    {
+      "id": "mobile-applications",
+      "name": "Mobile Applications",
+      "reason": "The platform serves existing mobile callers through the same APIs; it is not asked to build or host a mobile channel.",
+      "detail": ""
+    },
+    {
+      "id": "co-pilot-chat",
+      "name": "Co-pilot Chat",
+      "reason": "No conversational interface is requested.",
+      "detail": ""
+    },
+    {
+      "id": "voice-interaction",
+      "name": "Voice Interaction",
+      "reason": "No voice interface is requested.",
+      "detail": ""
+    },
+    {
+      "id": "it-users",
+      "name": "IT Users",
+      "reason": "No distinct engineering or support user population is specified beyond the internal platform participants already represented.",
+      "detail": ""
+    },
+    {
+      "id": "document-processing",
+      "name": "Document Processing",
+      "reason": "Publishing and reading API specifications does not require document extraction or processing.",
+      "detail": ""
+    },
+    {
+      "id": "finance-transformation",
+      "name": "Finance Transformation",
+      "reason": "The reference component is not a card authorisation, capture, refund or tokenisation service.",
+      "detail": ""
+    },
+    {
+      "id": "hr-talent",
+      "name": "HR & Talent",
+      "reason": "No human resources workflow or integration is requested.",
+      "detail": ""
+    },
+    {
+      "id": "erp-crm-itsm",
+      "name": "ERP / CRM / ITSM",
+      "reason": "Operational records are needed, but integration with one of these enterprise application types is not stated.",
+      "detail": ""
+    },
+    {
+      "id": "context-engineering",
+      "name": "Context Engineering",
+      "reason": "There is no agent context or prompt to assemble.",
+      "detail": ""
+    },
+    {
+      "id": "short-term-session-memory",
+      "name": "Short-Term Session Memory",
+      "reason": "Transactional state and idempotency records are not conversational session memory.",
+      "detail": ""
+    },
+    {
+      "id": "long-term-knowledge-memory",
+      "name": "Long-Term Knowledge Memory",
+      "reason": "Record retention and audit history do not require agent memory.",
+      "detail": ""
+    },
+    {
+      "id": "vector-db-rag-pipeline",
+      "name": "Vector DB / RAG Pipeline",
+      "reason": "Product and catalogue searches use stated fields, not retrieval for model grounding.",
+      "detail": ""
+    },
+    {
+      "id": "knowledge-graph-vector-db",
+      "name": "Knowledge Graph / Vector DB",
+      "reason": "No graph traversal or vector similarity requirement is stated.",
+      "detail": ""
+    },
+    {
+      "id": "classical-ml-model",
+      "name": "Classical ML Model",
+      "reason": "No classification, prediction or other model inference is requested.",
+      "detail": ""
+    },
+    {
+      "id": "foundation-model-gateway",
+      "name": "Foundation Model Gateway",
+      "reason": "There are no model calls to route.",
+      "detail": ""
+    },
+    {
+      "id": "guardrail-routing",
+      "name": "Guardrail & Routing",
+      "reason": "API version routing and access control do not require model guardrails.",
+      "detail": ""
+    },
+    {
+      "id": "adversarial-ai-model-defense",
+      "name": "Adversarial AI & Model Defense",
+      "reason": "The platform has no model inputs or agent decisions to defend.",
+      "detail": ""
+    },
+    {
+      "id": "responsible-ai-quality",
+      "name": "Responsible AI & Quality",
+      "reason": "API reliability and automated test coverage do not require model quality governance.",
+      "detail": ""
+    }
+  ],
+  "unaddressed_requirements": [
+    {
+      "id": "R32",
+      "reason": "No allowed logical component provides business-event publication for stock changes."
+    },
+    {
+      "id": "R33",
+      "reason": "No allowed logical component provides delivery of business events to subscribed consumers."
+    },
+    {
+      "id": "R34",
+      "reason": "No allowed logical component provides business-event publication for order state changes."
+    },
+    {
+      "id": "R39",
+      "reason": "No allowed logical component provides payment-card tokenisation; masking and encryption do not replace it."
+    },
+    {
+      "id": "R43",
+      "reason": "Deployment and privacy controls can separate environments, but no allowed component provides consumer API sandbox provisioning with synthetic test data."
+    },
+    {
+      "id": "R70",
+      "reason": "A qualified annual assessment and its result are external to the allowed platform components."
+    },
+    {
+      "id": "R83",
+      "reason": "The reference describes telemetry but does not identify an allowed component for operational availability alerting with the required detection time."
+    },
+    {
+      "id": "R84",
+      "reason": "The reference describes telemetry but does not identify an allowed component for operational latency alerting with the required detection time."
+    },
+    {
+      "id": "R93",
+      "reason": "Runtime and approval controls support releases, but the delivery cadence is an operating commitment not supplied by a listed component."
+    },
+    {
+      "id": "R94",
+      "reason": "No allowed logical component provides an automated software release pipeline."
+    },
+    {
+      "id": "R95",
+      "reason": "No allowed logical component runs automated API tests and measures the required coverage."
+    }
+  ],
+  "needs_info": [
+    {
+      "key": "clarify_R8",
+      "question": "R8 is ambiguous (The allowed changes and order states are not specified.): Update customer orders through the order API.. What exactly is required?",
+      "requirement_ids": [
+        "R8"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R22",
+      "question": "R22 is ambiguous (The rate and enforcement window are not specified.): Enforce a request rate limit per consumer and API.. What exactly is required?",
+      "requirement_ids": [
+        "R22"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R23",
+      "question": "R23 is ambiguous (The quota values and daily reset boundary are not specified.): Enforce a daily quota per consumer and API.. What exactly is required?",
+      "requirement_ids": [
+        "R23"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R24",
+      "question": "R24 is ambiguous (The response contract and retry guidance are not specified.): Return a clear throttling response when either limit is reached.. What exactly is required?",
+      "requirement_ids": [
+        "R24"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R28",
+      "question": "R28 is ambiguous (The authoritative source for channel identity is not specified.): Record the calling channel on every request.. What exactly is required?",
+      "requirement_ids": [
+        "R28"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R29",
+      "question": "R29 is ambiguous (The authoritative source for channel identity is not specified.): Record the calling channel on every order.. What exactly is required?",
+      "requirement_ids": [
+        "R29"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R33",
+      "question": "R33 is ambiguous (Delivery guarantees and replay expectations are not specified.): Deliver stock change events to subscribed consumers.. What exactly is required?",
+      "requirement_ids": [
+        "R33"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R35",
+      "question": "R35 is ambiguous (The time zone and precedence for overlapping promotions are not specified.): Apply promotional prices automatically at their start date.. What exactly is required?",
+      "requirement_ids": [
+        "R35"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R36",
+      "question": "R36 is ambiguous (The time zone and whether the end date is inclusive are not specified.): Expire promotional prices automatically at their end date.. What exactly is required?",
+      "requirement_ids": [
+        "R36"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R37",
+      "question": "R37 is ambiguous (Key scope, lifetime and reuse with a different payload are not specified.): Accept an idempotency key on order creation and prevent duplicate orders on retries.. What exactly is required?",
+      "requirement_ids": [
+        "R37"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R38",
+      "question": "R38 is ambiguous (Key scope, lifetime and downstream payment retry guarantees are not specified.): Accept an idempotency key on payment requests and prevent duplicate charges on retries.. What exactly is required?",
+      "requirement_ids": [
+        "R38"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R48",
+      "question": "R48 is ambiguous (The notification channel and delivery expectations are not specified.): Automatically notify all subscribed consumers when a version is deprecated.. What exactly is required?",
+      "requirement_ids": [
+        "R48"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R51",
+      "question": "R51 is ambiguous (The payment outcomes that count as a failure are not specified.): Release reserved stock when payment fails.. What exactly is required?",
+      "requirement_ids": [
+        "R51"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R52",
+      "question": "R52 is ambiguous (The availability indicator and treatment of individual regional failures are not specified.): Meet at least 99.99% monthly Prod availability and at most 4.4 minutes of downtime for the named APIs across both regions.. What exactly is required?",
+      "requirement_ids": [
+        "R52"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R57",
+      "question": "R57 is ambiguous (It is unclear whether the target applies only to bursts or also to sustained peak load, and which responses count as errors.): Keep the error rate below 0.1% under the stated load.. What exactly is required?",
+      "requirement_ids": [
+        "R57"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R60",
+      "question": "R60 is ambiguous (The baseline load and ramp profile are not specified.): Scale automatically from baseline load to peak load within 5 minutes.. What exactly is required?",
+      "requirement_ids": [
+        "R60"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R61",
+      "question": "R61 is ambiguous (The forecast horizon and whether headroom must be immediately available are not specified.): Maintain 100% headroom over the forecast peak without manual action.. What exactly is required?",
+      "requirement_ids": [
+        "R61"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R72",
+      "question": "R72 is ambiguous (The clock start and service restoration criteria are not specified.): Recover service within a recovery time objective of at most 5 minutes.. What exactly is required?",
+      "requirement_ids": [
+        "R72"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R77",
+      "question": "R77 is ambiguous (The data volume and systems that must be restored during the test are not specified.): Complete the restore test within 4 hours.. What exactly is required?",
+      "requirement_ids": [
+        "R77"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R79",
+      "question": "R79 is ambiguous (The trace retention period and definition of a failed request are not specified.): Retain traces for 100% of failed requests.. What exactly is required?",
+      "requirement_ids": [
+        "R79"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R80",
+      "question": "R80 is ambiguous (The trace retention period and sampling window are not specified.): Retain traces for 10% of successful requests.. What exactly is required?",
+      "requirement_ids": [
+        "R80"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R83",
+      "question": "R83 is ambiguous (The breach detection window for the monthly target is not specified.): Raise alerts within 1 minute of an availability target breach.. What exactly is required?",
+      "requirement_ids": [
+        "R83"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R84",
+      "question": "R84 is ambiguous (The latency measurement window and alert trigger are not specified.): Raise alerts within 1 minute of a latency target breach.. What exactly is required?",
+      "requirement_ids": [
+        "R84"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R86",
+      "question": "R86 is ambiguous (The acceptable ingestion lag and query response time are not specified.): Keep the most recent 3 months of audit logs immediately searchable.. What exactly is required?",
+      "requirement_ids": [
+        "R86"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R91",
+      "question": "R91 is ambiguous (Cost allocation and which calls enter the denominator are not specified.): Keep Prod cost per million API calls at or below USD 20.. What exactly is required?",
+      "requirement_ids": [
+        "R91"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R95",
+      "question": "R95 is ambiguous (The coverage metric and code or interface scope are not specified.): Achieve at least 80% automated test coverage.. What exactly is required?",
+      "requirement_ids": [
+        "R95"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "order_and_stock_rules",
+      "question": "Which order state transitions and field updates are allowed, and how should stock reservations behave for concurrent orders and ambiguous payment failures?",
+      "requirement_ids": [
+        "R8",
+        "R49",
+        "R50",
+        "R51"
+      ],
+      "blocks": [
+        "BPM / RPA",
+        "RDBMS / No-SQL"
+      ]
+    },
+    {
+      "key": "payment_provider_contract",
+      "question": "Which system performs card operations and tokenisation, and what guarantees does it offer for deduplication, reconciliation and ambiguous payment outcomes?",
+      "requirement_ids": [
+        "R10",
+        "R11",
+        "R12",
+        "R38",
+        "R39",
+        "R51",
+        "R54",
+        "R69"
+      ],
+      "blocks": [
+        "API Gateway / Tool Registry",
+        "BPM / RPA",
+        "RDBMS / No-SQL",
+        "Data, Secrets & Privacy"
+      ]
+    },
+    {
+      "key": "idempotency_contract",
+      "question": "What is the key scope and validity period, and what happens when the same key is reused with a changed payload?",
+      "requirement_ids": [
+        "R37",
+        "R38"
+      ],
+      "blocks": [
+        "API Gateway / Tool Registry",
+        "RDBMS / No-SQL"
+      ]
+    },
+    {
+      "key": "consumer_policy",
+      "question": "What are the plan-specific rate and quota values, reset boundaries, throttling response, consumer role mappings and authoritative source for calling channel?",
+      "requirement_ids": [
+        "R21",
+        "R22",
+        "R23",
+        "R24",
+        "R26",
+        "R28",
+        "R29"
+      ],
+      "blocks": [
+        "API Gateway / Tool Registry",
+        "Access & Model Registry",
+        "Identity & Delegation",
+        "RDBMS / No-SQL"
+      ]
+    },
+    {
+      "key": "promotion_calendar",
+      "question": "Which time zone and date boundaries govern promotions, and which promotion wins when periods overlap?",
+      "requirement_ids": [
+        "R3",
+        "R35",
+        "R36"
+      ],
+      "blocks": [
+        "BPM / RPA",
+        "RDBMS / No-SQL"
+      ]
+    },
+    {
+      "key": "notification_delivery",
+      "question": "Where should deprecation notices be sent, and what counts as successful delivery to a subscriber?",
+      "requirement_ids": [
+        "R48",
+        "R96"
+      ],
+      "blocks": [
+        "BPM / RPA",
+        "API Gateway / Tool Registry"
+      ]
+    },
+    {
+      "key": "workload_and_service_measurement",
+      "question": "What are the baseline and peak traffic mixes, headroom readiness expectation, regional availability rules and error-counting criteria?",
+      "requirement_ids": [
+        "R52",
+        "R53",
+        "R54",
+        "R55",
+        "R56",
+        "R57",
+        "R60",
+        "R61"
+      ],
+      "blocks": [
+        "Deployment Layer",
+        "API Gateway / Tool Registry",
+        "RDBMS / No-SQL"
+      ]
+    },
+    {
+      "key": "recovery_test_scope",
+      "question": "What starts the recovery clock, what constitutes restored service, and which datasets and volumes must the restore test cover?",
+      "requirement_ids": [
+        "R71",
+        "R72",
+        "R73",
+        "R76",
+        "R77"
+      ],
+      "blocks": [
+        "Deployment Layer",
+        "RDBMS / No-SQL",
+        "FinOps & Data Lifecycle"
+      ]
+    },
+    {
+      "key": "telemetry_policy",
+      "question": "How long must traces be retained, how are failed requests and samples classified, and what ingestion lag and query response time count as immediately searchable?",
+      "requirement_ids": [
+        "R79",
+        "R80",
+        "R86"
+      ],
+      "blocks": [
+        "Security & Governance",
+        "Data Lake / Warehouse"
+      ]
+    },
+    {
+      "key": "cost_accounting",
+      "question": "Which costs are shared or allocated per environment, and which requests count in the Prod unit-cost denominator?",
+      "requirement_ids": [
+        "R89",
+        "R90",
+        "R91"
+      ],
+      "blocks": [
+        "FinOps & Data Lifecycle",
+        "Data Lake / Warehouse"
+      ]
+    }
+  ],
+  "assumptions": [],
+  "human_review": [
+    "api-gateway-tool-registry",
+    "bpm-rpa",
+    "rdbms-no-sql",
+    "data-lake-warehouse",
+    "deployment-layer",
+    "identity-delegation",
+    "access-model-registry",
+    "data-secrets-privacy",
+    "security-governance",
+    "finops-data-lifecycle"
+  ],
+  "warnings": [],
+  "errors": [],
+  "guardrail_summary": {
+    "G1 Structured output": "pass",
+    "G2 KB membership": "pass",
+    "G3 Evidence verification": "pass",
+    "G4 Evidence presence": "pass",
+    "G5 Requirement linkage": "pass",
+    "G6 Requirement id validity": "pass",
+    "G7 Layer validity": "pass",
+    "G8 Dependency closure": "pass",
+    "G9 Redundancy": "pass",
+    "G10 Unsupported specification": "pass",
+    "G11 Coverage": "pass",
+    "G12 Selection consistency": "pass",
+    "G13 Ambiguity gate": "pass",
+    "G14 Justification quality": "pass",
+    "G15 Requirement grounding": "pass"
+  },
+  "summary": {
+    "requirements": 96,
+    "covered": 80,
+    "unaddressed": 11,
+    "components": 13,
+    "rejected": 31,
+    "retries": 0
+  },
+  "catalog": [
+    {
+      "id": "a2a-protocol",
+      "name": "A2A Protocol",
+      "evidence": {
+        "id": "03:18",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Tool & Integration | MCP Connectors, A2A Protocol, API Gateway, Tool Registry, Sandbox | Cloud Run (MCP/A2A), Apigee, Apigee API Hub, Vertex AI Code Interpreter |"
+      }
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "evidence": {
+        "id": "02:242",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Governance",
+        "quote": "| ACCESS & MODEL REGISTRY (Users & AI Model) | Cloud IAM; Apigee / API Hub (Agent Registry); Vertex AI Model Registry; Cloud IAM (RBAC/ABAC) |"
+      }
+    },
+    {
+      "id": "adversarial-ai-model-defense",
+      "name": "Adversarial AI & Model Defense",
+      "evidence": {
+        "id": "02:234",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| ADVERSARIAL AI & MODEL DEFENSE (Agentic & AI Model) | Vertex AI Safety Filter & Model Armor; Vertex AI Agent Policy Gating |"
+      }
+    },
+    {
+      "id": "agent-orchestration",
+      "name": "Agent Orchestration",
+      "evidence": {
+        "id": "03:40",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Agent Orchestration | Vertex AI Agent Builder / Agent Engine |"
+      }
+    },
+    {
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "evidence": {
+        "id": "03:46",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| API Gateway / Tool Registry | Apigee / Apigee API Hub |"
+      }
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "evidence": {
+        "id": "03:38",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| BPM / RPA | Cloud Workflows / App Integration |"
+      }
+    },
+    {
+      "id": "classical-ml-model",
+      "name": "Classical ML Model",
+      "evidence": {
+        "id": "03:57",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Classical ML Model | Vertex AI AutoML / Custom Training |"
+      }
+    },
+    {
+      "id": "co-pilot-chat",
+      "name": "Co-pilot Chat",
+      "evidence": {
+        "id": "03:15",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Engagement — Channels | Web, Mobile, Voice, Co-pilot Chat | Firebase Hosting, Firebase Cloud Messaging, Speech-to-Text/TTS, Vertex AI Agent Builder |"
+      }
+    },
+    {
+      "id": "code-execution-sandbox",
+      "name": "Code Execution Sandbox",
+      "evidence": {
+        "id": "03:47",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Code Execution Sandbox | Cloud Run / Vertex AI Code Interpreter |"
+      }
+    },
+    {
+      "id": "code-generation-models",
+      "name": "Code Generation Models",
+      "evidence": {
+        "id": "03:55",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Code Generation Models | Gemini Code Assist |"
+      }
+    },
+    {
+      "id": "coding-agent",
+      "name": "Coding Agent",
+      "evidence": {
+        "id": "03:17",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Agentic Framework | Coding Agent, Orchestration, Planning, Reasoning, Reflection, Skills, HITL | Gemini Code Assist, Vertex AI Agent Builder, Vertex AI (Gemini), Workflows + Pub/Sub (HITL) |"
+      }
+    },
+    {
+      "id": "context-engineering",
+      "name": "Context Engineering",
+      "evidence": {
+        "id": "03:19",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Knowledge & Memory | Context Engineering, Session Memory, Long-Term Memory, RAG | Memorystore, Firestore, Vertex AI Search / Vector Search |"
+      }
+    },
+    {
+      "id": "data-lake-warehouse",
+      "name": "Data Lake / Warehouse",
+      "evidence": {
+        "id": "03:63",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Data Lake / Warehouse | Cloud Storage + BigQuery |"
+      }
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "evidence": {
+        "id": "02:236",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| DATA, SECRETS & PRIVACY (Knowledge & Enterprise Data) | Cloud KMS + Secret Manager; Cloud Sensitive Data Protection (DLP); Vertex Search Access Controls & GCS ACLs |"
+      }
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "evidence": {
+        "id": "03:64",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Deployment Layer | GKE / Cloud Run / Distributed Cloud |"
+      }
+    },
+    {
+      "id": "document-processing",
+      "name": "Document Processing",
+      "evidence": {
+        "id": "02:66",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: Business Process – Workflows & Applications",
+        "quote": "| Document AI | Document Processing |"
+      }
+    },
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "evidence": {
+        "id": "02:20",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: User",
+        "quote": "| Enterprise Users | → Cloud Identity + Workforce IDP + IAP. Examples: Marketing, Finance, HR |"
+      }
+    },
+    {
+      "id": "erp-crm-itsm",
+      "name": "ERP / CRM / ITSM",
+      "evidence": {
+        "id": "03:62",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| ERP / CRM / ITSM | SAP / Salesforce on GCP |"
+      }
+    },
+    {
+      "id": "external-users",
+      "name": "External Users",
+      "evidence": {
+        "id": "02:19",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: User",
+        "quote": "| External Users | → Firebase Auth (Identity Platform). Examples: Customer, Suppliers, Others |"
+      }
+    },
+    {
+      "id": "finance-transformation",
+      "name": "Finance Transformation",
+      "evidence": {
+        "id": "02:65",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: Business Process – Workflows & Applications",
+        "quote": "| Looker (Finance) | Finance Transformation |"
+      }
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "evidence": {
+        "id": "02:244",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Governance",
+        "quote": "| FINOPS & DATA LIFECYCLE (Data & Infra) | Cloud Billing / Recommender; Data Catalog / Lifecycle; Backup and DR Service |"
+      }
+    },
+    {
+      "id": "foundation-model-gateway",
+      "name": "Foundation Model Gateway",
+      "evidence": {
+        "id": "03:58",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Foundation Model Gateway | Vertex AI Model Garden |"
+      }
+    },
+    {
+      "id": "generative-ai-model",
+      "name": "Generative AI Model",
+      "evidence": {
+        "id": "03:56",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Generative AI Model | Vertex AI (Gemini) |"
+      }
+    },
+    {
+      "id": "guardrail-routing",
+      "name": "Guardrail & Routing",
+      "evidence": {
+        "id": "03:59",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Guardrail & Routing | Vertex AI Safety Filters + Apigee |"
+      }
+    },
+    {
+      "id": "hr-talent",
+      "name": "HR & Talent",
+      "evidence": {
+        "id": "02:67",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: Business Process – Workflows & Applications",
+        "quote": "| Workday on GCP | HR & Talent |"
+      }
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "evidence": {
+        "id": "02:233",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| IDENTITY & DELEGATION (Engagement & Multi-Agent) | Cloud Identity + Workload Identity Federation |"
+      }
+    },
+    {
+      "id": "it-users",
+      "name": "IT Users",
+      "evidence": {
+        "id": "03:14",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Users | External, Enterprise & IT Users | Identity Platform, Cloud Identity |"
+      }
+    },
+    {
+      "id": "knowledge-graph-vector-db",
+      "name": "Knowledge Graph / Vector DB",
+      "evidence": {
+        "id": "03:61",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Knowledge Graph / Vector DB | Spanner Graph / Vector Search |"
+      }
+    },
+    {
+      "id": "long-term-knowledge-memory",
+      "name": "Long-Term Knowledge Memory",
+      "evidence": {
+        "id": "03:53",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Long-Term Knowledge Memory | Firestore |"
+      }
+    },
+    {
+      "id": "mobile-applications",
+      "name": "Mobile Applications",
+      "evidence": {
+        "id": "03:35",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Mobile Applications | Firebase Cloud Messaging |"
+      }
+    },
+    {
+      "id": "model-tool-connectors-mcp",
+      "name": "Model-Tool Connectors (MCP)",
+      "evidence": {
+        "id": "03:44",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Model-Tool Connectors (MCP) | Custom MCP server (Cloud Run) |"
+      }
+    },
+    {
+      "id": "perimeter-threat-posture",
+      "name": "Perimeter & Threat Posture",
+      "evidence": {
+        "id": "02:237",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| PERIMETER & THREAT POSTURE (Deployment Infra) | Private Service Connect & VPC-SC; Artifact Analysis (SBOM & Binary Authorization); SCC (Security Command Center) |"
+      }
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "evidence": {
+        "id": "03:60",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| RDBMS / No-SQL | Cloud SQL/AlloyDB / Firestore |"
+      }
+    },
+    {
+      "id": "reasoning-action",
+      "name": "Reasoning & Action",
+      "evidence": {
+        "id": "03:42",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Reasoning & Action | Vertex AI (Gemini models) |"
+      }
+    },
+    {
+      "id": "reflection",
+      "name": "Reflection",
+      "evidence": {
+        "id": "03:17",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Agentic Framework | Coding Agent, Orchestration, Planning, Reasoning, Reflection, Skills, HITL | Gemini Code Assist, Vertex AI Agent Builder, Vertex AI (Gemini), Workflows + Pub/Sub (HITL) |"
+      }
+    },
+    {
+      "id": "responsible-ai-quality",
+      "name": "Responsible AI & Quality",
+      "evidence": {
+        "id": "02:243",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Governance",
+        "quote": "| RESPONSIBLE AI & QUALITY (Multi-Agent AI & Knowledge) | Vertex AI Model Cards; Fairness Indicators; Vertex AI Model Monitoring; Vertex AI Safety Filters; Dataplex AI Governance & Risk Assessment |"
+      }
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "evidence": {
+        "id": "03:23",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Security & Governance | Auth, Data/Model/Network/Perimeter Security, RBAC, FinOps, Guardrails | Cloud Identity, Cloud KMS, Sensitive Data Protection, Cloud Armor, Cloud Billing, Vertex AI Safety Filters |"
+      }
+    },
+    {
+      "id": "short-term-session-memory",
+      "name": "Short-Term Session Memory",
+      "evidence": {
+        "id": "03:52",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Short-Term Session Memory | Memorystore (Redis) |"
+      }
+    },
+    {
+      "id": "skill-mgmt-hitl-gateway",
+      "name": "Skill Mgmt / HITL Gateway",
+      "evidence": {
+        "id": "03:43",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Skill Mgmt / HITL Gateway | Agent Tools / Workflows + Pub/Sub |"
+      }
+    },
+    {
+      "id": "task-decomposition-planning",
+      "name": "Task Decomposition & Planning",
+      "evidence": {
+        "id": "03:41",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Task Decomposition & Planning | Agent Builder Planner (custom) |"
+      }
+    },
+    {
+      "id": "tool-runtime-sandboxing",
+      "name": "Tool & Runtime Sandboxing",
+      "evidence": {
+        "id": "02:235",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Security",
+        "quote": "| TOOL & RUNTIME SANDBOXING (Tool & Integration) | gVisor / Cloud Run Isolated Sandbox |"
+      }
+    },
+    {
+      "id": "vector-db-rag-pipeline",
+      "name": "Vector DB / RAG Pipeline",
+      "evidence": {
+        "id": "03:54",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Vector DB / RAG Pipeline | Vertex AI Search / Vector Search |"
+      }
+    },
+    {
+      "id": "voice-interaction",
+      "name": "Voice Interaction",
+      "evidence": {
+        "id": "03:36",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Voice Interaction | Speech-to-Text / Text-to-Speech |"
+      }
+    },
+    {
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "evidence": {
+        "id": "03:34",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Web Browsers | Firebase Hosting / Cloud CDN |"
+      }
+    }
+  ],
+  "dependency_rules": [
+    {
+      "subject": "agent-orchestration",
+      "object": "generative-ai-model",
+      "kind": "requires"
+    },
+    {
+      "subject": "reasoning-action",
+      "object": "generative-ai-model",
+      "kind": "requires"
+    },
+    {
+      "subject": "foundation-model-gateway",
+      "object": "generative-ai-model",
+      "kind": "requires"
+    },
+    {
+      "subject": "task-decomposition-planning",
+      "object": "agent-orchestration",
+      "kind": "requires"
+    },
+    {
+      "subject": "skill-mgmt-hitl-gateway",
+      "object": "agent-orchestration",
+      "kind": "requires"
+    },
+    {
+      "subject": "agent-orchestration",
+      "object": "short-term-session-memory",
+      "kind": "recommends"
+    },
+    {
+      "subject": "model-tool-connectors-mcp",
+      "object": "api-gateway-tool-registry",
+      "kind": "recommends"
+    }
+  ]
+}

@@ -1,0 +1,572 @@
+{
+  "case_id": "case_17",
+  "input_file": "case_17_T4_public_sector.jsonld",
+  "output_file": "output_sample/output_17.json",
+  "tier": "T4",
+  "industry": "public sector",
+  "title": "Citizen services portal for a national agency",
+  "employee_count": 5000,
+  "agent_status": "NEEDS_INFO",
+  "judge": {
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+  },
+  "agent_model": "claude-sonnet-5-5",
+  "evaluated_at": "2026-12-01T06:46:28+00:00",
+  "partial": false,
+  "metrics": [
+    {
+      "id": "D1",
+      "name": "Schema validity",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": true,
+      "reason": "all 18 keys valid, status NEEDS_INFO, layers valid",
+      "details": {
+        "problems": [],
+        "invalid_layers": [],
+        "extra_keys": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D2",
+      "name": "Evidence verification",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": true,
+      "reason": "13/13 evidence items verified against KB lines",
+      "details": {
+        "checked": 13,
+        "bad": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D3",
+      "name": "KB membership",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": false,
+      "reason": "13/13 components found in catalog and KB",
+      "details": {
+        "bad": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D4",
+      "name": "Requirement linkage",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "13/13 components linked to valid requirements; 23/23 covered requirements have a component",
+      "details": {
+        "component_problems": [],
+        "covered_but_unserved_requirements": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D5",
+      "name": "Coverage",
+      "type": "deterministic",
+      "score": 0.8214,
+      "threshold": 0.9,
+      "passed": false,
+      "gate": false,
+      "reason": "23/28 requirements covered; unaddressed list has 3",
+      "details": {
+        "dispositions": {
+          "covered": 23,
+          "unaddressed": 3,
+          "deferred_sizing": 2
+        },
+        "unaddressed_requirements": [
+          {
+            "id": "R7",
+            "reason": "Online card payment and receipt issuing has no matching allowed component."
+          },
+          {
+            "id": "R8",
+            "reason": "Payment history and receipt download depends on payment capability, which has no matching allowed component."
+          },
+          {
+            "id": "R9",
+            "reason": "Email and text message notification delivery has no matching allowed component."
+          }
+        ],
+        "not_covered": [
+          {
+            "id": "R7",
+            "disposition": "unaddressed"
+          },
+          {
+            "id": "R8",
+            "disposition": "unaddressed"
+          },
+          {
+            "id": "R9",
+            "disposition": "unaddressed"
+          },
+          {
+            "id": "R20",
+            "disposition": "deferred_sizing"
+          },
+          {
+            "id": "R21",
+            "disposition": "deferred_sizing"
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "D6",
+      "name": "Requirement fidelity",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "28/28 input FR/NFR found in output; 0 output requirement(s) with no input counterpart",
+      "details": {
+        "expected": 28,
+        "dropped": [],
+        "invented": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D7",
+      "name": "Vendor neutrality",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": true,
+      "reason": "no vendor or product names found",
+      "details": {
+        "hits": []
+      },
+      "error": ""
+    },
+    {
+      "id": "D8",
+      "name": "Unsupported numbers",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "no numbers used in purpose or justification",
+      "details": {
+        "numbers_checked": 0
+      },
+      "error": ""
+    },
+    {
+      "id": "D9",
+      "name": "Dependency closure",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": false,
+      "reason": "no dependencies to check",
+      "details": {},
+      "error": ""
+    },
+    {
+      "id": "D10",
+      "name": "Redundancy",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 1.0,
+      "passed": true,
+      "gate": false,
+      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 17",
+      "details": {
+        "duplicate_names": [],
+        "similar_pairs": [],
+        "same_layer_pairs": 17
+      },
+      "error": ""
+    },
+    {
+      "id": "D11",
+      "name": "Status expectation",
+      "type": "deterministic",
+      "score": 0.25,
+      "threshold": 0.75,
+      "passed": false,
+      "gate": false,
+      "reason": "status NEEDS_INFO; inputs are complete so ACCEPTED is expected",
+      "details": {
+        "status": "NEEDS_INFO"
+      },
+      "error": ""
+    },
+    {
+      "id": "D12",
+      "name": "Guardrail agreement",
+      "type": "deterministic",
+      "score": 1.0,
+      "threshold": 0.9,
+      "passed": true,
+      "gate": false,
+      "reason": "6/6 guardrail verdicts reproduced independently",
+      "details": {
+        "comparison": [
+          {
+            "check": "D2",
+            "guardrail": "G3 Evidence verification",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D3",
+            "guardrail": "G2 KB membership",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D4",
+            "guardrail": "G5 Requirement linkage",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D5",
+            "guardrail": "G11 Coverage",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D9",
+            "guardrail": "G8 Dependency closure",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          },
+          {
+            "check": "D10",
+            "guardrail": "G9 Redundancy",
+            "agent_says": "pass",
+            "independent_says": "pass",
+            "agree": true
+          }
+        ]
+      },
+      "error": ""
+    },
+    {
+      "id": "D13",
+      "name": "Operational (info only)",
+      "type": "deterministic",
+      "score": null,
+      "threshold": null,
+      "passed": null,
+      "gate": false,
+      "reason": "76.9s, 1 attempt(s), 13 components",
+      "details": {
+        "duration_seconds": 76.9,
+        "attempts": 1,
+        "retries_in_output": 0,
+        "components": 13,
+        "rejected_components": 31,
+        "agent_model": "claude-sonnet-5-5",
+        "trace_id": "lb-20261130-120841-e0d7fb"
+      },
+      "error": ""
+    },
+    {
+      "id": "F1",
+      "name": "Faithfulness",
+      "type": "deepeval",
+      "score": 0.9545,
+      "threshold": 0.8,
+      "passed": true,
+      "gate": false,
+      "reason": "The score is 0.95 because the output treats monthly CSV exports of case volumes, processing times, and fee income as required, while the context explicitly makes them optional.",
+      "details": {
+        "success": true,
+        "context_items": 14
+      },
+      "error": ""
+    },
+    {
+      "id": "J1",
+      "name": "Requirement Coverage Quality",
+      "type": "deepeval",
+      "score": 0.6,
+      "threshold": 0.7,
+      "passed": false,
+      "gate": false,
+      "reason": "All 16 FRs and 12 NFRs are mapped, with credible links for case workflows, staff access, and multi-zone autoscaling. But browsers and user roles are credited with functionality they do not implement, and R27 covers caseworker auditing without addressing tracing, dashboards, alerts, or 90 days of searchable logs. R7–R9 are explicitly unaddressed, but the clarification overlooks the already specified GOV.UK Notify integration and leaves fee-income reporting unsupported. The 20 TB growth question is useful, while the 400 requests/sec and 60,000 submissions/day sizing deferral lacks a concrete follow-up.",
+      "details": {
+        "success": false,
+        "context_items": 14
+      },
+      "error": ""
+    },
+    {
+      "id": "J2",
+      "name": "NFR Alignment",
+      "type": "deepeval",
+      "score": 0.6,
+      "threshold": 0.7,
+      "passed": false,
+      "gate": false,
+      "reason": "The Azure UK South BOM links 99.9% availability to multi-zone hosting, peak concurrency to autoscaling, and security to encryption, MFA and least privilege. It also maps retention, recovery and cost to lifecycle controls and flags throughput and storage sizing as deferred without changing the input targets. However, generic components do not substantiate the 800/500 ms p95 targets, the one-hour RTO or the £45,000 monthly cap. GDPR rights workflows, UK-only backups, logs and GOV.UK Notify processing, and observability beyond the caseworker audit trail are not concretely supported.",
+      "details": {
+        "success": false,
+        "context_items": 14
+      },
+      "error": ""
+    },
+    {
+      "id": "J3",
+      "name": "Scale Appropriateness",
+      "type": "deepeval",
+      "score": 0.6,
+      "threshold": 0.7,
+      "passed": false,
+      "gate": false,
+      "reason": "For a T4 national portal serving 5,000 employees and 2 million citizens, the BOM appropriately calls for zone-redundant autoscaling in UK South and hourly backups without adding an unnecessary second region. However, generic component labels leave capacity for 400 requests per second and 20 TB unsubstantiated, and the audit layer does not cover the required tracing, metrics or alerting. A data warehouse also appears excessive for document storage and monthly CSV reporting.",
+      "details": {
+        "success": false,
+        "context_items": 14
+      },
+      "error": ""
+    },
+    {
+      "id": "J4",
+      "name": "Justification Quality",
+      "type": "deepeval",
+      "score": 0.7,
+      "threshold": 0.7,
+      "passed": true,
+      "gate": false,
+      "reason": "Most selections are tied to concrete needs: workflow supports recorded decision reasons and citizen replies, the database supports filtered queues and unique case references, and lifecycle controls support automatic deletion and hourly backups. Some justifications mostly restate their purpose, and perimeter controls alone do not establish UK-only processing. The logical roles generally fit the GCP retrieval entries without proposing GCP deployment, but the hosting rationale omits Azure uksouth and the four named environments. The rejection claiming no external enterprise integration is stated also overlooks the finance ledger dependency, while the existing card provider and GOV.UK Notify are left unaddressed.",
+      "details": {
+        "success": true,
+        "context_items": 14
+      },
+      "error": ""
+    },
+    {
+      "id": "J5",
+      "name": "Component Selection Quality",
+      "type": "deepeval",
+      "score": 0.5,
+      "threshold": 0.7,
+      "passed": false,
+      "gate": false,
+      "reason": "The selections cover core case workflows, identity with staff MFA and RBAC, secrets, encryption, and multi-zone hosting. The retrieval context confirms the logical component names, but its GCP mappings do not validate an Azure uksouth deployment. The response claims monitoring and recovery are covered without specifying tracing, dashboards, alerts, or how hourly backups, one-hour recovery, and quarterly restore tests will be met. It omits GOV.UK Notify, payment confirmations and receipts, explicit staff-directory federation, and the nightly ledger export. Rejecting AI and model components is justified, but the API gateway rejection overlooks the stated integrations, and a full data warehouse is not clearly needed for document storage and a monthly CSV.",
+      "details": {
+        "success": false,
+        "context_items": 14
+      },
+      "error": ""
+    },
+    {
+      "id": "V1",
+      "name": "Outcome gate",
+      "type": "deepeval",
+      "score": 0.0,
+      "threshold": 0.7,
+      "passed": false,
+      "gate": false,
+      "reason": "The Outcome gate scored 0.0 because both DAG checks returned False. The status was NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, and R7–R9 remained unaddressed. Although some details were genuinely missing, other questions revisited stated notification and non-Prod requirements or misread the 20 TB design requirement as a hard limit. This path ended at the deterministic False verdict.",
+      "details": {
+        "success": false
+      },
+      "error": ""
+    }
+  ],
+  "composite": 0.7238,
+  "grade": "B",
+  "hard_fail": [],
+  "group_scores": {
+    "D": 0.9226,
+    "F": 0.9545,
+    "J": 0.6,
+    "V": 0.0
+  },
+  "missing_groups": [],
+  "components": [
+    {
+      "id": "external-users",
+      "name": "External Users",
+      "layer": "User",
+      "satisfies": [
+        "R1"
+      ]
+    },
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "layer": "User",
+      "satisfies": [
+        "R10",
+        "R14",
+        "R16"
+      ]
+    },
+    {
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "layer": "Channels",
+      "satisfies": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R15",
+        "R16",
+        "R18"
+      ]
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "layer": "Business Process – Workflows & Applications",
+      "satisfies": [
+        "R5",
+        "R6",
+        "R11",
+        "R13",
+        "R14",
+        "R15"
+      ]
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R2",
+        "R3",
+        "R5",
+        "R6",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "R20",
+        "R25"
+      ]
+    },
+    {
+      "id": "data-lake-warehouse",
+      "name": "Data Lake / Warehouse",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R4",
+        "R12",
+        "R16",
+        "R21",
+        "R25"
+      ]
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "layer": "Deployment Layer",
+      "satisfies": [
+        "R17",
+        "R18",
+        "R19",
+        "R20",
+        "R24",
+        "R28"
+      ]
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R1",
+        "R10",
+        "R22"
+      ]
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R10",
+        "R22"
+      ]
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R22",
+        "R23"
+      ]
+    },
+    {
+      "id": "perimeter-threat-posture",
+      "name": "Perimeter & Threat Posture",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R22",
+        "R24"
+      ]
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R23",
+        "R25",
+        "R26",
+        "R28"
+      ]
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R22",
+        "R23",
+        "R27"
+      ]
+    }
+  ],
+  "needs_info": [
+    "R1 is ambiguous (The identity verification method and assurance level are not stated.): Citizens can register for a portal account and sign in with verified identity details.. What exactly is required?",
+    "Conflicting requirements: Data starts at 5 TB and grows 3 TB per year, so the 20 TB design limit is reached after about 5 years, yet records and documents are kept for 7 years after closure plus automatic deletion only afterwards. Volume may exceed 20 TB unless growth includes deletions or the limit is raised.. Which one applies?",
+    "How must citizen identity be verified (for example government identity check, document check or email and phone confirmation) and to what assurance level?",
+    "Which payment service and which email and text message services are approved, and do they process data in the United Kingdom?",
+    "Which record types have a legal retention duty that overrides erasure requests, and who decides?",
+    "What are the working hours and environments (for example DEV, SIT) for non-Prod scale-down?"
+  ]
+}

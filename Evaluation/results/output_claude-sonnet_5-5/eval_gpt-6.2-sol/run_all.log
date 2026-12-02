@@ -1,0 +1,213 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[01/32] case_01 skipped (exists)
+[02/32] case_02 status=NEEDS_INFO composite=0.7181 grade=FAIL failed=['D1', 'D5', 'D11', 'J3', 'J5', 'V1'] errors=-
+[03/32] case_03 status=NEEDS_INFO composite=0.7953 grade=B failed=['D5', 'D11', 'J2', 'J3', 'V1'] errors=-
+[04/32] case_04 status=NEEDS_INFO composite=0.6599 grade=FAIL failed=['D1', 'D5', 'D7', 'D11', 'J1', 'J2', 'J5', 'V1'] errors=-
+[05/32] case_05 status=NEEDS_INFO composite=0.7565 grade=B failed=['D11', 'J2', 'J3', 'J5', 'V1'] errors=-
+[06/32] case_06 status=REJECTED composite=0.5126 grade=C failed=['D4', 'D11', 'V1'] errors=-
+[07/32] case_07 status=NEEDS_INFO composite=0.7637 grade=B failed=['D11', 'J3', 'J5', 'V1'] errors=-
+[08/32] case_08 status=NEEDS_INFO composite=0.7092 grade=B failed=['D5', 'D11', 'J1', 'J3', 'J5', 'V1'] errors=['J2']
+[09/32] case_09 status=NEEDS_INFO composite=0.7786 grade=B failed=['D11', 'J2', 'V1'] errors=-
+[10/32] case_10 status=NEEDS_INFO composite=0.6932 grade=FAIL failed=['D1', 'D7', 'D11', 'J5', 'V1'] errors=-
+[11/32] case_11 status=NEEDS_INFO composite=0.7416 grade=B failed=['D5', 'D11', 'J2', 'J3', 'J5', 'V1'] errors=-
+[12/32] case_12 status=NEEDS_INFO composite=0.6589 grade=FAIL failed=['D1', 'D5', 'D6', 'D11', 'J1', 'J2', 'J3', 'J5', 'V1'] errors=-
+[13/32] case_13 status=NEEDS_INFO composite=0.7266 grade=B failed=['D5', 'D11', 'J1', 'J2', 'J3', 'J5', 'V1'] errors=-
+[14/32] case_14 status=NEEDS_INFO composite=0.7528 grade=B failed=['D5', 'D11', 'J1', 'J2', 'J5', 'V1'] errors=-
+[15/32] case_15 status=NEEDS_INFO composite=0.7665 grade=B failed=['D11', 'J5', 'V1'] errors=-
+[16/32] case_16 status=NEEDS_INFO composite=0.7616 grade=B failed=['D5', 'D11', 'J3', 'J5', 'V1'] errors=-
+[17/32] case_17 status=NEEDS_INFO composite=0.7238 grade=B failed=['D5', 'D11', 'J1', 'J2', 'J3', 'J5', 'V1'] errors=-
+[18/32] case_18 status=NEEDS_INFO composite=0.6763 grade=FAIL failed=['D1', 'D11', 'J1', 'J2', 'J3', 'J5', 'V1'] errors=-
+[19/32] case_19 status=REJECTED composite=0.3111 grade=D failed=['D5', 'D6', 'D11', 'V1'] errors=-
+[20/32] case_20 status=REJECTED composite=0.3111 grade=D failed=['D5', 'D6', 'D11', 'V1'] errors=-
+[21/32] case_21 status=NEEDS_INFO composite=0.6726 grade=FAIL failed=['D1', 'D5', 'D11', 'J1', 'J2', 'J3', 'J5', 'V1'] errors=-
+[22/32] case_22 status=NEEDS_INFO composite=0.7353 grade=B failed=['D11', 'J1', 'J3', 'J5', 'V1'] errors=-
+[23/32] case_23 status=NEEDS_INFO composite=0.7493 grade=FAIL failed=['D1', 'D11', 'V1'] errors=-
+[24/32] case_24 status=NEEDS_INFO composite=0.7124 grade=FAIL failed=['D1', 'D5', 'D11', 'J1', 'J3', 'J5', 'V1'] errors=-
+[25/32] case_25 status=NEEDS_INFO composite=0.7635 grade=B failed=['D11', 'J3', 'J5', 'V1'] errors=-
+[26/32] case_26 status=NEEDS_INFO composite=0.7331 grade=B failed=['D11', 'J3', 'J5', 'V1'] errors=-
+[27/32] case_27 status=NEEDS_INFO composite=0.7106 grade=B failed=['D5', 'D11', 'J1', 'J2', 'J3', 'J5', 'V1'] errors=-
+[28/32] case_28 status=NEEDS_INFO composite=0.7421 grade=B failed=['D5', 'D11', 'J1', 'J3', 'J5', 'V1'] errors=-
+[29/32] case_29 status=REJECTED composite=0.3111 grade=D failed=['D5', 'D6', 'D11', 'V1'] errors=-
+[30/32] case_30 status=MISSING composite=0.0 grade=FAIL failed=['D1', 'D5', 'D6', 'D11'] errors=['D3', 'D12']
+[31/32] case_31 status=NEEDS_INFO composite=0.676 grade=FAIL failed=['D1', 'D11', 'J1', 'J2', 'J3', 'J4', 'J5', 'V1'] errors=-
+[32/32] case_32 status=MISSING composite=0.0 grade=FAIL failed=['D1', 'D5', 'D6', 'D11'] errors=['D3', 'D12']
+
+Saved 32 case result(s) to C:\Users\PatelNavinbhai\Desktop\Parent\BOM_LOGICAL_AGENT\Evaluation\results\eval_results.json

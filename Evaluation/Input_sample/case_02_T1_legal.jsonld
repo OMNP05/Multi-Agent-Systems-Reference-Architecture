@@ -1,0 +1,360 @@
+{
+  "@context": {
+    "@vocab": "https://example.invalid/agentic-bom#"
+  },
+  "@type": "Agent1Output",
+  "@id": "urn:run:0f4cf893043d4a5ca17e4cebf9969183:requirements-and-flow",
+  "schema_version": "1.0",
+  "agent": {
+    "name": "requirements-and-flow",
+    "version": "1.0.0",
+    "model": "claude-sonnet-5-5"
+  },
+  "request_id": "0f4cf893043d4a5ca17e4cebf9969183",
+  "version": 1,
+  "status": "draft",
+  "created_at": "2026-11-30T10:07:52+00:00",
+  "inputs_digest": "sha256:fa8dbaade46d64c52122436212d87753c1bad66a7df89a1e255168d6fe3e3dff",
+  "depends_on": [],
+  "cloud_provider": "azure",
+  "region": "uksouth",
+  "environments": [
+    "Dev",
+    "Prod"
+  ],
+  "validation": {
+    "status": "valid",
+    "issues": [],
+    "llm_calls": 2
+  },
+  "content": {
+    "requirements": {
+      "summary": "Build a contract review pipeline for a 50-person boutique law firm that extracts parties, dates, obligations and risk clauses from uploaded client contracts and attaches the results to the matter in Clio, hosted on Azure in uksouth with Dev and Prod environments.",
+      "functional": [
+        {
+          "id": "FR-1",
+          "text": "Allow a lawyer or paralegal to upload a client contract in PDF or Word format and link it to a Clio matter chosen from a list of open matters.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "upload client contracts"
+          }
+        },
+        {
+          "id": "FR-2",
+          "text": "Convert scanned contract pages into searchable text so that scanned and digital contracts are processed in the same way.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "upload client contracts"
+          }
+        },
+        {
+          "id": "FR-3",
+          "text": "Extract the names and roles of all parties to each contract.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "extract parties, dates, obligations and risk clauses"
+          }
+        },
+        {
+          "id": "FR-4",
+          "text": "Extract key dates from each contract, including effective date, term, renewal date, notice deadlines and termination date.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "extract parties, dates, obligations"
+          }
+        },
+        {
+          "id": "FR-5",
+          "text": "Extract obligations from each contract and record for each one the responsible party, the action required and any deadline.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "dates, obligations and risk clauses"
+          }
+        },
+        {
+          "id": "FR-6",
+          "text": "Identify risk clauses such as unlimited liability, indemnity, automatic renewal, exclusivity and unilateral termination, and assign each a risk level of high, medium or low.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "obligations and risk clauses"
+          }
+        },
+        {
+          "id": "FR-7",
+          "text": "Show every extracted item next to the source passage in the contract so that a lawyer can check it.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "extract parties, dates, obligations and risk clauses"
+          }
+        },
+        {
+          "id": "FR-8",
+          "text": "Let a lawyer correct, accept or reject each extracted item before the results are attached to the matter.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "attach the results to the matter"
+          }
+        },
+        {
+          "id": "FR-9",
+          "text": "Attach the approved results and the original contract to the selected matter in Clio as a structured summary note and a document.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "attach the results to the matter in its practice management system"
+          }
+        },
+        {
+          "id": "FR-10",
+          "text": "Show the processing status of each uploaded contract as queued, processing, awaiting review, attached or failed.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "upload client contracts"
+          }
+        }
+      ],
+      "non_functional": [
+        {
+          "id": "NFR-1",
+          "text": "The service must reach 99.5% monthly availability during working hours of 07:00 to 19:00 UK time on weekdays.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "50-person law firm"
+          }
+        },
+        {
+          "id": "NFR-2",
+          "text": "All client documents and extracted data must be stored and processed only in the United Kingdom.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "must stay in the United Kingdom"
+          }
+        },
+        {
+          "id": "NFR-3",
+          "text": "Client documents and extracted results must be kept for seven years from the matter close date and then deleted within 30 days.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "kept for seven years"
+          }
+        },
+        {
+          "id": "NFR-4",
+          "text": "The service must comply with GDPR, including a record of processing, support for data subject access and erasure requests within 30 days, and no use of client documents to train external models.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "client documents"
+          }
+        },
+        {
+          "id": "NFR-5",
+          "text": "Data must be encrypted in transit with TLS 1.2 or higher and at rest with AES-256, users must sign in with multi-factor authentication, and access must be limited to staff assigned to the matter.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "client contracts"
+          }
+        },
+        {
+          "id": "NFR-6",
+          "text": "Backups must give an RPO of 24 hours and an RTO of 8 hours, and backups must also stay in the United Kingdom.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "must stay in the United Kingdom"
+          }
+        },
+        {
+          "id": "NFR-7",
+          "text": "Processing of a contract of up to 50 pages must finish within 3 minutes at p95, and page loads and status checks must respond within 2 seconds at p95.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "upload client contracts"
+          }
+        },
+        {
+          "id": "NFR-8",
+          "text": "The service must support 15 concurrent users and a peak of 3 requests per second, and must queue uploads when more than 5 contracts arrive at once.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "50-person law firm"
+          }
+        },
+        {
+          "id": "NFR-9",
+          "text": "The service must store up to 40 GB of documents and results in the first year, with growth of up to 15 GB per year and a total of no more than 100 GB over the seven-year retention period.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "kept for seven years"
+          }
+        },
+        {
+          "id": "NFR-10",
+          "text": "Every upload, view, correction and attachment action must be written to an audit log kept for seven years, and failures must raise an alert to the firm's IT contact within 15 minutes.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "client documents"
+          }
+        },
+        {
+          "id": "NFR-11",
+          "text": "Running cost for both environments must stay below 1,500 GBP per month.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "50-person law firm"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "id": "C-1",
+          "text": "Deploy on Azure.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-2",
+          "text": "Use the uksouth region.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-3",
+          "text": "Provide a Dev environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-4",
+          "text": "Provide a Prod environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-5",
+          "text": "Keep all client documents in the United Kingdom and retain them for seven years.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "must stay in the United Kingdom and be kept for seven years"
+          }
+        },
+        {
+          "id": "C-6",
+          "text": "Comply with GDPR for all personal data in client contracts.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "client documents"
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "D-1",
+          "text": "Integration with Clio through its REST API to read open matters and to write document uploads and summary notes to the selected matter.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "practice management system"
+          }
+        },
+        {
+          "id": "D-2",
+          "text": "Integration with the firm's existing staff identity directory through single sign-on so that users sign in with their firm accounts.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "50-person law firm"
+          }
+        },
+        {
+          "id": "D-3",
+          "text": "Contract files received by file upload from the firm's staff in PDF or Word format, with a maximum size of 50 MB per file.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "upload client contracts"
+          }
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "A-1",
+          "text": "The cloud provider, region and environments given in the request header are binding constraints.",
+          "reason": "They were stated outside the use case and NFR text, so no quote can be cited."
+        },
+        {
+          "id": "A-2",
+          "text": "The firm already uses Clio as its practice management system and holds an account with API access.",
+          "reason": "The brief states that results are attached to the matter in the firm's practice management system, which is Clio."
+        },
+        {
+          "id": "A-3",
+          "text": "Contracts are written in English.",
+          "reason": "The firm is a UK boutique law firm that reviews English-language client contracts."
+        }
+      ]
+    }
+  }
+}

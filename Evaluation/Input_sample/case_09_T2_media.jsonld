@@ -1,0 +1,335 @@
+{
+  "@context": {
+    "@vocab": "https://example.invalid/agentic-bom#"
+  },
+  "@type": "Agent1Output",
+  "@id": "urn:run:83a3a20749984cb291668318e6b7d1eb:requirements-and-flow",
+  "schema_version": "1.0",
+  "agent": {
+    "name": "requirements-and-flow",
+    "version": "1.0.0",
+    "model": "claude-sonnet-5-5"
+  },
+  "request_id": "83a3a20749984cb291668318e6b7d1eb",
+  "version": 1,
+  "status": "draft",
+  "created_at": "2026-11-30T10:10:50+00:00",
+  "inputs_digest": "sha256:a1f93f6a199caf7e547211829d0888866a2a7697055ea6de6a1ed192f044d7af",
+  "depends_on": [],
+  "cloud_provider": "aws",
+  "region": "eu-west-1",
+  "environments": [
+    "Dev",
+    "Prod"
+  ],
+  "validation": {
+    "status": "valid",
+    "issues": [],
+    "llm_calls": 2
+  },
+  "content": {
+    "requirements": {
+      "summary": "Build an audience analytics lake for a regional publisher with 250 employees that combines web, newsletter and subscription data, produces daily audience reports and synchronises campaign results with HubSpot. Deployed on AWS in eu-west-1 with Dev and Prod environments.",
+      "functional": [
+        {
+          "id": "FR-1",
+          "text": "Ingest web analytics events into the analytics store at least every hour.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "combine web, newsletter and subscription data"
+          }
+        },
+        {
+          "id": "FR-2",
+          "text": "Ingest newsletter send, open and click data into the analytics store at least once per day.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "web, newsletter and subscription data"
+          }
+        },
+        {
+          "id": "FR-3",
+          "text": "Ingest subscription data, including sign-ups, renewals and cancellations, into the analytics store at least once per day.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "subscription data in one analytics store"
+          }
+        },
+        {
+          "id": "FR-4",
+          "text": "Link web, newsletter and subscription records for the same reader through a shared reader identifier.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "combine web, newsletter and subscription data in one analytics store"
+          }
+        },
+        {
+          "id": "FR-5",
+          "text": "Produce a daily audience report covering page views, unique readers, newsletter engagement and subscription changes, available to editors by 07:00 local time.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "daily audience reports"
+          }
+        },
+        {
+          "id": "FR-6",
+          "text": "Allow editors and marketers to view audience reports and filter them by date range, content section and channel.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Editors and marketers need daily audience reports"
+          }
+        },
+        {
+          "id": "FR-7",
+          "text": "Calculate campaign results, including sends, opens, clicks and resulting subscriptions, for each marketing campaign.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "campaign results"
+          }
+        },
+        {
+          "id": "FR-8",
+          "text": "Synchronise campaign results to HubSpot once per day.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "campaign results synchronised with the company CRM"
+          }
+        },
+        {
+          "id": "FR-9",
+          "text": "Record the outcome of each daily synchronisation to HubSpot and show failed records to marketers for correction.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "campaign results synchronised with the company CRM"
+          }
+        },
+        {
+          "id": "FR-10",
+          "text": "Allow marketers to export any audience report as a CSV file.",
+          "priority": "could",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Editors and marketers need daily audience reports"
+          }
+        }
+      ],
+      "non_functional": [
+        {
+          "id": "NFR-1",
+          "text": "Store up to 200 GB of combined data at launch, with growth of up to 5 GB per month.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "one analytics store"
+          }
+        },
+        {
+          "id": "NFR-2",
+          "text": "Retain raw event data for 24 months and aggregated report data for 5 years, then delete it automatically.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "one analytics store"
+          }
+        },
+        {
+          "id": "NFR-3",
+          "text": "Process the daily ingestion and reporting run within 2 hours, and handle a peak of 10 requests per second from up to 50 concurrent report users.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "daily audience reports"
+          }
+        },
+        {
+          "id": "NFR-4",
+          "text": "Return interactive report views within 5 seconds at p95 and reach 99.5% monthly availability for report access in Prod.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "Editors and marketers need daily audience reports"
+          }
+        },
+        {
+          "id": "NFR-5",
+          "text": "Keep the monthly running cost of Prod below USD 3,000 and of Dev below USD 500.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "regional publisher with 250 employees"
+          }
+        },
+        {
+          "id": "NFR-6",
+          "text": "Encrypt all data at rest and in transit, require role-based access with multi-factor sign-in for all 250 users, and restrict reader-level personal data to authorised marketing and data staff.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "subscription data"
+          }
+        },
+        {
+          "id": "NFR-7",
+          "text": "Back up all stored data daily to meet a recovery point objective of 12 hours and a recovery time objective of 4 hours.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "one analytics store"
+          }
+        },
+        {
+          "id": "NFR-8",
+          "text": "Log every ingestion run, report build and HubSpot synchronisation, and alert the data team within 15 minutes when a run fails or is more than 1 hour late.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "daily audience reports and campaign results synchronised"
+          }
+        },
+        {
+          "id": "NFR-9",
+          "text": "Define all environment configuration as versioned code and deploy changes from Dev to Prod through a documented, repeatable process that a team of 2 engineers can maintain.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "regional publisher with 250 employees"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "id": "C-1",
+          "text": "Deploy on AWS.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-2",
+          "text": "Use the eu-west-1 region.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-3",
+          "text": "Provide a Dev environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-4",
+          "text": "Provide a Prod environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-5",
+          "text": "Keep all stored reader data inside the eu-west-1 region.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "D-1",
+          "text": "Campaign results are sent to HubSpot, the company CRM, through its API once per day.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "synchronised with the company CRM"
+          }
+        },
+        {
+          "id": "D-2",
+          "text": "Web analytics events are received from the publisher's website as an hourly file or event feed.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "web, newsletter and subscription data"
+          }
+        },
+        {
+          "id": "D-3",
+          "text": "Newsletter send and engagement data are received from the newsletter platform through its API once per day.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "web, newsletter and subscription data"
+          }
+        },
+        {
+          "id": "D-4",
+          "text": "Subscription data are read from the subscription management database through a daily export file.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "subscription data"
+          }
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "A-1",
+          "text": "The cloud provider, region and environments given in the request header are binding constraints.",
+          "reason": "They were stated outside the use case and NFR text, so no quote can be cited."
+        },
+        {
+          "id": "A-2",
+          "text": "HubSpot is the existing company CRM and the publisher already holds an account with API access.",
+          "reason": "The brief states that campaign results are synchronised with the company CRM."
+        }
+      ]
+    }
+  }
+}

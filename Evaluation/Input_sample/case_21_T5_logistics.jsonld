@@ -1,0 +1,453 @@
+{
+  "@context": {
+    "@vocab": "https://example.invalid/agentic-bom#"
+  },
+  "@type": "Agent1Output",
+  "@id": "urn:run:8d0ad488d1ce45ec8fd16ca21b639cc1:requirements-and-flow",
+  "schema_version": "1.0",
+  "agent": {
+    "name": "requirements-and-flow",
+    "version": "1.0.0",
+    "model": "claude-sonnet-5-5"
+  },
+  "request_id": "8d0ad488d1ce45ec8fd16ca21b639cc1",
+  "version": 1,
+  "status": "draft",
+  "created_at": "2026-11-30T10:18:08+00:00",
+  "inputs_digest": "sha256:f00c7127dfca9d05d8382e298e8bd72f6429cb501f312dcd78b670eb55fb4fb3",
+  "depends_on": [],
+  "cloud_provider": "aws",
+  "region": "ap-southeast-1",
+  "environments": [
+    "Dev",
+    "SIT",
+    "UAT",
+    "Prod",
+    "DR"
+  ],
+  "validation": {
+    "status": "valid",
+    "issues": [],
+    "llm_calls": 2
+  },
+  "content": {
+    "requirements": {
+      "summary": "Collect continuous location, temperature and door-sensor telemetry from 150,000 trucks and containers for a freight company with 25,000 employees, giving dispatchers live positions and cold-chain breach alerts, on AWS in ap-southeast-1 across Dev, SIT, UAT, Prod and DR environments.",
+      "functional": [
+        {
+          "id": "FR-1",
+          "text": "Receive location readings (latitude, longitude, speed and heading) continuously from every registered truck and container device and store each reading with its device timestamp.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "location, temperature and door-sensor data"
+          }
+        },
+        {
+          "id": "FR-2",
+          "text": "Receive temperature readings from every refrigerated truck and container and store each reading with its device timestamp.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "location, temperature and door-sensor data"
+          }
+        },
+        {
+          "id": "FR-3",
+          "text": "Receive door open and door close events from door sensors and store each event with its device timestamp and asset identifier.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "door-sensor data from 150,000 trucks and containers"
+          }
+        },
+        {
+          "id": "FR-4",
+          "text": "Authenticate every device with its own credential and reject readings from unregistered or revoked devices.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "150,000 trucks and containers collected continuously"
+          }
+        },
+        {
+          "id": "FR-5",
+          "text": "Validate each reading for format and plausible value ranges, discard duplicate readings from the same device and timestamp, and record rejected readings with a reason code.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "collected continuously"
+          }
+        },
+        {
+          "id": "FR-6",
+          "text": "Accept readings that arrive up to 24 hours late after a loss of device connectivity and place them in correct time order in the asset history.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "collected continuously"
+          }
+        },
+        {
+          "id": "FR-7",
+          "text": "Show dispatchers a live map with the current position of each asset, refreshed automatically without a manual page reload.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Dispatchers need live positions"
+          }
+        },
+        {
+          "id": "FR-8",
+          "text": "Let dispatchers filter and search assets on the live map by asset identifier, fleet, route, customer, cargo type and alert state.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Dispatchers need live positions"
+          }
+        },
+        {
+          "id": "FR-9",
+          "text": "Raise a cold-chain breach alert when an asset's temperature stays outside its configured range for longer than the configured duration.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "alerts for cold-chain breaches"
+          }
+        },
+        {
+          "id": "FR-10",
+          "text": "Raise a door alert when a door of a refrigerated asset stays open longer than the configured duration while the asset is in transit.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "door-sensor data"
+          }
+        },
+        {
+          "id": "FR-11",
+          "text": "Deliver each alert to the dispatcher dashboard and by email and text message to the dispatchers responsible for the asset.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "alerts for cold-chain breaches"
+          }
+        },
+        {
+          "id": "FR-12",
+          "text": "Let a dispatcher acknowledge an alert, assign it to a colleague and record the action taken, with the alert state and time of each change kept in its history.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Dispatchers need live positions and alerts"
+          }
+        },
+        {
+          "id": "FR-13",
+          "text": "Let authorised administrators configure temperature ranges and breach durations per cargo type, applying changes to new readings within 1 minute.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "alerts for cold-chain breaches"
+          }
+        },
+        {
+          "id": "FR-14",
+          "text": "Show the location trail, temperature chart and door events of any asset for any time range within the retention period.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "location, temperature and door-sensor data"
+          }
+        },
+        {
+          "id": "FR-15",
+          "text": "Produce a cold-chain report per shipment, downloadable as PDF and CSV, listing the temperature record, breaches and door events from pickup to delivery.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "alerts for cold-chain breaches"
+          }
+        },
+        {
+          "id": "FR-16",
+          "text": "Link each asset to its current shipment, route and customer using shipment assignments received from Oracle Transportation Management, refreshed at least every 5 minutes.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "freight company with 25,000 employees"
+          }
+        },
+        {
+          "id": "FR-17",
+          "text": "Send each cold-chain breach and its resolution to Oracle Transportation Management so the shipment record shows the breach status.",
+          "priority": "could",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "alerts for cold-chain breaches"
+          }
+        }
+      ],
+      "non_functional": [
+        {
+          "id": "NFR-1",
+          "text": "Availability: telemetry ingestion, the live map and alert delivery are available 99.95% of each calendar month in Prod, which allows at most 21.9 minutes of downtime per month.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "collected continuously"
+          }
+        },
+        {
+          "id": "NFR-2",
+          "text": "Throughput: ingest a sustained 2,500 readings per second (150,000 devices each reporting once per minute) and a peak of 5,000 readings per second with no loss of accepted readings.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "150,000 trucks and containers"
+          }
+        },
+        {
+          "id": "NFR-3",
+          "text": "Scalability: support 150,000 devices today and 180,000 devices after 12 months (20% fleet growth), 5,000 concurrent dispatcher sessions and 1,000 dashboard requests per second, scaling capacity out automatically within 5 minutes of load increase and without changes to the design.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "25,000 employees"
+          }
+        },
+        {
+          "id": "NFR-4",
+          "text": "Data volume: handle about 54 GB of new telemetry per day (2,500 readings per second at 250 bytes each) and provision for 25 TB of total stored data, including indexes and derived data, at 12 months of retention with 20% fleet growth.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "collected continuously"
+          }
+        },
+        {
+          "id": "NFR-5",
+          "text": "Retention: keep 90 days of telemetry available for queries answered in under 2 seconds at p95, keep 12 months of telemetry in lower-cost storage retrievable within 15 minutes, and delete telemetry older than 12 months.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "location, temperature and door-sensor data"
+          }
+        },
+        {
+          "id": "NFR-6",
+          "text": "Latency: a new position appears on the live map within 5 seconds at p95 after the platform receives it, a cold-chain breach alert reaches the dashboard within 10 seconds at p95 after the breaching reading is received, and dashboard requests complete within 500 ms at p95.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "live positions and alerts for cold-chain breaches"
+          }
+        },
+        {
+          "id": "NFR-7",
+          "text": "Backup and recovery: recovery point objective of 15 minutes and recovery time objective of 30 minutes, met by a DR environment kept in sync with Prod and a failover test run twice a year.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "collected continuously"
+          }
+        },
+        {
+          "id": "NFR-8",
+          "text": "Security: encrypt all data in transit with TLS 1.2 or higher and at rest with AES-256, give each device a unique credential that can be revoked within 5 minutes, require multi-factor sign-in and role-based access for dispatchers and administrators, and keep an audit log of configuration changes and alert actions for 12 months.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "150,000 trucks and containers"
+          }
+        },
+        {
+          "id": "NFR-9",
+          "text": "Observability: capture metrics, logs and traces for every pipeline stage, show ingestion delay and rejected-reading rate on a live dashboard, and notify the on-call team within 2 minutes when ingestion delay exceeds 60 seconds or no readings arrive for 5 minutes.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "collected continuously"
+          }
+        },
+        {
+          "id": "NFR-10",
+          "text": "Cost: keep the Prod monthly run cost at or below USD 60,000 (USD 0.40 per device), keep the combined run cost of Dev, SIT, UAT and DR at or below 40% of Prod, and report cost per environment every month.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "150,000 trucks and containers"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "id": "C-1",
+          "text": "Deploy on AWS.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-2",
+          "text": "Use the ap-southeast-1 region.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-3",
+          "text": "Provide a Dev environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-4",
+          "text": "Provide a SIT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-5",
+          "text": "Provide a UAT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-6",
+          "text": "Provide a Prod environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-7",
+          "text": "Provide a DR environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "D-1",
+          "text": "Read shipment, route and customer assignments for each asset from Oracle Transportation Management through its REST API, polled at least every 5 minutes.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "freight company with 25,000 employees"
+          }
+        },
+        {
+          "id": "D-2",
+          "text": "Write cold-chain breach and resolution events to Oracle Transportation Management through its REST API so shipment records show breach status.",
+          "priority": "could",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "alerts for cold-chain breaches"
+          }
+        },
+        {
+          "id": "D-3",
+          "text": "Receive telemetry as event messages sent over the cellular network by the sensor devices installed on the 150,000 trucks and containers.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "150,000 trucks and containers"
+          }
+        },
+        {
+          "id": "D-4",
+          "text": "Sign dispatchers and administrators in through the company's existing corporate identity provider using single sign-on.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Dispatchers need live positions"
+          }
+        },
+        {
+          "id": "D-5",
+          "text": "Send alert emails and text messages through the company's existing email and messaging gateways using their APIs.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "alerts for cold-chain breaches"
+          }
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "A-1",
+          "text": "The cloud provider, region and environments given in the request header are binding constraints.",
+          "reason": "They were stated outside the use case and NFR text, so no quote can be cited."
+        },
+        {
+          "id": "A-2",
+          "text": "Each device sends one combined reading per minute of about 250 bytes, which gives 2,500 readings per second across 150,000 devices.",
+          "reason": "This reporting rate sizes the throughput and data volume targets."
+        },
+        {
+          "id": "A-3",
+          "text": "The fleet grows 20% over 12 months, from 150,000 to 180,000 devices.",
+          "reason": "This growth rate sizes the scalability and storage targets."
+        }
+      ]
+    }
+  }
+}

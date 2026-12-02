@@ -1,0 +1,427 @@
+{
+  "@context": {
+    "@vocab": "https://example.invalid/agentic-bom#"
+  },
+  "@type": "Agent1Output",
+  "@id": "urn:run:e1af0e36cb01409eb951aeea0bbb3552:requirements-and-flow",
+  "schema_version": "1.0",
+  "agent": {
+    "name": "requirements-and-flow",
+    "version": "1.0.0",
+    "model": "claude-sonnet-5-5"
+  },
+  "request_id": "e1af0e36cb01409eb951aeea0bbb3552",
+  "version": 1,
+  "status": "draft",
+  "created_at": "2026-11-30T10:11:32+00:00",
+  "inputs_digest": "sha256:1cc92ff2e9491279b32d8ba934b9c49a5664fbe1a1bb5184d0d60f1cfa0999c7",
+  "depends_on": [],
+  "cloud_provider": "azure",
+  "region": "northeurope",
+  "environments": [
+    "Dev",
+    "SIT",
+    "UAT",
+    "Prod"
+  ],
+  "validation": {
+    "status": "valid",
+    "issues": [],
+    "llm_calls": 2
+  },
+  "content": {
+    "requirements": {
+      "summary": "Build an open banking API platform for a bank with 1,000 employees and 400,000 retail customers that exposes account, payment and consent APIs to licensed third-party providers through a developer portal, with every call authenticated, rate limited and audited. The platform runs on Azure in northeurope across Dev, SIT, UAT and Prod environments.",
+      "functional": [
+        {
+          "id": "FR-1",
+          "text": "Provide a developer portal where third-party providers register, submit their licence details and receive approval only after the licence is confirmed as valid.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Partners register through a developer portal"
+          }
+        },
+        {
+          "id": "FR-2",
+          "text": "Issue each approved partner with API credentials and a test environment with sample data through the developer portal.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Partners register through a developer portal"
+          }
+        },
+        {
+          "id": "FR-3",
+          "text": "Expose an account information API that returns account lists, balances and transaction history for the accounts a customer has consented to share.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "expose account, payment and consent APIs"
+          }
+        },
+        {
+          "id": "FR-4",
+          "text": "Expose a payment initiation API that accepts single payment requests from a partner on behalf of a consenting customer and returns a payment reference.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "expose account, payment and consent APIs"
+          }
+        },
+        {
+          "id": "FR-5",
+          "text": "Expose a payment status API that returns the current state of a previously initiated payment, from accepted to settled or rejected.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "payment APIs to licensed third-party providers"
+          }
+        },
+        {
+          "id": "FR-6",
+          "text": "Expose a consent API that lets a partner create a consent request with defined scopes and an expiry date, and lets a customer approve, view and revoke it.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "account, payment and consent APIs"
+          }
+        },
+        {
+          "id": "FR-7",
+          "text": "Check on every account or payment call that an active consent covering the requested scope exists, and reject the call with an authorisation error otherwise.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "consent APIs to licensed third-party providers"
+          }
+        },
+        {
+          "id": "FR-8",
+          "text": "Authenticate every API call with the partner's credentials and reject unauthenticated calls with an authentication error.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "every call must be authenticated"
+          }
+        },
+        {
+          "id": "FR-9",
+          "text": "Apply a configurable rate limit per partner and return a too-many-requests response with a retry interval when the limit is exceeded.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "rate limited"
+          }
+        },
+        {
+          "id": "FR-10",
+          "text": "Write an audit record for every API call containing partner, customer, consent, endpoint, timestamp and outcome.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "audited"
+          }
+        },
+        {
+          "id": "FR-11",
+          "text": "Let bank operations staff suspend or revoke a partner's access, taking effect within 5 minutes for all API calls.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "licensed third-party providers"
+          }
+        },
+        {
+          "id": "FR-12",
+          "text": "Publish versioned API documentation in the developer portal and keep each previous API version available for at least 12 months after a new version is released.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Partners register through a developer portal"
+          }
+        },
+        {
+          "id": "FR-13",
+          "text": "Show each partner its own call volumes, error rates and rate limit usage in the developer portal.",
+          "priority": "could",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "rate limited and audited"
+          }
+        }
+      ],
+      "non_functional": [
+        {
+          "id": "NFR-1",
+          "text": "Prod API availability of 99.9% per calendar month, measured at the platform entry point and excluding agreed maintenance windows.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "400,000 retail customers"
+          }
+        },
+        {
+          "id": "NFR-2",
+          "text": "p95 response time of 300 ms or less for account information calls and 800 ms or less for payment initiation calls at peak load, measured at the platform entry point.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "account, payment and consent APIs"
+          }
+        },
+        {
+          "id": "NFR-3",
+          "text": "Sustain 300 requests per second at peak for at least 15 minutes, with 2,000 concurrent partner connections serving up to 400,000 customers.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "400,000 retail customers"
+          }
+        },
+        {
+          "id": "NFR-4",
+          "text": "Scale out automatically to 900 requests per second, three times the peak, within 5 minutes and without dropping accepted calls, then scale back when load falls.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "licensed third-party providers"
+          }
+        },
+        {
+          "id": "NFR-5",
+          "text": "Encrypt all traffic with TLS 1.2 or higher, require mutual TLS for partner connections, encrypt stored data with AES-256 and keep card and payment data protected under PCI-DSS controls.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "every call must be authenticated"
+          }
+        },
+        {
+          "id": "NFR-6",
+          "text": "Meet PCI-DSS and GDPR requirements, including customer rights to access and erase personal data, and pass an annual independent compliance assessment.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "400,000 retail customers"
+          }
+        },
+        {
+          "id": "NFR-7",
+          "text": "Store and process all customer and payment data only within the northeurope region, with no copies, backups or logs held outside it.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "400,000 retail customers"
+          }
+        },
+        {
+          "id": "NFR-8",
+          "text": "Keep audit records for 7 years in tamper-evident storage; audit volume is about 650 GB per year, so plan capacity of 5 TB for audit and platform data.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "audited"
+          }
+        },
+        {
+          "id": "NFR-9",
+          "text": "Emit traces, structured logs and metrics for every API call with a correlation identifier, retain operational logs for 90 days and alert on-call staff within 2 minutes when availability or latency targets are breached.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "authenticated, rate limited and audited"
+          }
+        },
+        {
+          "id": "NFR-10",
+          "text": "Back up platform and consent data at least every 15 minutes, with RPO of 15 minutes and RTO of 30 minutes in Prod, spread across multiple availability zones, and test restores every quarter.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "400,000 retail customers"
+          }
+        },
+        {
+          "id": "NFR-11",
+          "text": "Keep total monthly running cost for all four environments under EUR 45,000.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "A bank with 1,000 employees"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "id": "C-1",
+          "text": "Deploy on Azure.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-2",
+          "text": "Use the northeurope region.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-3",
+          "text": "Provide a Dev environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-4",
+          "text": "Provide a SIT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-5",
+          "text": "Provide a UAT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-6",
+          "text": "Provide a Prod environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-7",
+          "text": "Comply with PCI-DSS for all handling of payment data.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "payment APIs"
+          }
+        },
+        {
+          "id": "C-8",
+          "text": "Comply with GDPR for all handling of customer personal data.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "400,000 retail customers"
+          }
+        },
+        {
+          "id": "C-9",
+          "text": "Keep all customer and payment data resident in the northeurope region.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "400,000 retail customers"
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "D-1",
+          "text": "Integration with the bank's existing Temenos core banking system through its API to read accounts, balances and transactions for the account information API.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "expose account, payment and consent APIs"
+          }
+        },
+        {
+          "id": "D-2",
+          "text": "Integration with the bank's existing Temenos payment processing through its API to submit payment instructions and read payment status.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "payment APIs to licensed third-party providers"
+          }
+        },
+        {
+          "id": "D-3",
+          "text": "Integration with the bank's customer authentication service through an API so customers can approve and revoke consent with strong authentication.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "consent APIs to licensed third-party providers"
+          }
+        },
+        {
+          "id": "D-4",
+          "text": "Daily file or API import of the regulator's register of licensed third-party providers to confirm partner licences at registration and detect withdrawn licences.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "licensed third-party providers"
+          }
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "A-1",
+          "text": "The cloud provider, region and environments given in the request header are binding constraints.",
+          "reason": "They were stated outside the use case and NFR text, so no quote can be cited."
+        },
+        {
+          "id": "A-2",
+          "text": "Temenos is the bank's existing core banking system and remains the system of record for accounts and payments.",
+          "reason": "The platform exposes Temenos data and does not replace it."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"model": "gpt-6.2-sol", "text": "{\n  \"reason\": \"The score is 0.95 because the output correctly states the AES-256 and annual rotation requirements for authority-managed keys, but incorrectly says masked data is mandatory in non-production environments, where either synthetic or masked data is allowed.\"\n}"}

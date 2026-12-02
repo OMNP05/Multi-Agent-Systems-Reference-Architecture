@@ -1,0 +1,61 @@
+# Cloud vendor / product names that must not appear in component name, purpose, justification or constraints.
+# One term per line, matched case-insensitively on word boundaries. Review for completeness.
+GCP
+Google
+Google Cloud
+Vertex
+Vertex AI
+Gemini
+Firebase
+Apigee
+Memorystore
+Firestore
+BigQuery
+Cloud Run
+Cloud Functions
+Cloud Armor
+Cloud KMS
+Cloud IAM
+Cloud SQL
+Cloud Storage
+Cloud Workflows
+Cloud CDN
+Cloud Billing
+GKE
+Pub/Sub
+Spanner
+AlloyDB
+Dialogflow
+Looker
+Identity Platform
+Agent Builder
+Agent Engine
+Sensitive Data Protection
+Azure
+Microsoft
+Entra
+Cosmos DB
+Azure OpenAI
+AWS
+Amazon
+Bedrock
+SageMaker
+Lambda
+DynamoDB
+S3
+EKS
+EC2
+Cognito
+CloudFront
+CloudWatch
+CloudTrail
+Aurora
+OpenSearch
+Fargate
+IBM
+watsonx
+Watson
+OpenAI
+Anthropic
+Claude
+GPT

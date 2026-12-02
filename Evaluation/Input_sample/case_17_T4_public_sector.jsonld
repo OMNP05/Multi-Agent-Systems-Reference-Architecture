@@ -1,0 +1,457 @@
+{
+  "@context": {
+    "@vocab": "https://example.invalid/agentic-bom#"
+  },
+  "@type": "Agent1Output",
+  "@id": "urn:run:344980cf5c734adcbd2d7b23b2699f02:requirements-and-flow",
+  "schema_version": "1.0",
+  "agent": {
+    "name": "requirements-and-flow",
+    "version": "1.0.0",
+    "model": "claude-sonnet-5-5"
+  },
+  "request_id": "344980cf5c734adcbd2d7b23b2699f02",
+  "version": 1,
+  "status": "draft",
+  "created_at": "2026-11-30T10:15:06+00:00",
+  "inputs_digest": "sha256:c3a750aca51f3f336582d7a6aa9ff7777c82471c3d766d1a0233a451b4699977",
+  "depends_on": [],
+  "cloud_provider": "azure",
+  "region": "uksouth",
+  "environments": [
+    "Dev",
+    "SIT",
+    "UAT",
+    "Prod"
+  ],
+  "validation": {
+    "status": "valid",
+    "issues": [],
+    "llm_calls": 2
+  },
+  "content": {
+    "requirements": {
+      "summary": "Build an online citizen services portal for a government agency with 5,000 employees and 2 million citizens, where citizens apply for permits, track cases and pay fees and caseworkers process applications in a back-office view. The solution runs on Azure in uksouth with Dev, SIT, UAT and Prod environments.",
+      "functional": [
+        {
+          "id": "FR-1",
+          "text": "Citizens can register for a portal account and sign in with verified identity details.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "online portal where 2 million citizens"
+          }
+        },
+        {
+          "id": "FR-2",
+          "text": "Citizens can start a permit application by selecting a permit type from a published list of permit types.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "citizens apply for permits"
+          }
+        },
+        {
+          "id": "FR-3",
+          "text": "Citizens can complete the application form with mandatory field validation and save a draft to resume later.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "apply for permits"
+          }
+        },
+        {
+          "id": "FR-4",
+          "text": "Citizens can upload supporting documents in PDF, JPEG or PNG format up to 10 MB per file and attach them to an application.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "apply for permits"
+          }
+        },
+        {
+          "id": "FR-5",
+          "text": "Citizens can submit an application and receive a unique case reference number immediately.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "apply for permits, track cases"
+          }
+        },
+        {
+          "id": "FR-6",
+          "text": "Citizens can view the current status and full status history of each of their cases.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "track cases"
+          }
+        },
+        {
+          "id": "FR-7",
+          "text": "Citizens can pay application fees online by card and receive a payment receipt.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "pay fees"
+          }
+        },
+        {
+          "id": "FR-8",
+          "text": "Citizens can view and download their payment history and receipts.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "pay fees"
+          }
+        },
+        {
+          "id": "FR-9",
+          "text": "The portal sends email and text message notifications to citizens when a case is received, changes status or needs further information.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "track cases"
+          }
+        },
+        {
+          "id": "FR-10",
+          "text": "Caseworkers can sign in to a back-office view with role-based access.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Caseworkers process applications in a back-office view"
+          }
+        },
+        {
+          "id": "FR-11",
+          "text": "Caseworkers can see a work queue of applications filtered by permit type, status and age.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "back-office view"
+          }
+        },
+        {
+          "id": "FR-12",
+          "text": "Caseworkers can open an application, review its documents and record notes.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "process applications"
+          }
+        },
+        {
+          "id": "FR-13",
+          "text": "Caseworkers can approve, reject or request more information on an application, and each decision requires a recorded reason.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "process applications"
+          }
+        },
+        {
+          "id": "FR-14",
+          "text": "Caseworkers can reassign a case to another caseworker, and supervisors can reassign cases in bulk.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Caseworkers process applications"
+          }
+        },
+        {
+          "id": "FR-15",
+          "text": "Citizens can reply to information requests and upload additional documents against an open case.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "track cases"
+          }
+        },
+        {
+          "id": "FR-16",
+          "text": "Agency managers can export a monthly report of case volumes, processing times and fee income as a CSV file.",
+          "priority": "could",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "government agency with 5,000 employees"
+          }
+        }
+      ],
+      "non_functional": [
+        {
+          "id": "NFR-1",
+          "text": "The citizen portal and back-office view reach 99.9% monthly availability in Prod, with the application tier running across multiple availability zones.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "2 million citizens"
+          }
+        },
+        {
+          "id": "NFR-2",
+          "text": "Page responses reach a p95 latency of 800 ms or less and API responses reach a p95 latency of 500 ms or less at peak load, excluding document uploads.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "online portal"
+          }
+        },
+        {
+          "id": "NFR-3",
+          "text": "The system supports 5,000 concurrent citizen sessions and 500 concurrent caseworker sessions, and scales out automatically to meet peaks without manual action.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "2 million citizens"
+          }
+        },
+        {
+          "id": "NFR-4",
+          "text": "The system sustains a peak of 400 requests per second and processes 60,000 application submissions per day on peak days.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "2 million citizens apply for permits"
+          }
+        },
+        {
+          "id": "NFR-5",
+          "text": "Data volume starts at 5 TB and grows by 3 TB per year, and the storage design supports 20 TB without redesign.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "2 million citizens"
+          }
+        },
+        {
+          "id": "NFR-6",
+          "text": "All traffic is encrypted in transit with TLS 1.2 or higher and all stored data is encrypted at rest. Caseworker sign-in requires multi-factor authentication and access follows least privilege.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "Caseworkers process applications"
+          }
+        },
+        {
+          "id": "NFR-7",
+          "text": "All personal data processing complies with GDPR, including citizen rights to access and erasure requests that are fulfilled within 30 days where no legal retention duty applies.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "all data must remain in the United Kingdom"
+          }
+        },
+        {
+          "id": "NFR-8",
+          "text": "All production data, backups, logs and notifications processing stay within the United Kingdom.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "all data must remain in the United Kingdom"
+          }
+        },
+        {
+          "id": "NFR-9",
+          "text": "Case records and documents are retained for 7 years after case closure and then deleted automatically. Audit logs are retained for 7 years.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "apply for permits, track cases"
+          }
+        },
+        {
+          "id": "NFR-10",
+          "text": "Backups run at least hourly with a recovery point objective of 1 hour and a recovery time objective of 1 hour. Restores are tested every quarter.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "all data must remain in the United Kingdom"
+          }
+        },
+        {
+          "id": "NFR-11",
+          "text": "The system provides distributed tracing, centralised logs, metrics dashboards and alerts for availability and error rates, and an audit trail of every caseworker action on a case, with 90 days of searchable logs.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "Caseworkers process applications"
+          }
+        },
+        {
+          "id": "NFR-12",
+          "text": "Total Prod running cost stays at or below GBP 45,000 per month, and non-Prod environments scale down outside working hours.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "government agency with 5,000 employees"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "id": "C-1",
+          "text": "Deploy on Azure.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-2",
+          "text": "Use the uksouth region.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-3",
+          "text": "Provide a Dev environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-4",
+          "text": "Provide a SIT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-5",
+          "text": "Provide a UAT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-6",
+          "text": "Provide a Prod environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-7",
+          "text": "All data must remain in the United Kingdom.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "all data must remain in the United Kingdom"
+          }
+        },
+        {
+          "id": "C-8",
+          "text": "Personal data of citizens and employees is processed in line with GDPR.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "2 million citizens"
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "D-1",
+          "text": "Integration with GOV.UK Notify, which the agency already uses, over its REST API to send email and text message notifications to citizens.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "track cases"
+          }
+        },
+        {
+          "id": "D-2",
+          "text": "Integration with the agency's existing card payment provider over a secure API to take fee payments and receive payment confirmation events.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "pay fees"
+          }
+        },
+        {
+          "id": "D-3",
+          "text": "Integration with the agency's existing staff directory over a standards-based sign-in protocol to authenticate caseworkers.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "government agency with 5,000 employees"
+          }
+        },
+        {
+          "id": "D-4",
+          "text": "Integration with the agency's existing finance ledger through a nightly file export of fee income.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "pay fees"
+          }
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "A-1",
+          "text": "The cloud provider, region and environments given in the request header are binding constraints.",
+          "reason": "They were stated outside the use case and NFR text, so no quote can be cited."
+        },
+        {
+          "id": "A-2",
+          "text": "The 2 million citizens are the total registered user base, with 5,000 concurrent citizen sessions at peak.",
+          "reason": "The brief gives the user population and the peak sizing is derived from it for the national agency scale."
+        }
+      ]
+    }
+  }
+}

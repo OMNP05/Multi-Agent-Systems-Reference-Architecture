@@ -1,0 +1,371 @@
+{
+  "@context": {
+    "@vocab": "https://example.invalid/agentic-bom#"
+  },
+  "@type": "Agent1Output",
+  "@id": "urn:run:03bd2eb27b984bb4a9d82baadfdbc821:requirements-and-flow",
+  "schema_version": "1.0",
+  "agent": {
+    "name": "requirements-and-flow",
+    "version": "1.0.0",
+    "model": "claude-sonnet-5-5"
+  },
+  "request_id": "03bd2eb27b984bb4a9d82baadfdbc821",
+  "version": 1,
+  "status": "draft",
+  "created_at": "2026-11-30T10:09:43+00:00",
+  "inputs_digest": "sha256:0ef39d9cf4d9f6bf7ec9af7d3f23cace5a0b68062c4f57a3cb6fb5a8249a41e6",
+  "depends_on": [],
+  "cloud_provider": "gcp",
+  "region": "us-central1",
+  "environments": [
+    "Dev",
+    "UAT",
+    "Prod"
+  ],
+  "validation": {
+    "status": "valid",
+    "issues": [],
+    "llm_calls": 2
+  },
+  "content": {
+    "requirements": {
+      "summary": "Build a machine sensor monitoring solution for a 250-person components manufacturer that collects temperature, vibration and output readings from 600 machines on two factory floors, shows live dashboards to maintenance planners and raises automatic work orders in SAP S/4HANA when readings drift out of range. It runs on GCP in us-central1 across Dev, UAT and Prod.",
+      "functional": [
+        {
+          "id": "FR-1",
+          "text": "Collect temperature, vibration and output readings from each of the 600 machines every 10 seconds.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "collect temperature, vibration and output readings from 600 machines"
+          }
+        },
+        {
+          "id": "FR-2",
+          "text": "Accept readings from both factory floors and tag every reading with machine ID, floor, reading type and timestamp.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "600 machines on two factory floors"
+          }
+        },
+        {
+          "id": "FR-3",
+          "text": "Validate each incoming reading for format and plausible value range, and store rejected readings with the rejection reason for later review.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "collect temperature, vibration and output readings"
+          }
+        },
+        {
+          "id": "FR-4",
+          "text": "Store all accepted readings as history that can be queried by machine, reading type and time range.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "readings from 600 machines"
+          }
+        },
+        {
+          "id": "FR-5",
+          "text": "Provide a live dashboard that shows the latest value of each reading type for every machine and updates without manual refresh.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "need live dashboards"
+          }
+        },
+        {
+          "id": "FR-6",
+          "text": "Let maintenance planners filter the dashboard by floor, machine and reading type and view a trend chart covering the last 24 hours.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Maintenance planners need live dashboards"
+          }
+        },
+        {
+          "id": "FR-7",
+          "text": "Let maintenance planners define and change the allowed range for each reading type per machine type without a software release.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "when readings drift out of range"
+          }
+        },
+        {
+          "id": "FR-8",
+          "text": "Detect an out-of-range condition when 3 consecutive readings of the same type for a machine fall outside its allowed range.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "when readings drift out of range"
+          }
+        },
+        {
+          "id": "FR-9",
+          "text": "Create a work order in SAP S/4HANA automatically for each detected out-of-range condition, including machine ID, reading type, measured value, allowed range and detection time.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "automatic work orders in the company ERP"
+          }
+        },
+        {
+          "id": "FR-10",
+          "text": "Create at most one open work order per machine and reading type, and attach further out-of-range detections to the existing open order.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "automatic work orders in the company ERP"
+          }
+        },
+        {
+          "id": "FR-11",
+          "text": "Show on the dashboard the work order number and status for every machine that has an open work order.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "live dashboards and automatic work orders"
+          }
+        },
+        {
+          "id": "FR-12",
+          "text": "Flag a machine as offline on the dashboard when no reading has arrived from it for 60 seconds.",
+          "priority": "could",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "collect temperature, vibration and output readings from 600 machines"
+          }
+        }
+      ],
+      "non_functional": [
+        {
+          "id": "NFR-1",
+          "text": "Availability of reading ingestion, dashboards and work order creation is 99.5% per month in Prod, with an RPO of 12 hours and an RTO of 4 hours.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "live dashboards"
+          }
+        },
+        {
+          "id": "NFR-2",
+          "text": "Ingestion sustains 60 readings per second (600 machines, one reading set every 10 seconds) and absorbs bursts of 300 readings per second for 5 minutes without losing data.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "600 machines on two factory floors"
+          }
+        },
+        {
+          "id": "NFR-3",
+          "text": "The dashboard supports 50 concurrent users and 10 requests per second, and 95% of dashboard views load in under 3 seconds.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "Maintenance planners need live dashboards"
+          }
+        },
+        {
+          "id": "NFR-4",
+          "text": "95% of readings appear on the live dashboard within 10 seconds of being sent by the machine, and 95% of work orders are created in SAP S/4HANA within 60 seconds of the out-of-range detection.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "live dashboards and automatic work orders"
+          }
+        },
+        {
+          "id": "NFR-5",
+          "text": "The solution scales automatically to 1,200 machines (twice the current fleet) and 120 readings per second without redesign, and scales back when load drops.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "600 machines on two factory floors"
+          }
+        },
+        {
+          "id": "NFR-6",
+          "text": "Data volume is 1 GB per day (about 5 million readings of 200 bytes each), giving 200 GB of stored data in Prod at steady state, with growth of 20% per year as machines are added.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "collect temperature, vibration and output readings"
+          }
+        },
+        {
+          "id": "NFR-7",
+          "text": "Raw readings are retained for 180 days and hourly aggregates for 3 years; older data is deleted automatically.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "readings from 600 machines"
+          }
+        },
+        {
+          "id": "NFR-8",
+          "text": "All data is encrypted in transit and at rest, each machine gateway authenticates with its own credential, planners sign in through the corporate identity provider with role-based access (planner, administrator), and every threshold change and work order action is written to an audit log kept for 1 year.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "automatic work orders in the company ERP"
+          }
+        },
+        {
+          "id": "NFR-9",
+          "text": "Metrics, logs and traces cover ingestion rate, rejected readings, end-to-end delay, work order failures and dashboard response time, and an alert reaches the maintenance IT team within 5 minutes when no readings arrive from a floor or when work order creation fails 3 times in a row.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "live dashboards"
+          }
+        },
+        {
+          "id": "NFR-10",
+          "text": "Total running cost of all three environments stays under USD 3,000 per month, with Dev and UAT scaled down outside working hours.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "A 250-person components manufacturer"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "id": "C-1",
+          "text": "Deploy on GCP.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-2",
+          "text": "Use the us-central1 region.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-3",
+          "text": "Provide a Dev environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-4",
+          "text": "Provide a UAT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-5",
+          "text": "Provide a Prod environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "D-1",
+          "text": "Work order creation and status reads connect to SAP S/4HANA maintenance through its HTTPS API using a dedicated technical user.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "automatic work orders in the company ERP"
+          }
+        },
+        {
+          "id": "D-2",
+          "text": "One gateway on each of the two factory floors collects machine readings and sends them as event messages over an authenticated network connection to the platform.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "600 machines on two factory floors"
+          }
+        },
+        {
+          "id": "D-3",
+          "text": "The machine list and equipment numbers are loaded from SAP S/4HANA equipment master data as a daily file export, so that each machine ID maps to an equipment number on work orders.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "work orders in the company ERP"
+          }
+        },
+        {
+          "id": "D-4",
+          "text": "Maintenance planners sign in to the dashboard through the corporate identity provider using single sign-on.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Maintenance planners need live dashboards"
+          }
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "A-1",
+          "text": "The cloud provider, region and environments given in the request header are binding constraints.",
+          "reason": "They were stated outside the use case and NFR text, so no quote can be cited."
+        },
+        {
+          "id": "A-2",
+          "text": "Every one of the 600 machines has an equipment record in SAP S/4HANA.",
+          "reason": "Work orders in the ERP need an equipment number for each machine."
+        },
+        {
+          "id": "A-3",
+          "text": "Each factory floor has a network connection to the platform with at least 10 Mbit/s of bandwidth.",
+          "reason": "Readings from 300 machines per floor at one reading set every 10 seconds need far less than this bandwidth."
+        }
+      ]
+    }
+  }
+}

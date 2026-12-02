@@ -1,0 +1,345 @@
+{
+  "@context": {
+    "@vocab": "https://example.invalid/agentic-bom#"
+  },
+  "@type": "Agent1Output",
+  "@id": "urn:run:0ea3f7b06aa440118cc0fcf2f2c7ad6d:requirements-and-flow",
+  "schema_version": "1.0",
+  "agent": {
+    "name": "requirements-and-flow",
+    "version": "1.0.0",
+    "model": "claude-sonnet-5-5"
+  },
+  "request_id": "0ea3f7b06aa440118cc0fcf2f2c7ad6d",
+  "version": 1,
+  "status": "draft",
+  "created_at": "2026-11-30T10:08:48+00:00",
+  "inputs_digest": "sha256:0ca9ae1ef020dba1afa5d17ef9da4d20a89b78f1ba15de0aca5dbc97940e4547",
+  "depends_on": [],
+  "cloud_provider": "aws",
+  "region": "ap-southeast-2",
+  "environments": [
+    "Dev",
+    "Prod"
+  ],
+  "validation": {
+    "status": "valid",
+    "issues": [],
+    "llm_calls": 2
+  },
+  "content": {
+    "requirements": {
+      "summary": "Build an online store with catalogue, cart, checkout and order tracking for a 50-person regional homeware retailer serving about 30,000 customers in Australia, hosted on AWS in ap-southeast-2 with Dev and Prod environments.",
+      "functional": [
+        {
+          "id": "FR-1",
+          "text": "Customers can browse the product catalogue by category and view product pages with images, price, description and stock status.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "web store with catalogue"
+          }
+        },
+        {
+          "id": "FR-2",
+          "text": "Customers can search the catalogue by keyword and filter results by category and price range.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "web store with catalogue"
+          }
+        },
+        {
+          "id": "FR-3",
+          "text": "Customers can add, change and remove items in a shopping cart, and the cart shows item totals, GST and the order total.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "catalogue, cart, checkout"
+          }
+        },
+        {
+          "id": "FR-4",
+          "text": "Customers can check out as a guest or with a registered account by entering a delivery address and choosing a delivery option.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "cart, checkout and order tracking"
+          }
+        },
+        {
+          "id": "FR-5",
+          "text": "Customers can pay by credit or debit card at checkout, and the store shows a clear payment success or failure result.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "card payments must meet card-industry rules"
+          }
+        },
+        {
+          "id": "FR-6",
+          "text": "Customers can create an account, sign in, reset their password and view their past orders.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "about 30,000 customers in Australia"
+          }
+        },
+        {
+          "id": "FR-7",
+          "text": "Customers can track the status of an order (received, packed, shipped, delivered) and receive an email confirmation when the order is placed and when it ships.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "order tracking"
+          }
+        },
+        {
+          "id": "FR-8",
+          "text": "Each confirmed order is sent automatically to the accounting system as a sales invoice with line items, GST and payment status.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Orders must flow to its accounting system"
+          }
+        },
+        {
+          "id": "FR-9",
+          "text": "Staff can add, edit and retire products, set prices and update stock levels through an administration area.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "wants its own web store with catalogue"
+          }
+        },
+        {
+          "id": "FR-10",
+          "text": "Staff can view, search and update the status of customer orders and issue full or partial refunds.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "order tracking"
+          }
+        }
+      ],
+      "non_functional": [
+        {
+          "id": "NFR-1",
+          "text": "The store must reach 99.5% monthly availability in Prod, measured at the public web address.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "own web store"
+          }
+        },
+        {
+          "id": "NFR-2",
+          "text": "The p95 page response time must be under 2 seconds for catalogue and cart pages, and under 4 seconds for checkout submission, for customers in Australia.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "about 30,000 customers in Australia"
+          }
+        },
+        {
+          "id": "NFR-3",
+          "text": "The store must support 300 concurrent shoppers and a peak of 20 requests per second during sale events, scaling automatically for peaks and back down afterwards.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "about 30,000 customers"
+          }
+        },
+        {
+          "id": "NFR-4",
+          "text": "All traffic must be encrypted in transit with TLS 1.2 or higher and all stored customer and order data must be encrypted at rest. Staff access must require multi-factor authentication and role-based permissions.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "card payments must meet card-industry rules"
+          }
+        },
+        {
+          "id": "NFR-5",
+          "text": "The store must comply with PCI-DSS. Card numbers must never be stored or processed by the store's own systems, and card entry must be handled by a PCI-DSS compliant payment provider.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "card payments must meet card-industry rules"
+          }
+        },
+        {
+          "id": "NFR-6",
+          "text": "Prod data must be backed up daily with an RPO of 24 hours and an RTO of 8 hours, and backups must be kept for 35 days.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "Orders must flow to its accounting system"
+          }
+        },
+        {
+          "id": "NFR-7",
+          "text": "Data volume must stay under 50 GB in the first year, with growth of up to 20 GB per year. Order records must be retained for 7 years and customer data must stay in Australia.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "about 30,000 customers in Australia"
+          }
+        },
+        {
+          "id": "NFR-8",
+          "text": "Monthly running cost for Dev and Prod combined must stay under USD 1,500, and Dev must be switchable off outside working hours.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "A 50-person homeware retailer"
+          }
+        },
+        {
+          "id": "NFR-9",
+          "text": "The store must provide centralised logs, availability and error-rate metrics, and alerts to staff within 5 minutes of an outage. All deployments to Dev and Prod must be automated from version control so a small team can release a change in under 30 minutes.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "A 50-person homeware retailer"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "id": "C-1",
+          "text": "Deploy on AWS.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-2",
+          "text": "Use the ap-southeast-2 region.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-3",
+          "text": "Provide a Dev environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-4",
+          "text": "Provide a Prod environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-5",
+          "text": "Card payment handling must meet PCI-DSS.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "card payments must meet card-industry rules"
+          }
+        },
+        {
+          "id": "C-6",
+          "text": "Customer and order data must be stored in Australia.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "about 30,000 customers in Australia"
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "D-1",
+          "text": "Order export to Xero: each confirmed order is posted to Xero as a sales invoice through the Xero API, with failed posts retried and logged.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Orders must flow to its accounting system"
+          }
+        },
+        {
+          "id": "D-2",
+          "text": "Product data import from Shopify: the existing product list, prices and images are loaded into the new store once from a Shopify product export file before launch.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "wants its own web store with catalogue"
+          }
+        },
+        {
+          "id": "D-3",
+          "text": "Card payment provider: checkout connects to a PCI-DSS compliant payment provider through its API and receives payment results by event callback.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "card payments must meet card-industry rules"
+          }
+        },
+        {
+          "id": "D-4",
+          "text": "Email delivery: order confirmation and shipping emails are sent to customers through an email sending API.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "order tracking"
+          }
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "A-1",
+          "text": "The cloud provider, region and environments given in the request header are binding constraints.",
+          "reason": "They were stated outside the use case and NFR text, so no quote can be cited."
+        },
+        {
+          "id": "A-2",
+          "text": "All customers and deliveries are in Australia and all prices are in Australian dollars including GST.",
+          "reason": "The brief states the store serves customers in Australia."
+        }
+      ]
+    }
+  }
+}

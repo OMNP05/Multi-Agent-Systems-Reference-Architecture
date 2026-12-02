@@ -1,0 +1,447 @@
+{
+  "@context": {
+    "@vocab": "https://example.invalid/agentic-bom#"
+  },
+  "@type": "Agent1Output",
+  "@id": "urn:run:a17ad1cb98784c1cb78c08b0c10cbabf:requirements-and-flow",
+  "schema_version": "1.0",
+  "agent": {
+    "name": "requirements-and-flow",
+    "version": "1.0.0",
+    "model": "claude-sonnet-5-5"
+  },
+  "request_id": "a17ad1cb98784c1cb78c08b0c10cbabf",
+  "version": 1,
+  "status": "draft",
+  "created_at": "2026-11-30T10:15:45+00:00",
+  "inputs_digest": "sha256:67793556902769edda8f4ada18eda25e34ff164a43de04dd43fb55ab832ff025",
+  "depends_on": [],
+  "cloud_provider": "azure",
+  "region": "canadacentral",
+  "environments": [
+    "Dev",
+    "SIT",
+    "UAT",
+    "Prod"
+  ],
+  "validation": {
+    "status": "valid",
+    "issues": [],
+    "llm_calls": 2
+  },
+  "content": {
+    "requirements": {
+      "summary": "Build an event-driven patient flow platform for a hospital network of 5,000 employees that publishes admissions, transfers, bed changes and discharges so bed management, porters and pharmacy react at once, hosted on Azure in canadacentral across Dev, SIT, UAT and Prod. All patient data stays in Canada under PHIPA.",
+      "functional": [
+        {
+          "id": "FR-1",
+          "text": "Publish an admission event within 2 seconds of an admission being recorded in Cerner.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "admissions, transfers, bed changes and discharges published as events"
+          }
+        },
+        {
+          "id": "FR-2",
+          "text": "Publish a transfer event, including source unit and destination unit, whenever a patient transfer is recorded in Cerner.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "admissions, transfers, bed changes and discharges published as events"
+          }
+        },
+        {
+          "id": "FR-3",
+          "text": "Publish a bed change event, including previous bed and new bed, whenever a patient is moved between beds.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "bed changes"
+          }
+        },
+        {
+          "id": "FR-4",
+          "text": "Publish a discharge event, including discharge time and vacated bed, whenever a discharge is recorded in Cerner.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "discharges published as events"
+          }
+        },
+        {
+          "id": "FR-5",
+          "text": "Deliver every admission, transfer, bed change and discharge event to the bed management application so that bed availability is updated without manual entry.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "bed management, porters and pharmacy react at once"
+          }
+        },
+        {
+          "id": "FR-6",
+          "text": "Create a porter task automatically for each transfer and each discharge event, showing pickup location, destination and time of request.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "porters"
+          }
+        },
+        {
+          "id": "FR-7",
+          "text": "Notify the pharmacy of each admission, transfer and discharge event so that medication preparation and reconciliation can start immediately.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "pharmacy react at once"
+          }
+        },
+        {
+          "id": "FR-8",
+          "text": "Give every event a common structure with event ID, event type, timestamp, patient identifier, facility, unit and bed.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "published as events"
+          }
+        },
+        {
+          "id": "FR-9",
+          "text": "Detect and suppress duplicate events using the event ID so that each subscriber processes an event only once.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "react at once"
+          }
+        },
+        {
+          "id": "FR-10",
+          "text": "Deliver the events of one patient to each subscriber in the order in which they occurred.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "admissions, transfers, bed changes and discharges"
+          }
+        },
+        {
+          "id": "FR-11",
+          "text": "Retry a failed delivery up to 5 times and then move the event to a review queue visible to the operations team.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "react at once"
+          }
+        },
+        {
+          "id": "FR-12",
+          "text": "Allow an authorised operator to replay events for a chosen subscriber and time range.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "published as events"
+          }
+        },
+        {
+          "id": "FR-13",
+          "text": "Let a new consuming team subscribe to selected event types without any change to the publishing side.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "published as events so that bed management, porters and pharmacy react"
+          }
+        },
+        {
+          "id": "FR-14",
+          "text": "Restrict each subscriber to the event types and patient attributes it is authorised to receive.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Ontario health privacy law"
+          }
+        },
+        {
+          "id": "FR-15",
+          "text": "Provide an operations view showing live event volume, delivery delay per subscriber and the number of events in the review queue.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "react at once"
+          }
+        }
+      ],
+      "non_functional": [
+        {
+          "id": "NFR-1",
+          "text": "Availability of the event platform in Prod is at least 99.9% per month, which allows about 43 minutes of downtime.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "react at once"
+          }
+        },
+        {
+          "id": "NFR-2",
+          "text": "End-to-end latency from an event being recorded in Cerner to its delivery to each subscriber is under 2 seconds at p95 and under 5 seconds at p99.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "react at once"
+          }
+        },
+        {
+          "id": "NFR-3",
+          "text": "The platform sustains a peak of 200 events per second and about 40 events per second on average, and supports 1,000 concurrent users of the operations view and subscriber applications.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "hospital network with 5,000 employees"
+          }
+        },
+        {
+          "id": "NFR-4",
+          "text": "The platform scales automatically to 3 times the normal peak load within 5 minutes and scales back when load falls, with no event loss.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "react at once"
+          }
+        },
+        {
+          "id": "NFR-5",
+          "text": "All patient data, events, backups, logs and monitoring data are stored and processed only inside Canada.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "Patient data must stay in Canada"
+          }
+        },
+        {
+          "id": "NFR-6",
+          "text": "The platform complies with PHIPA, including access logging for every read of patient data and notification of the privacy office within 24 hours of a suspected breach.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "Ontario health privacy law"
+          }
+        },
+        {
+          "id": "NFR-7",
+          "text": "All data is encrypted in transit with TLS 1.2 or higher and at rest with AES-256, staff access requires multi-factor sign-in, and access is granted by role with least privilege.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "Patient data must stay in Canada under Ontario health privacy law"
+          }
+        },
+        {
+          "id": "NFR-8",
+          "text": "Events are kept for 2 years and audit records for 10 years. Total stored volume is about 5 TB after 2 years, with growth of about 2.5 TB per year.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "Patient data must stay in Canada"
+          }
+        },
+        {
+          "id": "NFR-9",
+          "text": "Backups are taken at least hourly and restored within the targets of a recovery point objective of 1 hour and a recovery time objective of 1 hour, tested once every 6 months.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "react at once"
+          }
+        },
+        {
+          "id": "NFR-10",
+          "text": "Every event is traceable end to end, metrics and logs are kept for 13 months without patient identifiers in log text, and an alert reaches the on-call team within 5 minutes of a delivery delay above 10 seconds.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "react at once"
+          }
+        },
+        {
+          "id": "NFR-11",
+          "text": "Total running cost across all four environments stays below CAD 35,000 per month, with Prod below CAD 25,000.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "hospital network with 5,000 employees"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "id": "C-1",
+          "text": "Deploy on Azure.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-2",
+          "text": "Use the canadacentral region.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-3",
+          "text": "Provide a Dev environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-4",
+          "text": "Provide a SIT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-5",
+          "text": "Provide a UAT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-6",
+          "text": "Provide a Prod environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-7",
+          "text": "Patient data must stay in Canada.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Patient data must stay in Canada"
+          }
+        },
+        {
+          "id": "C-8",
+          "text": "Handle all personal health information in line with PHIPA, the Ontario health privacy law.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "under Ontario health privacy law"
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "D-1",
+          "text": "Cerner, the existing patient record system, sends admission, transfer, bed change and discharge messages to the platform through an outbound interface feed.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "admissions, transfers, bed changes and discharges"
+          }
+        },
+        {
+          "id": "D-2",
+          "text": "The existing bed management application receives bed events through an event subscription and returns an acknowledgement through an API.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "bed management"
+          }
+        },
+        {
+          "id": "D-3",
+          "text": "The existing porter dispatch application receives task requests from the platform through an API.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "porters"
+          }
+        },
+        {
+          "id": "D-4",
+          "text": "The existing pharmacy system receives patient movement events through an event subscription.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "pharmacy react at once"
+          }
+        },
+        {
+          "id": "D-5",
+          "text": "The hospital staff directory supplies user identities and roles for sign-in and access control through a standard identity protocol.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "hospital network with 5,000 employees"
+          }
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "A-1",
+          "text": "The cloud provider, region and environments given in the request header are binding constraints.",
+          "reason": "They were stated outside the use case and NFR text, so no quote can be cited."
+        },
+        {
+          "id": "A-2",
+          "text": "Cerner is the single source of record for admissions, transfers, bed changes and discharges across all hospitals in the network.",
+          "reason": "The network publishes these events from one patient record system, so the platform needs no other source."
+        }
+      ]
+    }
+  }
+}

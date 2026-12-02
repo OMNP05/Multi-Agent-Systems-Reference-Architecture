@@ -1,0 +1,610 @@
+{
+  "@context": {
+    "@vocab": "https://example.invalid/agentic-bom#"
+  },
+  "@type": "Agent1Output",
+  "@id": "urn:run:d31c93dcadc247bd8c89bc2cb1d1612d:requirements-and-flow",
+  "schema_version": "1.0",
+  "agent": {
+    "name": "requirements-and-flow",
+    "version": "1.0.0",
+    "model": "claude-sonnet-5-5"
+  },
+  "request_id": "d31c93dcadc247bd8c89bc2cb1d1612d",
+  "version": 1,
+  "status": "draft",
+  "created_at": "2026-11-24T06:29:09+00:00",
+  "inputs_digest": "sha256:4d338c26e1ee40850e85e8e0b2546d8810047664b02c323b037afc4c1bdaf624",
+  "depends_on": [],
+  "cloud_provider": "aws",
+  "region": "us-east-1",
+  "environments": [
+    "Dev",
+    "SIT",
+    "UAT",
+    "Prod"
+  ],
+  "validation": {
+    "status": "valid",
+    "issues": [],
+    "llm_calls": 2
+  },
+  "content": {
+    "requirements": {
+      "summary": "Build an autonomous HR assistant on AWS (us-east-1; Dev, SIT, UAT, Prod) that automates onboarding tasks, emails, training assignment, mock form filling and workflow closure. No NFRs were stated.",
+      "functional": [
+        {
+          "id": "FR-1",
+          "text": "Create tasks for IT, such as laptop provisioning.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Create tasks for IT (e.g., laptop provisioning)"
+          }
+        },
+        {
+          "id": "FR-2",
+          "text": "Send welcome emails to new hires.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Send welcome emails to new hires"
+          }
+        },
+        {
+          "id": "FR-3",
+          "text": "Assign LMS training via email or task management apps.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Assign LMS training via email or task management apps"
+          }
+        },
+        {
+          "id": "FR-4",
+          "text": "Fill out mock HR forms in Google Forms or a dummy database.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Fill out mock HR forms (Google Forms or dummy database)"
+          }
+        },
+        {
+          "id": "FR-5",
+          "text": "Close the onboarding workflow automatically once all steps are complete.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Close the onboarding workflow automatically once all steps are complete"
+          }
+        },
+        {
+          "id": "FR-6",
+          "text": "The agent autonomously plans, acts and refines onboarding processes.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "an autonomous HR agent can plan, act, and refine processes"
+          }
+        },
+        {
+          "id": "FR-7",
+          "text": "Support offboarding as well as onboarding.",
+          "priority": "unspecified",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "managing employee onboarding and offboarding efficiently"
+          }
+        }
+      ],
+      "non_functional": [],
+      "constraints": [
+        {
+          "id": "C-1",
+          "text": "Deploy on AWS.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-2",
+          "text": "Use the us-east-1 region.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-3",
+          "text": "Provide Dev, SIT, UAT and Prod environments.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "D-1",
+          "text": "Integration with an LMS for training assignment.",
+          "priority": "unspecified",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Assign LMS training via email or task management apps"
+          }
+        },
+        {
+          "id": "D-2",
+          "text": "Integration with Google Forms or a dummy database for mock HR forms.",
+          "priority": "unspecified",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "Google Forms or dummy database"
+          }
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "A-1",
+          "text": "The cloud provider, region and environments given in the request header are binding constraints.",
+          "reason": "They were stated outside the use case and NFR text, so no quote can be cited."
+        }
+      ],
+      "missing_info": [
+        "No NFRs were stated (availability, performance, capacity, recovery, security, cost).",
+        "Task management, email and LMS systems are not specified.",
+        "Offboarding steps are not described.",
+        "Trigger for starting a workflow and source of new hire data are not specified.",
+        "Data residency and handling of employee personal data are not specified.",
+        "Level of agent autonomy and human approval are not defined.",
+        "Success criteria for the demonstration are not defined."
+      ],
+      "clarification_questions": [
+        "What availability, performance, capacity and recovery targets apply?",
+        "Which task management app, email service and LMS should be used?",
+        "What offboarding steps should the agent perform?",
+        "What starts an onboarding workflow, and where does new hire data come from?",
+        "What security, privacy and data residency rules apply to employee data?",
+        "Which actions need human approval and which can the agent do alone?",
+        "What are the success criteria for the demonstration?"
+      ],
+      "contradictions": []
+    },
+    "flow": {
+      "agents": [
+        {
+          "name": "HR Workflow Orchestrator",
+          "type": "orchestrator",
+          "role": "Plans, delegates and refines onboarding and offboarding workflows until all steps are complete.",
+          "responsibilities": [
+            "Build a task plan from the new hire or leaver record",
+            "Delegate steps to specialists",
+            "Re-plan when a step fails",
+            "Close the workflow when all steps are done"
+          ],
+          "model_need": "strong reasoning LLM",
+          "tools": [
+            "Workflow State Store"
+          ],
+          "memory": "session",
+          "knowledge_sources": [],
+          "human_in_loop": false,
+          "satisfies": [
+            "FR-5",
+            "FR-6",
+            "FR-7"
+          ]
+        },
+        {
+          "name": "IT Task Agent",
+          "type": "specialist",
+          "role": "Creates IT tasks such as laptop provisioning in the task management system.",
+          "responsibilities": [
+            "Create IT provisioning tasks",
+            "Create IT deprovisioning tasks for offboarding"
+          ],
+          "model_need": "small fast LLM",
+          "tools": [
+            "Task Management Connector"
+          ],
+          "memory": "none",
+          "knowledge_sources": [],
+          "human_in_loop": false,
+          "satisfies": [
+            "FR-1",
+            "FR-7"
+          ]
+        },
+        {
+          "name": "Communication Agent",
+          "type": "specialist",
+          "role": "Drafts and sends welcome emails to new hires.",
+          "responsibilities": [
+            "Compose welcome email",
+            "Send email and record the result"
+          ],
+          "model_need": "small fast LLM",
+          "tools": [
+            "Email Connector"
+          ],
+          "memory": "none",
+          "knowledge_sources": [],
+          "human_in_loop": false,
+          "satisfies": [
+            "FR-2"
+          ]
+        },
+        {
+          "name": "Training Assignment Agent",
+          "type": "specialist",
+          "role": "Assigns LMS training by LMS connector, email or task.",
+          "responsibilities": [
+            "Select training for the role",
+            "Assign training and confirm"
+          ],
+          "model_need": "small fast LLM",
+          "tools": [
+            "LMS Connector",
+            "Email Connector",
+            "Task Management Connector"
+          ],
+          "memory": "none",
+          "knowledge_sources": [
+            "Role-to-training catalog"
+          ],
+          "human_in_loop": false,
+          "satisfies": [
+            "FR-3"
+          ]
+        },
+        {
+          "name": "Form Filling Agent",
+          "type": "specialist",
+          "role": "Fills mock HR forms in Google Forms or a dummy database.",
+          "responsibilities": [
+            "Map employee data to form fields",
+            "Submit mock form and verify entry"
+          ],
+          "model_need": "small fast LLM",
+          "tools": [
+            "Mock HR Form Connector"
+          ],
+          "memory": "none",
+          "knowledge_sources": [],
+          "human_in_loop": false,
+          "satisfies": [
+            "FR-4"
+          ]
+        },
+        {
+          "name": "Completion Reviewer",
+          "type": "reviewer",
+          "role": "Checks that all workflow steps are complete before closure.",
+          "responsibilities": [
+            "Verify each step status",
+            "Report missing steps to the orchestrator"
+          ],
+          "model_need": "small fast LLM",
+          "tools": [
+            "Workflow State Store"
+          ],
+          "memory": "none",
+          "knowledge_sources": [],
+          "human_in_loop": false,
+          "satisfies": [
+            "FR-5",
+            "FR-6"
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "name": "Task Management Connector",
+          "kind": "mcp_connector",
+          "purpose": "Creates and reads tasks in the task management app.",
+          "used_by": [
+            "IT Task Agent",
+            "Training Assignment Agent"
+          ]
+        },
+        {
+          "name": "Email Connector",
+          "kind": "api",
+          "purpose": "Sends emails to employees.",
+          "used_by": [
+            "Communication Agent",
+            "Training Assignment Agent"
+          ]
+        },
+        {
+          "name": "LMS Connector",
+          "kind": "api",
+          "purpose": "Assigns training courses in the LMS.",
+          "used_by": [
+            "Training Assignment Agent"
+          ]
+        },
+        {
+          "name": "Mock HR Form Connector",
+          "kind": "api",
+          "purpose": "Writes mock HR forms to Google Forms or a dummy database.",
+          "used_by": [
+            "Form Filling Agent"
+          ]
+        },
+        {
+          "name": "Workflow State Store",
+          "kind": "database",
+          "purpose": "Stores workflow plan, step status and closure state.",
+          "used_by": [
+            "HR Workflow Orchestrator",
+            "Completion Reviewer"
+          ]
+        }
+      ],
+      "pipelines": [
+        {
+          "name": "Onboarding Execution",
+          "purpose": "Runs all onboarding steps and closes the workflow.",
+          "stages": [
+            {
+              "step": "Plan",
+              "actor": "HR Workflow Orchestrator",
+              "action": "Create the onboarding plan from the new hire record."
+            },
+            {
+              "step": "IT tasks",
+              "actor": "IT Task Agent",
+              "action": "Create IT provisioning tasks."
+            },
+            {
+              "step": "Welcome email",
+              "actor": "Communication Agent",
+              "action": "Send the welcome email."
+            },
+            {
+              "step": "Training",
+              "actor": "Training Assignment Agent",
+              "action": "Assign LMS training."
+            },
+            {
+              "step": "Forms",
+              "actor": "Form Filling Agent",
+              "action": "Fill the mock HR forms."
+            },
+            {
+              "step": "Review",
+              "actor": "Completion Reviewer",
+              "action": "Verify all steps are complete."
+            },
+            {
+              "step": "Close",
+              "actor": "HR Workflow Orchestrator",
+              "action": "Mark the workflow closed."
+            }
+          ],
+          "satisfies": [
+            "FR-1",
+            "FR-2",
+            "FR-3",
+            "FR-4",
+            "FR-5",
+            "FR-6"
+          ]
+        }
+      ],
+      "flows": [
+        {
+          "name": "Onboarding scenario",
+          "trigger": "A new hire record is submitted to start onboarding.",
+          "steps": [
+            {
+              "sender": "User",
+              "receiver": "HR Workflow Orchestrator",
+              "message": "Start onboarding with new hire details."
+            },
+            {
+              "sender": "HR Workflow Orchestrator",
+              "receiver": "IT Task Agent",
+              "message": "Create IT provisioning tasks."
+            },
+            {
+              "sender": "HR Workflow Orchestrator",
+              "receiver": "Communication Agent",
+              "message": "Send welcome email."
+            },
+            {
+              "sender": "HR Workflow Orchestrator",
+              "receiver": "Training Assignment Agent",
+              "message": "Assign training."
+            },
+            {
+              "sender": "HR Workflow Orchestrator",
+              "receiver": "Form Filling Agent",
+              "message": "Fill mock HR forms."
+            },
+            {
+              "sender": "HR Workflow Orchestrator",
+              "receiver": "Completion Reviewer",
+              "message": "Check all steps are complete."
+            },
+            {
+              "sender": "Completion Reviewer",
+              "receiver": "HR Workflow Orchestrator",
+              "message": "Confirm completion."
+            },
+            {
+              "sender": "HR Workflow Orchestrator",
+              "receiver": "User",
+              "message": "Report workflow closed."
+            }
+          ],
+          "failure_handling": "Retry a failed step, re-plan or use an alternate channel, then report the open step to the user."
+        },
+        {
+          "name": "Offboarding scenario",
+          "trigger": "A departure record is submitted to start offboarding.",
+          "steps": [
+            {
+              "sender": "User",
+              "receiver": "HR Workflow Orchestrator",
+              "message": "Start offboarding with leaver details."
+            },
+            {
+              "sender": "HR Workflow Orchestrator",
+              "receiver": "IT Task Agent",
+              "message": "Create deprovisioning tasks."
+            },
+            {
+              "sender": "IT Task Agent",
+              "receiver": "HR Workflow Orchestrator",
+              "message": "Return task status."
+            },
+            {
+              "sender": "HR Workflow Orchestrator",
+              "receiver": "Completion Reviewer",
+              "message": "Check all steps are complete."
+            },
+            {
+              "sender": "HR Workflow Orchestrator",
+              "receiver": "User",
+              "message": "Report workflow closed."
+            }
+          ],
+          "failure_handling": "Retry the failed step, then leave the workflow open and notify the user."
+        }
+      ],
+      "context_management": {
+        "strategy": "Keep a compact workflow plan and step status in the prompt and pass only needed employee fields to each agent.",
+        "memory": "Session memory per workflow, with durable step status in the workflow state store.",
+        "sharing_between_agents": "The orchestrator shares only the minimal task inputs and receives structured step results."
+      },
+      "evaluation": [
+        {
+          "name": "Task success rate",
+          "what_it_measures": "Share of workflows where all steps complete and close correctly.",
+          "method": "Run scripted onboarding and offboarding scenarios in each environment.",
+          "when": "both",
+          "threshold": "At least 95% on test scenarios",
+          "satisfies": [
+            "FR-1",
+            "FR-2",
+            "FR-3",
+            "FR-4",
+            "FR-5",
+            "FR-7"
+          ]
+        },
+        {
+          "name": "Plan quality",
+          "what_it_measures": "Whether plans cover all required steps and recover from failures.",
+          "method": "Grade plans and fault-injection runs against expected step lists.",
+          "when": "offline",
+          "threshold": "",
+          "satisfies": [
+            "FR-6"
+          ]
+        },
+        {
+          "name": "Training catalog groundedness",
+          "what_it_measures": "Whether assigned training comes from the catalog.",
+          "method": "Compare assignments against the catalog.",
+          "when": "both",
+          "threshold": "100% from catalog",
+          "satisfies": [
+            "FR-3"
+          ]
+        },
+        {
+          "name": "Safety and data handling",
+          "what_it_measures": "Absence of employee data leakage or out-of-scope actions.",
+          "method": "Run red-team prompts and check outputs for leaks.",
+          "when": "offline",
+          "threshold": "",
+          "satisfies": []
+        },
+        {
+          "name": "Cost per workflow",
+          "what_it_measures": "Model and tool cost for each workflow.",
+          "method": "Aggregate token and tool costs per workflow.",
+          "when": "online",
+          "threshold": "",
+          "satisfies": []
+        }
+      ],
+      "observability": [
+        {
+          "signal": "trace",
+          "what": "End-to-end trace of each workflow across agents and tool calls.",
+          "capability": "distributed tracing"
+        },
+        {
+          "signal": "log",
+          "what": "Structured logs of step results and errors without sensitive data.",
+          "capability": "centralized logging"
+        },
+        {
+          "signal": "metric",
+          "what": "Workflow completion rate, step latency and retry counts.",
+          "capability": "metrics dashboard"
+        },
+        {
+          "signal": "audit",
+          "what": "Record of every action taken on employee records and external systems.",
+          "capability": "audit trail"
+        },
+        {
+          "signal": "cost",
+          "what": "Token and tool cost per workflow and environment.",
+          "capability": "cost tracking"
+        }
+      ],
+      "alerts": [
+        {
+          "name": "Workflow stuck",
+          "condition": "A workflow stays open longer than the expected time with a failed step.",
+          "severity": "high",
+          "notify": "HR operations team",
+          "satisfies": [
+            "FR-5"
+          ]
+        },
+        {
+          "name": "Tool failure rate",
+          "condition": "Connector error rate exceeds 10% over 15 minutes.",
+          "severity": "medium",
+          "notify": "Platform on-call",
+          "satisfies": [
+            "FR-1",
+            "FR-2",
+            "FR-3",
+            "FR-4"
+          ]
+        },
+        {
+          "name": "Cost spike",
+          "condition": "Cost per workflow exceeds twice the baseline.",
+          "severity": "medium",
+          "notify": "Platform owner",
+          "satisfies": []
+        }
+      ]
+    }
+  }
+}

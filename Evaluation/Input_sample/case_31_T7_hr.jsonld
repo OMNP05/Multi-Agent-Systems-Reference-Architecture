@@ -1,0 +1,573 @@
+{
+  "@context": {
+    "@vocab": "https://example.invalid/agentic-bom#"
+  },
+  "@type": "Agent1Output",
+  "@id": "urn:run:1b70d23d23b947d5940fd042a9c14093:requirements-and-flow",
+  "schema_version": "1.0",
+  "agent": {
+    "name": "requirements-and-flow",
+    "version": "1.0.0",
+    "model": "claude-sonnet-5-5"
+  },
+  "request_id": "1b70d23d23b947d5940fd042a9c14093",
+  "version": 1,
+  "status": "draft",
+  "created_at": "2026-11-30T10:26:33+00:00",
+  "inputs_digest": "sha256:7dd33589932f86572f6dc87ca54f23d477f4b16288f3ab29c1fec8a291ddafd6",
+  "depends_on": [],
+  "cloud_provider": "azure",
+  "region": "centralindia",
+  "environments": [
+    "Dev",
+    "SIT",
+    "UAT",
+    "Prod",
+    "DR"
+  ],
+  "validation": {
+    "status": "valid",
+    "issues": [],
+    "llm_calls": 2
+  },
+  "content": {
+    "requirements": {
+      "summary": "Build a single global employee portal for 500,000 employees of a multinational, covering payslips, leave, benefits, learning and HR cases in 20 languages, on Azure in centralindia with Dev, SIT, UAT, Prod and DR environments. The portal reads employee data from Workday and opens cases in ServiceNow.",
+      "functional": [
+        {
+          "id": "FR-1",
+          "text": "Provide one web portal that all 500,000 employees reach through a single address after signing in once.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "a single portal"
+          }
+        },
+        {
+          "id": "FR-2",
+          "text": "Show each employee a home page with their name, job title, department, pending actions and open HR cases.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "a single portal for payslips, leave, benefits, learning and HR cases"
+          }
+        },
+        {
+          "id": "FR-3",
+          "text": "Let an employee view a list of their payslips by month and open any payslip in the browser.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "portal for payslips"
+          }
+        },
+        {
+          "id": "FR-4",
+          "text": "Let an employee download a payslip as a PDF file.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "payslips"
+          }
+        },
+        {
+          "id": "FR-5",
+          "text": "Show each employee their current leave balance for every leave type they are entitled to.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "leave"
+          }
+        },
+        {
+          "id": "FR-6",
+          "text": "Let an employee submit a leave request with leave type, start date, end date and a comment.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "payslips, leave, benefits"
+          }
+        },
+        {
+          "id": "FR-7",
+          "text": "Let a manager approve or reject leave requests from their direct reports and notify the employee of the decision.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "leave"
+          }
+        },
+        {
+          "id": "FR-8",
+          "text": "Let an employee cancel a leave request that has not yet started.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "leave"
+          }
+        },
+        {
+          "id": "FR-9",
+          "text": "Show each employee the benefits they are enrolled in, with plan name, coverage level and effective date.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "benefits"
+          }
+        },
+        {
+          "id": "FR-10",
+          "text": "Let an employee change benefit elections during an open enrolment window or after a qualifying life event.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "benefits"
+          }
+        },
+        {
+          "id": "FR-11",
+          "text": "Show a searchable learning catalog with course title, duration and language.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "learning"
+          }
+        },
+        {
+          "id": "FR-12",
+          "text": "Let an employee enrol in a course and see their assigned, in-progress and completed courses.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "payslips, leave, benefits, learning and HR cases"
+          }
+        },
+        {
+          "id": "FR-13",
+          "text": "Let an employee open an HR case by choosing a category, entering a description and attaching up to 5 files.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "opens cases in its service management tool"
+          }
+        },
+        {
+          "id": "FR-14",
+          "text": "Create each HR case in ServiceNow at the moment the employee submits it and return the case number to the employee.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "opens cases in its service management tool"
+          }
+        },
+        {
+          "id": "FR-15",
+          "text": "Show the current status and comment history of each HR case the employee has opened, updated from ServiceNow.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "HR cases"
+          }
+        },
+        {
+          "id": "FR-16",
+          "text": "Present the whole portal in 20 languages, including all labels, messages, notifications and dates.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "in 20 languages"
+          }
+        },
+        {
+          "id": "FR-17",
+          "text": "Select the portal language from the employee's preferred language held in Workday, and let the employee change it at any time.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "in 20 languages"
+          }
+        },
+        {
+          "id": "FR-18",
+          "text": "Read employee profile, job, manager and entitlement data from Workday for every signed-in employee.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "reads employee data from its HR system"
+          }
+        },
+        {
+          "id": "FR-19",
+          "text": "Authenticate employees through the organisation's corporate single sign-on with multi-factor authentication.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "a single portal"
+          }
+        },
+        {
+          "id": "FR-20",
+          "text": "Restrict what each user sees by role, so that employees see only their own records and managers see only their direct reports' leave requests.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "reads employee data from its HR system"
+          }
+        },
+        {
+          "id": "FR-21",
+          "text": "Send in-portal and email notifications for leave decisions, new payslips, assigned courses and HR case updates in the employee's language.",
+          "priority": "should",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "payslips, leave, benefits, learning and HR cases"
+          }
+        },
+        {
+          "id": "FR-22",
+          "text": "Provide a search box that finds portal pages, learning courses and HR help articles by keyword.",
+          "priority": "could",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "a single portal"
+          }
+        }
+      ],
+      "non_functional": [
+        {
+          "id": "NFR-1",
+          "text": "Availability of the Prod portal is at least 99.99% per month, measured at the sign-in and home page endpoints.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "99.99% availability"
+          }
+        },
+        {
+          "id": "NFR-2",
+          "text": "Page and API responses have a p95 latency of 800 ms or less and a p99 latency of 2 seconds or less, measured at the portal edge for employees in any country.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "p95 response under 800 ms"
+          }
+        },
+        {
+          "id": "NFR-3",
+          "text": "The portal supports 90,000 concurrent users and a peak of 25,000 requests per second without breaching the latency targets.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "90,000 concurrent users"
+          }
+        },
+        {
+          "id": "NFR-4",
+          "text": "Capacity scales out automatically from baseline load to peak load within 5 minutes and scales back when load falls, with no manual action.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "payslip day peaks"
+          }
+        },
+        {
+          "id": "NFR-5",
+          "text": "Prod runs across two regions in India with a recovery point objective of 15 seconds or less and a recovery time objective of 5 minutes or less, proven by a failover test every 6 months.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "recover within 5 minutes"
+          }
+        },
+        {
+          "id": "NFR-6",
+          "text": "All data is encrypted in transit with TLS 1.2 or higher and at rest with AES-256, using keys controlled by the organisation and rotated every 12 months.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "encrypted in transit and at rest"
+          }
+        },
+        {
+          "id": "NFR-7",
+          "text": "Access to employee records requires multi-factor authentication and role-based authorisation, and every access to payslips and personal data is written to an audit log.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "audit every access to personal data"
+          }
+        },
+        {
+          "id": "NFR-8",
+          "text": "The portal complies with GDPR, including data subject access, correction and erasure requests completed within 30 days and a documented lawful basis for every personal data field held.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "GDPR"
+          }
+        },
+        {
+          "id": "NFR-9",
+          "text": "Employee personal data is stored and processed only in the primary region and the second region, both in India, and is never copied outside them.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "employee data must stay in approved regions"
+          }
+        },
+        {
+          "id": "NFR-10",
+          "text": "The portal supports up to 1 PB of stored data, growing by 100 TB per year, with capacity added without downtime and documents older than 2 years moved to lower-cost archive storage that still opens within 30 seconds.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "about 1 PB of documents"
+          }
+        },
+        {
+          "id": "NFR-11",
+          "text": "Payslips and benefit records are retained for 10 years, HR case records for 7 years and audit logs for 7 years, and are deleted automatically within 30 days after their retention period ends.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "keep payslips for 10 years"
+          }
+        },
+        {
+          "id": "NFR-12",
+          "text": "Releases to Prod happen with no user-visible downtime, and a failed release is rolled back within 10 minutes. All environments are created from versioned definitions so that a new environment is rebuilt in under 4 hours.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "release without downtime"
+          }
+        },
+        {
+          "id": "NFR-13",
+          "text": "Every request is traced end to end, with logs kept for 90 days online, metrics at 1-minute resolution, and alerts that page the on-call team within 2 minutes of an availability or latency breach.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "monitor the portal around the clock"
+          }
+        },
+        {
+          "id": "NFR-14",
+          "text": "The monthly run cost of the Prod and DR environments stays at or below USD 250,000, which is USD 0.50 per employee, and cost is reported per environment every month.",
+          "priority": "should",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "USD 0.50 per employee per month"
+          }
+        }
+      ],
+      "constraints": [
+        {
+          "id": "C-1",
+          "text": "Deploy on Azure.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-2",
+          "text": "Use the centralindia region as the primary region.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-3",
+          "text": "Provide a Dev environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-4",
+          "text": "Provide a SIT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-5",
+          "text": "Provide a UAT environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-6",
+          "text": "Provide a Prod environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-7",
+          "text": "Provide a DR environment.",
+          "priority": "must",
+          "source": {
+            "kind": "assumption",
+            "ref": "A-1",
+            "quote": ""
+          }
+        },
+        {
+          "id": "C-8",
+          "text": "Comply with GDPR for all personal data of employees handled by the portal.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "GDPR"
+          }
+        },
+        {
+          "id": "C-9",
+          "text": "Keep employee personal data within the two approved regions in India.",
+          "priority": "must",
+          "source": {
+            "kind": "nfr",
+            "ref": "",
+            "quote": "employee data must stay in approved regions"
+          }
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "D-1",
+          "text": "Workday provides employee profile, job, manager, entitlement, benefits and preferred language data to the portal through its REST API, read on demand for each signed-in employee.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "reads employee data from its HR system"
+          }
+        },
+        {
+          "id": "D-2",
+          "text": "Workday delivers payslip PDF files and leave balances to the portal through a scheduled file export after each payroll run.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "payslips, leave, benefits"
+          }
+        },
+        {
+          "id": "D-3",
+          "text": "The portal sends leave requests and approved benefit changes to Workday through its REST API.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "payslips, leave, benefits"
+          }
+        },
+        {
+          "id": "D-4",
+          "text": "ServiceNow receives new HR cases from the portal through its REST API and sends case status and comment changes back to the portal as events.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "opens cases in its service management tool"
+          }
+        },
+        {
+          "id": "D-5",
+          "text": "The organisation's corporate identity provider authenticates employees through a standard single sign-on protocol and supplies the role claims used for authorisation.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "a single portal"
+          }
+        },
+        {
+          "id": "D-6",
+          "text": "The organisation's learning platform provides the course catalog and enrolment status to the portal through its API.",
+          "priority": "must",
+          "source": {
+            "kind": "use_case",
+            "ref": "",
+            "quote": "learning"
+          }
+        }
+      ],
+      "assumptions": [
+        {
+          "id": "A-1",
+          "text": "The cloud provider, region and environments given in the request header are binding constraints.",
+          "reason": "They were stated outside the use case and NFR text, so no quote can be cited."
+        },
+        {
+          "id": "A-2",
+          "text": "Workday remains the system of record for employee, payroll and leave data, and the portal does not change that data except through Workday's own interfaces.",
+          "reason": "The use case states that the portal reads employee data from the HR system."
+        },
+        {
+          "id": "A-3",
+          "text": "ServiceNow remains the system of record for HR cases, and the portal holds only a copy of case status and comments for display.",
+          "reason": "The use case states that the portal opens cases in the service management tool."
+        }
+      ]
+    }
+  }
+}

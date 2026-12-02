@@ -1,0 +1,37 @@
+provider: openai_compatible | model: gpt-6.2-sol
+output -> C:\Users\PatelNavinbhai\Desktop\Parent\BOM_LOGICAL_AGENT\Evaluation\output_sample\output_gpt-6.2-sol
+[01/32] case_01_T1_hr.jsonld -> output_01.json  skipped (exists)
+[02/32] case_02_T1_legal.jsonld -> output_02.json   status=NEEDS_INFO  108s
+[03/32] case_03_T1_saas.jsonld -> output_03.json   status=NEEDS_INFO  101s
+[04/32] case_04_T1_retail.jsonld -> output_04.json   status=NEEDS_INFO  94s
+[05/32] case_05_T1_education.jsonld -> output_05.json   status=NEEDS_INFO  101s
+[06/32] case_06_T2_manufacturing.jsonld -> output_06.json   status=NEEDS_INFO  286s
+[07/32] case_07_T2_healthcare.jsonld -> output_07.json   status=NEEDS_INFO  125s
+[08/32] case_08_T2_logistics.jsonld -> output_08.json   status=NEEDS_INFO  98s
+[09/32] case_09_T2_media.jsonld -> output_09.json   status=NEEDS_INFO  71s
+[10/32] case_10_T3_banking.jsonld -> output_10.json   status=NEEDS_INFO  214s
+[11/32] case_11_T3_insurance.jsonld -> output_11.json   status=NEEDS_INFO  106s
+[12/32] case_12_T3_energy.jsonld -> output_12.json   status=NEEDS_INFO  250s
+[13/32] case_13_T3_education.jsonld -> output_13.json   status=NEEDS_INFO  114s
+[14/32] case_14_T3_saas.jsonld -> output_14.json   status=NEEDS_INFO  92s
+[15/32] case_15_T4_retail.jsonld -> output_15.json   status=NEEDS_INFO  97s
+[16/32] case_16_T4_manufacturing.jsonld -> output_16.json   status=NEEDS_INFO  98s
+[17/32] case_17_T4_public_sector.jsonld -> output_17.json   status=NEEDS_INFO  111s
+[18/32] case_18_T4_healthcare.jsonld -> output_18.json   status=NEEDS_INFO  86s
+[19/32] case_19_T5_banking.jsonld -> output_19.json   status=NEEDS_INFO  256s
+[20/32] case_20_T5_insurance.jsonld -> output_20.json   status=NEEDS_INFO  111s
+[21/32] case_21_T5_logistics.jsonld -> output_21.json   status=NEEDS_INFO  115s
+[22/32] case_22_T5_retail.jsonld -> output_22.json   status=NEEDS_INFO  342s
+[23/32] case_23_T5_energy.jsonld -> output_23.json   status=NEEDS_INFO  334s
+[24/32] case_24_T6_telecom.jsonld -> output_24.json   status=NEEDS_INFO  152s
+[25/32] case_25_T6_healthcare.jsonld -> output_25.json   status=NEEDS_INFO  144s
+[26/32] case_26_T6_public_sector.jsonld -> output_26.json   status=NEEDS_INFO  166s
+[27/32] case_27_T6_manufacturing.jsonld -> output_27.json   status=NEEDS_INFO  417s
+[28/32] case_28_T7_retail.jsonld -> output_28.json   status=NEEDS_INFO  166s
+[29/32] case_29_T7_banking.jsonld -> output_29.json   status=NEEDS_INFO  331s
+[30/32] case_30_T7_telecom.jsonld -> output_30.json   status=NEEDS_INFO  152s
+[31/32] case_31_T7_hr.jsonld -> output_31.json   status=NEEDS_INFO  289s
+[32/32] case_32_T7_insurance.jsonld -> output_32.json   status=NEEDS_INFO  304s
+
+Summary: {'NEEDS_INFO': 31}
+Failed: none

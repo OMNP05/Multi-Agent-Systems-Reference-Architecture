@@ -1,0 +1,1 @@
+{"model": "gpt-6.2-sol", "text": "{\n  \"verdict\": false,\n  \"reason\": \"Neither. The assessment is still at needs_info: R4, R18, and R21 are unaddressed, R22 capacity sizing is deferred, and requirement conflicts remain unresolved.\"\n}"}
