@@ -17,7 +17,7 @@ from urllib.parse import urlsplit
 from pydantic import ValidationError
 
 from . import guardrails as gr
-from .kb import DEPENDENCIES, FILES, KB, KbError, load_kb, norm, slug
+from .kb import DEPENDENCIES, FILES, OPTIONAL_FILES, KB, KbError, load_kb, norm, slug
 from .llm import LlmClient, LlmError, LlmBadOutput, env_llm, parse_json
 from .schemas import (SCHEMA_VERSION, Assumption, CatalogItem, Component, Dependency, DependencyRule, ErrorItem, Evidence, GenBom, Issue,
                       LogicalBomRequest, LogicalBomResponse, NeedsInfo, RejectedComponent, Requirement, Unaddressed)
@@ -28,6 +28,9 @@ PROMPT = """You are an enterprise architect. From the application requirements a
 
 # Reference architecture (the ONLY source you may use)
 {kb}
+
+# How to read the reference architecture
+The file 04_L3_Logical_Component_Reference.md (when present) is the reference page's own text for each layer: its purpose, its components and what each one does. Treat it as the authoritative description of what a layer and a component are for, and use it to decide whether a requirement really needs a component and to word the purpose and justification. It does not add components: only the allowed list below does.
 
 # Allowed logical components (use these names exactly; nothing else may be selected)
 {allowed}
@@ -126,7 +129,7 @@ def _assemble(kb: KB, trace: Trace, req_id, versions, gen: Optional[GenBom], req
     for c in gen.components:
         name = kb.canonical(c.name) or c.name
         hit = kb.evidence_for(name, c.evidence_quote)
-        evidence = [Evidence(id=f"{hit.file}:{hit.line}", source=FILES[hit.file], section=hit.section, quote=hit.text)] if hit else []
+        evidence = [Evidence(id=f"{hit.file}:{hit.line}", source={**FILES, **OPTIONAL_FILES}[hit.file], section=hit.section, quote=hit.text)] if hit else []
         row = rep.per_component.get(c.name, {})
         review = norm(name) in blocked or bool(set(c.satisfies) & ambiguous)
         deps = [Dependency(id=slug(o), kind=k) for s, o, k in DEPENDENCIES if norm(s) == norm(name) and norm(o) in sel]
@@ -149,7 +152,7 @@ def _assemble(kb: KB, trace: Trace, req_id, versions, gen: Optional[GenBom], req
     catalog = []
     for n in sorted(kb.components.values(), key=str.lower):
         h = kb.row_for(n)
-        catalog.append(CatalogItem(id=slug(n), name=n, evidence=Evidence(id=f"{h.file}:{h.line}", source=FILES[h.file], section=h.section, quote=h.text) if h else None))
+        catalog.append(CatalogItem(id=slug(n), name=n, evidence=Evidence(id=f"{h.file}:{h.line}", source={**FILES, **OPTIONAL_FILES}[h.file], section=h.section, quote=h.text) if h else None))
     rules = [DependencyRule(subject=slug(s), object=slug(o), kind=k) for s, o, k in DEPENDENCIES]
     return LogicalBomResponse(**base, status=status, requirements=reqs, components=comps, rejected_components=rejected, unaddressed_requirements=una,
                               catalog=catalog, dependency_rules=rules,
