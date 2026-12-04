@@ -1,7 +1,7 @@
 {
   "case_id": "case_30",
   "input_file": "case_30_T7_telecom.jsonld",
-  "output_file": "output_sample/output_30.json",
+  "output_file": "output_sample/case_30_T7_telecom/output_30.json",
   "tier": "T7",
   "industry": "telecom",
   "title": "Real-time network event streaming for a global telecom group",
@@ -10,10 +10,13 @@
   "judge": {
     "provider": "openai",
     "model": "gpt-6.2-sol",
-    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+    "endpoint": "https://api.servicesessentials.ibm.com/v1",
+    "temperature_requested": 0,
+    "temperature_effective": "provider default (gateway rejects temperature while reasoning is active)",
+    "reasoning_effort": "high"
   },
   "agent_model": "claude-sonnet-5-5",
-  "evaluated_at": "2026-12-01T09:18:42+00:00",
+  "evaluated_at": "2026-12-03T09:58:00+00:00",
   "partial": false,
   "metrics": [
     {
@@ -40,9 +43,9 @@
       "threshold": 1.0,
       "passed": true,
       "gate": true,
-      "reason": "17/17 evidence items verified against KB lines",
+      "reason": "19/19 evidence items verified against KB lines",
       "details": {
-        "checked": 17,
+        "checked": 19,
         "bad": []
       },
       "error": ""
@@ -55,7 +58,7 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "17/17 components found in catalog and KB",
+      "reason": "19/19 components found in catalog and KB",
       "details": {
         "bad": []
       },
@@ -69,7 +72,7 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "17/17 components linked to valid requirements; 26/26 covered requirements have a component",
+      "reason": "19/19 components linked to valid requirements; 30/30 covered requirements have a component",
       "details": {
         "component_problems": [],
         "covered_but_unserved_requirements": []
@@ -80,49 +83,33 @@
       "id": "D5",
       "name": "Coverage",
       "type": "deterministic",
-      "score": 0.7429,
+      "score": 0.8571,
       "threshold": 0.9,
       "passed": false,
       "gate": false,
-      "reason": "26/35 requirements covered; unaddressed list has 8",
+      "reason": "30/35 requirements covered; unaddressed list has 4",
       "details": {
         "dispositions": {
-          "unaddressed": 8,
-          "covered": 26,
+          "unaddressed": 4,
+          "covered": 30,
           "deferred_sizing": 1
         },
         "unaddressed_requirements": [
           {
             "id": "R1",
-            "reason": "No allowed component provides continuous streaming ingestion of network element events."
+            "reason": "The reference architecture has no streaming ingestion component for continuous network element events."
           },
           {
             "id": "R2",
-            "reason": "No allowed component provides continuous streaming ingestion of call records."
+            "reason": "The reference architecture has no streaming ingestion component for continuous call records."
           },
           {
             "id": "R3",
-            "reason": "No allowed component provides continuous streaming ingestion of alarms from elements and management systems."
+            "reason": "The reference architecture has no streaming ingestion component for continuous alarm feeds from network elements and element management systems."
           },
           {
             "id": "R4",
-            "reason": "No allowed component performs record validation and conversion to a common format."
-          },
-          {
-            "id": "R6",
-            "reason": "No allowed component performs windowed duplicate removal."
-          },
-          {
-            "id": "R16",
-            "reason": "No allowed component performs streaming rate calculation and threshold alarming over call records."
-          },
-          {
-            "id": "R17",
-            "reason": "No allowed component provides real-time notification to operations centre consoles."
-          },
-          {
-            "id": "R33",
-            "reason": "No allowed component covers metrics, logs, traces, operational dashboards and on-call alerting."
+            "reason": "No allowed component performs validation and conversion of incoming records to a common record format."
           }
         ],
         "not_covered": [
@@ -143,24 +130,8 @@
             "disposition": "unaddressed"
           },
           {
-            "id": "R6",
-            "disposition": "unaddressed"
-          },
-          {
-            "id": "R16",
-            "disposition": "unaddressed"
-          },
-          {
-            "id": "R17",
-            "disposition": "unaddressed"
-          },
-          {
             "id": "R30",
             "disposition": "deferred_sizing"
-          },
-          {
-            "id": "R33",
-            "disposition": "unaddressed"
           }
         ]
       },
@@ -218,7 +189,7 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "3/3 dependency items closed",
+      "reason": "4/4 dependency items closed",
       "details": {
         "blocking": [],
         "recommended_but_missing": []
@@ -233,11 +204,11 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 17",
+      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 22",
       "details": {
         "duplicate_names": [],
         "similar_pairs": [],
-        "same_layer_pairs": 17
+        "same_layer_pairs": 22
       },
       "error": ""
     },
@@ -320,15 +291,19 @@
       "threshold": null,
       "passed": null,
       "gate": false,
-      "reason": "264.6s, 1 attempt(s), 17 components",
+      "reason": "88.7s, 1 attempt(s), 19 components",
       "details": {
-        "duration_seconds": 264.6,
+        "duration_seconds": 88.7,
         "attempts": 1,
-        "retries_in_output": 2,
-        "components": 17,
-        "rejected_components": 27,
+        "retries_in_output": 0,
+        "components": 19,
+        "rejected_components": 25,
         "agent_model": "claude-sonnet-5-5",
-        "trace_id": "lb-20261201-090244-b12264"
+        "trace_id": "lb-20261203-091103-356cb6",
+        "http_status": 200,
+        "kb_version": "sha256:6713429c8b54",
+        "prompt_version": "103c65d8bd14",
+        "likely_gateway_cached": false
       },
       "error": ""
     },
@@ -340,10 +315,10 @@
       "threshold": 0.8,
       "passed": true,
       "gate": false,
-      "reason": "The score is 1.00 because the output aligns with the retrieval context with no contradictions.",
+      "reason": "The score is 1.00 because the actual output aligns with the retrieval context and contains no contradictions.",
       "details": {
         "success": true,
-        "context_items": 18
+        "context_items": 8
       },
       "error": ""
     },
@@ -355,10 +330,10 @@
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "All 23 functional and 12 non-functional requirements are mapped to R1–R35, with fitting links for ServiceNow workflows, topology lookup, and role- and region-based access. Eight requirements are explicitly unaddressed, including all three continuous feeds, validation, 60-second deduplication, critical-fault notification, and observability; only call-quality detection gets a clarifying question. The 1.5 PB sizing deferral is unexplained. Several coverage claims are weak: browsers and user roles do not implement a live dashboard, and a generic deployment layer does not establish the 2-second p95 correlation target, 5-second p95 ServiceNow target, or tested automatic regional failover.",
+      "reason": "The output maps all 35 requirements and makes fitting links for topology enrichment, ServiceNow incident lifecycle and deduplication, and region-based access. It explicitly flags R1–R4 and asks about the missing streaming ingestion and validation design, but defers 1.5 PB sizing without explanation. Several covered links overclaim: a browser alone does not implement a continuously refreshed dashboard, and alarm orchestration does not address the 5-second p95 ServiceNow creation target. Generic hosting and recovery components also leave the 100,000-record/s ingestion peak, 25,000-request/s interface target, and 5-second RPO/5-minute RTO insufficiently addressed.",
       "details": {
         "success": false,
-        "context_items": 18
+        "context_items": 8
       },
       "error": ""
     },
@@ -366,14 +341,14 @@
       "id": "J2",
       "name": "NFR Alignment",
       "type": "deepeval",
-      "score": 0.6,
+      "score": 0.5,
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "The BOM preserves the numeric targets and gives credible component mappings for encryption, regional access, audit, retention, and per-record cost reporting. Multi-zone hosting and autoscaling provide a starting point, and the output flags the tension between 99.99% availability and a 5-minute RTO. However, generic hosting, gateway, and backup entries do not substantiate the latency targets, 100,000-record/s peak, or 5-second RPO and automatic failover. The BOM also omits US-only Prod/DR residency controls and observability, while 1.5 PB sizing is deferred.",
+      "reason": "The BOM preserves the input’s numeric targets and maps security, audit, retention, and cost tracking to relevant components. Multi-zone hosting and autoscaling help, but the generic deployment and recovery descriptions do not show how Prod would meet 99.99% availability, a 5-second RPO, or a 5-minute RTO. Streaming ingestion is explicitly flagged and 1.5 PB sizing is deferred; the latency and throughput targets and the $1.2M monthly cap lack a concrete design rationale. The BOM also omits us-east4 placement and controls to keep Prod and DR data in the United States.",
       "details": {
         "success": false,
-        "context_items": 18
+        "context_items": 8
       },
       "error": ""
     },
@@ -381,14 +356,14 @@
       "id": "J3",
       "name": "Scale Appropriateness",
       "type": "deepeval",
-      "score": 0.5,
+      "score": 0.4,
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "For a T7 telecom with 500,000 employees and 500,000 end users, multi-zone availability, autoscaling, regional DR, and a scalable data lake are appropriate. But the BOM leaves streaming ingestion and observability unaddressed, defers 1.5 PB sizing, and does not show how generic deployment and backup components will sustain 100,000 records/sec or deliver a 5-second RPO and 5-minute RTO. Generative AI adds complexity without a demonstrated need.",
+      "reason": "For a T7 telecom with 500,000 employees and 500,000 end users, the BOM appropriately calls for multi-zone hosting, autoscaling, telemetry, a data lake, and a recovery site. But it leaves streaming ingestion and validation unaddressed and names no concrete GCP components to sustain 100,000 records per second, monitor end-to-end latency, or enable automatic failover from us-east4 to a second US region within the 5-second RPO and 5-minute RTO. The generative AI layer adds complexity without addressing those scale-critical gaps.",
       "details": {
         "success": false,
-        "context_items": 18
+        "context_items": 8
       },
       "error": ""
     },
@@ -400,10 +375,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "Most selections address concrete telecom needs, including one open ServiceNow incident per fault, maintenance-window suppression, topology neighbour traversal, regional operator access, and petabyte-scale replay and retention. However, the orchestration and Gemini justifications assume an agentic design the input does not require, several security and user-role justifications merely restate their purposes, and the deployment rationale omits GCP us-east4 and US-only DR while claiming latency coverage without evidence. The KB supports graph storage and lifecycle tooling, but its ITSM examples are SAP and Salesforce; the ServiceNow fit comes from the input’s REST API dependency, not that mapping.",
+      "reason": "Most justifications tie components to concrete telecom needs, such as 60-second deduplication, topology-based fault correlation, and the ServiceNow incident lifecycle. File 04 identifies orchestration and generative models as core agentic components, but that alone does not explain why this workload needs generative reasoning. Other mappings overreach: Identity & Delegation is credited with operator authentication without explaining the corporate identity provider’s role, and threat-posture telemetry is treated as application observability. The gateway and deployment rationales also gloss over the 25,000-request-per-second target and the GCP us-east4 primary and US-only DR constraints.",
       "details": {
         "success": true,
-        "context_items": 18
+        "context_items": 8
       },
       "error": ""
     },
@@ -415,36 +390,21 @@
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "The retrieval context confirms all selected logical components, and the response covers corporate SSO/MFA, role- and region-based access, encryption and secrets, retention, and the ServiceNow workflow. But for the us-east4 deployment, it leaves continuous ingestion at peaks of 100,000 records/sec, validation, 60-second deduplication, critical-fault console notifications, and metrics, logs, traces, and one-minute on-call alerting unaddressed. Generic hosting and backup selections do not explain how automatic failover to a second US region meets the 5-second RPO and 5-minute RTO. Most rejections are reasonable, but the agent orchestrator and generative model rely on an unsupported agentic premise rather than a stated requirement; rejecting Reasoning & Action as already covered inherits that premise.",
+      "reason": "File 04 validates the component names, including BPM for the ServiceNow workflow. The response covers regional SSO and access, secrets, retention, and backup, and most exclusions are justified. It correctly flags the catalog gap but leaves mandatory continuous ingestion and validation (FR-1–4) unresolved while claiming coverage for 100,000 records/s. It also lacks explicit metrics, logs, traces, and one-minute alerting, and does not show how the us-east4 primary would fail over to a second US region within the recovery targets. Agent orchestration, generative AI, and classical ML are not justified by topology-based correlation and threshold alerts.",
       "details": {
         "success": false,
-        "context_items": 18
-      },
-      "error": ""
-    },
-    {
-      "id": "V1",
-      "name": "Outcome gate",
-      "type": "deepeval",
-      "score": 0.0,
-      "threshold": 0.7,
-      "passed": false,
-      "gate": false,
-      "reason": "Outcome gate [DAG] scored 0.0 because the first check found NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, with eight requirements unaddressed and R30 deferred. The second check also failed because some clarification requests concerned details already specified in the input, such as ServiceNow’s REST API and continuous dashboard refresh. This False → False path reached the deterministic False verdict.",
-      "details": {
-        "success": false
+        "context_items": 8
       },
       "error": ""
     }
   ],
-  "composite": 0.7166,
+  "composite": 0.7844,
   "grade": "B",
   "hard_fail": [],
   "group_scores": {
-    "D": 0.9161,
+    "D": 0.9256,
     "F": 1.0,
-    "J": 0.56,
-    "V": 0.0
+    "J": 0.52
   },
   "missing_groups": [],
   "components": [
@@ -456,7 +416,9 @@
         "R8",
         "R9",
         "R10",
-        "R19"
+        "R19",
+        "R25",
+        "R26"
       ]
     },
     {
@@ -468,26 +430,64 @@
       ]
     },
     {
-      "id": "deployment-layer",
-      "name": "Deployment Layer",
-      "layer": "Deployment Layer",
+      "id": "classical-ml-model",
+      "name": "Classical ML Model",
+      "layer": "AI Model",
       "satisfies": [
-        "R24",
-        "R25",
-        "R26",
-        "R27",
-        "R29",
-        "R34"
+        "R16"
+      ]
+    },
+    {
+      "id": "short-term-session-memory",
+      "name": "Short-Term Session Memory",
+      "layer": "Knowledge & Memory",
+      "satisfies": [
+        "R6",
+        "R8"
+      ]
+    },
+    {
+      "id": "knowledge-graph-vector-db",
+      "name": "Knowledge Graph / Vector DB",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R7",
+        "R8",
+        "R9"
+      ]
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R5",
+        "R13",
+        "R21",
+        "R22",
+        "R23"
+      ]
+    },
+    {
+      "id": "data-lake-warehouse",
+      "name": "Data Lake / Warehouse",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R19",
+        "R20",
+        "R30",
+        "R31"
       ]
     },
     {
       "id": "bpm-rpa",
       "name": "BPM / RPA",
-      "layer": "Business Process - Workflows & Applications",
+      "layer": "Business Process – Workflows & Applications",
       "satisfies": [
         "R11",
         "R12",
         "R13",
+        "R17",
         "R21"
       ]
     },
@@ -497,36 +497,7 @@
       "layer": "Enterprise Data & Systems",
       "satisfies": [
         "R11",
-        "R12",
-        "R13"
-      ]
-    },
-    {
-      "id": "web-browsers",
-      "name": "Web Browsers",
-      "layer": "Channels",
-      "satisfies": [
-        "R5",
-        "R14",
-        "R15"
-      ]
-    },
-    {
-      "id": "enterprise-users",
-      "name": "Enterprise Users",
-      "layer": "User",
-      "satisfies": [
-        "R14",
-        "R15",
-        "R18"
-      ]
-    },
-    {
-      "id": "it-users",
-      "name": "IT Users",
-      "layer": "User",
-      "satisfies": [
-        "R23"
+        "R12"
       ]
     },
     {
@@ -534,38 +505,33 @@
       "name": "API Gateway / Tool Registry",
       "layer": "Tool & Integration",
       "satisfies": [
+        "R11",
+        "R12",
         "R28"
       ]
     },
     {
-      "id": "data-lake-warehouse",
-      "name": "Data Lake / Warehouse",
-      "layer": "Enterprise Data & Systems",
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "layer": "Channels",
+      "satisfies": [
+        "R14",
+        "R15",
+        "R17",
+        "R20",
+        "R28"
+      ]
+    },
+    {
+      "id": "it-users",
+      "name": "IT Users",
+      "layer": "Users",
       "satisfies": [
         "R5",
+        "R14",
+        "R17",
         "R19",
-        "R20",
-        "R30",
-        "R31"
-      ]
-    },
-    {
-      "id": "rdbms-no-sql",
-      "name": "RDBMS / No-SQL",
-      "layer": "Enterprise Data & Systems",
-      "satisfies": [
-        "R7",
-        "R21",
-        "R22",
         "R23"
-      ]
-    },
-    {
-      "id": "knowledge-graph-vector-db",
-      "name": "Knowledge Graph / Vector DB",
-      "layer": "Enterprise Data & Systems",
-      "satisfies": [
-        "R7"
       ]
     },
     {
@@ -583,6 +549,7 @@
       "layer": "Security & Governance",
       "satisfies": [
         "R18",
+        "R23",
         "R32"
       ]
     },
@@ -592,6 +559,24 @@
       "layer": "Security & Governance",
       "satisfies": [
         "R32"
+      ]
+    },
+    {
+      "id": "perimeter-threat-posture",
+      "name": "Perimeter & Threat Posture",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R32",
+        "R33"
+      ]
+    },
+    {
+      "id": "responsible-ai-quality",
+      "name": "Responsible AI & Quality",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R22",
+        "R23"
       ]
     },
     {
@@ -605,24 +590,29 @@
       ]
     },
     {
-      "id": "security-governance",
-      "name": "Security & Governance",
-      "layer": "Security & Governance",
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "layer": "Deployment Layer",
       "satisfies": [
-        "R22",
-        "R32"
+        "R24",
+        "R25",
+        "R27",
+        "R29",
+        "R33",
+        "R34"
       ]
     }
   ],
   "needs_info": [
-    "R10 is ambiguous (The rules mapping affected elements and subscriber impact to severity are not given.): Assign each correlated fault a severity of critical, major, minor or warning based on affected elements and subscriber impact.. What exactly is required?",
-    "R14 is ambiguous (Refresh interval is not defined.): Show operations centre staff a live dashboard of active faults by region, severity and age, refreshed continuously.. What exactly is required?",
-    "R16 is ambiguous (Threshold values and calculation window are not given.): Detect abnormal call drop rates and call setup failure rates per region from call records and raise an alarm when a threshold is exceeded.. What exactly is required?",
-    "Conflicting requirements: A single regional failover taking the full recovery time objective may by itself exceed the monthly downtime allowed by the availability target, so the two need reconciliation.. Which one applies?",
-    "Where are planned maintenance windows defined and how are they supplied to the platform?",
-    "Where is the mapping of regions to operations centres and operators maintained?",
-    "What rules map affected elements and subscriber impact to critical, major, minor and warning?",
-    "Which ServiceNow interface and authentication method are available for incident create, update and resolve?",
-    "What are the thresholds and time window for abnormal call drop and call setup failure rates?"
+    "R10 is ambiguous (Source of subscriber impact data and the severity rules are not given.): Assign each correlated fault a severity of critical, major, minor or warning based on affected elements and subscriber impact.. What exactly is required?",
+    "R16 is ambiguous (Threshold values and detection method are not given.): Detect abnormal call drop rates and call setup failure rates per region from call records and raise an alarm when a threshold is exceeded.. What exactly is required?",
+    "R17 is ambiguous (How the responsible operations centre is determined and the console notification mechanism are not stated.): Notify the responsible operations centre console of every critical fault as soon as it is correlated.. What exactly is required?",
+    "R21 is ambiguous (Source of maintenance window schedules is not given.): Suppress automatic incident creation for elements inside a planned maintenance window and record the suppressed faults.. What exactly is required?",
+    "How are events, call records and alarms to be ingested, validated and normalised, given that the reference architecture has no streaming ingestion component?",
+    "Where does subscriber impact data come from for severity assignment?",
+    "Which system holds planned maintenance windows?",
+    "Which source maps operations centres and operators to regions, and how is the responsible console identified?",
+    "Is generative reasoning wanted for root-cause analysis, or should correlation be purely rule-based?",
+    "What are the call drop and call setup failure thresholds and the evaluation window per region?"
   ]
 }

@@ -1,1 +1,0 @@
-{"model": "gpt-6.2-sol", "text": "{\n  \"reason\": \"The score is 0.96 because the output incorrectly attributes CSV export to grid operators, whose role is view-only, and misses that the dashboard overlays actual demand once it is known. CSV export is optional for analysts.\"\n}"}

@@ -1,7 +1,7 @@
 {
   "case_id": "case_02",
   "input_file": "case_02_T1_legal.jsonld",
-  "output_file": "output_sample/output_02.json",
+  "output_file": "output_sample/case_02_T1_legal/output_02.json",
   "tier": "T1",
   "industry": "legal",
   "title": "Contract review pipeline for a boutique law firm",
@@ -10,10 +10,13 @@
   "judge": {
     "provider": "openai",
     "model": "gpt-6.2-sol",
-    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+    "endpoint": "https://api.servicesessentials.ibm.com/v1",
+    "temperature_requested": 0,
+    "temperature_effective": "provider default (gateway rejects temperature while reasoning is active)",
+    "reasoning_effort": "high"
   },
   "agent_model": "claude-sonnet-5-5",
-  "evaluated_at": "2026-12-01T06:19:44+00:00",
+  "evaluated_at": "2026-12-03T09:41:13+00:00",
   "partial": false,
   "metrics": [
     {
@@ -40,9 +43,9 @@
       "threshold": 1.0,
       "passed": true,
       "gate": true,
-      "reason": "16/16 evidence items verified against KB lines",
+      "reason": "18/18 evidence items verified against KB lines",
       "details": {
-        "checked": 16,
+        "checked": 18,
         "bad": []
       },
       "error": ""
@@ -55,7 +58,7 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "16/16 components found in catalog and KB",
+      "reason": "18/18 components found in catalog and KB",
       "details": {
         "bad": []
       },
@@ -69,7 +72,7 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "16/16 components linked to valid requirements; 22/22 covered requirements have a component",
+      "reason": "18/18 components linked to valid requirements; 22/22 covered requirements have a component",
       "details": {
         "component_problems": [],
         "covered_but_unserved_requirements": []
@@ -80,28 +83,20 @@
       "id": "D5",
       "name": "Coverage",
       "type": "deterministic",
-      "score": 0.88,
+      "score": 0.9565,
       "threshold": 0.9,
-      "passed": false,
+      "passed": true,
       "gate": false,
-      "reason": "22/25 requirements covered; unaddressed list has 0",
+      "reason": "22/23 requirements covered; unaddressed list has 0",
       "details": {
         "dispositions": {
           "covered": 22,
-          "deferred_sizing": 3
+          "deferred_sizing": 1
         },
         "unaddressed_requirements": [],
         "not_covered": [
           {
-            "id": "R20",
-            "disposition": "deferred_sizing"
-          },
-          {
             "id": "R21",
-            "disposition": "deferred_sizing"
-          },
-          {
-            "id": "R22",
             "disposition": "deferred_sizing"
           }
         ]
@@ -116,7 +111,7 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "20/21 input FR/NFR found in output; 4 output requirement(s) with no input counterpart",
+      "reason": "20/21 input FR/NFR found in output; 3 output requirement(s) with no input counterpart",
       "details": {
         "expected": 21,
         "dropped": [
@@ -138,10 +133,6 @@
           {
             "id": "R17",
             "text": "Access must be limited to staff assigned to the matter."
-          },
-          {
-            "id": "R24",
-            "text": "Failures must raise an alert to the firm's IT contact within 15 minutes."
           }
         ]
       },
@@ -169,9 +160,10 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "no numbers used in purpose or justification",
+      "reason": "0 of 2 numbers not found in input or evidence",
       "details": {
-        "numbers_checked": 0
+        "numbers_checked": 2,
+        "unsupported": []
       },
       "error": ""
     },
@@ -183,7 +175,7 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "6/6 dependency items closed",
+      "reason": "5/5 dependency items closed",
       "details": {
         "blocking": [],
         "recommended_but_missing": []
@@ -198,11 +190,11 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 13",
+      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 20",
       "details": {
         "duplicate_names": [],
         "similar_pairs": [],
-        "same_layer_pairs": 13
+        "same_layer_pairs": 20
       },
       "error": ""
     },
@@ -285,15 +277,19 @@
       "threshold": null,
       "passed": null,
       "gate": false,
-      "reason": "173.6s, 1 attempt(s), 16 components",
+      "reason": "71.4s, 1 attempt(s), 18 components",
       "details": {
-        "duration_seconds": 173.6,
+        "duration_seconds": 71.4,
         "attempts": 1,
-        "retries_in_output": 1,
-        "components": 16,
-        "rejected_components": 28,
+        "retries_in_output": 0,
+        "components": 18,
+        "rejected_components": 25,
         "agent_model": "claude-sonnet-5-5",
-        "trace_id": "lb-20261130-113904-6068a7"
+        "trace_id": "lb-20261203-090134-95479b",
+        "http_status": 200,
+        "kb_version": "sha256:6713429c8b54",
+        "prompt_version": "103c65d8bd14",
+        "likely_gateway_cached": false
       },
       "error": ""
     },
@@ -301,14 +297,14 @@
       "id": "F1",
       "name": "Faithfulness",
       "type": "deepeval",
-      "score": 1.0,
+      "score": 0.9474,
       "threshold": 0.8,
       "passed": true,
       "gate": false,
-      "reason": "The score is 1.00 because the output aligns with the retrieval context with no contradictions.",
+      "reason": "The score is 0.95 because the output mostly aligns with the specification but treats recommended logging for uploads, views, corrections, and attachments as mandatory for every action. It also claims lawyers must verify every item and the service must record decision provenance, when the specification only requires showing source passages so lawyers can verify items.",
       "details": {
         "success": true,
-        "context_items": 17
+        "context_items": 20
       },
       "error": ""
     },
@@ -320,10 +316,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "All 10 FRs and 11 NFRs are mapped. OCR, extraction, source-linked review, and Clio attachment have fitting components, and the questions about UK residency and the 100 GB storage cap are useful. Several NFR links are too generic: deployment does not show how it meets working-hours availability or p95 latency, private networking does not establish UK-only processing or TLS 1.2+, and GDPR controls do not cover all required duties. The five-upload queue threshold is deferred without a clear reason, Enterprise Users does not enforce matter access, and the cost question overlooks the explicitly named Dev and Prod environments.",
+      "reason": "All functional and non-functional requirements are mapped, with the encryption, MFA and matter-access clauses correctly split. OCR, extraction, source-linked review and Clio attachment have fitting components, and the Clio UK residency question is useful. Several NFR links are too generic: browsers do not establish p95 latency, deployment does not show how the availability or throughput targets will be met, and GDPR and audit controls omit key deliverables and deadlines. Retention lacks a matter-close trigger, storage sizing is deferred without explanation, and the cost question overlooks that Dev and Prod are explicitly named.",
       "details": {
         "success": true,
-        "context_items": 17
+        "context_items": 20
       },
       "error": ""
     },
@@ -335,10 +331,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "The output preserves the numeric targets and maps each NFR to a component, with especially clear links for MFA, matter-level access, burst queueing, retention, and audit logging. It appropriately flags the tension between 40 GB in year one, up to 15 GB annual growth, and the 100 GB cap, as well as unresolved Clio and model residency. However, generic deployment and FinOps entries do not show how Azure UK South would deliver 99.5% availability, UK-only backups with a 24-hour RPO and 8-hour RTO, the p95 latency targets, or a cost below £1,500/month. GDPR controls remain partial, and Dev and Prod are already named in the input.",
+      "reason": "The BOM preserves the numeric targets and maps most NFRs to relevant components, including burst queueing, MFA, matter-level access, audit logging, and seven-year retention. It flags Clio’s UK residency for clarification. However, generic hosting and lifecycle entries do not show how the design would meet 99.5% working-hours availability, the 24-hour RPO and 8-hour RTO, the p95 latency targets, or the £1,500 monthly cap. GDPR’s record of processing lacks a clear owner, storage sizing is deferred, and the output unnecessarily asks which environments are meant despite Dev and Prod being specified.",
       "details": {
         "success": true,
-        "context_items": 17
+        "context_items": 20
       },
       "error": ""
     },
@@ -350,10 +346,10 @@
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "The BOM avoids explicit multi-region failover and includes backups and alerting justified by the requirements. But for a T1 firm with 50 employees, 50 end users, 15 concurrent users and a 3 RPS peak, separate agent orchestration, a human-review gateway, MCP, BPM/RPA and a data lake are heavier than a single queued workflow, direct Clio REST integration and object storage. It also defers sizing despite the stated traffic targets and does not clearly scope deployment to Azure UK South for Dev and Prod.",
+      "reason": "For a T1 firm with 50 employees, 50 end users, and only 15 concurrent users, the output appropriately includes burst queueing, UK-only backups for the 24-hour RPO and 8-hour RTO, and audit alerts without explicitly adding multi-region failover. However, separate BPM, agent orchestration, and human-review layers are excessive for a fixed workflow, and a data lake or warehouse is disproportionate for 100 GB. The output also lacks concrete sizing for a lean Azure UK South Dev and Prod deployment.",
       "details": {
         "success": false,
-        "context_items": 17
+        "context_items": 20
       },
       "error": ""
     },
@@ -361,14 +357,14 @@
       "id": "J4",
       "name": "Justification Quality",
       "type": "deepeval",
-      "score": 0.7,
+      "score": 0.8,
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "Most justifications address concrete needs: OCR for scanned contracts, lawyer approval before Clio attachment, and MFA with matter-level access. The browser and OCR justifications largely repeat their purposes, while deployment uses generic runtime language and omits the binding Azure uksouth and Dev/Prod constraints. The GCP references support analogous logical roles but do not establish Azure suitability or substantiate claims that perimeter controls ensure UK residency or that the cited governance tools provide seven-year audit logging and timely alerts.",
+      "reason": "Most justifications link concrete needs to capabilities supported by file 04, including burst queueing, Clio matter lookup and writeback, lawyer review, and seven-year retention with UK backups. Some entries, notably Clio as the system of record, mostly restate their purpose. Deployment opens with a generic runtime rationale and omits the binding Azure uksouth Dev and Prod setup. Identity & Delegation correctly covers workload tokens but does not explain staff SSO and MFA, while Responsible AI’s decision provenance supports source traceability but does not by itself cover the full seven-year user-action audit log.",
       "details": {
         "success": true,
-        "context_items": 17
+        "context_items": 20
       },
       "error": ""
     },
@@ -376,43 +372,37 @@
       "id": "J5",
       "name": "Component Selection Quality",
       "type": "deepeval",
-      "score": 0.6,
+      "score": 0.7,
       "threshold": 0.7,
-      "passed": false,
+      "passed": true,
       "gate": false,
-      "reason": "The logical set covers OCR, extraction, lawyer approval, MFA and matter-level access, secrets, retention, and backup. The KB confirms the logical labels but supplies only GCP mappings; the response does not establish Azure UK South support for Dev and Prod, UK-only processing by the model and Clio, or operational monitoring for 15-minute alerts. It also omits explicit integration with the firm's existing SSO and adds overlapping orchestration layers, MCP, and a warehouse where a workflow, Clio REST integration, and object storage could suffice. Most rejections are justified, particularly chat and RAG, but the cost question overlooks the explicitly named environments.",
+      "reason": "The selection covers OCR, extraction, lawyer review, Clio integration, matter-level access, secrets, and UK backup and retention. File 04 validates BPM and Agentic Orchestration under its own terminology, and file 02 supports Document Processing. Most exclusions are justified, especially RAG and multi-agent protocols. However, MFA does not explicitly cover the required staff-directory SSO, and threat monitoring does not establish operational failure alerts within 15 minutes. The data lake is not justified over simpler storage for the 100 GB workload. Checking Clio’s UK residency is warranted, but asking which environments share the £1,500 monthly cap is not: the input names Dev and Prod.",
       "details": {
-        "success": false,
-        "context_items": 17
-      },
-      "error": ""
-    },
-    {
-      "id": "V1",
-      "name": "Outcome gate",
-      "type": "deepeval",
-      "score": 0.0,
-      "threshold": 0.7,
-      "passed": false,
-      "gate": false,
-      "reason": "Outcome gate [DAG] scored 0.0 because the traversal found that the status was NEEDS_INFO, not ACCEPTED or ACCEPTED_WITH_WARNINGS, and that some follow-up questions asked for details already supplied, such as whether the £1,500 monthly cap covered both Dev and Prod. Both checks returned False, leading to the deterministic False verdict.",
-      "details": {
-        "success": false
+        "success": true,
+        "context_items": 20
       },
       "error": ""
     }
   ],
-  "composite": 0.7472,
+  "composite": 0.8366,
   "grade": "B",
   "hard_fail": [],
   "group_scores": {
-    "D": 0.9235,
-    "F": 1.0,
-    "J": 0.64,
-    "V": 0.0
+    "D": 0.9299,
+    "F": 0.9474,
+    "J": 0.68
   },
   "missing_groups": [],
   "components": [
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "layer": "Users",
+      "satisfies": [
+        "R1",
+        "R8"
+      ]
+    },
     {
       "id": "web-browsers",
       "name": "Web Browsers",
@@ -421,17 +411,109 @@
         "R1",
         "R7",
         "R8",
-        "R10"
+        "R10",
+        "R19"
       ]
     },
     {
-      "id": "enterprise-users",
-      "name": "Enterprise Users",
-      "layer": "User",
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "layer": "Business Process",
+      "satisfies": [
+        "R10",
+        "R20"
+      ]
+    },
+    {
+      "id": "agent-orchestration",
+      "name": "Agent Orchestration",
+      "layer": "Agentic Orchestration",
+      "satisfies": [
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R19"
+      ]
+    },
+    {
+      "id": "generative-ai-model",
+      "name": "Generative AI Model",
+      "layer": "AI Model",
+      "satisfies": [
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R14"
+      ]
+    },
+    {
+      "id": "document-processing",
+      "name": "Document Processing",
+      "layer": "Business Process",
+      "satisfies": [
+        "R2"
+      ]
+    },
+    {
+      "id": "skill-mgmt-hitl-gateway",
+      "name": "Skill Mgmt / HITL Gateway",
+      "layer": "Agentic Orchestration",
+      "satisfies": [
+        "R8"
+      ]
+    },
+    {
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "layer": "Tool & Integration",
       "satisfies": [
         "R1",
+        "R9"
+      ]
+    },
+    {
+      "id": "erp-crm-itsm",
+      "name": "ERP / CRM / ITSM",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R1",
+        "R9"
+      ]
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R7",
         "R8",
-        "R17"
+        "R10",
+        "R22"
+      ]
+    },
+    {
+      "id": "data-lake-warehouse",
+      "name": "Data Lake / Warehouse",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R12",
+        "R13",
+        "R21"
+      ]
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "layer": "Deployment Layer",
+      "satisfies": [
+        "R11",
+        "R12",
+        "R18",
+        "R19",
+        "R20",
+        "R23"
       ]
     },
     {
@@ -444,84 +526,11 @@
       ]
     },
     {
-      "id": "agent-orchestration",
-      "name": "Agent Orchestration",
-      "layer": "Agentic Orchestration",
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "layer": "Security & Governance",
       "satisfies": [
-        "R3",
-        "R4",
-        "R5",
-        "R6"
-      ]
-    },
-    {
-      "id": "generative-ai-model",
-      "name": "Generative AI Model",
-      "layer": "AI Model",
-      "satisfies": [
-        "R3",
-        "R4",
-        "R5",
-        "R6",
-        "R7"
-      ]
-    },
-    {
-      "id": "skill-mgmt-hitl-gateway",
-      "name": "Skill Mgmt / HITL Gateway",
-      "layer": "Agentic Orchestration",
-      "satisfies": [
-        "R8",
-        "R9"
-      ]
-    },
-    {
-      "id": "model-tool-connectors-mcp",
-      "name": "Model-Tool Connectors (MCP)",
-      "layer": "Tool & Integration",
-      "satisfies": [
-        "R1",
-        "R9"
-      ]
-    },
-    {
-      "id": "document-processing",
-      "name": "Document Processing",
-      "layer": "Business Process - Workflows & Applications",
-      "satisfies": [
-        "R2"
-      ]
-    },
-    {
-      "id": "bpm-rpa",
-      "name": "BPM / RPA",
-      "layer": "Business Process - Workflows & Applications",
-      "satisfies": [
-        "R10",
-        "R21",
-        "R19"
-      ]
-    },
-    {
-      "id": "data-lake-warehouse",
-      "name": "Data Lake / Warehouse",
-      "layer": "Enterprise Data & Systems",
-      "satisfies": [
-        "R12",
-        "R13",
-        "R22"
-      ]
-    },
-    {
-      "id": "rdbms-no-sql",
-      "name": "RDBMS / No-SQL",
-      "layer": "Enterprise Data & Systems",
-      "satisfies": [
-        "R7",
-        "R8",
-        "R10",
-        "R14",
-        "R23"
+        "R17"
       ]
     },
     {
@@ -530,8 +539,7 @@
       "layer": "Security & Governance",
       "satisfies": [
         "R14",
-        "R15",
-        "R17"
+        "R15"
       ]
     },
     {
@@ -540,17 +548,17 @@
       "layer": "Security & Governance",
       "satisfies": [
         "R12",
-        "R15"
+        "R15",
+        "R22"
       ]
     },
     {
-      "id": "security-governance",
-      "name": "Security & Governance",
+      "id": "responsible-ai-quality",
+      "name": "Responsible AI & Quality",
       "layer": "Security & Governance",
       "satisfies": [
-        "R14",
-        "R23",
-        "R24"
+        "R7",
+        "R22"
       ]
     },
     {
@@ -559,35 +567,22 @@
       "layer": "Security & Governance",
       "satisfies": [
         "R13",
+        "R14",
         "R18",
-        "R25"
-      ]
-    },
-    {
-      "id": "deployment-layer",
-      "name": "Deployment Layer",
-      "layer": "Deployment Layer",
-      "satisfies": [
-        "R11",
-        "R12",
-        "R19",
-        "R20",
         "R21",
-        "R25"
+        "R23"
       ]
     }
   ],
   "needs_info": [
-    "R6 is ambiguous (The list of clause types is open-ended and the criteria for high, medium and low are not defined.): Identify risk clauses such as unlimited liability, indemnity, automatic renewal, exclusivity and unilateral termination, and assign each a risk level of high, medium or low.. What exactly is required?",
-    "R22 is ambiguous (The yearly growth over the retention period appears to exceed the stated total cap.): The service must store up to 40 GB of documents and results in the first year, with growth of up to 15 GB per year and a total of no more than 100 GB over the seven-year retention period.. What exactly is required?",
-    "R25 is ambiguous (The two environments are not named.): Running cost for both environments must stay below 1,500 GBP per month.. What exactly is required?",
-    "Conflicting requirements: Storing the first year volume plus the stated yearly growth across the seven-year retention period appears to exceed the stated total cap, so the figures cannot all hold.. Which one applies?",
-    "Where does Clio store the summary notes and documents attached to a matter, and is that location inside the United Kingdom?",
-    "Which Clio account type, API access and authentication method will be used to list open matters and attach items?",
-    "Can the language model and text conversion service be run entirely in the United Kingdom with no client data used for training?",
-    "How will the matter close date be obtained to start the retention clock, for example from Clio?",
-    "Which two environments are covered by the cost limit, and does the availability target apply to both?",
-    "What criteria define high, medium and low risk, and is the clause list fixed or extendable?",
-    "Which identity provider does the firm use, and does it already provide multi-factor sign-in and matter assignment?"
+    "R6 is ambiguous (The criteria for high, medium and low are not defined and the list of clause types is open ended.): Identify risk clauses such as unlimited liability, indemnity, automatic renewal, exclusivity and unilateral termination, and assign each a risk level of high, medium or low.. What exactly is required?",
+    "R23 is ambiguous (The two environments are not named.): Running cost for both environments must stay below 1,500 GBP per month.. What exactly is required?",
+    "Does Clio store attached documents and notes in the United Kingdom, given the rule that client documents be stored only in the UK?",
+    "Can the language model and text recognition be hosted and run entirely in the UK with no client data used for training?",
+    "What criteria define high, medium and low risk for each clause type, and may the list of clause types grow?",
+    "Which two environments are meant by both environments in the cost limit?",
+    "How should erasure requests be handled when records must be kept for seven years from matter close, including the audit log and backups?",
+    "Is multi-factor sign-in provided by the firm's existing identity provider or by the service itself?",
+    "How should alerts reach the firm's IT contact (email, ticketing or messaging)?"
   ]
 }

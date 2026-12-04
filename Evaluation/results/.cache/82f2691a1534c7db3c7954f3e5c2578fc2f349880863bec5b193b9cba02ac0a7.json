@@ -1,1 +1,0 @@
-{"model": "gpt-6.2-sol", "text": "{\n  \"reason\": \"The score is 0.93 because the output overstates two requirements: active consent applies to account and payment calls, not to the request that creates consent, and versioning applies to portal documentation, with previous versions available for at least 12 months, not to every API call at the entry point.\"\n}"}

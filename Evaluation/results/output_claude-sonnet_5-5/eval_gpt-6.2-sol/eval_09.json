@@ -1,7 +1,7 @@
 {
   "case_id": "case_09",
   "input_file": "case_09_T2_media.jsonld",
-  "output_file": "output_sample/output_09.json",
+  "output_file": "output_sample/case_09_T2_media/output_09.json",
   "tier": "T2",
   "industry": "media",
   "title": "Audience analytics lake for a regional media publisher",
@@ -10,10 +10,13 @@
   "judge": {
     "provider": "openai",
     "model": "gpt-6.2-sol",
-    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+    "endpoint": "https://api.servicesessentials.ibm.com/v1",
+    "temperature_requested": 0,
+    "temperature_effective": "provider default (gateway rejects temperature while reasoning is active)",
+    "reasoning_effort": "high"
   },
   "agent_model": "claude-sonnet-5-5",
-  "evaluated_at": "2026-12-01T06:30:24+00:00",
+  "evaluated_at": "2026-12-03T09:40:57+00:00",
   "partial": false,
   "metrics": [
     {
@@ -40,9 +43,9 @@
       "threshold": 1.0,
       "passed": true,
       "gate": true,
-      "reason": "12/12 evidence items verified against KB lines",
+      "reason": "13/13 evidence items verified against KB lines",
       "details": {
-        "checked": 12,
+        "checked": 13,
         "bad": []
       },
       "error": ""
@@ -55,7 +58,7 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "12/12 components found in catalog and KB",
+      "reason": "13/13 components found in catalog and KB",
       "details": {
         "bad": []
       },
@@ -69,7 +72,7 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "12/12 components linked to valid requirements; 18/18 covered requirements have a component",
+      "reason": "13/13 components linked to valid requirements; 21/21 covered requirements have a component",
       "details": {
         "component_problems": [],
         "covered_but_unserved_requirements": []
@@ -80,20 +83,24 @@
       "id": "D5",
       "name": "Coverage",
       "type": "deterministic",
-      "score": 0.9474,
+      "score": 0.913,
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "18/19 requirements covered; unaddressed list has 0",
+      "reason": "21/23 requirements covered; unaddressed list has 0",
       "details": {
         "dispositions": {
-          "covered": 18,
-          "deferred_sizing": 1
+          "covered": 21,
+          "deferred_sizing": 2
         },
         "unaddressed_requirements": [],
         "not_covered": [
           {
             "id": "R11",
+            "disposition": "deferred_sizing"
+          },
+          {
+            "id": "R14",
             "disposition": "deferred_sizing"
           }
         ]
@@ -104,15 +111,38 @@
       "id": "D6",
       "name": "Requirement fidelity",
       "type": "deterministic",
-      "score": 1.0,
+      "score": 0.9474,
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "19/19 input FR/NFR found in output; 0 output requirement(s) with no input counterpart",
+      "reason": "18/19 input FR/NFR found in output; 4 output requirement(s) with no input counterpart",
       "details": {
         "expected": 19,
-        "dropped": [],
-        "invented": []
+        "dropped": [
+          {
+            "id": "NFR-6",
+            "text": "Encrypt all data at rest and in transit, require role-based access with multi-factor sign-in for all 250 users, and restrict reader-level personal data to authorised marketing and data staff.",
+            "best_similarity": 0.56
+          }
+        ],
+        "invented": [
+          {
+            "id": "R13",
+            "text": "Process the daily ingestion and reporting run within 2 hours."
+          },
+          {
+            "id": "R18",
+            "text": "Encrypt all data at rest and in transit."
+          },
+          {
+            "id": "R19",
+            "text": "Require role-based access with multi-factor sign-in for all 250 users."
+          },
+          {
+            "id": "R20",
+            "text": "Restrict reader-level personal data to authorised marketing and data staff."
+          }
+        ]
       },
       "error": ""
     },
@@ -138,9 +168,9 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "0 of 6 numbers not found in input or evidence",
+      "reason": "0 of 10 numbers not found in input or evidence",
       "details": {
-        "numbers_checked": 6,
+        "numbers_checked": 10,
         "unsupported": []
       },
       "error": ""
@@ -165,11 +195,11 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 12",
+      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 14",
       "details": {
         "duplicate_names": [],
         "similar_pairs": [],
-        "same_layer_pairs": 12
+        "same_layer_pairs": 14
       },
       "error": ""
     },
@@ -252,15 +282,19 @@
       "threshold": null,
       "passed": null,
       "gate": false,
-      "reason": "69.9s, 1 attempt(s), 12 components",
+      "reason": "124.9s, 1 attempt(s), 13 components",
       "details": {
-        "duration_seconds": 69.9,
+        "duration_seconds": 124.9,
         "attempts": 1,
-        "retries_in_output": 0,
-        "components": 12,
-        "rejected_components": 32,
+        "retries_in_output": 1,
+        "components": 13,
+        "rejected_components": 14,
         "agent_model": "claude-sonnet-5-5",
-        "trace_id": "lb-20261130-115204-00dd64"
+        "trace_id": "lb-20261203-090344-00d2c6",
+        "http_status": 200,
+        "kb_version": "sha256:6713429c8b54",
+        "prompt_version": "103c65d8bd14",
+        "likely_gateway_cached": false
       },
       "error": ""
     },
@@ -272,10 +306,10 @@
       "threshold": 0.8,
       "passed": true,
       "gate": false,
-      "reason": "The score is 1.00 because the output aligns with the retrieval context with no contradictions.",
+      "reason": "The score is 1.00 because the actual output aligns with the retrieval context and contains no contradictions.",
       "details": {
         "success": true,
-        "context_items": 13
+        "context_items": 15
       },
       "error": ""
     },
@@ -283,14 +317,14 @@
       "id": "J1",
       "name": "Requirement Coverage Quality",
       "type": "deepeval",
-      "score": 0.7,
+      "score": 0.6,
       "threshold": 0.7,
-      "passed": true,
+      "passed": false,
       "gate": false,
-      "reason": "All 10 FRs and 9 NFRs are mapped. The workflow and data lake fit the hourly web and daily newsletter/subscription ingestion, reader linking, reporting, and daily HubSpot sync. Questions about reader matching, the 07:00 time zone, and campaign attribution are sensible. However, user roles and browsers are credited for controls or features they do not implement, and the design does not explain in-transit encryption, how daily backups achieve a 12-hour RPO, or how reporting meets the 10 requests/s, 5-second p95, and 99.5% availability targets. It also re-asks for delivery methods and hosting details already specified for AWS eu-west-1 Dev and Prod.",
+      "reason": "All 10 FRs and 9 NFRs are mapped, with fitting components for hourly and daily ingestion, reader matching, HubSpot sync, retention and MFA. The questions about the 07:00 time zone and campaign attribution are sensible. However, browsers and user roles do not implement report filtering, CSV export or a failed-record correction view, and the warehouse is only described as storing campaign results, not calculating them. Generic hosting does not substantiate the 5-second p95 or 99.5% Prod availability targets, sizing deferrals lack follow-up, and daily backups alone cannot meet a 12-hour RPO.",
       "details": {
-        "success": true,
-        "context_items": 13
+        "success": false,
+        "context_items": 15
       },
       "error": ""
     },
@@ -302,10 +336,10 @@
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "The BOM maps automatic deletion (24 months for raw data, 5 years for aggregates), cost controls (under USD 3,000 for Prod and USD 500 for Dev), MFA and role-based access for 250 users, audit alerting, and versioned deployment to relevant components. Numeric targets are preserved, and sizing is explicitly deferred. However, the BOM omits encryption in transit and does not enforce AWS eu-west-1 residency for stored reader data. Daily backups alone do not demonstrate a 12-hour RPO or 4-hour RTO, and generic warehouse and deployment components do not substantiate 99.5% availability, 5-second p95 latency, or the stated processing and peak-load targets.",
+      "reason": "The BOM preserves the numeric targets and maps concrete controls to MFA and role-based access for 250 users, encryption, audit logging, and automatic deletion after 24 months for raw data and 5 years for aggregates. It flags storage and peak-load sizing as deferred. However, it does not enforce eu-west-1 residency for reader data and backups. Daily backups alone cannot meet a 12-hour RPO, and no restore design supports the 4-hour RTO. Generic hosting and cost monitoring do not demonstrate 5-second p95 latency, 99.5% Prod availability, or adherence to the USD 3,000 Prod and USD 500 Dev monthly limits.",
       "details": {
         "success": false,
-        "context_items": 13
+        "context_items": 15
       },
       "error": ""
     },
@@ -313,14 +347,14 @@
       "id": "J3",
       "name": "Scale Appropriateness",
       "type": "deepeval",
-      "score": 0.8,
+      "score": 0.7,
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "For T2 with 250 employees and 250 end users, a single analytics store and scheduled workflows fit the 200 GB launch volume and 50 concurrent report users. The BOM avoids multi-region deployment and heavy scaling while including required backups and alerts. It falls short of a concrete, right-sized AWS BOM for eu-west-1 Dev and Prod: generic workflow and deployment categories leave sizing unresolved and do not show how daily backups alone could meet the 12-hour RPO.",
+      "reason": "For a T2 publisher with 250 employees and 250 end users, a shared analytics store and scheduled processing are proportionate. The proposal avoids multi-region deployment and heavy scaling, while backup and alerting address explicit requirements. However, it defers sizing despite stated targets of 200 GB at launch and 50 concurrent report users, and it does not show why separate BPM/RPA and database components are warranted for a two-engineer team.",
       "details": {
         "success": true,
-        "context_items": 13
+        "context_items": 15
       },
       "error": ""
     },
@@ -332,10 +366,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "Most justifications tie components to concrete needs: joining web, newsletter and subscription data by reader ID, requiring MFA for all 250 users, and promoting versioned configuration from Dev to Prod with two engineers. The GCP mappings support many logical roles but do not validate an AWS deployment in eu-west-1, and the cited Security & Governance entry does not substantiate run monitoring. Some justifications mostly restate the purpose or overstate the input: browser access is inferred, HubSpot is not stated to return failed records, and the cost targets are 'should' requirements, not hard limits.",
+      "reason": "Most justifications go beyond restating purpose: BPM ties hourly and daily runs to the 07:00 report deadline and failed HubSpot records, while FinOps matches the 24-month raw and five-year aggregate retention rules. The main mismatch is assigning MFA for 250 human users to Identity & Delegation, which file 04 describes as agent workload identity and token delegation. The cited audit guidance does not establish operational alerting, and the deployment justification omits AWS eu-west-1 and reader-data residency.",
       "details": {
         "success": true,
-        "context_items": 13
+        "context_items": 15
       },
       "error": ""
     },
@@ -347,36 +381,21 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "The logical set covers hourly and daily ingestion, HubSpot sync, MFA and role-based access for 250 users, secrets, retention, backup, and Dev-to-Prod deployment. Rejections of AI and a separate database are justified. Retrieval confirms the logical components but only provides GCP mappings, not AWS support. The output omits in-transit encryption and eu-west-1 data residency, assigns alerting to a generic governance component without a confirmed monitoring capability, and does not explain how daily backups meet the 12-hour RPO and 4-hour RTO. It also asks for hosting and feed details already supplied.",
+      "reason": "File 04 supports the selected components, including BPM for scheduled ingestion and HubSpot sync, and the set covers RBAC, secrets, retention, run alerts, and Dev/Prod deployment. Rejecting AI components is justified. However, file 04’s Identity & Delegation entry describes agent identity, not MFA for 250 staff. Browser access alone does not explain how filtered reports are served, and daily backups alone do not establish a 12-hour RPO. The design also omits explicit eu-west-1 residency for reader data and backups. A separate database is plausible for sync corrections, but the response does not show why the warehouse cannot handle them.",
       "details": {
         "success": true,
-        "context_items": 13
-      },
-      "error": ""
-    },
-    {
-      "id": "V1",
-      "name": "Outcome gate",
-      "type": "deepeval",
-      "score": 0.0,
-      "threshold": 0.7,
-      "passed": false,
-      "gate": false,
-      "reason": "Outcome gate [DAG] scored 0.0 because both judgment nodes returned False: the output reported NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, and some questions asked for details the input already supplied, including AWS eu-west-1 for Dev and Prod and the three source delivery methods. This path led to the deterministic False verdict.",
-      "details": {
-        "success": false
+        "context_items": 15
       },
       "error": ""
     }
   ],
-  "composite": 0.7786,
+  "composite": 0.8467,
   "grade": "B",
   "hard_fail": [],
   "group_scores": {
-    "D": 0.9331,
+    "D": 0.9259,
     "F": 1.0,
-    "J": 0.72,
-    "V": 0.0
+    "J": 0.68
   },
   "missing_groups": [],
   "components": [
@@ -390,12 +409,11 @@
         "R3",
         "R4",
         "R5",
-        "R6",
         "R7",
+        "R10",
         "R11",
         "R12",
-        "R13",
-        "R14"
+        "R13"
       ]
     },
     {
@@ -410,7 +428,7 @@
         "R8",
         "R9",
         "R13",
-        "R18"
+        "R22"
       ]
     },
     {
@@ -418,7 +436,15 @@
       "name": "ERP / CRM / ITSM",
       "layer": "Enterprise Data & Systems",
       "satisfies": [
-        "R8",
+        "R8"
+      ]
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R4",
         "R9"
       ]
     },
@@ -428,30 +454,27 @@
       "layer": "Channels",
       "satisfies": [
         "R6",
-        "R9",
         "R10"
       ]
     },
     {
       "id": "enterprise-users",
       "name": "Enterprise Users",
-      "layer": "User",
+      "layer": "Users",
       "satisfies": [
         "R5",
         "R6",
-        "R9",
         "R10",
-        "R16"
+        "R20"
       ]
     },
     {
       "id": "it-users",
       "name": "IT Users",
-      "layer": "User",
+      "layer": "Users",
       "satisfies": [
-        "R16",
-        "R18",
-        "R19"
+        "R22",
+        "R23"
       ]
     },
     {
@@ -459,7 +482,7 @@
       "name": "Identity & Delegation",
       "layer": "Security & Governance",
       "satisfies": [
-        "R16"
+        "R19"
       ]
     },
     {
@@ -467,7 +490,8 @@
       "name": "Access & Model Registry",
       "layer": "Security & Governance",
       "satisfies": [
-        "R16"
+        "R19",
+        "R20"
       ]
     },
     {
@@ -475,7 +499,8 @@
       "name": "Data, Secrets & Privacy",
       "layer": "Security & Governance",
       "satisfies": [
-        "R16"
+        "R18",
+        "R20"
       ]
     },
     {
@@ -484,8 +509,8 @@
       "layer": "Security & Governance",
       "satisfies": [
         "R12",
-        "R15",
-        "R17"
+        "R17",
+        "R21"
       ]
     },
     {
@@ -493,8 +518,7 @@
       "name": "Security & Governance",
       "layer": "Security & Governance",
       "satisfies": [
-        "R16",
-        "R18"
+        "R22"
       ]
     },
     {
@@ -502,23 +526,22 @@
       "name": "Deployment Layer",
       "layer": "Deployment Layer",
       "satisfies": [
-        "R13",
         "R14",
         "R15",
-        "R19"
+        "R16",
+        "R17",
+        "R23"
       ]
     }
   ],
   "needs_info": [
-    "R4 is ambiguous (Not stated whether the shared identifier already exists in all three sources or how anonymous web events are matched.): Link web, newsletter and subscription records for the same reader through a shared reader identifier.. What exactly is required?",
-    "R5 is ambiguous (The local time zone is not specified.): Produce a daily audience report covering page views, unique readers, newsletter engagement and subscription changes, available to editors by 07:00 local time.. What exactly is required?",
+    "R4 is ambiguous (The shared reader identifier and how it is issued or matched is not defined.): Link web, newsletter and subscription records for the same reader through a shared reader identifier.. What exactly is required?",
+    "R5 is ambiguous (The local time zone is not stated.): Produce a daily audience report covering page views, unique readers, newsletter engagement and subscription changes, available to editors by 07:00 local time.. What exactly is required?",
     "R7 is ambiguous (The rule for attributing a subscription to a campaign is not defined.): Calculate campaign results, including sends, opens, clicks and resulting subscriptions, for each marketing campaign.. What exactly is required?",
-    "R9 is ambiguous (It is not stated where or how marketers correct failed records.): Record the outcome of each daily synchronisation to HubSpot and show failed records to marketers for correction.. What exactly is required?",
-    "How do the web analytics, newsletter and subscription systems deliver data (API, file export, event stream), and are they hosted internally or externally?",
-    "Does a shared reader identifier already exist in all three sources, and how are anonymous web events linked to a reader?",
-    "Which time zone defines 07:00 local time for the daily report deadline?",
-    "Where do marketers correct failed synchronisation records, and are corrected records re-sent in the next daily run or on demand?",
-    "What are the expected daily event and record counts per feed, needed to confirm the 2 hour run window?",
-    "Which hosting environment and cloud are mandated or preferred for Dev and Prod?"
+    "Which time zone is meant by 07:00 local time for the daily report?",
+    "How is the shared reader identifier created and matched across web, newsletter and subscription sources?",
+    "What rule attributes a subscription to a marketing campaign?",
+    "Which HubSpot objects and interface limits apply to the daily campaign result synchronisation?",
+    "Through which channel must the data team receive failure and lateness alerts?"
   ]
 }

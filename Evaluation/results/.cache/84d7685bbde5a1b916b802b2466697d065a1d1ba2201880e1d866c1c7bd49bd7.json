@@ -1,1 +1,0 @@
-{"model": "gpt-6.2-sol", "text": "{\n  \"verdict\": false,\n  \"reason\": \"The output states 'REJECTED' but gives no reason and asks no questions. It does not identify anything missing from the input.\"\n}"}

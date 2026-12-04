@@ -1,0 +1,2002 @@
+{
+  "schema_version": "1.0",
+  "request_id": "68ea3cc593b2419a8e995e43453f8f1f",
+  "trace_id": "lb-20261203-090638-68bbdb",
+  "status": "NEEDS_INFO",
+  "versions": {
+    "module": "1.0.0",
+    "prompt": "103c65d8bd14",
+    "kb": "sha256:6713429c8b54"
+  },
+  "requirements": [
+    {
+      "id": "R1",
+      "type": "FR",
+      "category": "scoring",
+      "text": "Score every card transaction for fraud risk at authorization time, producing a score between 0 and 1000 for each transaction.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R2",
+      "type": "FR",
+      "category": "decisioning",
+      "text": "Return one of three decisions for each scored transaction: approve, block or refer to an analyst.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R3",
+      "type": "FR",
+      "category": "decisioning",
+      "text": "Block a transaction automatically when its score is at or above the configured block threshold.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R4",
+      "type": "FR",
+      "category": "case management",
+      "text": "Place a transaction in the analyst review queue when its score falls between the review threshold and the block threshold, ordered by risk score and transaction amount.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R5",
+      "type": "FR",
+      "category": "case management",
+      "text": "Show the analyst a case view with transaction details, score, reason codes, the last 90 days of card activity and the customer's contact status.",
+      "ambiguous": true,
+      "ambiguity_note": "Customer contact status is not defined and its source is not given.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R6",
+      "type": "FR",
+      "category": "case management",
+      "text": "Let analysts record an outcome for each case (confirmed fraud or legitimate) and store the outcome with the analyst identity and timestamp.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R7",
+      "type": "FR",
+      "category": "notification",
+      "text": "Send the cardholder an SMS or app notification within 30 seconds of a blocked or referred transaction, asking them to confirm or deny it.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R8",
+      "type": "FR",
+      "category": "workflow",
+      "text": "Release a block and allow the retried transaction when the cardholder confirms the transaction as theirs, and escalate the case to an analyst when the cardholder denies it.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R9",
+      "type": "FR",
+      "category": "features",
+      "text": "Compute scoring features from customer, account and card history held in Temenos, including spend pattern, merchant category, location, device and transaction velocity over 1 hour, 24 hours and 30 days.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R10",
+      "type": "FR",
+      "category": "rules management",
+      "text": "Let the fraud strategy team create, edit and activate fraud rules and thresholds, with every change versioned and requiring approval by a second authorised user before activation.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R11",
+      "type": "FR",
+      "category": "model lifecycle",
+      "text": "Retrain the fraud model at least monthly using analyst-confirmed outcomes, and run each new model version in shadow mode against live traffic before it replaces the active version.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R12",
+      "type": "FR",
+      "category": "integration",
+      "text": "Apply a temporary card block or unblock in Temenos when an analyst or a confirmed-fraud outcome requires it.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R13",
+      "type": "FR",
+      "category": "resilience",
+      "text": "Apply a fallback rule set that approves or blocks transactions within 20 ms when the fraud scoring model cannot respond in time.",
+      "ambiguous": true,
+      "ambiguity_note": "The model timeout that triggers the fallback and the approve versus block default are not stated.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R14",
+      "type": "FR",
+      "category": "audit",
+      "text": "Record every decision with transaction reference, score, decision, model version, rule version and timestamp in an immutable audit log.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R15",
+      "type": "FR",
+      "category": "explainability",
+      "text": "Provide up to five reason codes with each block or referral decision so analysts can see why the transaction was flagged.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R16",
+      "type": "FR",
+      "category": "reporting",
+      "text": "Provide a fraud operations dashboard showing fraud rate, block rate, false-positive rate, review queue size and average case handling time, refreshed at least every 60 seconds.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R17",
+      "type": "FR",
+      "category": "reporting",
+      "text": "Generate a monthly fraud and false-positive report for the risk and compliance teams, exportable as a file.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R18",
+      "type": "FR",
+      "category": "access control",
+      "text": "Enforce role-based access so analysts, the fraud strategy team and auditors see only the functions they need, with card numbers masked except for the last four digits.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R19",
+      "type": "NFR",
+      "category": "availability",
+      "text": "Scoring availability of 99.95% per month in Prod, measured on transactions that receive a model decision.",
+      "ambiguous": true,
+      "ambiguity_note": "Measuring only on transactions that receive a model decision excludes fallback-handled transactions; the exclusion rule needs confirmation.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R20",
+      "type": "NFR",
+      "category": "performance",
+      "text": "End-to-end scoring latency of p95 at or below 50 ms and p99 at or below 100 ms, measured from receipt of the authorization request to return of the decision.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R21",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Sustain 3,000 transactions per second at peak, against an average of about 140 transactions per second (about 12 million transactions per day for 6 million cardholders).",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R22",
+      "type": "NFR",
+      "category": "scalability",
+      "text": "Scale automatically from the average load to 6,000 transactions per second within 5 minutes, without breaching the latency target, and scale back when load falls.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R23",
+      "type": "NFR",
+      "category": "performance",
+      "text": "Support 1,500 concurrent bank users, including analysts, the fraud strategy team and operations staff, with case screens loading in under 2 seconds at p95.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R24",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Hold about 25 TB of transaction, feature, decision and case data in the first year, growing 20% per year.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R25",
+      "type": "NFR",
+      "category": "security",
+      "text": "Encrypt all data in transit with TLS 1.2 or higher and at rest with AES-256, using bank-controlled keys rotated at least every 12 months, and authenticate all staff with multi-factor authentication.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R26",
+      "type": "NFR",
+      "category": "compliance",
+      "text": "Meet PCI-DSS requirements for cardholder data, passing an annual external assessment with no open high-severity findings.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R27",
+      "type": "NFR",
+      "category": "compliance",
+      "text": "Meet GDPR requirements, including data minimisation, a lawful basis for processing, and handling of access and erasure requests within 30 days.",
+      "ambiguous": true,
+      "ambiguity_note": "The lawful basis is not stated; erasure scope versus audit retention is not defined.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R28",
+      "type": "NFR",
+      "category": "data residency",
+      "text": "Store, process and back up all data, including logs and model training data, only within the European Union, and block any transfer outside it.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R29",
+      "type": "NFR",
+      "category": "resilience",
+      "text": "Recovery point objective of 15 minutes and recovery time objective of 30 minutes, with failover to the DR environment tested at least twice per year.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R30",
+      "type": "NFR",
+      "category": "backup",
+      "text": "Take backups of decision and case data at least every 15 minutes and keep them for 35 days, with a restore test every quarter.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R31",
+      "type": "NFR",
+      "category": "observability",
+      "text": "Emit metrics, logs and traces for every scored transaction, with alerts raised within 60 seconds when p99 latency exceeds 100 ms or the error rate exceeds 0.1% over 5 minutes.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R32",
+      "type": "NFR",
+      "category": "retention",
+      "text": "Keep decision records searchable for 24 months and archived for a total of 7 years, and keep audit logs for at least 7 years, then delete them within 30 days of expiry.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R33",
+      "type": "NFR",
+      "category": "cost",
+      "text": "Keep total run cost of Prod and DR at or below USD 150,000 per month at the 3,000 transactions per second peak design point.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    }
+  ],
+  "components": [
+    {
+      "id": "agent-orchestration",
+      "name": "Agent Orchestration",
+      "layer": "Agentic Orchestration",
+      "purpose": "Coordinates the decision flow per transaction: feature retrieval, model scoring, rule evaluation, reason codes and the final decision.",
+      "justification": "The score-to-decision pipeline needs a central coordinator that sequences the steps and applies the thresholds. An agentic solution always includes it.",
+      "satisfies": [
+        "R2",
+        "R3"
+      ],
+      "required_by": [
+        "skill-mgmt-hitl-gateway"
+      ],
+      "evidence": [
+        {
+          "id": "04:123",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "4. Agentic Orchestration",
+          "quote": "| Agentic Orchestration | Core | Central component |"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "generative-ai-model",
+          "kind": "requires"
+        }
+      ],
+      "constraints_assumptions": [
+        "Used as a deterministic pipeline coordinator; must not add latency beyond the end-to-end latency target"
+      ],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "generative-ai-model",
+      "name": "Generative AI Model",
+      "layer": "AI Model",
+      "purpose": "Baseline model capability of the agentic platform; at most used for optional plain-language summaries for analysts.",
+      "justification": "Included because an agentic solution always has a generative AI model; no stated requirement depends on it and it must stay off the real-time scoring path.",
+      "satisfies": [],
+      "required_by": [
+        "agent-orchestration"
+      ],
+      "evidence": [
+        {
+          "id": "04:226",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "7. AI Model",
+          "quote": "| Generative AI Model | Core | Core model type |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "No requirement needs it; keep out of the latency-critical path",
+        "Any use must respect EU-only data residency",
+        "Included because another selected component requires it."
+      ],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "classical-ml-model",
+      "name": "Classical ML Model",
+      "layer": "AI Model",
+      "purpose": "Produces the 0 to 1000 fraud risk score and the drivers behind reason codes from transaction and history features, and is retrained monthly.",
+      "justification": "Fraud scoring over structured features with tight latency is a classical ML task, and the retraining and shadow-mode needs apply to this model.",
+      "satisfies": [
+        "R1",
+        "R11",
+        "R15"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:227",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "7. AI Model",
+          "quote": "| Classical ML Model (CV, NLP, Time Series) | Core | Core model type |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Model versions must be recorded per decision"
+      ],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "guardrail-routing",
+      "name": "Guardrail & Routing",
+      "layer": "AI Model",
+      "purpose": "Applies configured thresholds and the fallback rule set, and routes traffic to the active model and the shadow candidate model.",
+      "justification": "The fallback decision within 20 ms when the model cannot respond and shadow-mode routing of live traffic are routing and fallback functions.",
+      "satisfies": [
+        "R3",
+        "R11",
+        "R13"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:230",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "7. AI Model",
+          "quote": "| Guardrail & Routing | Integration | — |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Fallback timeout and default approve or block policy to be confirmed"
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "layer": "Tool & Integration",
+      "purpose": "Exposes the scoring endpoint to the authorization channel and mediates calls to the core banking platform for features and card block or unblock.",
+      "justification": "Authorization requests must enter through a governed, rate-controlled endpoint, and the core banking integration needs a managed API path.",
+      "satisfies": [
+        "R1",
+        "R12",
+        "R20",
+        "R21"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:156",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "5. Tool & Integration",
+          "quote": "| API Gateway | Integration | — |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Must add minimal latency to the scoring path"
+      ],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "erp-crm-itsm",
+      "name": "ERP / CRM / ITSM",
+      "layer": "Enterprise Data & Systems",
+      "purpose": "The core banking system of record holding customer, account and card history, and where temporary card blocks and unblocks are applied.",
+      "justification": "Features are computed from history held in the core banking platform, and card blocks must be applied there.",
+      "satisfies": [
+        "R9",
+        "R12"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:260",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "8. Enterprise Data & Systems",
+          "quote": "| ERP / CRM / ITSM | Applications | — |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Real-time feature access at the latency target may need precomputed features"
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "layer": "Enterprise Data & Systems",
+      "purpose": "Stores decisions, cases, analyst outcomes, rule and threshold versions and review queue state.",
+      "justification": "Transactional records with identity and timestamps, versioned rules and an ordered queue need durable structured storage.",
+      "satisfies": [
+        "R4",
+        "R6",
+        "R10",
+        "R14",
+        "R24",
+        "R32"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:256",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "8. Enterprise Data & Systems",
+          "quote": "| RDBMS (Structured) | Structured | — |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Searchable for 24 months and archived for 7 years",
+        "Audit records must be tamper-evident"
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "data-lake-warehouse",
+      "name": "Data Lake / Warehouse",
+      "layer": "Enterprise Data & Systems",
+      "purpose": "Holds historical transaction, feature and outcome data for model training, the dashboard metrics and the monthly report.",
+      "justification": "About 25 TB of growing data, monthly retraining and the monthly exportable report need analytical storage.",
+      "satisfies": [
+        "R11",
+        "R16",
+        "R17",
+        "R24",
+        "R32"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:261",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "8. Enterprise Data & Systems",
+          "quote": "| Data Lake / Warehouse | Warehouse | — |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "All data stays in the EU",
+        "Dashboard refresh at least every 60 seconds"
+      ],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "layer": "Business Process – Workflows & Applications",
+      "purpose": "Runs the case workflow: review queue, cardholder confirm or deny, escalation, block release and approval of rule changes.",
+      "justification": "Several multi-step processes with hand-offs between systems, cardholders and humans are required.",
+      "satisfies": [
+        "R4",
+        "R6",
+        "R8",
+        "R10",
+        "R12"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:95",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "3. Business Process – Workflows & Applications",
+          "quote": "| BPM | Process | — |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Queue ordered by risk score and transaction amount"
+      ],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "skill-mgmt-hitl-gateway",
+      "name": "Skill Mgmt / HITL Gateway",
+      "layer": "Agentic Orchestration",
+      "purpose": "Provides human checkpoints: analyst review of referred transactions and second-user approval before rule activation.",
+      "justification": "Referral to an analyst and maker-checker approval are human-in-the-loop gates.",
+      "satisfies": [
+        "R2",
+        "R4",
+        "R10"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:128",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "4. Agentic Orchestration",
+          "quote": "| HITL Gateway | Capability | Human-In-The-Loop |"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "agent-orchestration",
+          "kind": "requires"
+        }
+      ],
+      "constraints_assumptions": [],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "layer": "Channels",
+      "purpose": "Web interface for analysts, the fraud strategy team, operations staff and auditors: case view, rules, dashboard and report export.",
+      "justification": "Bank staff need screens for cases, rule management and the dashboard, supporting 1,500 concurrent users.",
+      "satisfies": [
+        "R5",
+        "R6",
+        "R10",
+        "R16",
+        "R17",
+        "R23"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:63",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "2. Channels",
+          "quote": "| Web Browsers | Channel | — |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Card numbers masked except last four digits"
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "mobile-applications",
+      "name": "Mobile Applications",
+      "layer": "Channels",
+      "purpose": "Delivers the confirm or deny notification to the cardholder and receives their response.",
+      "justification": "The cardholder must be notified quickly of a blocked or referred transaction and answer it.",
+      "satisfies": [
+        "R7",
+        "R8"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:64",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "2. Channels",
+          "quote": "| Mobile Applications | Channel | — |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "SMS delivery has no separate allowed component; confirm the SMS route"
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "external-users",
+      "name": "External Users",
+      "layer": "Users",
+      "purpose": "Cardholders who receive notifications and confirm or deny transactions.",
+      "justification": "Cardholders take part in the confirm or deny flow.",
+      "satisfies": [
+        "R7",
+        "R8"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:17",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "1. Users",
+          "quote": "| External Users | Customer, Suppliers, Others |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Serves 6 million cardholders"
+      ],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "layer": "Users",
+      "purpose": "Bank staff: analysts, fraud strategy team, auditors, risk and compliance and operations.",
+      "justification": "Several internal roles with different entitlements use the platform.",
+      "satisfies": [
+        "R5",
+        "R10",
+        "R17",
+        "R18",
+        "R23"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:18",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "1. Users",
+          "quote": "| Enterprise Users | Marketing, Finance, HR |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Roles: analyst, strategy, auditor, operations"
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "layer": "Deployment Layer",
+      "purpose": "Hosts the platform with autoscaling and a DR environment, within the EU.",
+      "justification": "The scoring service must meet peak load, rapid scale-out, availability and DR targets.",
+      "satisfies": [
+        "R19",
+        "R20",
+        "R21",
+        "R22",
+        "R28",
+        "R29",
+        "R31",
+        "R33"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:283",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "9. Deployment Layer",
+          "quote": "*Purpose:* Host and run the platform across cloud and on-premise environments with Kubernetes, serverless and hybrid deployment options."
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "EU-only regions for production and DR",
+        "Cost cap applies to Prod plus DR"
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "layer": "Security & Governance",
+      "purpose": "Authenticates staff with multi-factor authentication and gives services scoped identities.",
+      "justification": "All staff must use multi-factor authentication and role-based functions depend on trusted identity.",
+      "satisfies": [
+        "R18",
+        "R25"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:315",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "Security components",
+          "quote": "| Identity & Delegation | Engagement & Multi-Agent | Agent Workload Identity & Token Delegation (OAuth OBO / SPIFFE) |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "layer": "Security & Governance",
+      "purpose": "Enforces role and attribute based access and keeps versioned model records and approvals.",
+      "justification": "Roles must see only needed functions, and model versions need registered, gated promotion after shadow mode.",
+      "satisfies": [
+        "R10",
+        "R11",
+        "R14",
+        "R18"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:336",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "Governance components",
+          "quote": "| Access & Model Registry | Users & AI Model | RBAC/ABAC |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "layer": "Security & Governance",
+      "purpose": "Provides bank-controlled key management, encryption, masking of card numbers and personal data protection.",
+      "justification": "PCI-DSS, GDPR, key rotation and card number masking need key management and data privacy controls.",
+      "satisfies": [
+        "R18",
+        "R25",
+        "R26",
+        "R27",
+        "R28"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:323",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "Security components",
+          "quote": "| Data, Secrets & Privacy | Knowledge & Enterprise Data | HSM Key Vault & Ephemeral Secret Brokerage |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Keys rotated at least every 12 months"
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "perimeter-threat-posture",
+      "name": "Perimeter & Threat Posture",
+      "layer": "Security & Governance",
+      "purpose": "Keeps traffic on private networks, blocks transfers outside the EU and monitors threats and security events.",
+      "justification": "Cardholder data protection and EU-only data movement need private connectivity and egress control; alerts need monitoring.",
+      "satisfies": [
+        "R26",
+        "R28",
+        "R31"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:324",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "Security components",
+          "quote": "| Perimeter & Threat Posture | Deployment Infra | Zero-Trust Network & Private Endpoints |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "responsible-ai-quality",
+      "name": "Responsible AI & Quality",
+      "layer": "Security & Governance",
+      "purpose": "Records decision provenance, supplies explanations such as reason codes and monitors drift and bias in the fraud model.",
+      "justification": "Each decision must be auditable with model and rule version, reason codes shown, and shadow models compared to the active one.",
+      "satisfies": [
+        "R11",
+        "R14",
+        "R15"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:337",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "Governance components",
+          "quote": "| Responsible AI & Quality | Multi-Agent & Knowledge | Decision Provenance |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Audit log must be immutable"
+      ],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "layer": "Security & Governance",
+      "purpose": "Manages retention and deletion schedules, backup and recovery, and cost governance.",
+      "justification": "The retention periods, 15-minute backups, quarterly restore tests, DR targets and the monthly cost cap need lifecycle and cost controls.",
+      "satisfies": [
+        "R27",
+        "R29",
+        "R30",
+        "R32",
+        "R33"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:345",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "Governance components",
+          "quote": "| FinOps & Data Lifecycle | Data & Infra | Retention Policy |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Backups stay within the EU"
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    }
+  ],
+  "rejected_components": [
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "reason": "Covered by the specific sub-groups selected instead of the umbrella.",
+      "detail": ""
+    },
+    {
+      "id": "adversarial-ai-model-defense",
+      "name": "Adversarial AI & Model Defense",
+      "reason": "Targets prompt and tool attacks on LLM agents; the fraud scoring path has no such surface.",
+      "detail": ""
+    },
+    {
+      "id": "tool-runtime-sandboxing",
+      "name": "Tool & Runtime Sandboxing",
+      "reason": "No agent-generated code is executed.",
+      "detail": ""
+    },
+    {
+      "id": "code-execution-sandbox",
+      "name": "Code Execution Sandbox",
+      "reason": "No code execution requirement.",
+      "detail": ""
+    },
+    {
+      "id": "coding-agent",
+      "name": "Coding Agent",
+      "reason": "No code generation requirement.",
+      "detail": ""
+    },
+    {
+      "id": "code-generation-models",
+      "name": "Code Generation Models",
+      "reason": "No code generation requirement.",
+      "detail": ""
+    },
+    {
+      "id": "foundation-model-gateway",
+      "name": "Foundation Model Gateway",
+      "reason": "No foundation model access to route; model routing is covered by Guardrail & Routing.",
+      "detail": ""
+    },
+    {
+      "id": "model-tool-connectors-mcp",
+      "name": "Model-Tool Connectors (MCP)",
+      "reason": "Integration with the core banking platform is handled through the gateway; no agent tool discovery need.",
+      "detail": ""
+    },
+    {
+      "id": "a2a-protocol",
+      "name": "A2A Protocol",
+      "reason": "No cross-agent delegation requirement.",
+      "detail": ""
+    },
+    {
+      "id": "task-decomposition-planning",
+      "name": "Task Decomposition & Planning",
+      "reason": "Decisions follow a fixed pipeline; no goal decomposition.",
+      "detail": ""
+    },
+    {
+      "id": "reasoning-action",
+      "name": "Reasoning & Action",
+      "reason": "Not needed; scoring is done by the ML model.",
+      "detail": ""
+    },
+    {
+      "id": "reflection",
+      "name": "Reflection",
+      "reason": "No self-evaluation loop required.",
+      "detail": ""
+    },
+    {
+      "id": "context-engineering",
+      "name": "Context Engineering",
+      "reason": "No LLM prompt context to assemble.",
+      "detail": ""
+    },
+    {
+      "id": "short-term-session-memory",
+      "name": "Short-Term Session Memory",
+      "reason": "Conversation memory, not needed; velocity features come from history data.",
+      "detail": ""
+    },
+    {
+      "id": "long-term-knowledge-memory",
+      "name": "Long-Term Knowledge Memory",
+      "reason": "Case outcomes are stored in structured storage instead.",
+      "detail": ""
+    },
+    {
+      "id": "vector-db-rag-pipeline",
+      "name": "Vector DB / RAG Pipeline",
+      "reason": "No retrieval-augmented generation requirement.",
+      "detail": ""
+    },
+    {
+      "id": "knowledge-graph-vector-db",
+      "name": "Knowledge Graph / Vector DB",
+      "reason": "No graph or vector requirement stated.",
+      "detail": ""
+    },
+    {
+      "id": "co-pilot-chat",
+      "name": "Co-pilot Chat",
+      "reason": "No conversational interface required.",
+      "detail": ""
+    },
+    {
+      "id": "voice-interaction",
+      "name": "Voice Interaction",
+      "reason": "No voice channel required.",
+      "detail": ""
+    },
+    {
+      "id": "document-processing",
+      "name": "Document Processing",
+      "reason": "No documents to process.",
+      "detail": ""
+    },
+    {
+      "id": "finance-transformation",
+      "name": "Finance Transformation",
+      "reason": "Not a transformation programme.",
+      "detail": ""
+    },
+    {
+      "id": "hr-talent",
+      "name": "HR & Talent",
+      "reason": "Not relevant.",
+      "detail": ""
+    },
+    {
+      "id": "it-users",
+      "name": "IT Users",
+      "reason": "No requirement concerns platform engineering users.",
+      "detail": ""
+    }
+  ],
+  "unaddressed_requirements": [],
+  "needs_info": [
+    {
+      "key": "clarify_R5",
+      "question": "R5 is ambiguous (Customer contact status is not defined and its source is not given.): Show the analyst a case view with transaction details, score, reason codes, the last 90 days of card activity and the customer's contact status.. What exactly is required?",
+      "requirement_ids": [
+        "R5"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R13",
+      "question": "R13 is ambiguous (The model timeout that triggers the fallback and the approve versus block default are not stated.): Apply a fallback rule set that approves or blocks transactions within 20 ms when the fraud scoring model cannot respond in time.. What exactly is required?",
+      "requirement_ids": [
+        "R13"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R19",
+      "question": "R19 is ambiguous (Measuring only on transactions that receive a model decision excludes fallback-handled transactions; the exclusion rule needs confirmation.): Scoring availability of 99.95% per month in Prod, measured on transactions that receive a model decision.. What exactly is required?",
+      "requirement_ids": [
+        "R19"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R27",
+      "question": "R27 is ambiguous (The lawful basis is not stated; erasure scope versus audit retention is not defined.): Meet GDPR requirements, including data minimisation, a lawful basis for processing, and handling of access and erasure requests within 30 days.. What exactly is required?",
+      "requirement_ids": [
+        "R27"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "conflict_1",
+      "question": "Conflicting requirements: An immutable audit log kept for 7 years may conflict with GDPR erasure requests handled within 30 days; the audit records need a defined erasure or pseudonymisation treatment.. Which one applies?",
+      "requirement_ids": [
+        "R14",
+        "R27",
+        "R32"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "sms_delivery_route",
+      "question": "Which route delivers SMS notifications, since only app notification maps to an allowed channel component?",
+      "requirement_ids": [
+        "R7"
+      ],
+      "blocks": [
+        "Mobile Applications"
+      ]
+    },
+    {
+      "key": "feature_serving_approach",
+      "question": "Are velocity and history features precomputed and served from a low-latency store, or read from the core banking platform per transaction?",
+      "requirement_ids": [
+        "R9",
+        "R20"
+      ],
+      "blocks": [
+        "ERP / CRM / ITSM",
+        "RDBMS / No-SQL"
+      ]
+    },
+    {
+      "key": "fallback_policy",
+      "question": "What model timeout triggers the fallback, and should the default be approve or block when no rule matches?",
+      "requirement_ids": [
+        "R13"
+      ],
+      "blocks": [
+        "Guardrail & Routing"
+      ]
+    },
+    {
+      "key": "gdpr_lawful_basis",
+      "question": "What is the lawful basis for processing and the scope of erasure given the 7-year audit retention?",
+      "requirement_ids": [
+        "R27",
+        "R32"
+      ],
+      "blocks": [
+        "Data, Secrets & Privacy",
+        "FinOps & Data Lifecycle"
+      ]
+    },
+    {
+      "key": "availability_fallback_treatment",
+      "question": "Do fallback-handled transactions count toward or against the 99.95% availability measure?",
+      "requirement_ids": [
+        "R19"
+      ],
+      "blocks": [
+        "Deployment Layer"
+      ]
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "Agent Orchestration and Generative AI Model are included as the baseline of an agentic solution; the fraud decision pipeline itself is deterministic and ML based.",
+      "needs_human_validation": true
+    }
+  ],
+  "human_review": [
+    "guardrail-routing",
+    "erp-crm-itsm",
+    "rdbms-no-sql",
+    "web-browsers",
+    "mobile-applications",
+    "enterprise-users",
+    "deployment-layer",
+    "data-secrets-privacy",
+    "finops-data-lifecycle"
+  ],
+  "warnings": [],
+  "errors": [],
+  "guardrail_summary": {
+    "G1 Structured output": "pass",
+    "G2 KB membership": "pass",
+    "G3 Evidence verification": "pass",
+    "G4 Evidence presence": "pass",
+    "G5 Requirement linkage": "pass",
+    "G6 Requirement id validity": "pass",
+    "G7 Layer validity": "pass",
+    "G8 Dependency closure": "pass",
+    "G9 Redundancy": "pass",
+    "G10 Unsupported specification": "pass",
+    "G11 Coverage": "pass",
+    "G12 Selection consistency": "pass",
+    "G13 Ambiguity gate": "pass",
+    "G14 Justification quality": "pass",
+    "G15 Requirement grounding": "pass"
+  },
+  "summary": {
+    "requirements": 33,
+    "covered": 31,
+    "unaddressed": 0,
+    "components": 21,
+    "rejected": 23,
+    "retries": 0
+  },
+  "catalog": [
+    {
+      "id": "a2a-protocol",
+      "name": "A2A Protocol",
+      "evidence": {
+        "id": "04:155",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "5. Tool & Integration",
+        "quote": "| A2A Protocol | Core | Core protocol |"
+      }
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "evidence": {
+        "id": "04:332",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "Governance components",
+        "quote": "| Access & Model Registry | Users & AI Model | Authorization |"
+      }
+    },
+    {
+      "id": "adversarial-ai-model-defense",
+      "name": "Adversarial AI & Model Defense",
+      "evidence": {
+        "id": "04:316",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "Security components",
+        "quote": "| Adversarial AI & Model Defense | Agentic & AI Model | Prompt Injection & Jailbreak Defense (Prompt Shields) |"
+      }
+    },
+    {
+      "id": "agent-orchestration",
+      "name": "Agent Orchestration",
+      "evidence": {
+        "id": "03:40",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Agent Orchestration | Vertex AI Agent Builder / Agent Engine |"
+      }
+    },
+    {
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "evidence": {
+        "id": "03:46",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| API Gateway / Tool Registry | Apigee / Apigee API Hub |"
+      }
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "evidence": {
+        "id": "03:38",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| BPM / RPA | Cloud Workflows / App Integration |"
+      }
+    },
+    {
+      "id": "classical-ml-model",
+      "name": "Classical ML Model",
+      "evidence": {
+        "id": "04:227",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "7. AI Model",
+        "quote": "| Classical ML Model (CV, NLP, Time Series) | Core | Core model type |"
+      }
+    },
+    {
+      "id": "co-pilot-chat",
+      "name": "Co-pilot Chat",
+      "evidence": {
+        "id": "04:66",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "2. Channels",
+        "quote": "| Co-pilot Chat | Channel | — |"
+      }
+    },
+    {
+      "id": "code-execution-sandbox",
+      "name": "Code Execution Sandbox",
+      "evidence": {
+        "id": "04:158",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "5. Tool & Integration",
+        "quote": "| Code Execution Sandbox | Integration | — |"
+      }
+    },
+    {
+      "id": "code-generation-models",
+      "name": "Code Generation Models",
+      "evidence": {
+        "id": "04:225",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "7. AI Model",
+        "quote": "| Code Generation Models | Core | Core model type |"
+      }
+    },
+    {
+      "id": "coding-agent",
+      "name": "Coding Agent",
+      "evidence": {
+        "id": "04:122",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "4. Agentic Orchestration",
+        "quote": "| Coding Agent | Coding Plane | — |"
+      }
+    },
+    {
+      "id": "context-engineering",
+      "name": "Context Engineering",
+      "evidence": {
+        "id": "04:196",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "6. Knowledge & Memory",
+        "quote": "| Context Engineering | Core | Core capability |"
+      }
+    },
+    {
+      "id": "data-lake-warehouse",
+      "name": "Data Lake / Warehouse",
+      "evidence": {
+        "id": "04:261",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "8. Enterprise Data & Systems",
+        "quote": "| Data Lake / Warehouse | Warehouse | — |"
+      }
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "evidence": {
+        "id": "04:321",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "Security components",
+        "quote": "| Data, Secrets & Privacy | Knowledge & Enterprise Data | Sensitive Data DLP & PII Masking |"
+      }
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "evidence": {
+        "id": "03:64",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Deployment Layer | GKE / Cloud Run / Distributed Cloud |"
+      }
+    },
+    {
+      "id": "document-processing",
+      "name": "Document Processing",
+      "evidence": {
+        "id": "02:66",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: Business Process – Workflows & Applications",
+        "quote": "| Document AI | Document Processing |"
+      }
+    },
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "evidence": {
+        "id": "04:18",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "1. Users",
+        "quote": "| Enterprise Users | Marketing, Finance, HR |"
+      }
+    },
+    {
+      "id": "erp-crm-itsm",
+      "name": "ERP / CRM / ITSM",
+      "evidence": {
+        "id": "04:260",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "8. Enterprise Data & Systems",
+        "quote": "| ERP / CRM / ITSM | Applications | — |"
+      }
+    },
+    {
+      "id": "external-users",
+      "name": "External Users",
+      "evidence": {
+        "id": "04:17",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "1. Users",
+        "quote": "| External Users | Customer, Suppliers, Others |"
+      }
+    },
+    {
+      "id": "finance-transformation",
+      "name": "Finance Transformation",
+      "evidence": {
+        "id": "04:92",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "3. Business Process – Workflows & Applications",
+        "quote": "| Finance Transformation | Process | — |"
+      }
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "evidence": {
+        "id": "04:344",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "Governance components",
+        "quote": "| FinOps & Data Lifecycle | Data & Infra | FinOps |"
+      }
+    },
+    {
+      "id": "foundation-model-gateway",
+      "name": "Foundation Model Gateway",
+      "evidence": {
+        "id": "04:229",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "7. AI Model",
+        "quote": "| Foundation Model Gateway | Integration | — |"
+      }
+    },
+    {
+      "id": "generative-ai-model",
+      "name": "Generative AI Model",
+      "evidence": {
+        "id": "04:226",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "7. AI Model",
+        "quote": "| Generative AI Model | Core | Core model type |"
+      }
+    },
+    {
+      "id": "guardrail-routing",
+      "name": "Guardrail & Routing",
+      "evidence": {
+        "id": "04:230",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "7. AI Model",
+        "quote": "| Guardrail & Routing | Integration | — |"
+      }
+    },
+    {
+      "id": "hr-talent",
+      "name": "HR & Talent",
+      "evidence": {
+        "id": "04:94",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "3. Business Process – Workflows & Applications",
+        "quote": "| HR & Talent Transformation | Process | — |"
+      }
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "evidence": {
+        "id": "04:315",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "Security components",
+        "quote": "| Identity & Delegation | Engagement & Multi-Agent | Agent Workload Identity & Token Delegation (OAuth OBO / SPIFFE) |"
+      }
+    },
+    {
+      "id": "it-users",
+      "name": "IT Users",
+      "evidence": {
+        "id": "04:19",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "1. Users",
+        "quote": "| IT Users | Engineers, Supports, Others |"
+      }
+    },
+    {
+      "id": "knowledge-graph-vector-db",
+      "name": "Knowledge Graph / Vector DB",
+      "evidence": {
+        "id": "03:61",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Knowledge Graph / Vector DB | Spanner Graph / Vector Search |"
+      }
+    },
+    {
+      "id": "long-term-knowledge-memory",
+      "name": "Long-Term Knowledge Memory",
+      "evidence": {
+        "id": "04:198",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "6. Knowledge & Memory",
+        "quote": "| Long-term Knowledge Memory | Memory | — |"
+      }
+    },
+    {
+      "id": "mobile-applications",
+      "name": "Mobile Applications",
+      "evidence": {
+        "id": "04:64",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "2. Channels",
+        "quote": "| Mobile Applications | Channel | — |"
+      }
+    },
+    {
+      "id": "model-tool-connectors-mcp",
+      "name": "Model-Tool Connectors (MCP)",
+      "evidence": {
+        "id": "03:44",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Model-Tool Connectors (MCP) | Custom MCP server (Cloud Run) |"
+      }
+    },
+    {
+      "id": "perimeter-threat-posture",
+      "name": "Perimeter & Threat Posture",
+      "evidence": {
+        "id": "04:324",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "Security components",
+        "quote": "| Perimeter & Threat Posture | Deployment Infra | Zero-Trust Network & Private Endpoints |"
+      }
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "evidence": {
+        "id": "03:60",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| RDBMS / No-SQL | Cloud SQL/AlloyDB / Firestore |"
+      }
+    },
+    {
+      "id": "reasoning-action",
+      "name": "Reasoning & Action",
+      "evidence": {
+        "id": "04:125",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "4. Agentic Orchestration",
+        "quote": "| Reasoning & Action | Capability | — |"
+      }
+    },
+    {
+      "id": "reflection",
+      "name": "Reflection",
+      "evidence": {
+        "id": "04:126",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "4. Agentic Orchestration",
+        "quote": "| Reflection | Capability | — |"
+      }
+    },
+    {
+      "id": "responsible-ai-quality",
+      "name": "Responsible AI & Quality",
+      "evidence": {
+        "id": "04:337",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "Governance components",
+        "quote": "| Responsible AI & Quality | Multi-Agent & Knowledge | Decision Provenance |"
+      }
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "evidence": {
+        "id": "03:23",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Security & Governance | Auth, Data/Model/Network/Perimeter Security, RBAC, FinOps, Guardrails | Cloud Identity, Cloud KMS, Sensitive Data Protection, Cloud Armor, Cloud Billing, Vertex AI Safety Filters |"
+      }
+    },
+    {
+      "id": "short-term-session-memory",
+      "name": "Short-Term Session Memory",
+      "evidence": {
+        "id": "04:197",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "6. Knowledge & Memory",
+        "quote": "| Short-term Session Memory | Memory | — |"
+      }
+    },
+    {
+      "id": "skill-mgmt-hitl-gateway",
+      "name": "Skill Mgmt / HITL Gateway",
+      "evidence": {
+        "id": "03:43",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Skill Mgmt / HITL Gateway | Agent Tools / Workflows + Pub/Sub |"
+      }
+    },
+    {
+      "id": "task-decomposition-planning",
+      "name": "Task Decomposition & Planning",
+      "evidence": {
+        "id": "04:124",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "4. Agentic Orchestration",
+        "quote": "| Task Decomposition & Planning | Capability | — |"
+      }
+    },
+    {
+      "id": "tool-runtime-sandboxing",
+      "name": "Tool & Runtime Sandboxing",
+      "evidence": {
+        "id": "04:320",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "Security components",
+        "quote": "| Tool & Runtime Sandboxing | Tool & Integration | Secure Tool Sandbox (MicroVM / Dynamic Sessions) |"
+      }
+    },
+    {
+      "id": "vector-db-rag-pipeline",
+      "name": "Vector DB / RAG Pipeline",
+      "evidence": {
+        "id": "04:199",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "6. Knowledge & Memory",
+        "quote": "| Vector DB / RAG Pipeline | Memory | — |"
+      }
+    },
+    {
+      "id": "voice-interaction",
+      "name": "Voice Interaction",
+      "evidence": {
+        "id": "04:65",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "2. Channels",
+        "quote": "| Voice Interaction | Channel | — |"
+      }
+    },
+    {
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "evidence": {
+        "id": "04:63",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "2. Channels",
+        "quote": "| Web Browsers | Channel | — |"
+      }
+    }
+  ],
+  "dependency_rules": [
+    {
+      "subject": "agent-orchestration",
+      "object": "generative-ai-model",
+      "kind": "requires"
+    },
+    {
+      "subject": "reasoning-action",
+      "object": "generative-ai-model",
+      "kind": "requires"
+    },
+    {
+      "subject": "foundation-model-gateway",
+      "object": "generative-ai-model",
+      "kind": "requires"
+    },
+    {
+      "subject": "task-decomposition-planning",
+      "object": "agent-orchestration",
+      "kind": "requires"
+    },
+    {
+      "subject": "skill-mgmt-hitl-gateway",
+      "object": "agent-orchestration",
+      "kind": "requires"
+    },
+    {
+      "subject": "agent-orchestration",
+      "object": "short-term-session-memory",
+      "kind": "recommends"
+    },
+    {
+      "subject": "model-tool-connectors-mcp",
+      "object": "api-gateway-tool-registry",
+      "kind": "recommends"
+    }
+  ]
+}

@@ -1,1 +1,0 @@
-{"model": "gpt-6.2-sol", "text": "{\"reason\":\"The Outcome gate scored 0.0 because Level 1 found the status was REJECTED, not ACCEPTED or ACCEPTED_WITH_WARNINGS. Level 2 also returned False: the output gave no rejection reason and asked no questions that identified missing input. This path led to the deterministic False verdict at Level 3.\"}"}

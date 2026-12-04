@@ -38,11 +38,14 @@ class KnowledgeBase:
                     out.append(re.sub(r'\*', '', cells[1]).strip())
         return out
 
+    def layers_04(self):
+        return [re.sub(r'^\d+\.\s*', '', l.lstrip('# ').strip()) for l in self.lines.get('04', []) if re.match(r'^##\s+\d+\.\s', l)]
+
     def valid_layer(self, layer):
         n = norm_layer(layer)
         if not n:
             return False
-        for l in self.layers:
+        for l in list(self.layers) + self.layers_04():
             ln = norm_layer(l)
             if n == ln or n in ln or ln in n:
                 return True
@@ -76,6 +79,70 @@ class KnowledgeBase:
                 j -= 1
             header = lines[j]
         return section, header
+
+    # ---- file 04 is the highest-priority source: a component may be named in 04's own words
+    def _section04(self, line_no):
+        """Name of the numbered `## N. Layer` section of file 04 that contains line `line_no` (1-based)."""
+        L = self.lines.get('04', [])
+        for i in range(min(line_no, len(L)) - 1, -1, -1):
+            m = re.match(r'^##\s+\d+\.\s+(.*)', L[i])
+            if m:
+                return m.group(1).strip()
+        return ''
+
+    @staticmethod
+    def _wanted(name):
+        strip = lambda t: norm(re.sub(r'\(.*?\)', ' ', t)).lower()
+        w = {norm(name).lower(), strip(name)} | {strip(p) for p in re.split(r'\s*/\s*', name)}
+        for a in config.ALIASES_04.get(name, []):
+            w |= {norm(a).lower(), strip(a)}
+        return w, strip
+
+    def names_component(self, name, evidence_id):
+        """Does the cited KB line name the component? Files 01-03: the exact name. File 04: its own wording too
+        (row first cell = name / an "A / B" part / alias; or, for a layer-level component, any line of that layer's 04 section)."""
+        line = self.line(evidence_id)
+        if line is None:
+            return False
+        if norm(name).lower() in norm(line).lower():
+            return True
+        if not (evidence_id or '').startswith('04:'):
+            return False
+        w, strip = self._wanted(name)
+        if line.lstrip().startswith('|'):
+            first = [c.strip() for c in line.strip().strip('|').split('|')][0]
+            if norm(first).lower() in w or strip(first) in w:
+                return True
+        return norm(name).lower() == norm(self._section04(int(evidence_id.split(':')[1]))).lower()
+
+    def ref04(self, name):
+        """What file 04 says about a component (its layer's purpose, its table row, its note). '' if 04 does not mention it."""
+        L = self.lines.get('04', [])
+        w, strip = self._wanted(name)
+        layer_level = norm(name).lower() in {norm(x).lower() for x in self.layers_04()}
+        out, layer = [], ''
+        for i, ln in enumerate(L, 1):
+            s = ln.strip()
+            hit = False
+            if s.startswith('|') and not re.match(r'^\|\s*-', s):
+                first = [c.strip() for c in s.strip('|').split('|')][0]
+                hit = norm(first).lower() in w or strip(first) in w
+            elif s.startswith('**'):
+                m = re.match(r'^\*\*(.+?)\*\*', s)
+                hit = bool(m) and (norm(m.group(1)).lower() in w or strip(m.group(1)) in w)
+            if hit and len(out) < 3:
+                out.append(s[:420])
+                layer = layer or self._section04(i)
+        if layer_level:
+            layer = norm(name)
+        if not layer and not out:
+            return ''
+        purpose = ''
+        for i, ln in enumerate(L):
+            if re.match(r'^##\s+\d+\.\s+' + re.escape(layer) + r'\s*$', ln):
+                purpose = next((x.strip() for x in L[i + 1:i + 8] if x.strip().startswith('*Purpose:*')), '')
+                break
+        return f"[04 layer '{layer}'] {purpose}" + ''.join('\n  ' + o for o in out)
 
 
 def load_kb():

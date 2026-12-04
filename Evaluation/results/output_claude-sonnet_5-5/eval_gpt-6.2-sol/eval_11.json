@@ -1,7 +1,7 @@
 {
   "case_id": "case_11",
   "input_file": "case_11_T3_insurance.jsonld",
-  "output_file": "output_sample/output_11.json",
+  "output_file": "output_sample/case_11_T3_insurance/output_11.json",
   "tier": "T3",
   "industry": "insurance",
   "title": "Claims document intake for an insurer",
@@ -10,10 +10,13 @@
   "judge": {
     "provider": "openai",
     "model": "gpt-6.2-sol",
-    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+    "endpoint": "https://api.servicesessentials.ibm.com/v1",
+    "temperature_requested": 0,
+    "temperature_effective": "provider default (gateway rejects temperature while reasoning is active)",
+    "reasoning_effort": "high"
   },
   "agent_model": "claude-sonnet-5-5",
-  "evaluated_at": "2026-12-01T06:34:35+00:00",
+  "evaluated_at": "2026-12-03T09:46:09+00:00",
   "partial": false,
   "metrics": [
     {
@@ -40,9 +43,9 @@
       "threshold": 1.0,
       "passed": true,
       "gate": true,
-      "reason": "21/21 evidence items verified against KB lines",
+      "reason": "20/20 evidence items verified against KB lines",
       "details": {
-        "checked": 21,
+        "checked": 20,
         "bad": []
       },
       "error": ""
@@ -55,7 +58,7 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "21/21 components found in catalog and KB",
+      "reason": "20/20 components found in catalog and KB",
       "details": {
         "bad": []
       },
@@ -69,7 +72,7 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "21/21 components linked to valid requirements; 22/22 covered requirements have a component",
+      "reason": "20/20 components linked to valid requirements; 23/23 covered requirements have a component",
       "details": {
         "component_problems": [],
         "covered_but_unserved_requirements": []
@@ -80,39 +83,25 @@
       "id": "D5",
       "name": "Coverage",
       "type": "deterministic",
-      "score": 0.88,
+      "score": 0.92,
       "threshold": 0.9,
-      "passed": false,
+      "passed": true,
       "gate": false,
-      "reason": "22/25 requirements covered; unaddressed list has 2",
+      "reason": "23/25 requirements covered; unaddressed list has 0",
       "details": {
         "dispositions": {
-          "unaddressed": 2,
-          "covered": 22,
-          "deferred_sizing": 1
+          "covered": 23,
+          "deferred_sizing": 2
         },
-        "unaddressed_requirements": [
-          {
-            "id": "R1",
-            "reason": "No allowed component provides an email or mailbox intake channel for receiving documents and attachments."
-          },
-          {
-            "id": "R24",
-            "reason": "No allowed component covers operational logs, metrics, traces and alerting on queue depth or processing time."
-          }
-        ],
+        "unaddressed_requirements": [],
         "not_covered": [
           {
-            "id": "R1",
-            "disposition": "unaddressed"
+            "id": "R15",
+            "disposition": "deferred_sizing"
           },
           {
             "id": "R17",
             "disposition": "deferred_sizing"
-          },
-          {
-            "id": "R24",
-            "disposition": "unaddressed"
           }
         ]
       },
@@ -156,10 +145,9 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "0 of 2 numbers not found in input or evidence",
+      "reason": "no numbers used in purpose or justification",
       "details": {
-        "numbers_checked": 2,
-        "unsupported": []
+        "numbers_checked": 0
       },
       "error": ""
     },
@@ -171,7 +159,7 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "6/6 dependency items closed",
+      "reason": "5/5 dependency items closed",
       "details": {
         "blocking": [],
         "recommended_but_missing": []
@@ -186,11 +174,11 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 28",
+      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 22",
       "details": {
         "duplicate_names": [],
         "similar_pairs": [],
-        "same_layer_pairs": 28
+        "same_layer_pairs": 22
       },
       "error": ""
     },
@@ -273,15 +261,19 @@
       "threshold": null,
       "passed": null,
       "gate": false,
-      "reason": "86.2s, 1 attempt(s), 21 components",
+      "reason": "81.8s, 1 attempt(s), 20 components",
       "details": {
-        "duration_seconds": 86.2,
+        "duration_seconds": 81.8,
         "attempts": 1,
         "retries_in_output": 0,
-        "components": 21,
-        "rejected_components": 23,
+        "components": 20,
+        "rejected_components": 24,
         "agent_model": "claude-sonnet-5-5",
-        "trace_id": "lb-20261130-115432-4b56d0"
+        "trace_id": "lb-20261203-090402-35e1ea",
+        "http_status": 200,
+        "kb_version": "sha256:6713429c8b54",
+        "prompt_version": "103c65d8bd14",
+        "likely_gateway_cached": false
       },
       "error": ""
     },
@@ -293,10 +285,10 @@
       "threshold": 0.8,
       "passed": true,
       "gate": false,
-      "reason": "The score is 1.00 because the output aligns with the retrieval context with no contradictions.",
+      "reason": "The score is 1.00 because the actual output aligns with the retrieval context and contains no contradictions.",
       "details": {
         "success": true,
-        "context_items": 22
+        "context_items": 16
       },
       "error": ""
     },
@@ -308,10 +300,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "All 13 functional and 12 non-functional requirements are mapped, with strong links for classification, confidence-based exception routing, adjuster review, and Guidewire attachment. Mailbox intake is explicitly unaddressed with a follow-up question, and the 1 TB sizing deferral is explained, but per-document telemetry and alerting have no component or follow-up. User personas do not enforce authentication, and generic deployment links do not adequately address the latency targets, EU residency for backups, logs and model processing, or the environment cost caps.",
+      "reason": "All 25 FRs and NFRs are mapped, with fitting links for OCR, field extraction, ClaimCenter matching and attachment, and exception routing. Deferring sizing for 50 submissions/s and 40 GB/month growth is reasonable pending workload details. However, a browser does not enforce the 50 MB limit, the API gateway has no stated mailbox role, and the workflow does not establish the five-minute acknowledgement. Several NFRs marked covered are only partial: EU hosting does not ensure EU-only model processing, logs and backups; decision provenance is not an audit of every document access; and quarterly restore tests, per-document telemetry and the specified alert thresholds are missing.",
       "details": {
         "success": true,
-        "context_items": 22
+        "context_items": 16
       },
       "error": ""
     },
@@ -319,14 +311,14 @@
       "id": "J2",
       "name": "NFR Alignment",
       "type": "deepeval",
-      "score": 0.6,
+      "score": 0.7,
       "threshold": 0.7,
-      "passed": false,
+      "passed": true,
       "gate": false,
-      "reason": "The output preserves the input’s numeric targets and maps most to components: multi-zone scaling supports 99.9% availability, identity and encryption controls support security, and lifecycle and FinOps controls address retention and cost reporting. But the BOM does not specify durable buffering for 50 submissions/s, how it will meet the 2-minute processing and 500 ms p95 UI targets, or how backups and restores will meet the 4-hour RPO and 2-hour RTO. EU hosting alone does not establish EU residency for backups, logs, and model processing, and cost reporting does not demonstrate either environment budget. GDPR erasure is explicitly flagged for clarification, but document-level observability and alerting remain unaddressed.",
+      "reason": "The output preserves the numeric targets, maps every NFR to a component, and flags sizing questions around 50 submissions/s and 40 GB/month growth. Multi-zone deployment, autoscaling, SSO/MFA, and customer-managed keys provide credible support. However, the BOM does not show durable buffering for bursts, how the 2-minute processing and 500 ms p95 UI targets will be met, or how recovery will meet the 4-hour RPO and 2-hour RTO with quarterly tests. It also leaves EU-only model processing, 7-year audit-log retention, and feasibility under the €8,000 Prod and €2,500 combined Dev/UAT monthly caps unsubstantiated.",
       "details": {
-        "success": false,
-        "context_items": 22
+        "success": true,
+        "context_items": 16
       },
       "error": ""
     },
@@ -334,14 +326,14 @@
       "id": "J3",
       "name": "Scale Appropriateness",
       "type": "deepeval",
-      "score": 0.5,
+      "score": 0.6,
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "For T3 with 1,000 employees and 1,000 end users, multi-zone autoscaling in europe-west4 is proportionate to the 99.9% availability target, 50 submissions per second and 200 concurrent users. But the BOM adds overlapping workflow, agent orchestration and AI layers to a mostly fixed pipeline while leaving out concrete components for durable burst buffering, per-document observability and recovery to the 4-hour RPO and 2-hour RTO. It also does not distinguish Prod capacity from Dev and UAT.",
+      "reason": "For a T3 insurer with 1,000 employees and 1,000 end users, multi-zone production, autoscaling, backups and monitoring are justified by the 99.9% availability and 4-hour RPO/2-hour RTO requirements. The BOM adds overlapping agent orchestration, BPM/RPA and model layers, plus a warehouse where object storage could suffice for 1 TB. Meanwhile, it defers sizing for 50 submissions per second and 200 concurrent users without identifying a durable intake queue to prevent lost submissions during bursts.",
       "details": {
         "success": false,
-        "context_items": 22
+        "context_items": 16
       },
       "error": ""
     },
@@ -349,14 +341,14 @@
       "id": "J4",
       "name": "Justification Quality",
       "type": "deepeval",
-      "score": 0.7,
+      "score": 0.8,
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "Most justifications are specific and consistent with the KB, notably confidence-based routing to adjusters, status search by reference, claim number or sender, and 10-year retention with cost reporting per 1,000 documents. Some merely restate their purpose, such as Identity & Delegation. The agent and generative AI justifications assume an agentic requirement the input never states, and the MCP justification overlooks the specified Guidewire ClaimCenter REST API. Deployment cites EU residency but does not ground the choice in GCP europe-west4 or Dev, UAT and Prod.",
+      "reason": "Most justifications are specific and consistent with file 04: the HITL Gateway addresses low-confidence or ambiguous claim matches, ClaimCenter supports lookup by claim number or policy number plus loss date, and FinOps ties retention, recovery and cost controls to the insurer’s needs. Agent Orchestration mostly repeats its purpose without explaining why the fixed pipeline needs autonomous orchestration in addition to BPM. The API Gateway’s mailbox mapping is unsupported, decision provenance does not establish logging of every document access, and the deployment justification omits GCP europe-west4 and the Dev, UAT and Prod environments.",
       "details": {
         "success": true,
-        "context_items": 22
+        "context_items": 16
       },
       "error": ""
     },
@@ -364,104 +356,40 @@
       "id": "J5",
       "name": "Component Selection Quality",
       "type": "deepeval",
-      "score": 0.6,
+      "score": 0.7,
       "threshold": 0.7,
-      "passed": false,
+      "passed": true,
       "gate": false,
-      "reason": "The retrieval context confirms the selected logical components, and the response covers document processing, human review, SSO/MFA, key and secret management, and backup and recovery. Most rejections, such as chat and vector search, fit the requirements. However, it omits mandatory mailbox intake and per-document monitoring with alerts for a queue above 200 or p95 processing above five minutes. It also does not show how Guidewire review activities or EU-only processing, logs, and backups would be handled for the europe-west4 deployment. Agent orchestration, MCP, and a generative model add complexity without a clear need beyond the fixed workflow, Document AI, and Guidewire REST API.",
+      "reason": "The selections cover SSO/MFA, authenticated claimant uploads, key and secret management, backup and retention, Guidewire integration, and adjuster review. File 04 validates BPM and Agentic Orchestration under their reference names, and the GCP reference confirms Document Processing. Most rejections are sound, but the fixed workflow does not justify both BPM and agent orchestration, or generative AI on top of Document AI and classical ML. The response also leaves durable buffering at 50 submissions per second, per-document telemetry and threshold alerts, and EU residency for model processing, logs, and backups underspecified across Dev, UAT, and Prod. It incorrectly treats the specified ClaimCenter REST integration as unknown.",
       "details": {
-        "success": false,
-        "context_items": 22
-      },
-      "error": ""
-    },
-    {
-      "id": "V1",
-      "name": "Outcome gate",
-      "type": "deepeval",
-      "score": 0.0,
-      "threshold": 0.7,
-      "passed": false,
-      "gate": false,
-      "reason": "Outcome gate [DAG] scored 0.0 because both checks returned False. The status was NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, with R1 and R24 unaddressed. Although some clarifications were valid, others asked about ClaimCenter API functions and environments already specified in the input. This path led to the deterministic False verdict.",
-      "details": {
-        "success": false
+        "success": true,
+        "context_items": 16
       },
       "error": ""
     }
   ],
-  "composite": 0.7416,
-  "grade": "B",
+  "composite": 0.8564,
+  "grade": "A",
   "hard_fail": [],
   "group_scores": {
-    "D": 0.9275,
+    "D": 0.9308,
     "F": 1.0,
-    "J": 0.62,
-    "V": 0.0
+    "J": 0.7
   },
   "missing_groups": [],
   "components": [
-    {
-      "id": "web-browsers",
-      "name": "Web Browsers",
-      "layer": "Channels",
-      "satisfies": [
-        "R2",
-        "R9",
-        "R11",
-        "R13"
-      ]
-    },
-    {
-      "id": "external-users",
-      "name": "External Users",
-      "layer": "User",
-      "satisfies": [
-        "R2",
-        "R19"
-      ]
-    },
-    {
-      "id": "enterprise-users",
-      "name": "Enterprise Users",
-      "layer": "User",
-      "satisfies": [
-        "R2",
-        "R9",
-        "R13",
-        "R19"
-      ]
-    },
-    {
-      "id": "document-processing",
-      "name": "Document Processing",
-      "layer": "Business Process – Workflows & Applications",
-      "satisfies": [
-        "R3",
-        "R4",
-        "R5",
-        "R23"
-      ]
-    },
-    {
-      "id": "bpm-rpa",
-      "name": "BPM / RPA",
-      "layer": "Business Process – Workflows & Applications",
-      "satisfies": [
-        "R7",
-        "R8",
-        "R11",
-        "R16"
-      ]
-    },
     {
       "id": "agent-orchestration",
       "name": "Agent Orchestration",
       "layer": "Agentic Orchestration",
       "satisfies": [
+        "R3",
+        "R4",
         "R6",
         "R7",
-        "R10"
+        "R8",
+        "R10",
+        "R16"
       ]
     },
     {
@@ -470,7 +398,8 @@
       "layer": "AI Model",
       "satisfies": [
         "R3",
-        "R4"
+        "R4",
+        "R5"
       ]
     },
     {
@@ -485,21 +414,76 @@
       ]
     },
     {
+      "id": "document-processing",
+      "name": "Document Processing",
+      "layer": "Business Process – Workflows & Applications",
+      "satisfies": [
+        "R3",
+        "R4",
+        "R5"
+      ]
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "layer": "Business Process – Workflows & Applications",
+      "satisfies": [
+        "R1",
+        "R7",
+        "R8",
+        "R11"
+      ]
+    },
+    {
       "id": "skill-mgmt-hitl-gateway",
       "name": "Skill Mgmt / HITL Gateway",
       "layer": "Agentic Orchestration",
       "satisfies": [
         "R8",
-        "R9"
+        "R9",
+        "R12"
       ]
     },
     {
-      "id": "model-tool-connectors-mcp",
-      "name": "Model-Tool Connectors (MCP)",
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "layer": "Channels",
+      "satisfies": [
+        "R2",
+        "R9",
+        "R11",
+        "R13"
+      ]
+    },
+    {
+      "id": "external-users",
+      "name": "External Users",
+      "layer": "Users",
+      "satisfies": [
+        "R2",
+        "R11",
+        "R19"
+      ]
+    },
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "layer": "Users",
+      "satisfies": [
+        "R9",
+        "R13",
+        "R19"
+      ]
+    },
+    {
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
       "layer": "Tool & Integration",
       "satisfies": [
+        "R1",
         "R6",
-        "R7"
+        "R7",
+        "R15"
       ]
     },
     {
@@ -516,6 +500,7 @@
       "name": "RDBMS / No-SQL",
       "layer": "Enterprise Data & Systems",
       "satisfies": [
+        "R6",
         "R10",
         "R12",
         "R13"
@@ -529,8 +514,7 @@
         "R12",
         "R17",
         "R18",
-        "R22",
-        "R23"
+        "R22"
       ]
     },
     {
@@ -542,16 +526,7 @@
         "R15",
         "R16",
         "R21",
-        "R25"
-      ]
-    },
-    {
-      "id": "security-governance",
-      "name": "Security & Governance",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R18",
-        "R20"
+        "R22"
       ]
     },
     {
@@ -568,7 +543,8 @@
       "layer": "Security & Governance",
       "satisfies": [
         "R19",
-        "R20"
+        "R20",
+        "R23"
       ]
     },
     {
@@ -577,8 +553,7 @@
       "layer": "Security & Governance",
       "satisfies": [
         "R19",
-        "R20",
-        "R21"
+        "R20"
       ]
     },
     {
@@ -587,7 +562,8 @@
       "layer": "Security & Governance",
       "satisfies": [
         "R19",
-        "R21"
+        "R21",
+        "R24"
       ]
     },
     {
@@ -595,7 +571,9 @@
       "name": "Responsible AI & Quality",
       "layer": "Security & Governance",
       "satisfies": [
-        "R23"
+        "R20",
+        "R23",
+        "R24"
       ]
     },
     {
@@ -611,20 +589,14 @@
     }
   ],
   "needs_info": [
-    "R5 is ambiguous (No accuracy target is given for handwritten text or for each language.): Read printed and handwritten text in scanned documents and photos in English, Dutch, German and French.. What exactly is required?",
-    "R7 is ambiguous (The threshold values are not given and the integration interface is not described.): Attach matched documents and their extracted data automatically to the claim file in Guidewire ClaimCenter when match and field confidence are at or above the configured threshold.. What exactly is required?",
-    "R10 is ambiguous (It is not stated whether duplicates are exact copies only or also near-identical or re-scanned documents.): Detect duplicate documents received more than once and link them to the original instead of attaching them again.. What exactly is required?",
-    "R12 is ambiguous (It is not stated how the improvement is applied, for example retraining cadence or approval.): Feed adjuster corrections back into a labelled dataset that is used to measure and improve classification and extraction accuracy.. What exactly is required?",
-    "R15 is ambiguous (A sustained peak of 50 submissions per second is unclear: how long it lasts and how often it occurs.): Support a sustained peak of 50 document submissions per second and 200 concurrent users across upload and review, with automatic scaling and no lost submissions during bursts.. What exactly is required?",
-    "R20 is ambiguous (Data minimisation is not made concrete, and the handling of erasure against the 10-year retention rule is not stated.): Comply with GDPR, including support for data subject access and erasure requests within 30 days, data minimisation and a recorded audit trail of every access to claim documents.. What exactly is required?",
-    "Conflicting requirements: A sustained peak of 50 submissions per second looks inconsistent with total storage of 1 TB growing about 40 GB per month, unless the peak is short and rare; the volumes need clarification.. Which one applies?",
-    "Conflicting requirements: Multi-zone 99.9% availability, burst capacity of 50 submissions per second and customer-managed keys may not fit within the Prod monthly cost limit; feasibility needs checking once volumes are known.. Which one applies?",
-    "Which interfaces does the claims system offer for lookup and for attaching documents and data, and are there rate limits?",
-    "What are the configured confidence thresholds for classification, fields and claim match?",
-    "Is a duplicate an exact byte-identical file only, or also a re-scan or near-identical document?",
-    "Which mailbox platform receives claim emails, and how are email acknowledgements sent?",
-    "How should GDPR erasure requests be handled where they conflict with the 10-year retention after claim closure?",
-    "How long and how often does the peak of 50 submissions per second last, and what is the average daily volume?",
-    "Which environments are needed besides Prod, Dev and UAT, and should Dev and UAT be scaled down?"
+    "R7 is ambiguous (The threshold value and the ClaimCenter integration method are not given.): Attach matched documents and their extracted data automatically to the claim file in Guidewire ClaimCenter when match and field confidence are at or above the configured threshold.. What exactly is required?",
+    "R10 is ambiguous (The rule for what counts as a duplicate (exact or near-identical) is not defined.): Detect duplicate documents received more than once and link them to the original instead of attaching them again.. What exactly is required?",
+    "Conflicting requirements: A sustained peak of 50 submissions per second is far larger than a storage growth of about 40 GB per month would imply; the peak is probably short bursts, not sustained volume, and needs clarification.. Which one applies?",
+    "Conflicting requirements: Multi-zone 99.9% availability, burst scaling and customer-managed encryption may be hard to deliver within the stated Prod run cost limit; feasibility must be checked.. Which one applies?",
+    "What are the configured confidence and match thresholds for automatic attachment, and who maintains them?",
+    "Which interfaces does the claims system expose for claim search and document attachment, and what authentication does it use?",
+    "Is a duplicate an exact file copy or also a near-identical document with different file content?",
+    "What is the expected average number of documents per day and average document size, given the sustained peak rate and the stated storage growth?",
+    "Which mailbox and outbound email service will be used for intake and acknowledgements, and is it hosted in the EU?"
   ]
 }

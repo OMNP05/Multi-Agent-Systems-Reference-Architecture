@@ -1,4 +1,4 @@
-"""DeepEval layer: test case builder, F1 (Faithfulness), J1 to J5 (G-Eval) and V1 (DAG outcome gate).
+"""DeepEval layer: test case builder, F1 (Faithfulness) and J1 to J5 (G-Eval). V1 was removed, see config.REMOVED_METRICS.
 
 Each metric is a function Case -> result dict (same shape as the deterministic checks). Metrics are called directly with
 metric.measure(); no pytest, no CLI, no Confident AI.
@@ -9,8 +9,7 @@ import warnings
 os.environ.setdefault('DEEPEVAL_TELEMETRY_OPT_OUT', 'YES')
 warnings.filterwarnings('ignore', category=DeprecationWarning)
 
-from deepeval.metrics import DAGMetric, FaithfulnessMetric, GEval                       # noqa: E402
-from deepeval.metrics.dag import (BinaryJudgementNode, DeepAcyclicGraph, TaskNode, VerdictNode)   # noqa: E402
+from deepeval.metrics import FaithfulnessMetric, GEval                       # noqa: E402
 from deepeval.test_case import LLMTestCase, SingleTurnParams as P                        # noqa: E402
 
 from . import config                                                                    # noqa: E402
@@ -18,7 +17,7 @@ from .deterministic_checks import make_result                                   
 from .judge_model import GatewayJudge                                                   # noqa: E402
 from .rubrics import RUBRICS                                                            # noqa: E402
 
-NAMES = {'F1': 'Faithfulness', 'V1': 'Outcome gate'}
+NAMES = {'F1': 'Faithfulness'}
 NAMES.update({k: v['name'] for k, v in RUBRICS.items()})
 MAX_CONTEXT_CHARS = 14000          # cap for the retrieval context (KB text) per case
 _JUDGE = {}
@@ -74,8 +73,26 @@ def claims_text(case):
     return '\n'.join(f"{c['name']}: {c.get('purpose', '')} {c.get('justification', '')}" for c in (case.output or {}).get('components') or [])
 
 
+def ref04_block(case):
+    """What file 04 (the authoritative L3 reference) says about every selected component, in one labelled block."""
+    parts, size = [], 0
+    for c in (case.output or {}).get('components') or []:
+        t = case.kb.ref04(c.get('name', ''))
+        if t and size + len(t) <= config.REF04_MAX_CHARS:
+            parts.append(f"{c.get('name')}: {t}")
+            size += len(t)
+    if not parts:
+        return ''
+    return ('AUTHORITATIVE REFERENCE (KnowledgeBase/04_L3_Logical_Component_Reference.md, highest priority). A component name, purpose, '
+            'role or capability stated here is correct even if the older files 01-03 word it differently:\n' + '\n'.join(parts))
+
+
 def retrieval_context(case):
-    ctx, size, seen = [input_text(case)], len(input_text(case)), set()
+    ctx = [input_text(case)]
+    ref = ref04_block(case)
+    if ref:
+        ctx.append(ref)
+    size, seen = sum(len(x) for x in ctx), set()
     for c in (case.output or {}).get('components') or []:
         for e in c.get('evidence') or []:
             eid = (e or {}).get('id', '')
@@ -140,40 +157,4 @@ def _geval(mid):
                                                        model=judge(), threshold=config.THRESHOLDS[mid], async_mode=False))
 
 
-def _v1_metric():
-    # Verdict scores are 0-10 integers; DeepEval divides by 10.
-    covered = BinaryJudgementNode(
-        criteria='Are all requirements covered (no requirement left unaddressed, nothing listed as unaddressed)?',
-        evaluation_params=[P.ACTUAL_OUTPUT],
-        children=[VerdictNode(verdict=True, score=10), VerdictNode(verdict=False, score=6)])
-    genuine = BinaryJudgementNode(
-        criteria=('The input was complete and had every detail needed. Are the questions or reasons in the output genuinely about '
-                  'something that is missing from the INPUT (not details the INPUT already states)?'),
-        evaluation_params=[P.INPUT, P.ACTUAL_OUTPUT],
-        children=[VerdictNode(verdict=True, score=4), VerdictNode(verdict=False, score=0)])
-    accepted = BinaryJudgementNode(
-        criteria='Is the status ACCEPTED or ACCEPTED_WITH_WARNINGS?', evaluation_params=[P.ACTUAL_OUTPUT],
-        children=[VerdictNode(verdict=True, child=covered), VerdictNode(verdict=False, child=genuine)])
-    root = TaskNode(instructions='Summarise the status, the needs_info questions and the unaddressed requirements of the output in a few lines.',
-                    output_label='Outcome summary', evaluation_params=[P.INPUT, P.ACTUAL_OUTPUT], children=[accepted])
-    return DAGMetric(name='Outcome gate', dag=DeepAcyclicGraph(root_nodes=[root]), model=judge(),
-                     threshold=config.THRESHOLDS['V1'], include_reason=True, async_mode=False)
-
-
-def v1(case):
-    if not case.output:
-        return make_result('V1', None, 'not scored: output missing', name=NAMES['V1']) | {'type': 'deepeval'}
-    try:
-        m = _v1_metric()
-        m.measure(build_test_case(case))
-        r = make_result('V1', m.score, getattr(m, 'reason', '') or '', name=NAMES['V1'])
-        r['type'] = 'deepeval'
-        r['details'] = {'success': bool(m.success)}
-        return r
-    except Exception as exc:
-        r = make_result('V1', None, 'metric failed', name=NAMES['V1'], error=f'{type(exc).__name__}: {str(exc)[:400]}')
-        r['type'] = 'deepeval'
-        return r
-
-
-REGISTRY = [('F1', f1)] + [(k, _geval(k)) for k in ('J1', 'J2', 'J3', 'J4', 'J5')] + [('V1', v1)]
+REGISTRY = [('F1', f1)] + [(k, _geval(k)) for k in ('J1', 'J2', 'J3', 'J4', 'J5')]

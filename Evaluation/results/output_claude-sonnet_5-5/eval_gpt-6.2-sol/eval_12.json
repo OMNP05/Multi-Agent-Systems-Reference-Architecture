@@ -1,7 +1,7 @@
 {
   "case_id": "case_12",
   "input_file": "case_12_T3_energy.jsonld",
-  "output_file": "output_sample/output_12.json",
+  "output_file": "output_sample/case_12_T3_energy/output_12.json",
   "tier": "T3",
   "industry": "energy",
   "title": "Smart meter streaming for a regional power utility",
@@ -10,10 +10,13 @@
   "judge": {
     "provider": "openai",
     "model": "gpt-6.2-sol",
-    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+    "endpoint": "https://api.servicesessentials.ibm.com/v1",
+    "temperature_requested": 0,
+    "temperature_effective": "provider default (gateway rejects temperature while reasoning is active)",
+    "reasoning_effort": "high"
   },
   "agent_model": "claude-sonnet-5-5",
-  "evaluated_at": "2026-12-01T06:36:16+00:00",
+  "evaluated_at": "2026-12-03T09:48:24+00:00",
   "partial": false,
   "metrics": [
     {
@@ -40,9 +43,9 @@
       "threshold": 1.0,
       "passed": true,
       "gate": true,
-      "reason": "12/12 evidence items verified against KB lines",
+      "reason": "14/14 evidence items verified against KB lines",
       "details": {
-        "checked": 12,
+        "checked": 14,
         "bad": []
       },
       "error": ""
@@ -55,7 +58,7 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "12/12 components found in catalog and KB",
+      "reason": "14/14 components found in catalog and KB",
       "details": {
         "bad": []
       },
@@ -69,7 +72,7 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "12/12 components linked to valid requirements; 17/17 covered requirements have a component",
+      "reason": "14/14 components linked to valid requirements; 17/17 covered requirements have a component",
       "details": {
         "component_problems": [],
         "covered_but_unserved_requirements": []
@@ -80,57 +83,45 @@
       "id": "D5",
       "name": "Coverage",
       "type": "deterministic",
-      "score": 0.6071,
+      "score": 0.6538,
       "threshold": 0.9,
       "passed": false,
       "gate": false,
-      "reason": "17/28 requirements covered; unaddressed list has 8",
+      "reason": "17/26 requirements covered; unaddressed list has 6",
       "details": {
         "dispositions": {
-          "unaddressed": 8,
           "covered": 17,
+          "unaddressed": 6,
           "deferred_sizing": 3
         },
         "unaddressed_requirements": [
           {
-            "id": "R1",
-            "reason": "No allowed component provides continuous streaming ingestion of meter messages."
-          },
-          {
             "id": "R2",
-            "reason": "No allowed component performs rule based validation of meter readings."
+            "reason": "Per-reading validation of meter ID, format, timestamp and range is custom stream-processing logic; no allowed component provides it."
           },
           {
             "id": "R4",
-            "reason": "No allowed component performs deduplication and late or out-of-order event placement."
+            "reason": "Deduplication and event-time placement of late or out-of-order readings is stream-processing logic with no matching allowed component."
           },
           {
             "id": "R5",
-            "reason": "No allowed component performs real time outage detection from events or missed check-ins."
+            "reason": "Outage detection within 60 seconds from power-loss events or missed check-ins is real-time stream analytics with no matching allowed component."
           },
           {
             "id": "R6",
-            "reason": "No allowed component correlates outages into area incidents."
+            "reason": "Grouping outages by feeder or neighbourhood into incidents is custom correlation logic with no matching allowed component."
           },
           {
             "id": "R8",
-            "reason": "No allowed component performs real time restoration detection and outage closure."
+            "reason": "Matching restoration events to open outages and computing duration is custom stream logic with no matching allowed component."
           },
           {
-            "id": "R16",
-            "reason": "End-to-end latency depends on the missing streaming detection capability."
-          },
-          {
-            "id": "R27",
-            "reason": "No allowed component covers dashboards, logs, traces and alerting for operations."
+            "id": "R10",
+            "reason": "Estimating missing hours from the 7-day average is custom batch or stream logic with no matching allowed component."
           }
         ],
         "not_covered": [
           {
-            "id": "R1",
-            "disposition": "unaddressed"
-          },
-          {
             "id": "R2",
             "disposition": "unaddressed"
           },
@@ -151,24 +142,20 @@
             "disposition": "unaddressed"
           },
           {
-            "id": "R16",
+            "id": "R10",
             "disposition": "unaddressed"
           },
           {
-            "id": "R19",
+            "id": "R17",
             "disposition": "deferred_sizing"
           },
           {
-            "id": "R21",
+            "id": "R18",
             "disposition": "deferred_sizing"
           },
           {
-            "id": "R22",
+            "id": "R20",
             "disposition": "deferred_sizing"
-          },
-          {
-            "id": "R27",
-            "disposition": "unaddressed"
           }
         ]
       },
@@ -178,58 +165,22 @@
       "id": "D6",
       "name": "Requirement fidelity",
       "type": "deterministic",
-      "score": 0.875,
+      "score": 1.0,
       "threshold": 0.9,
-      "passed": false,
+      "passed": true,
       "gate": false,
-      "reason": "21/24 input FR/NFR found in output; 7 output requirement(s) with no input counterpart",
+      "reason": "24/24 input FR/NFR found in output; 2 output requirement(s) with no input counterpart",
       "details": {
         "expected": 24,
-        "dropped": [
-          {
-            "id": "NFR-3",
-            "text": "End-to-end latency from a meter outage event arriving to the operations notification is under 60 seconds at p95 and under 45 seconds at p50. Operations view and billing lookup responses are under 2 seconds at p95.",
-            "best_similarity": 0.59
-          },
-          {
-            "id": "NFR-4",
-            "text": "Ingestion sustains an average of 170 readings per second (600,000 meters reporting hourly) and a peak of 2,000 messages per second during top-of-hour bursts and wide-area outage event storms, with no message loss. User-facing requests are limited to about 50 requests per second from about 200 concurrent users out of 1,000 total.",
-            "best_similarity": 0.53
-          },
-          {
-            "id": "NFR-10",
-            "text": "Observability covers ingestion rate, end-to-end outage detection latency, validation rejection rate and consumer lag, with dashboards for each, logs and traces retained for 30 days, and alerts to on-call staff within 2 minutes when outage detection latency exceeds 60 seconds for 5 consecutive minutes or when ingestion drops more than 30% below the expected rate for the time of day.",
-            "best_similarity": 0.57
-          }
-        ],
+        "dropped": [],
         "invented": [
           {
-            "id": "R16",
-            "text": "Outage event to operations notification latency under 60 seconds at p95 and under 45 seconds at p50."
-          },
-          {
-            "id": "R17",
-            "text": "Operations view and billing lookup responses under 2 seconds at p95."
-          },
-          {
             "id": "R18",
-            "text": "Ingestion sustains an average of 170 readings per second and a peak of 2,000 messages per second with no message loss."
+            "text": "User-facing requests are limited to about 50 requests per second from about 200 concurrent users out of 1,000 total."
           },
           {
-            "id": "R19",
-            "text": "User-facing load of about 50 requests per second from about 200 concurrent users out of 1,000 total."
-          },
-          {
-            "id": "R21",
-            "text": "Support meter growth of 10% per year up to 720,000 meters without redesign."
-          },
-          {
-            "id": "R24",
-            "text": "Encrypt all data in transit with TLS 1.2 or higher and at rest with managed keys rotated every 12 months."
-          },
-          {
-            "id": "R27",
-            "text": "Observability of ingestion rate, detection latency, rejection rate and consumer lag with dashboards, 30-day logs and traces, and on-call alerts within 2 minutes on defined conditions."
+            "id": "R22",
+            "text": "All data is encrypted in transit with TLS 1.2 or higher and at rest with managed keys rotated every 12 months."
           }
         ]
       },
@@ -257,9 +208,9 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "0 of 1 numbers not found in input or evidence",
+      "reason": "0 of 18 numbers not found in input or evidence",
       "details": {
-        "numbers_checked": 1,
+        "numbers_checked": 18,
         "unsupported": []
       },
       "error": ""
@@ -284,11 +235,11 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 13",
+      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 18",
       "details": {
         "duplicate_names": [],
         "similar_pairs": [],
-        "same_layer_pairs": 13
+        "same_layer_pairs": 18
       },
       "error": ""
     },
@@ -371,15 +322,19 @@
       "threshold": null,
       "passed": null,
       "gate": false,
-      "reason": "259.8s, 1 attempt(s), 12 components",
+      "reason": "80.1s, 1 attempt(s), 14 components",
       "details": {
-        "duration_seconds": 259.8,
+        "duration_seconds": 80.1,
         "attempts": 1,
-        "retries_in_output": 2,
-        "components": 12,
-        "rejected_components": 14,
+        "retries_in_output": 0,
+        "components": 14,
+        "rejected_components": 30,
         "agent_model": "claude-sonnet-5-5",
-        "trace_id": "lb-20261130-115558-84ad28"
+        "trace_id": "lb-20261203-090403-e7490d",
+        "http_status": 200,
+        "kb_version": "sha256:6713429c8b54",
+        "prompt_version": "103c65d8bd14",
+        "likely_gateway_cached": false
       },
       "error": ""
     },
@@ -391,10 +346,10 @@
       "threshold": 0.8,
       "passed": true,
       "gate": false,
-      "reason": "The score is 1.00 because the output aligns with the retrieval context with no contradictions.",
+      "reason": "The score is 1.00 because the actual output aligns with the retrieval context and contains no contradictions.",
       "details": {
         "success": true,
-        "context_items": 13
+        "context_items": 16
       },
       "error": ""
     },
@@ -402,14 +357,14 @@
       "id": "J1",
       "name": "Requirement Coverage Quality",
       "type": "deepeval",
-      "score": 0.5,
+      "score": 0.4,
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "The R1–R28 map captures all FRs and NFRs, splitting some compound requirements. Storage and workflow links fit quarantine search, measured/estimated lookup, and the 02:00 billing export. But continuous ingestion from 600,000 meters, outage detection within 60 seconds, restoration, notification latency, and observability have no fitting components. Generic deployment and browser links do not establish replay, 2,000-message/s lossless bursts, or sub-2-second responses, and the residency mapping does not explicitly enforce ca-central-1. Validation and lateness questions are useful, but other questions overlook the supplied registry, daily file export, and email/paging dependencies.",
+      "reason": "All FRs and NFRs are traceable, and the workflow, storage, and security links fit parts of the 02:00 billing export, quarantine search, retention, and access control. But no stream processor handles validation or deduplication, and 60-second outage detection, restoration, and seven-day estimation are left unaddressed without explanation. The database stores hourly kWh but does not calculate it, and the deployment layer claims latency and no-loss burst capacity for 600,000 meters without a supporting design. Questions about validation thresholds and lateness are useful, but others re-ask for the registry source, notification channels, and billing file interface already specified in the dependencies.",
       "details": {
         "success": false,
-        "context_items": 13
+        "context_items": 16
       },
       "error": ""
     },
@@ -417,14 +372,14 @@
       "id": "J2",
       "name": "NFR Alignment",
       "type": "deepeval",
-      "score": 0.5,
+      "score": 0.6,
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "The BOM credibly links multi-AZ deployment to 99.9% Prod availability, keyed storage to sub-2-second queries, and security and lifecycle components to authentication, encryption, and retention. The numeric targets it repeats match the input. However, generic backups do not establish stream replay or the 4-hour RPO and 2-hour RTO; generic autoscaling does not demonstrate lossless handling of 2,000 messages per second or scaling to 3× peak within 5 minutes. Notification latency and observability are explicitly unaddressed, while the regional perimeter and cost reporting do not establish ca-central-1-only handling of all copies or compliance with the CAD 18,000 Prod cap and 20% Dev/SIT limit.",
+      "reason": "The BOM ties 99.9% Prod availability to multi-AZ deployment, the 13-month and 7-year retention targets to storage and lifecycle controls, and security and residency to TLS, key rotation, role-based access, and regional controls. Most figures match the input, and some sizing is explicitly deferred. However, no durable stream or failover mechanism substantiates the 4-hour RPO and 2-hour RTO, and generic deployment and UI components do not demonstrate the latency targets or 3× scaling within 5 minutes. The alert summary omits the five-minute trigger condition, residency controls do not explicitly cover backups, logs, and test copies, and cost reporting does not show that the CAD 18,000 Prod cap or the 20% Dev/SIT cap is achievable.",
       "details": {
         "success": false,
-        "context_items": 13
+        "context_items": 16
       },
       "error": ""
     },
@@ -432,14 +387,14 @@
       "id": "J3",
       "name": "Scale Appropriateness",
       "type": "deepeval",
-      "score": 0.4,
+      "score": 0.5,
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "For T3 with 1,000 employees and 1,000 end users, the BOM appropriately avoids multi-region infrastructure and includes multi-AZ hosting, autoscaling, storage and backups. But the 600,000 meters and 2,000-message/sec peaks drive the core workload. A generic deployment layer does not establish replayable ingestion, stateful outage detection within 60 seconds, or the required observability, leaving the production design under-engineered.",
+      "reason": "Single-region AWS in ca-central-1 with multi-AZ production, retention, and monitoring fits a T3 utility with 1,000 employees and 1,000 end users without adding unnecessary cross-region recovery. But the BOM defers sizing and lacks a durable, replayable stream and stateful processing to handle 600,000 meters at 2,000 messages per second, detect outages within 60 seconds, and meet the stated recovery targets.",
       "details": {
         "success": false,
-        "context_items": 13
+        "context_items": 16
       },
       "error": ""
     },
@@ -447,14 +402,14 @@
       "id": "J4",
       "name": "Justification Quality",
       "type": "deepeval",
-      "score": 0.7,
+      "score": 0.8,
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "Most justifications tie components to concrete utility needs, such as keyed meter/date lookups, separate billing and operations access, and annual key rotation. Others mostly restate their purpose or omit decisive requirements: workflow orchestration does not explain the 02:00 file export and receipt confirmation, and the deployment rationale does not show how it supports lossless 2,000-message-per-second bursts or replay. The GCP references support the logical component roles but do not substantiate deployment on AWS in ca-central-1.",
+      "reason": "Most justifications tie file 04 roles to concrete needs: BPM supports outage notifications and the 02:00 billing export, the database supports searchable quarantine and sub-2-second meter lookups, and deployment addresses 99.9% availability across Dev, SIT and Prod. Security & Governance is generic, and Identity & Delegation mostly restates the authentication requirement without explaining how the workload identity capability applies to meters. The gateway cites the 2,000-message-per-second peak without explaining how rate control avoids message loss, and the data lake justification does not establish how stored data becomes replayable streaming input.",
       "details": {
         "success": true,
-        "context_items": 13
+        "context_items": 16
       },
       "error": ""
     },
@@ -462,43 +417,47 @@
       "id": "J5",
       "name": "Component Selection Quality",
       "type": "deepeval",
-      "score": 0.4,
+      "score": 0.6,
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "The selection covers SSO and role separation, encryption and key rotation, retention, and cost reporting, and correctly excludes AI because estimation is a fixed seven-day average. The retrieval context confirms the logical component names but provides only GCP mappings, not AWS implementations for ca-central-1. Generic deployment and backup categories do not establish replayable ingestion for 600,000 meters or the four-hour RPO and two-hour RTO. No component clearly handles stream validation, deduplication, outage and restoration detection, or the required monitoring and on-call alerts. Rejecting API Gateway solely because no agent registry is needed overlooks the authenticated event interface, and the clarification questions overlook the specified registry API, daily billing file and receipt, and email and paging channels.",
+      "reason": "File 04 confirms the selected components, including BPM and the authorization capability under Access & Model Registry. The response covers staff SSO and role separation, key rotation, retention, and in-region backup and recovery, and correctly rejects AI components for deterministic processing. But the gateway and data lake do not establish lossless, replayable ingestion at 2,000 messages per second, and no stateful processor covers validation, deduplication, or 60-second outage detection and restoration. Monitoring and on-call alerting are assigned only to generic governance. The follow-up questions also repeat inputs already supplied: the registry API, daily billing file export, and email and paging channels.",
       "details": {
         "success": false,
-        "context_items": 13
-      },
-      "error": ""
-    },
-    {
-      "id": "V1",
-      "name": "Outcome gate",
-      "type": "deepeval",
-      "score": 0.0,
-      "threshold": 0.7,
-      "passed": false,
-      "gate": false,
-      "reason": "Outcome gate scored 0.0 because both DAG checks returned False: the output was NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, and several clarification questions repeated details already specified in the input—the registry API for mappings, email and paging for notifications, and a daily billing file export. The final VerdictNode therefore returned False.",
-      "details": {
-        "success": false
+        "context_items": 16
       },
       "error": ""
     }
   ],
-  "composite": 0.688,
-  "grade": "C",
+  "composite": 0.8011,
+  "grade": "B",
   "hard_fail": [],
   "group_scores": {
-    "D": 0.8943,
+    "D": 0.9087,
     "F": 1.0,
-    "J": 0.5,
-    "V": 0.0
+    "J": 0.58
   },
   "missing_groups": [],
   "components": [
+    {
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "layer": "Tool & Integration",
+      "satisfies": [
+        "R1",
+        "R17",
+        "R23"
+      ]
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "layer": "Business Process – Workflows & Applications",
+      "satisfies": [
+        "R7",
+        "R11"
+      ]
+    },
     {
       "id": "web-browsers",
       "name": "Web Browsers",
@@ -506,19 +465,17 @@
       "satisfies": [
         "R3",
         "R12",
-        "R13",
-        "R17"
+        "R13"
       ]
     },
     {
       "id": "enterprise-users",
       "name": "Enterprise Users",
-      "layer": "User",
+      "layer": "Users",
       "satisfies": [
-        "R3",
         "R12",
         "R13",
-        "R25"
+        "R23"
       ]
     },
     {
@@ -527,11 +484,10 @@
       "layer": "Enterprise Data & Systems",
       "satisfies": [
         "R3",
-        "R10",
+        "R9",
         "R12",
         "R13",
-        "R17",
-        "R23"
+        "R21"
       ]
     },
     {
@@ -539,20 +495,9 @@
       "name": "Data Lake / Warehouse",
       "layer": "Enterprise Data & Systems",
       "satisfies": [
-        "R9",
-        "R10",
-        "R11",
-        "R22",
-        "R23"
-      ]
-    },
-    {
-      "id": "bpm-rpa",
-      "name": "BPM / RPA",
-      "layer": "Business Process - Workflows & Applications",
-      "satisfies": [
-        "R7",
-        "R11"
+        "R15",
+        "R20",
+        "R21"
       ]
     },
     {
@@ -564,11 +509,38 @@
       ]
     },
     {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "layer": "Deployment Layer",
+      "satisfies": [
+        "R14",
+        "R15",
+        "R16",
+        "R17",
+        "R19",
+        "R24",
+        "R26"
+      ]
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R21",
+        "R22",
+        "R23",
+        "R24",
+        "R25",
+        "R26"
+      ]
+    },
+    {
       "id": "identity-delegation",
       "name": "Identity & Delegation",
       "layer": "Security & Governance",
       "satisfies": [
-        "R25"
+        "R23"
       ]
     },
     {
@@ -576,7 +548,7 @@
       "name": "Access & Model Registry",
       "layer": "Security & Governance",
       "satisfies": [
-        "R25"
+        "R23"
       ]
     },
     {
@@ -584,7 +556,7 @@
       "name": "Data, Secrets & Privacy",
       "layer": "Security & Governance",
       "satisfies": [
-        "R24"
+        "R22"
       ]
     },
     {
@@ -592,8 +564,8 @@
       "name": "Perimeter & Threat Posture",
       "layer": "Security & Governance",
       "satisfies": [
-        "R24",
-        "R26"
+        "R22",
+        "R24"
       ]
     },
     {
@@ -602,33 +574,22 @@
       "layer": "Security & Governance",
       "satisfies": [
         "R15",
-        "R23",
-        "R28"
-      ]
-    },
-    {
-      "id": "deployment-layer",
-      "name": "Deployment Layer",
-      "layer": "Deployment Layer",
-      "satisfies": [
-        "R14",
-        "R15",
-        "R18",
-        "R20",
-        "R21"
+        "R21",
+        "R26"
       ]
     }
   ],
   "needs_info": [
-    "R2 is ambiguous (The allowed consumption range per meter type and the plausible timestamp window are not given.): Validate every reading for registered meter ID, message format, plausible timestamp and consumption range for the meter type.. What exactly is required?",
-    "R4 is ambiguous (The maximum lateness accepted for a late reading is not stated.): Remove duplicate readings and place late or out-of-order readings into the correct hour.. What exactly is required?",
-    "R6 is ambiguous (The threshold of meters needed to form an incident and the source of feeder mapping are not given.): Group outages sharing a feeder or neighbourhood into one area incident showing the affected meter count.. What exactly is required?",
-    "R7 is ambiguous (The notification channel is not stated.): Notify operations staff of each new outage or area incident with meter count, location and detection time.. What exactly is required?",
-    "R11 is ambiguous (The interface and format of the billing system are not given.): Deliver validated hourly consumption for all meters to the billing system daily by 02:00 local time for the previous day.. What exactly is required?",
-    "What are the allowed consumption ranges per meter type and the plausible timestamp window for validation?",
-    "What interface and file or message format does the billing system accept for the daily delivery?",
-    "Where does the meter to feeder and neighbourhood mapping come from, and how many meters make an area incident?",
-    "Through which channel should operations staff be notified of outages and incidents?",
-    "How late can a reading arrive and still be placed into its hour?"
+    "R2 is ambiguous (Allowed ranges per meter type and the plausible timestamp window are not given.): Validate every reading for a registered meter ID, correct message format, plausible timestamp and consumption value within the allowed range for the meter type.. What exactly is required?",
+    "R4 is ambiguous (The maximum lateness accepted is not stated.): Remove duplicate readings and correctly place late or out-of-order readings into the hour they belong to.. What exactly is required?",
+    "R6 is ambiguous (The source of the meter to feeder or neighbourhood mapping and the grouping rule are not given.): Group meter outages that share the same feeder or neighbourhood into a single area incident that shows the number of affected meters.. What exactly is required?",
+    "R7 is ambiguous (The notification channel is not specified.): Notify operations staff of each new outage or area incident with the affected meter count, location and detection time.. What exactly is required?",
+    "R11 is ambiguous (The time zone for local time and the billing system interface are not stated.): Deliver validated hourly consumption for all meters to the billing system once per day by 02:00 local time for the previous day.. What exactly is required?",
+    "What are the meter types, their allowed consumption ranges and the plausible timestamp window?",
+    "Which system holds the registry of valid meter IDs and the meter to feeder or neighbourhood mapping?",
+    "How late can a reading arrive and still be placed into its original hour?",
+    "Through which channel should operations staff be notified (email, SMS, push, paging or the view only)?",
+    "How does the billing system receive data (file, API or queue) and what is the local time zone for the 02:00 deadline?",
+    "Which enterprise identity provider is used for staff single sign-on, and how are meters provisioned with credentials?"
   ]
 }

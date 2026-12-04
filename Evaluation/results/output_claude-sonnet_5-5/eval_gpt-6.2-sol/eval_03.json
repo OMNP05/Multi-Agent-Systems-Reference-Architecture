@@ -1,7 +1,7 @@
 {
   "case_id": "case_03",
   "input_file": "case_03_T1_saas.jsonld",
-  "output_file": "output_sample/output_03.json",
+  "output_file": "output_sample/case_03_T1_saas/output_03.json",
   "tier": "T1",
   "industry": "SaaS",
   "title": "Mobile backend for a habit-tracking app",
@@ -10,10 +10,13 @@
   "judge": {
     "provider": "openai",
     "model": "gpt-6.2-sol",
-    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+    "endpoint": "https://api.servicesessentials.ibm.com/v1",
+    "temperature_requested": 0,
+    "temperature_effective": "provider default (gateway rejects temperature while reasoning is active)",
+    "reasoning_effort": "high"
   },
   "agent_model": "claude-sonnet-5-5",
-  "evaluated_at": "2026-12-01T06:21:20+00:00",
+  "evaluated_at": "2026-12-03T09:44:02+00:00",
   "partial": false,
   "metrics": [
     {
@@ -40,9 +43,9 @@
       "threshold": 1.0,
       "passed": true,
       "gate": true,
-      "reason": "12/12 evidence items verified against KB lines",
+      "reason": "14/14 evidence items verified against KB lines",
       "details": {
-        "checked": 12,
+        "checked": 14,
         "bad": []
       },
       "error": ""
@@ -55,7 +58,7 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "12/12 components found in catalog and KB",
+      "reason": "14/14 components found in catalog and KB",
       "details": {
         "bad": []
       },
@@ -69,7 +72,7 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "12/12 components linked to valid requirements; 20/20 covered requirements have a component",
+      "reason": "14/14 components linked to valid requirements; 19/19 covered requirements have a component",
       "details": {
         "component_problems": [],
         "covered_but_unserved_requirements": []
@@ -80,41 +83,17 @@
       "id": "D5",
       "name": "Coverage",
       "type": "deterministic",
-      "score": 0.8696,
+      "score": 1.0,
       "threshold": 0.9,
-      "passed": false,
+      "passed": true,
       "gate": false,
-      "reason": "20/23 requirements covered; unaddressed list has 2",
+      "reason": "19/19 requirements covered; unaddressed list has 0",
       "details": {
         "dispositions": {
-          "covered": 20,
-          "deferred_sizing": 1,
-          "unaddressed": 2
+          "covered": 19
         },
-        "unaddressed_requirements": [
-          {
-            "id": "R21",
-            "reason": "No allowed component covers general request logging, metrics and tracing for an API; the reference lists observability only as an operations section without components."
-          },
-          {
-            "id": "R22",
-            "reason": "No allowed component provides alerting to an on-call engineer on error-rate thresholds."
-          }
-        ],
-        "not_covered": [
-          {
-            "id": "R18",
-            "disposition": "deferred_sizing"
-          },
-          {
-            "id": "R21",
-            "disposition": "unaddressed"
-          },
-          {
-            "id": "R22",
-            "disposition": "unaddressed"
-          }
-        ]
+        "unaddressed_requirements": [],
+        "not_covered": []
       },
       "error": ""
     },
@@ -126,24 +105,11 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "19/19 input FR/NFR found in output; 3 output requirement(s) with no input counterpart",
+      "reason": "19/19 input FR/NFR found in output; 0 output requirement(s) with no input counterpart",
       "details": {
         "expected": 19,
         "dropped": [],
-        "invented": [
-          {
-            "id": "R15",
-            "text": "Passwords are stored only as salted hashes."
-          },
-          {
-            "id": "R16",
-            "text": "Staff access to Prod data requires multi-factor authentication and is limited by role."
-          },
-          {
-            "id": "R22",
-            "text": "An alert goes to the on-call engineer when the 5xx error rate exceeds 2% for 5 minutes."
-          }
-        ]
+        "invented": []
       },
       "error": ""
     },
@@ -169,9 +135,9 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "0 of 1 numbers not found in input or evidence",
+      "reason": "0 of 10 numbers not found in input or evidence",
       "details": {
-        "numbers_checked": 1,
+        "numbers_checked": 10,
         "unsupported": []
       },
       "error": ""
@@ -196,11 +162,11 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 11",
+      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 17",
       "details": {
         "duplicate_names": [],
         "similar_pairs": [],
-        "same_layer_pairs": 11
+        "same_layer_pairs": 17
       },
       "error": ""
     },
@@ -283,15 +249,19 @@
       "threshold": null,
       "passed": null,
       "gate": false,
-      "reason": "68.9s, 1 attempt(s), 12 components",
+      "reason": "59.5s, 1 attempt(s), 14 components",
       "details": {
-        "duration_seconds": 68.9,
+        "duration_seconds": 59.5,
         "attempts": 1,
         "retries_in_output": 0,
-        "components": 12,
-        "rejected_components": 12,
+        "components": 14,
+        "rejected_components": 13,
         "agent_model": "claude-sonnet-5-5",
-        "trace_id": "lb-20261130-114158-4d696b"
+        "trace_id": "lb-20261203-090134-57c889",
+        "http_status": 200,
+        "kb_version": "sha256:6713429c8b54",
+        "prompt_version": "103c65d8bd14",
+        "likely_gateway_cached": false
       },
       "error": ""
     },
@@ -303,10 +273,10 @@
       "threshold": 0.8,
       "passed": true,
       "gate": false,
-      "reason": "The score is 1.00 because the output aligns with the retrieval context with no contradictions.",
+      "reason": "The score is 1.00 because the actual output aligns with the retrieval context and contains no contradictions.",
       "details": {
         "success": true,
-        "context_items": 13
+        "context_items": 16
       },
       "error": ""
     },
@@ -318,10 +288,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "The output maps all nine FRs and ten NFRs and provides fitting links for email verification, offline log sync, time-zone reminders, and same-region recovery in europe-west1. Some links are weak: user actors do not implement authentication, the database alone does not implement habit operations, and generic password protection does not establish salted hashing. The 400 ms p95 target, delivery of 20,000 reminders in five minutes, and $3,000 monthly cap are linked but not substantiated. The Stripe and Intercom integrations remain generic, data sizing is deferred without explanation, and 30-day telemetry and the on-call 5xx alert are explicitly unaddressed without a reason or plan.",
+      "reason": "All nine FRs and ten NFRs are mapped. Identity fits verified sign-up and inactivity-based sessions, and the database and workflows support habit records, reminders, and erasure. Questions about offline conflicts, non-daily streaks, and backup erasure are sensible. Some links confuse participation or measurement with fulfillment: user groups do not implement features or access controls, and the API gateway alone does not establish 99.5% availability or 400 ms p95 latency. The output also leaves delivery of 20,000 reminders in five minutes, per-request tracing and alerting, and the Dev/Prod cost caps largely at the level of stated goals.",
       "details": {
         "success": true,
-        "context_items": 13
+        "context_items": 16
       },
       "error": ""
     },
@@ -333,10 +303,10 @@
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "The output preserves the numeric targets and maps daily backups and same-region restores to the 24-hour RPO and 8-hour RTO. It also identifies controls for encryption, staff access, retention, and GDPR export and erasure. However, it does not show how GCP services in europe-west1 would keep all personal data processing and storage in Europe for both Dev and Prod. The generic gateway, autoscaling, and FinOps entries do not substantiate 99.5% availability, 400 ms p95 latency, scaling to 300 requests per second within 10 minutes, or the $3,000 total and $400 Dev caps. It explicitly leaves 30-day telemetry and the 5xx alert unaddressed.",
+      "reason": "The BOM maps autoscaling, security, retention, recovery, and cost to components, preserves the input’s numeric targets, and explicitly flags how 30-day backups interact with erasure. However, it neither addresses nor flags Europe-only processing and storage for Dev and Prod in europe-west1. The gateway and deployment entries identify where to measure 99.5% availability and 400 ms p95 latency without explaining how to meet them. The FinOps entry repeats the 24-hour RPO, 8-hour RTO, and cost caps without specifying daily same-region restores or showing that the budget is feasible.",
       "details": {
         "success": false,
-        "context_items": 13
+        "context_items": 16
       },
       "error": ""
     },
@@ -344,14 +314,14 @@
       "id": "J3",
       "name": "Scale Appropriateness",
       "type": "deepeval",
-      "score": 0.6,
+      "score": 0.7,
       "threshold": 0.7,
-      "passed": false,
+      "passed": true,
       "gate": false,
-      "reason": "The component set is broadly lean for a T1, 50-person SaaS company with 200,000 registered users but only 3,000 concurrent users at peak. Autoscaling, burst reminder delivery, and daily same-region backups are justified by explicit requirements, and no multi-region infrastructure is proposed. However, generic BPM/RPA and registry layers make the BOM look heavier than necessary, while the lack of concrete GCP sizing for Dev and Prod and the omission of requested observability and alerting make the fit harder to verify.",
+      "reason": "For a T1 SaaS team of 50 with 200,000 registered users, the response avoids multi-region failover and ties autoscaling, monitoring, and same-region backups to explicit requirements, including 100 requests per second at peak and an 8-hour recovery target. However, overlapping governance categories and a broad BPM/RPA component make the BOM less lean, and the lack of concrete GCP service sizing makes it hard to verify fit within the $3,000 monthly Dev and Prod budget.",
       "details": {
-        "success": false,
-        "context_items": 13
+        "success": true,
+        "context_items": 16
       },
       "error": ""
     },
@@ -359,14 +329,14 @@
       "id": "J4",
       "name": "Justification Quality",
       "type": "deepeval",
-      "score": 0.7,
+      "score": 0.8,
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "Most justifications tie component choices to concrete needs, such as offline habit-log sync, time-zone reminders that skip completed habits, and role-restricted Prod access. IAM, workflow, and database choices broadly fit the KB, but the Mobile Applications justification describes the whole client even though its cited mapping is Firebase Cloud Messaging, and Identity & Delegation is credited with customer sign-in even though the KB maps that function to Identity Platform under External Users. Several justifications repeat their purposes or omit decision-driving details, including Europe-only processing in GCP europe-west1 for Dev and Prod, Stripe’s one-minute update deadline, and the five-minute burst target for 20,000 reminders.",
+      "reason": "Most justifications tie components to concrete needs: BPM handles time-zone reminders that skip already-logged habits and the one-minute Stripe update, while FinOps addresses Dev/Prod cost caps, 30-day backups, and recovery targets. File 04 supports role-based staff access under Access & Model Registry, but its Identity & Delegation entry covers agent workload identity and token delegation, not consumer email verification or staff MFA. The Intercom and access-control rationales largely repeat their stated purposes, and the deployment and privacy rationales omit the binding europe-west1 and Europe-only data constraints.",
       "details": {
         "success": true,
-        "context_items": 13
+        "context_items": 16
       },
       "error": ""
     },
@@ -378,54 +348,42 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "The retrieval context confirms all selected logical components, and the set covers identity and staff MFA/RBAC, secrets, encryption, and daily same-region backups with 30-day retention. Rejecting AI, agent memory, and warehousing is justified. However, it leaves 30-day API logs, metrics, and traces and the on-call alert for a 5xx rate above 2% for five minutes explicitly unaddressed. It also does not show how Stripe, Intercom, and mobile push integrations preserve Europe-only personal-data processing in Dev and Prod, or why an Apigee-backed gateway is warranted under the $3,000 monthly cap.",
+      "reason": "File 04 supports the core selections, including identity and authorization headings, secrets and privacy, and FinOps for 30-day backups, recovery targets, and Dev/Prod cost caps. Rejecting AI and agent components is justified. However, the cited Identity & Delegation capability is for agent workloads, not email/password sign-in or staff MFA. Runtime metrics and threat monitoring do not establish per-request tracing, 30-day telemetry retention, or the specified 5xx alert. The output also leaves EU-only processing across Stripe, Intercom, and mobile push services unaddressed. BPM and API Gateway are justified, but no separate need is shown for RPA or a Tool Registry.",
       "details": {
         "success": true,
-        "context_items": 13
-      },
-      "error": ""
-    },
-    {
-      "id": "V1",
-      "name": "Outcome gate",
-      "type": "deepeval",
-      "score": 0.4,
-      "threshold": 0.7,
-      "passed": false,
-      "gate": false,
-      "reason": "Outcome gate [DAG] scored 0.4 because Level 1 returned False: the status was NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, with R18 deferred and R21 and R22 unaddressed. Level 2 returned True because the clarification questions identified genuine gaps, such as offline conflict handling and staff permissions, despite a redundant question about download delivery. This path led to a deterministic True verdict.",
-      "details": {
-        "success": false
+        "context_items": 16
       },
       "error": ""
     }
   ],
-  "composite": 0.7953,
-  "grade": "B",
+  "composite": 0.859,
+  "grade": "A",
   "hard_fail": [],
   "group_scores": {
-    "D": 0.9266,
+    "D": 0.9375,
     "F": 1.0,
-    "J": 0.66,
-    "V": 0.4
+    "J": 0.7
   },
   "missing_groups": [],
   "components": [
     {
       "id": "external-users",
       "name": "External Users",
-      "layer": "User",
+      "layer": "Users",
       "satisfies": [
         "R1",
-        "R2"
+        "R2",
+        "R3"
       ]
     },
     {
       "id": "it-users",
       "name": "IT Users",
-      "layer": "User",
+      "layer": "Users",
       "satisfies": [
-        "R16"
+        "R8",
+        "R14",
+        "R18"
       ]
     },
     {
@@ -434,6 +392,7 @@
       "layer": "Channels",
       "satisfies": [
         "R2",
+        "R3",
         "R4",
         "R5",
         "R6",
@@ -447,27 +406,19 @@
       "satisfies": [
         "R1",
         "R2",
-        "R8",
-        "R16"
-      ]
-    },
-    {
-      "id": "access-model-registry",
-      "name": "Access & Model Registry",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R16",
-        "R17"
+        "R14"
       ]
     },
     {
       "id": "bpm-rpa",
       "name": "BPM / RPA",
-      "layer": "Business Process – Workflows & Applications",
+      "layer": "Business Process",
       "satisfies": [
+        "R1",
         "R6",
         "R7",
-        "R9"
+        "R9",
+        "R12"
       ]
     },
     {
@@ -475,10 +426,20 @@
       "name": "API Gateway / Tool Registry",
       "layer": "Tool & Integration",
       "satisfies": [
+        "R5",
         "R7",
         "R8",
         "R10",
-        "R11"
+        "R11",
+        "R12"
+      ]
+    },
+    {
+      "id": "erp-crm-itsm",
+      "name": "ERP / CRM / ITSM",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R8"
       ]
     },
     {
@@ -489,12 +450,8 @@
         "R3",
         "R4",
         "R5",
-        "R6",
-        "R7",
         "R9",
-        "R11",
-        "R18",
-        "R19"
+        "R16"
       ]
     },
     {
@@ -506,7 +463,16 @@
         "R11",
         "R12",
         "R13",
-        "R20"
+        "R18"
+      ]
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R14",
+        "R15"
       ]
     },
     {
@@ -514,10 +480,9 @@
       "name": "Data, Secrets & Privacy",
       "layer": "Security & Governance",
       "satisfies": [
+        "R9",
         "R14",
-        "R15",
-        "R17",
-        "R19"
+        "R15"
       ]
     },
     {
@@ -526,7 +491,16 @@
       "layer": "Security & Governance",
       "satisfies": [
         "R14",
-        "R17"
+        "R15",
+        "R18"
+      ]
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R14"
       ]
     },
     {
@@ -534,27 +508,20 @@
       "name": "FinOps & Data Lifecycle",
       "layer": "Security & Governance",
       "satisfies": [
+        "R9",
+        "R15",
+        "R16",
         "R17",
-        "R19",
-        "R20",
-        "R23"
+        "R19"
       ]
     }
   ],
   "needs_info": [
-    "R4 is ambiguous (No rule is given for resolving conflicting or duplicate offline entries.): Record a habit log entry with timestamp and status each time a user completes a habit, and accept entries recorded offline in the app once the device reconnects.. What exactly is required?",
-    "R6 is ambiguous (It is not stated how the user's time zone is determined or kept up to date.): Send a push notification reminder to the user's device at the reminder time set for a habit, based on the user's own time zone, and skip it if the habit is already logged for that day.. What exactly is required?",
-    "R7 is ambiguous (The features that make up premium access are not defined.): Let a user start, change and cancel a paid subscription through the external payment provider, and update the user's premium access in the app within 1 minute of a confirmed payment event.. What exactly is required?",
-    "R9 is ambiguous (The export file format is not stated.): Let a user export all personal data as a downloadable file and delete the account, which removes all personal data from the live system within 30 days.. What exactly is required?",
-    "R12 is ambiguous (The common reminder times are not specified.): Sustained peak throughput of 100 requests per second with 3,000 concurrent users, and delivery of 20,000 reminder notifications within 5 minutes of the common reminder times.. What exactly is required?",
-    "R16 is ambiguous (The staff roles and their permissions are not defined.): Staff access to Prod data requires multi-factor authentication and is limited by role.. What exactly is required?",
-    "R19 is ambiguous (It is unclear how erasure applies to personal data held in backups for up to 30 days.): Habit logs are kept while the account is active and deleted within 30 days of account deletion, and backups are kept for 30 days.. What exactly is required?",
-    "How is each user's time zone determined and updated (device setting or user profile)?",
-    "How should duplicate or conflicting offline habit log entries be resolved on reconnect?",
-    "How should personal data in backups kept for 30 days be treated after an erasure request?",
-    "What format and delivery method is required for the personal data export file?",
-    "Which app features are gated by premium access?",
-    "Which staff roles exist and what Prod data may each access?",
-    "Which reminder times are common and how are they distributed across time zones?"
+    "R4 is ambiguous (Conflict handling and ordering of offline entries is not stated.): Record a habit log entry with timestamp and status each time a user completes a habit, and accept entries recorded offline in the app once the device reconnects.. What exactly is required?",
+    "R5 is ambiguous (Streak definition for non-daily target frequencies is not stated.): Return a user's habit history and current and longest streak for each habit on request from the mobile app.. What exactly is required?",
+    "R16 is ambiguous (Backups kept 30 days may still hold deleted personal data after the 30 day erasure window.): Prod data starts at 40 GB, grows by about 5 GB per month and stays under 100 GB over the first 12 months. Habit logs are kept while the account is active and deleted within 30 days of account deletion, and backups are kept for 30 days.. What exactly is required?",
+    "How are current and longest streaks defined for habits whose target frequency is not daily?",
+    "How should offline habit entries that conflict with or duplicate server entries be resolved?",
+    "How should personal data in 30 day backups be treated after account deletion?"
   ]
 }

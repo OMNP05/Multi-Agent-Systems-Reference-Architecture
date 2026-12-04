@@ -1,1 +1,0 @@
-{"model": "gpt-6.2-sol", "text": "{\n  \"output\": \"Status: REJECTED. No reason is given, and no components were selected.\\nNeeds_info: No clarification questions were listed.\\nUnaddressed: All 44 requirements, constraints, and dependencies lack a disposition: FR-1–18, NFR-1–15, C-1–11, and D-1–6.\"\n}"}

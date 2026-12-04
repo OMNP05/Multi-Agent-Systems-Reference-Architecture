@@ -1,6 +1,6 @@
 """Editable G-Eval rubrics (J1 to J5). Change the wording here and re-run with --force; no code changes needed.
 
-INPUT is the readable requirements text; ACTUAL OUTPUT is the readable BOM; RETRIEVAL CONTEXT (J4, J5) is the cited KB text.
+INPUT is the readable requirements text; ACTUAL OUTPUT is the readable BOM; RETRIEVAL CONTEXT (J4, J5) starts with the authoritative text of file 04, then the cited KB lines.
 """
 
 RUBRICS = {
@@ -46,7 +46,8 @@ RUBRICS = {
             'For each component in the ACTUAL OUTPUT, read its purpose and justification.',
             'A good justification names the actual requirement need from the INPUT; penalise generic text that could apply to any project.',
             'Penalise justifications that merely repeat the purpose.',
-            'Check consistency with the cited knowledge-base text in the RETRIEVAL CONTEXT: the justification must not contradict it.',
+            'The RETRIEVAL CONTEXT starts with an AUTHORITATIVE REFERENCE block taken from file 04 (the L3 Logical Component Reference). It is the highest-priority source: a component name, purpose, role or capability stated there is correct even if the cited older KB line words it differently. Do not penalise a justification that agrees with 04.',
+            'Check consistency with the AUTHORITATIVE REFERENCE and with the cited knowledge-base text in the RETRIEVAL CONTEXT: the justification must not contradict them (when 04 and an older file differ, 04 wins).',
             'Score high only when most justifications are specific, logical and consistent with the evidence.',
         ],
     },
@@ -58,7 +59,7 @@ RUBRICS = {
             'Check the selected components cover those needs; penalise any clearly needed component that is missing without a reason.',
             'Penalise components that no requirement justifies (needless additions).',
             'Check that each rejected component has a valid reason that is consistent with the INPUT.',
-            'Use the RETRIEVAL CONTEXT to confirm that selected components are real knowledge-base components.',
+            'Use the AUTHORITATIVE REFERENCE block (file 04, highest priority) and the other RETRIEVAL CONTEXT items to confirm that selected components are real knowledge-base components; a component named in 04 under its own wording (for example BPM for BPM / RPA, Agentic Orchestration for Agent Orchestration) is a real component.',
             'Score high only when the set is complete, lean and well explained.',
         ],
     },

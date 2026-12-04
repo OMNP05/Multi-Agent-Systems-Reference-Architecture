@@ -1,0 +1,1 @@
+{"model": "gpt-6.2-sol", "text": "{\n  \"reason\": \"The score is 0.96 because the output treats deletion as mandatory, but grade, enrolment, and payment records may be deleted or anonymised after seven years, and the context does not specify what happens to access logs after their two-year retention period.\"\n}"}

@@ -1,7 +1,7 @@
 {
   "case_id": "case_32",
   "input_file": "case_32_T7_insurance.jsonld",
-  "output_file": "output_sample/output_32.json",
+  "output_file": "output_sample/case_32_T7_insurance/output_32.json",
   "tier": "T7",
   "industry": "insurance",
   "title": "Risk scoring models for a large insurance group",
@@ -10,10 +10,13 @@
   "judge": {
     "provider": "openai",
     "model": "gpt-6.2-sol",
-    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+    "endpoint": "https://api.servicesessentials.ibm.com/v1",
+    "temperature_requested": 0,
+    "temperature_effective": "provider default (gateway rejects temperature while reasoning is active)",
+    "reasoning_effort": "high"
   },
   "agent_model": "claude-sonnet-5-5",
-  "evaluated_at": "2026-12-01T09:22:04+00:00",
+  "evaluated_at": "2026-12-03T10:05:10+00:00",
   "partial": false,
   "metrics": [
     {
@@ -40,9 +43,9 @@
       "threshold": 1.0,
       "passed": true,
       "gate": true,
-      "reason": "20/20 evidence items verified against KB lines",
+      "reason": "19/19 evidence items verified against KB lines",
       "details": {
-        "checked": 20,
+        "checked": 19,
         "bad": []
       },
       "error": ""
@@ -55,7 +58,7 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "20/20 components found in catalog and KB",
+      "reason": "19/19 components found in catalog and KB",
       "details": {
         "bad": []
       },
@@ -69,7 +72,7 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "20/20 components linked to valid requirements; 34/34 covered requirements have a component",
+      "reason": "19/19 components linked to valid requirements; 34/34 covered requirements have a component",
       "details": {
         "component_problems": [],
         "covered_but_unserved_requirements": []
@@ -142,10 +145,9 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "0 of 1 numbers not found in input or evidence",
+      "reason": "no numbers used in purpose or justification",
       "details": {
-        "numbers_checked": 1,
-        "unsupported": []
+        "numbers_checked": 0
       },
       "error": ""
     },
@@ -172,11 +174,11 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 27",
+      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 25",
       "details": {
         "duplicate_names": [],
         "similar_pairs": [],
-        "same_layer_pairs": 27
+        "same_layer_pairs": 25
       },
       "error": ""
     },
@@ -259,15 +261,19 @@
       "threshold": null,
       "passed": null,
       "gate": false,
-      "reason": "85.5s, 1 attempt(s), 20 components",
+      "reason": "89.4s, 1 attempt(s), 19 components",
       "details": {
-        "duration_seconds": 85.5,
+        "duration_seconds": 89.4,
         "attempts": 1,
         "retries_in_output": 0,
-        "components": 20,
-        "rejected_components": 24,
+        "components": 19,
+        "rejected_components": 25,
         "agent_model": "claude-sonnet-5-5",
-        "trace_id": "lb-20261201-090709-fd58bf"
+        "trace_id": "lb-20261203-091149-21ee97",
+        "http_status": 200,
+        "kb_version": "sha256:6713429c8b54",
+        "prompt_version": "103c65d8bd14",
+        "likely_gateway_cached": false
       },
       "error": ""
     },
@@ -279,10 +285,10 @@
       "threshold": 0.8,
       "passed": true,
       "gate": false,
-      "reason": "The score is 1.00 because the output aligns with the retrieval context with no contradictions.",
+      "reason": "The score is 1.00 because the actual output aligns with the retrieval context and contains no contradictions.",
       "details": {
         "success": true,
-        "context_items": 21
+        "context_items": 7
       },
       "error": ""
     },
@@ -294,10 +300,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "All 23 FRs and 13 NFRs are mapped, with strong links for the monthly ingestion and validation gate, model lineage, actuarial approval, and Guidewire score and price delivery. Several links overstate coverage: the data lake stores but does not build reproducible features, the optional generative model does not generate the required top five reason codes, and a browser does not implement the dashboard or report. Generic deployment and governance components do not substantiate the latency, scaling, 30-second RPO, 5-minute RTO, or telemetry targets. Peak load and petabyte storage are explicitly deferred, but no targeted sizing questions are asked, and the batch-delivery question overlooks the specified file handoff.",
+      "reason": "All 23 FRs and 13 NFRs are mapped. The workflow, versioned data lake, actuarial approval gate, and PolicyCenter API fit their linked requirements, and the 25,000-RPS sizing deferral has a relevant follow-up question. Some links are only supportive: the registry stores approved versions but does not perform health-triggered fallback or 15-minute rollback, and browsers and users do not implement dashboard aggregation. The DR and telemetry components do not explain how they meet the 30-second RPO, 5-minute RTO, or 2-minute alert target. The 1-PB sizing deferral has no specific follow-up.",
       "details": {
         "success": true,
-        "context_items": 21
+        "context_items": 7
       },
       "error": ""
     },
@@ -305,14 +311,14 @@
       "id": "J2",
       "name": "NFR Alignment",
       "type": "deepeval",
-      "score": 0.7,
+      "score": 0.8,
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "The BOM maps all 13 NFRs to components and preserves the input’s numeric targets. Lifecycle controls support 10-year retention and deletion, FinOps provides per-environment reporting, and security and governance components address MFA, encryption, India-only residency, and IRDAI evidence. However, generic deployment and gateway entries do not show how AWS ap-south-1 would deliver 99.99% availability, p95/p99 latency of 150/400 ms at 25,000 requests per second, or a 30-second RPO and 5-minute RTO within India. Capacity sizing is explicitly deferred, and cost reporting alone does not establish that the USD 1.2 million monthly cap is achievable.",
+      "reason": "All 13 NFRs map to components, and the stated numeric targets match the input. FinOps and Data Lifecycle directly addresses 10-year retention and deletion and per-environment cost reporting, while identity and governance components address MFA and IRDAI evidence. However, the deployment and gateway entries do not explain how AWS ap-south-1 will meet 99.99% availability, the 150/400 ms latency targets, or the 30-second RPO and 5-minute RTO while keeping all copies in India. Peak throughput and storage sizing are explicitly deferred.",
       "details": {
         "success": true,
-        "context_items": 21
+        "context_items": 7
       },
       "error": ""
     },
@@ -324,10 +330,10 @@
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "The BOM recognizes the needs of a T7 insurer with 500,000 employees and 500,000 end users: high availability, elastic serving, India-only DR, petabyte-scale storage, and observability. But it leaves these capabilities in generic layers rather than identifying concrete AWS components for 99.99% availability, rapid scaling, replication, and failover. It defers sizing for 25,000 requests/sec and 1 PB, does not show how DR would meet the 30-second RPO and 5-minute RTO, and adds generative AI and agent orchestration to a fixed ML workflow that does not need them.",
+      "reason": "For a T7 insurer with 500,000 employees and 500,000 end users, the BOM identifies the right capabilities: high availability, autoscaling, India-only disaster recovery, observability, and petabyte-scale storage. But it defers sizing for 25,000 requests per second and 1 PB at launch, and leaves the multi-AZ design and replication needed for a 30-second RPO and 5-minute RTO unspecified. Agent orchestration and generative AI add complexity without serving the classical ML workload.",
       "details": {
         "success": false,
-        "context_items": 21
+        "context_items": 7
       },
       "error": ""
     },
@@ -339,10 +345,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "Most justifications tie components to concrete insurance needs, including monthly policy and claims ingestion, reproducible features at 1 PB scale, recorded actuarial approval, daily drift checks, and 10-year retention. Some merely restate the purpose, notably encryption and operator rollback. The agentic baseline claims are unsupported: fixed workflow steps do not establish a need for an agent, and top-five reason codes do not require generative AI. The GCP-only retrieval supports analogous logical roles, but does not validate deployment in the required AWS ap-south-1 region.",
+      "reason": "Most justifications are specific and consistent with file 04: BPM/RPA ties monthly training to validation and promotion gates, HITL supports recorded actuarial approval, and the data lake addresses petabyte-scale storage and reproducible training. The two baseline AI components cite general rules rather than workload needs, the browser justification assumes a channel the input never specifies, and the registry justification names fallback and rollback without explaining how serving switches versions. Deployment mentions India and performance needs but omits the binding AWS ap-south-1 region and concrete recovery targets.",
       "details": {
         "success": true,
-        "context_items": 21
+        "context_items": 7
       },
       "error": ""
     },
@@ -354,39 +360,50 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "The selection covers most core needs: classical ML, model lineage and actuarial approvals, role-based access and MFA, secrets and encryption, petabyte-scale retention, and backup and recovery. Most rejections are justified, but agent orchestration and generative AI are unnecessary for fixed workflows and model-derived reason codes, contradicting the rationale for rejecting other agent capabilities. Generic deployment and governance entries do not substantiate the 30-second RPO, 5-minute RTO, or 2-minute alerting target on AWS ap-south-1. The retrieval context confirms the logical component names but only supplies GCP mappings, and the clarification questions overlook Guidewire's specified secured REST and batch file interfaces.",
+      "reason": "File 04 confirms the selected components, including BPM and the HITL Gateway. The set covers classical ML, Guidewire integration, role-based access, secrets, retention, and backup and recovery. Agent Orchestration and Generative AI are real components but serve no stated requirement. Corporate SAML/OIDC federation is not explicitly mapped, generic governance is too vague for 13-month telemetry retention and two-minute alerts, and the DR mapping does not explain how India-only recovery meets the 30-second RPO and five-minute RTO. Most rejections are sound, but the model-defense rationale overlooks risks to classical ML.",
       "details": {
         "success": true,
-        "context_items": 21
-      },
-      "error": ""
-    },
-    {
-      "id": "V1",
-      "name": "Outcome gate",
-      "type": "deepeval",
-      "score": 0.0,
-      "threshold": 0.7,
-      "passed": false,
-      "gate": false,
-      "reason": "Outcome gate scored 0.0 because Level 1 found that the status was NEEDS_INFO, not ACCEPTED or ACCEPTED_WITH_WARNINGS. Level 2 also returned False: although some questions addressed genuine gaps, the output asked about PolicyCenter batch delivery and the API protocol even though D-5 already specified file delivery and D-1 specified secured REST. This path led to a deterministic False verdict.",
-      "details": {
-        "success": false
+        "context_items": 7
       },
       "error": ""
     }
   ],
-  "composite": 0.7715,
-  "grade": "B",
+  "composite": 0.865,
+  "grade": "A",
   "hard_fail": [],
   "group_scores": {
     "D": 0.9329,
     "F": 1.0,
-    "J": 0.7,
-    "V": 0.0
+    "J": 0.72
   },
   "missing_groups": [],
   "components": [
+    {
+      "id": "agent-orchestration",
+      "name": "Agent Orchestration",
+      "layer": "Agentic Orchestration",
+      "satisfies": []
+    },
+    {
+      "id": "generative-ai-model",
+      "name": "Generative AI Model",
+      "layer": "AI Model",
+      "satisfies": []
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "layer": "Deployment Layer",
+      "satisfies": [
+        "R24",
+        "R25",
+        "R26",
+        "R27",
+        "R28",
+        "R31",
+        "R34"
+      ]
+    },
     {
       "id": "classical-ml-model",
       "name": "Classical ML Model",
@@ -398,40 +415,17 @@
         "R11",
         "R12",
         "R13",
-        "R25",
         "R28"
       ]
     },
     {
-      "id": "agent-orchestration",
-      "name": "Agent Orchestration",
-      "layer": "Agentic Orchestration",
-      "satisfies": [
-        "R5",
-        "R14"
-      ]
-    },
-    {
-      "id": "generative-ai-model",
-      "name": "Generative AI Model",
-      "layer": "AI Model",
-      "satisfies": [
-        "R13"
-      ]
-    },
-    {
-      "id": "deployment-layer",
-      "name": "Deployment Layer",
-      "layer": "Deployment Layer",
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "layer": "Tool & Integration",
       "satisfies": [
         "R11",
-        "R24",
         "R25",
-        "R26",
-        "R27",
-        "R28",
-        "R31",
-        "R34"
+        "R26"
       ]
     },
     {
@@ -442,8 +436,10 @@
         "R1",
         "R2",
         "R3",
+        "R4",
         "R5",
         "R6",
+        "R18",
         "R19",
         "R20"
       ]
@@ -456,51 +452,6 @@
         "R9",
         "R10",
         "R18"
-      ]
-    },
-    {
-      "id": "access-model-registry",
-      "name": "Access & Model Registry",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R8",
-        "R9",
-        "R14",
-        "R15",
-        "R20",
-        "R21"
-      ]
-    },
-    {
-      "id": "responsible-ai-quality",
-      "name": "Responsible AI & Quality",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R7",
-        "R10",
-        "R17",
-        "R18"
-      ]
-    },
-    {
-      "id": "api-gateway-tool-registry",
-      "name": "API Gateway / Tool Registry",
-      "layer": "Tool & Integration",
-      "satisfies": [
-        "R11",
-        "R12",
-        "R25",
-        "R26",
-        "R27"
-      ]
-    },
-    {
-      "id": "erp-crm-itsm",
-      "name": "ERP / CRM / ITSM",
-      "layer": "Enterprise Data & Systems",
-      "satisfies": [
-        "R11",
-        "R19"
       ]
     },
     {
@@ -518,12 +469,37 @@
       ]
     },
     {
-      "id": "rdbms-no-sql",
-      "name": "RDBMS / No-SQL",
+      "id": "erp-crm-itsm",
+      "name": "ERP / CRM / ITSM",
       "layer": "Enterprise Data & Systems",
       "satisfies": [
+        "R11",
+        "R19"
+      ]
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R7",
         "R8",
-        "R16"
+        "R9",
+        "R14",
+        "R15",
+        "R20",
+        "R21"
+      ]
+    },
+    {
+      "id": "responsible-ai-quality",
+      "name": "Responsible AI & Quality",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R10",
+        "R13",
+        "R17",
+        "R18"
       ]
     },
     {
@@ -538,10 +514,8 @@
     {
       "id": "enterprise-users",
       "name": "Enterprise Users",
-      "layer": "User",
+      "layer": "Users",
       "satisfies": [
-        "R5",
-        "R9",
         "R21",
         "R22"
       ]
@@ -549,9 +523,11 @@
     {
       "id": "it-users",
       "name": "IT Users",
-      "layer": "User",
+      "layer": "Users",
       "satisfies": [
-        "R15"
+        "R5",
+        "R15",
+        "R21"
       ]
     },
     {
@@ -578,7 +554,8 @@
       "layer": "Security & Governance",
       "satisfies": [
         "R32",
-        "R34"
+        "R34",
+        "R35"
       ]
     },
     {
@@ -597,6 +574,7 @@
       "layer": "Security & Governance",
       "satisfies": [
         "R16",
+        "R21",
         "R23",
         "R33",
         "R35"
@@ -604,16 +582,17 @@
     }
   ],
   "needs_info": [
-    "R10 is ambiguous (Fairness metrics and thresholds are not specified.): Run a bias and fairness check on every candidate model and attach the result to the approval request.. What exactly is required?",
-    "R14 is ambiguous (The health check criteria are not defined.): Serve the last approved model version automatically when a newly promoted version fails its health check.. What exactly is required?",
-    "R18 is ambiguous (The agreed drift threshold is not stated.): Notify the model owners and start an unscheduled retraining review when drift exceeds the agreed threshold.. What exactly is required?",
-    "R19 is ambiguous (The mechanism for delivering results to PolicyCenter is not stated.): Rescore the in-force policy portfolio in batch after each new model version is promoted to Prod and make the results available to PolicyCenter.. What exactly is required?",
-    "R33 is ambiguous (The specific IRDAI clauses that apply are not listed.): The platform must comply with IRDAI requirements for insurer data handling, model governance and audit, and must produce evidence of compliance within 5 working days of a request.. What exactly is required?",
-    "What drift metric and threshold count as exceeding the agreed threshold, and who are the model owners to notify?",
-    "What defines a failed health check for a newly promoted model version?",
-    "How should batch rescoring results be delivered to PolicyCenter and how does PolicyCenter call the scoring interface (protocol, authentication)?",
-    "Which protected attributes, fairness metrics and pass thresholds apply to the bias check?",
-    "Is DR required to be active-active or warm standby, and must the DR site be in a different region within India?",
-    "Which specific regulatory clauses on data handling, model governance and audit must the evidence cover?"
+    "R3 is ambiguous (The valid ranges and completeness rules are not defined.): Validate each ingested dataset for completeness, duplicate records and out-of-range values, and block training when more than 1% of records fail validation.. What exactly is required?",
+    "R5 is ambiguous (The fixed schedule (day and time) is not stated.): Train the underwriting risk scoring models automatically once a month on a fixed schedule, with a manual start option for authorised data scientists.. What exactly is required?",
+    "R18 is ambiguous (The agreed drift threshold is not given.): Notify the model owners and start an unscheduled retraining review when drift exceeds the agreed threshold.. What exactly is required?",
+    "R26 is ambiguous (The relation between concurrent users and request rate is not stated.): The scoring service must sustain 25,000 requests per second at peak and support 90,000 concurrent users of the policy system out of 500,000 total users.. What exactly is required?",
+    "R33 is ambiguous (The specific IRDAI clauses to be met are not listed.): The platform must comply with IRDAI requirements for insurer data handling, model governance and audit, and must produce evidence of compliance within 5 working days of a request.. What exactly is required?",
+    "What are the completeness rules and valid ranges used to count a record as failing validation?",
+    "On which day and time of the month should the fixed training schedule run?",
+    "What is the agreed drift threshold per model that triggers notification and retraining review?",
+    "How does PolicyCenter call the scoring service and receive batch results (protocol, format, push or pull)?",
+    "How do the stated concurrent users relate to the peak request rate, and what share of users call scoring?",
+    "Which specific IRDAI clauses and evidence formats must the platform meet?",
+    "What is the expected size and running pattern of Dev, SIT and UAT environments relative to Prod for cost reporting?"
   ]
 }

@@ -1,1 +1,0 @@
-{"model": "gpt-6.2-sol", "text": "{\n  \"reason\": \"Outcome gate [DAG] scored 0.0 because both checks returned False: the status was REJECTED, not ACCEPTED or ACCEPTED_WITH_WARNINGS, and the DAG found that the SAP API question was partly answered by D-1, which already specified the interface. This path led to a deterministic False verdict.\"\n}"}

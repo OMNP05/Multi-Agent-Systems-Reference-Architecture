@@ -1,7 +1,7 @@
 {
   "case_id": "case_23",
   "input_file": "case_23_T5_energy.jsonld",
-  "output_file": "output_sample/output_23.json",
+  "output_file": "output_sample/case_23_T5_energy/output_23.json",
   "tier": "T5",
   "industry": "energy",
   "title": "Demand forecasting for a power generator",
@@ -10,10 +10,13 @@
   "judge": {
     "provider": "openai",
     "model": "gpt-6.2-sol",
-    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+    "endpoint": "https://api.servicesessentials.ibm.com/v1",
+    "temperature_requested": 0,
+    "temperature_effective": "provider default (gateway rejects temperature while reasoning is active)",
+    "reasoning_effort": "high"
   },
   "agent_model": "claude-sonnet-5-5",
-  "evaluated_at": "2026-12-01T06:55:23+00:00",
+  "evaluated_at": "2026-12-03T09:58:59+00:00",
   "partial": false,
   "metrics": [
     {
@@ -69,7 +72,7 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "16/16 components linked to valid requirements; 29/29 covered requirements have a component",
+      "reason": "16/16 components linked to valid requirements; 28/28 covered requirements have a component",
       "details": {
         "component_problems": [],
         "covered_but_unserved_requirements": []
@@ -80,18 +83,28 @@
       "id": "D5",
       "name": "Coverage",
       "type": "deterministic",
-      "score": 0.9667,
+      "score": 0.9333,
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "29/30 requirements covered; unaddressed list has 0",
+      "reason": "28/30 requirements covered; unaddressed list has 1",
       "details": {
         "dispositions": {
-          "covered": 29,
+          "covered": 28,
+          "unaddressed": 1,
           "deferred_sizing": 1
         },
-        "unaddressed_requirements": [],
+        "unaddressed_requirements": [
+          {
+            "id": "R3",
+            "reason": "The reference has no data validation or data quality component (range checks, gap detection, interpolation); only storage of findings is supported."
+          }
+        ],
         "not_covered": [
+          {
+            "id": "R3",
+            "disposition": "unaddressed"
+          },
           {
             "id": "R22",
             "disposition": "deferred_sizing"
@@ -138,9 +151,9 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "0 of 8 numbers not found in input or evidence",
+      "reason": "0 of 3 numbers not found in input or evidence",
       "details": {
-        "numbers_checked": 8,
+        "numbers_checked": 3,
         "unsupported": []
       },
       "error": ""
@@ -252,15 +265,19 @@
       "threshold": null,
       "passed": null,
       "gate": false,
-      "reason": "89.6s, 1 attempt(s), 16 components",
+      "reason": "94.5s, 1 attempt(s), 16 components",
       "details": {
-        "duration_seconds": 89.6,
+        "duration_seconds": 94.5,
         "attempts": 1,
         "retries_in_output": 0,
         "components": 16,
         "rejected_components": 28,
         "agent_model": "claude-sonnet-5-5",
-        "trace_id": "lb-20261130-122856-a2fe91"
+        "trace_id": "lb-20261203-090833-5d45a4",
+        "http_status": 200,
+        "kb_version": "sha256:6713429c8b54",
+        "prompt_version": "103c65d8bd14",
+        "likely_gateway_cached": false
       },
       "error": ""
     },
@@ -268,14 +285,14 @@
       "id": "F1",
       "name": "Faithfulness",
       "type": "deepeval",
-      "score": 0.9615,
+      "score": 0.9655,
       "threshold": 0.8,
       "passed": true,
       "gate": false,
-      "reason": "The score is 0.96 because the output incorrectly attributes CSV export to grid operators, whose role is view-only, and misses that the dashboard overlays actual demand once it is known. CSV export is optional for analysts.",
+      "reason": "The score is 0.97 because the dashboard display and performance requirements are supported, but the output incorrectly treats CSV export for a selected region and time period as mandatory when it is explicitly optional.",
       "details": {
         "success": true,
-        "context_items": 17
+        "context_items": 12
       },
       "error": ""
     },
@@ -287,10 +304,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "All 17 FRs and 13 NFRs are mapped to R1–R30, with strong links for regional forecasting, nightly retraining, the holdout MAPE gate, model rollback, and corporate identity. Some links are superficial: browsers do not meet latency targets, and the API gateway exposes forecasts without establishing delivery to the scheduler within one minute. The 15-minute actual-demand feed is omitted, and several DR and observability targets lack concrete mechanisms. The output also asks for the five environments and PI access method even though both are specified.",
+      "reason": "The output maps all 17 FRs and 13 NFRs, with strong links for regional forecasting, model promotion and rollback, and identity controls. It explicitly flags R3 and asks for validation thresholds, but defers R22 without explaining what blocks the 25-to-60 TB sizing. Several links overstate coverage: the API gateway does not ensure one-minute delivery, user-role listings do not enforce access, and generic DR and deployment components do not address semiannual failover tests or 80% automated test coverage. It also asks which environments are in scope even though Dev, SIT, UAT, Prod, and DR are named.",
       "details": {
         "success": true,
-        "context_items": 17
+        "context_items": 12
       },
       "error": ""
     },
@@ -302,10 +319,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "The BOM preserves the input targets and maps all major NFRs to components, including multi-zone deployment for 99.95% availability, autoscaling, identity and encryption controls, retention policies, and FinOps alerts. However, generic component labels do not show how the design would meet 500 ms p95 at 1,000 requests/s, achieve a 15-minute RPO and 30-minute RTO, or enforce US-only processing across data, backups, and logs. NERC CIP access reviews and the $150,000 monthly cost ceiling also lack concrete support. Storage sizing is explicitly deferred, and the output incorrectly says the five environments are unnamed.",
+      "reason": "The BOM maps multi-zone autoscaling to 99.95% availability and peak load, security controls to NERC CIP, and lifecycle controls to retention, recovery, and the $150,000 monthly budget. It preserves the numeric targets, including the 15-minute RPO and 30-minute RTO, and flags storage sizing as deferred. However, it does not show how the API meets 500 ms p95 at 1,000 requests per second, how cross-region failover and US-only residency are enforced, or how costs stay within budget beyond alerts. It also asks which environments are in scope even though all five are named.",
       "details": {
         "success": true,
-        "context_items": 17
+        "context_items": 12
       },
       "error": ""
     },
@@ -313,14 +330,14 @@
       "id": "J3",
       "name": "Scale Appropriateness",
       "type": "deepeval",
-      "score": 0.8,
+      "score": 0.7,
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "The component set broadly fits a T5 GCP deployment for 25,000 employees and 25,000 end users: it includes multi-zone production, autoscaling for 5,000 concurrent users and 1,000 requests per second, cross-region DR, and monitoring, without adding unnecessary generative AI components. However, it does not specify GCP services for failover or full metrics, logs, and traces, and it defers sizing despite the stated 25–60 TB storage requirement.",
+      "reason": "For a T5 energy organisation with 25,000 employees and 25,000 end users, the BOM appropriately calls for multi-zone availability, autoscaling for 5,000 concurrent users and 1,000 requests per second, cross-region DR, and metrics, logs, traces, and alerting. It avoids unnecessary generative AI and agent tooling. However, most resilience and scaling capabilities are bundled into a generic deployment layer rather than backed by concrete GCP components, and sizing for the stated 25–60 TB storage footprint is deferred.",
       "details": {
         "success": true,
-        "context_items": 17
+        "context_items": 12
       },
       "error": ""
     },
@@ -332,10 +349,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "Most selections tie directly to the power-demand forecasting requirements, including the holdout error gate, 80% and 95% prediction intervals, 30 model versions per region, and seven-year retention for 25–60 TB of data. These choices generally fit the cited GCP mappings. Some explanations mostly restate their purpose, and others overstate what the evidence supports: a browser does not establish the dashboard latency target, and the cited perimeter controls alone do not ensure US-only data residency.",
+      "reason": "Most justifications connect a supported component role to a concrete need: classical time-series ML for nightly regional retraining, BPM for conditional promotion and late-forecast escalation, and the registry for rollback across 30 versions per region. Some mostly restate their purposes, and others miss important specifics: the API gateway rationale omits the one-minute delivery deadline, and deployment omits GCP us-central1 and the full five-environment scope. The Identity & Delegation justification focuses on corporate sign-in and administrator MFA without explaining the workload identity or token delegation role documented in file 04.",
       "details": {
         "success": true,
-        "context_items": 17
+        "context_items": 12
       },
       "error": ""
     },
@@ -347,83 +364,24 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "The retrieval context confirms all selected logical components. The set covers corporate identity and MFA, secrets and encryption, model versioning, and backup and DR, and most rejections fit a classical forecasting workload. However, broad labels leave no explicit plan for per-request metrics, logs and traces, five-minute on-call alerting, or meeting the 15-minute RPO and 30-minute RTO for data and model artifacts in a second US region. The metering database extract is omitted, and the generic Security & Governance entry overlaps with more specific controls without establishing audit logging. The NEEDS_INFO questions also overlook the PI API, contracted weather API, and five environments already specified.",
+      "reason": "File 04 supports the core selections, including classical ML, BPM and model management. The response maps corporate identity and roles, secrets and encryption, retention, and cross-region backup and recovery to relevant components, and reasonably rejects agent and generative AI features. However, it leaves mandatory input validation and interpolation unassigned, omits the 15-minute metering extract, and relies on broad Security & Governance coverage rather than clearly assigning operational metrics, traces and five-minute alerting. It also asks which environments are in scope even though Dev, SIT, UAT, Prod and DR are explicitly listed.",
       "details": {
         "success": true,
-        "context_items": 17
-      },
-      "error": ""
-    },
-    {
-      "id": "V1",
-      "name": "Outcome gate",
-      "type": "deepeval",
-      "score": 0.0,
-      "threshold": 0.7,
-      "passed": false,
-      "gate": false,
-      "reason": "Outcome gate [DAG] scored 0.0 because Level 1 returned False: the status was NEEDS_INFO, not ACCEPTED or ACCEPTED_WITH_WARNINGS. Level 2 also returned False: although some details were genuinely missing, some questions revisited information already in the input, including the PI, weather, and scheduling interfaces and the five named environments. The path ended at the deterministic False verdict.",
-      "details": {
-        "success": false
+        "context_items": 12
       },
       "error": ""
     }
   ],
-  "composite": 0.7785,
-  "grade": "B",
+  "composite": 0.857,
+  "grade": "A",
   "hard_fail": [],
   "group_scores": {
-    "D": 0.9347,
-    "F": 0.9615,
-    "J": 0.74,
-    "V": 0.0
+    "D": 0.9319,
+    "F": 0.9655,
+    "J": 0.72
   },
   "missing_groups": [],
   "components": [
-    {
-      "id": "web-browsers",
-      "name": "Web Browsers",
-      "layer": "Channels",
-      "satisfies": [
-        "R11",
-        "R16",
-        "R19"
-      ]
-    },
-    {
-      "id": "enterprise-users",
-      "name": "Enterprise Users",
-      "layer": "User",
-      "satisfies": [
-        "R11",
-        "R15",
-        "R16"
-      ]
-    },
-    {
-      "id": "it-users",
-      "name": "IT Users",
-      "layer": "User",
-      "satisfies": [
-        "R14",
-        "R15",
-        "R17"
-      ]
-    },
-    {
-      "id": "bpm-rpa",
-      "name": "BPM / RPA",
-      "layer": "Business Process - Workflows & Applications",
-      "satisfies": [
-        "R1",
-        "R2",
-        "R3",
-        "R7",
-        "R8",
-        "R14",
-        "R21"
-      ]
-    },
     {
       "id": "classical-ml-model",
       "name": "Classical ML Model",
@@ -439,13 +397,58 @@
       ]
     },
     {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "layer": "Business Process - Workflows & Applications",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R7",
+        "R8",
+        "R14",
+        "R21"
+      ]
+    },
+    {
       "id": "api-gateway-tool-registry",
       "name": "API Gateway / Tool Registry",
       "layer": "Tool & Integration",
       "satisfies": [
+        "R1",
+        "R2",
         "R12",
         "R19",
         "R20"
+      ]
+    },
+    {
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "layer": "Channels",
+      "satisfies": [
+        "R11",
+        "R16",
+        "R19"
+      ]
+    },
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "layer": "Users",
+      "satisfies": [
+        "R11",
+        "R15",
+        "R16"
+      ]
+    },
+    {
+      "id": "it-users",
+      "name": "IT Users",
+      "layer": "Users",
+      "satisfies": [
+        "R14",
+        "R15",
+        "R17"
       ]
     },
     {
@@ -453,8 +456,6 @@
       "name": "RDBMS / No-SQL",
       "layer": "Enterprise Data & Systems",
       "satisfies": [
-        "R3",
-        "R4",
         "R10",
         "R11",
         "R13"
@@ -474,41 +475,6 @@
       ]
     },
     {
-      "id": "deployment-layer",
-      "name": "Deployment Layer",
-      "layer": "Deployment Layer",
-      "satisfies": [
-        "R17",
-        "R18",
-        "R19",
-        "R20",
-        "R21",
-        "R24",
-        "R27",
-        "R30"
-      ]
-    },
-    {
-      "id": "access-model-registry",
-      "name": "Access & Model Registry",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R9",
-        "R10",
-        "R15",
-        "R23"
-      ]
-    },
-    {
-      "id": "responsible-ai-quality",
-      "name": "Responsible AI & Quality",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R13",
-        "R28"
-      ]
-    },
-    {
       "id": "identity-delegation",
       "name": "Identity & Delegation",
       "layer": "Security & Governance",
@@ -518,11 +484,33 @@
       ]
     },
     {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R8",
+        "R9",
+        "R15",
+        "R17"
+      ]
+    },
+    {
+      "id": "responsible-ai-quality",
+      "name": "Responsible AI & Quality",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R10",
+        "R13",
+        "R28"
+      ]
+    },
+    {
       "id": "data-secrets-privacy",
       "name": "Data, Secrets & Privacy",
       "layer": "Security & Governance",
       "satisfies": [
-        "R25"
+        "R25",
+        "R27"
       ]
     },
     {
@@ -530,6 +518,7 @@
       "name": "Perimeter & Threat Posture",
       "layer": "Security & Governance",
       "satisfies": [
+        "R25",
         "R26",
         "R27"
       ]
@@ -553,28 +542,40 @@
         "R26",
         "R28"
       ]
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "layer": "Deployment Layer",
+      "satisfies": [
+        "R17",
+        "R18",
+        "R19",
+        "R20",
+        "R21",
+        "R24",
+        "R27",
+        "R30"
+      ]
     }
   ],
   "needs_info": [
-    "R1 is ambiguous (Number of regions and the PI access method are not stated.): Ingest plant operating data from OSIsoft PI at least every 5 minutes for every region served.. What exactly is required?",
-    "R2 is ambiguous (Weather data source is not stated.): Ingest historical weather observations and weather forecasts (temperature, humidity, wind speed, cloud cover) for every region at least hourly.. What exactly is required?",
-    "R3 is ambiguous (Valid ranges and the definition of a short gap are not given; short is presumably 15 minutes or less.): Validate incoming data by rejecting out-of-range readings, flagging gaps longer than 15 minutes and filling short gaps by interpolation, and record each data quality finding.. What exactly is required?",
-    "R5 is ambiguous (Time of day for the daily run is not stated.): Produce a daily regional demand forecast covering the next 7 days at hourly resolution for every region.. What exactly is required?",
-    "R8 is ambiguous (Holdout period length is not stated.): Evaluate each retrained model against a holdout period and promote it to serving only when its mean absolute percentage error is no worse than that of the current model.. What exactly is required?",
-    "R12 is ambiguous (The scheduling system API contract and direction (push or pull) are not stated.): Deliver each new forecast to the generation scheduling system used by grid operators through an API within 1 minute of its creation.. What exactly is required?",
-    "R14 is ambiguous (Notification channels are not stated.): Notify grid operators and the support team when a scheduled forecast is not produced within 5 minutes of its due time.. What exactly is required?",
-    "R17 is ambiguous (Scope and tooling of experiments are not defined.): Let data scientists run model experiments on historical data in Dev without affecting Prod forecasts.. What exactly is required?",
-    "R26 is ambiguous (Which NERC CIP standards and impact levels apply is not stated.): The platform meets the NERC CIP requirements that apply to the generator's operational systems, including electronic access controls, security event monitoring, patching within 35 days of release and a quarterly review of user access rights.. What exactly is required?",
-    "R28 is ambiguous (What counts as a critical alert is not defined.): Every request and pipeline run emits metrics, structured logs and traces; dashboards show forecast timeliness, forecast error, data freshness and model training status; operational logs are kept for 13 months; critical alerts reach on-call staff within 5 minutes of the condition.. What exactly is required?",
-    "R29 is ambiguous (The five environments are not named.): Total running cost for all five environments stays at or below USD 150,000 per month, with Prod at or below 60% of that amount, and an alert is raised when monthly spend reaches 80% of the ceiling.. What exactly is required?",
-    "Conflicting requirements: A 30-minute RTO for DR failover exceeds the 21.9 minutes of unplanned downtime allowed per month at 99.95% availability, so a single regional failover would breach the availability target unless regional disasters are excluded from it.. Which one applies?",
-    "How is the plant historian reachable (network path, interface, and whether data is pushed or pulled)?",
-    "Which weather data provider or feed supplies observations and forecasts, and how is it accessed?",
-    "How many regions are served?",
-    "What is the interface contract of the generation scheduling system and does it pull or receive pushed forecasts?",
-    "Which channels (email, SMS, paging) are used for operator, support and on-call notifications?",
-    "Which five environments exist and what is the intended size of each relative to Prod?",
-    "Which NERC CIP standards and impact rating apply to these systems?",
-    "What holdout period length is used to evaluate retrained models?"
+    "R1 is ambiguous (The set of regions and the PI access interface are not given.): Ingest plant operating data from the plant historian at least every 5 minutes for every region served.. What exactly is required?",
+    "R2 is ambiguous (The weather data source is not named.): Ingest historical weather observations and weather forecasts (temperature, humidity, wind speed, cloud cover) for every region at least hourly.. What exactly is required?",
+    "R3 is ambiguous (Valid ranges and the definition of a short gap are not given.): Validate incoming data by rejecting out-of-range readings, flagging gaps longer than 15 minutes, filling short gaps by interpolation, and record each data quality finding.. What exactly is required?",
+    "R4 is ambiguous (The forecast horizon of the 15-minute forecast is not stated.): Produce a regional electricity demand forecast for every region every 15 minutes.. What exactly is required?",
+    "R8 is ambiguous (The holdout period length is not given.): Evaluate each retrained model against a holdout period and promote it to serving only when its mean absolute percentage error is no worse than that of the current model.. What exactly is required?",
+    "R12 is ambiguous (The API contract and push or pull style of the scheduling system are not given.): Deliver each new forecast to the generation scheduling system used by grid operators through an API within 1 minute of its creation.. What exactly is required?",
+    "R14 is ambiguous (The notification channel is not given.): Notify grid operators and the support team when a scheduled forecast is not produced within 5 minutes of its due time.. What exactly is required?",
+    "R26 is ambiguous (Which NERC CIP requirements apply is not specified beyond the examples.): The platform meets the NERC CIP requirements that apply to the generator's operational systems, including electronic access controls, security event monitoring, patching within 35 days of release and a quarterly review of user access rights.. What exactly is required?",
+    "R28 is ambiguous (Which conditions are critical is not defined.): Every request and pipeline run emits metrics, structured logs and traces; dashboards show forecast timeliness, forecast error, data freshness and model training status; operational logs are kept for 13 months; critical alerts reach on-call staff within 5 minutes of the condition.. What exactly is required?",
+    "R29 is ambiguous (The five environments are not named (Dev, Prod and DR are the only ones mentioned).): Total running cost for all five environments stays at or below USD 150,000 per month, with Prod at or below 60% of that amount, and an alert is raised when monthly spend reaches 80% of the ceiling.. What exactly is required?",
+    "How can the plant historian be accessed (interface, network path, per-region tags) and how many regions are served?",
+    "Which weather data source and delivery method are used for observations and forecasts?",
+    "What is the API contract of the generation scheduling system and does it pull forecasts or receive pushes?",
+    "Which five environments are in scope (Dev, SIT, Prod, DR and one more)?",
+    "Which notification channels and which conditions count as critical for operators, support and on-call staff?",
+    "Which NERC CIP standards and impact ratings apply to this platform?",
+    "What are the valid ranges per reading and the definition of a short gap to interpolate?"
   ]
 }

@@ -29,6 +29,13 @@ DEPENDENCIES = [
     ("Model-Tool Connectors (MCP)", "API Gateway / Tool Registry", "recommends"),
 ]
 # Logical components the KB names outside its mapping tables (checked against the text at load time).
+# File 04 is the highest-priority KB file and names some components in its own wording. These are the only spellings that cannot be
+# derived from the allowed name itself ("A / B" parts and "X (note)" are derived automatically in _names_in_04).
+ALIASES_04 = {
+    "Agent Orchestration": ["Agentic Orchestration"],
+    "Model-Tool Connectors (MCP)": ["MCP (Model Context Protocol)"],
+    "Knowledge Graph / Vector DB": ["Knowledge Graph (Relational)", "Vector Database (Unstructured)"],
+}
 EXTRA_COMPONENTS = ["Document Processing", "Context Engineering", "Reflection", "Finance Transformation", "HR & Talent"]
 
 
@@ -129,9 +136,38 @@ class KB:
         return out
 
     def evidence_for(self, name: str, quote: str) -> Optional[Hit]:
-        """The KB line that backs the component: it contains the quote AND names the component."""
+        """The KB line that backs the component: it contains the quote AND names the component.
+        Files 01-03 name it exactly as the allowed list does. File 04 (highest priority) may name it in its own words, see _names_in_04."""
         n = norm(name)
-        return next((h for h in self.find(quote) if n in norm(h.text)), None)
+        hits = self.find(quote)
+        hit = next((h for h in hits if n in norm(h.text)), None)
+        if hit:
+            return hit
+        return next((h for h in hits if h.file == "04" and self._names_in_04(name, h)), None)
+
+    def _names_in_04(self, name: str, hit: "Hit") -> bool:
+        """True when this line of file 04 (the highest-priority file) is about the component:
+        - a table row whose first cell is the component, one of its "A / B" parts (BPM for "BPM / RPA"), the name without a
+          bracketed note ("RDBMS (Structured)") or a listed alias; or
+        - for a layer-level component (Deployment Layer, Security & Governance: the component IS a layer of 04), ANY line inside
+          that layer's own section of 04, because those lines are the layer's contents (e.g. the Hybrid row of the Deployment Layer)."""
+        strip = lambda t: norm(re.sub(r"\s*\(.*?\)\s*", " ", t))
+        wanted = {strip(name), norm(name)} | {strip(p) for p in re.split(r"\s*/\s*", name)} | {strip(a) for a in ALIASES_04.get(name, [])}
+        wanted |= {norm(a) for a in ALIASES_04.get(name, [])}
+        t = hit.text.strip()
+        if t.startswith("|"):
+            first = _cells(t)[0] if _cells(t) else ""
+            if first and (strip(first) in wanted or norm(first) in wanted):
+                return True
+        return norm(name) == norm(self._layer_of_04_line(hit.line))
+
+    def _layer_of_04_line(self, line_no: int) -> str:
+        """Name of the layer section ("## 9. Deployment Layer" -> "Deployment Layer") that contains line `line_no` of file 04."""
+        for i in range(min(line_no, len(self.lines["04"])) - 1, -1, -1):
+            m = re.match(r"^##\s+\d+\.\s+(.*)", self.lines["04"][i])
+            if m:
+                return m.group(1).strip()
+        return ""
 
     def row_for(self, name: str) -> Optional[Hit]:
         """First KB table row naming the component (used by tests and to show an example)."""

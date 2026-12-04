@@ -1,1 +1,0 @@
-{"model": "gpt-6.2-sol", "text": "{\n  \"verdict\": false,\n  \"reason\": \"Neither. Both the outcome summary and the actual output explicitly state NEEDS_INFO. Although all 25 requirements are marked covered, clarification is still needed and the deployment and integration dependencies are not explicitly mapped.\"\n}"}

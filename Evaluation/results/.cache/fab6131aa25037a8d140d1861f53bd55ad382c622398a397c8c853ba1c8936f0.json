@@ -1,1 +1,0 @@
-{"model": "gpt-6.2-sol", "text": "{\n  \"verdict\": false,\n  \"reason\": \"Neither. The output explicitly reports NEEDS_INFO, defers R18 sizing, and leaves deployment and integration details unresolved.\"\n}"}

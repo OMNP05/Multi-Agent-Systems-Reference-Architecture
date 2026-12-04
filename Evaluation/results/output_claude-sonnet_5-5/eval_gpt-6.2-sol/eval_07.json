@@ -1,7 +1,7 @@
 {
   "case_id": "case_07",
   "input_file": "case_07_T2_healthcare.jsonld",
-  "output_file": "output_sample/output_07.json",
+  "output_file": "output_sample/case_07_T2_healthcare/output_07.json",
   "tier": "T2",
   "industry": "healthcare",
   "title": "Insurance claim form processing for a medical clinic group",
@@ -10,10 +10,13 @@
   "judge": {
     "provider": "openai",
     "model": "gpt-6.2-sol",
-    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+    "endpoint": "https://api.servicesessentials.ibm.com/v1",
+    "temperature_requested": 0,
+    "temperature_effective": "provider default (gateway rejects temperature while reasoning is active)",
+    "reasoning_effort": "high"
   },
   "agent_model": "claude-sonnet-5-5",
-  "evaluated_at": "2026-12-01T06:27:00+00:00",
+  "evaluated_at": "2026-12-03T09:54:39+00:00",
   "partial": false,
   "metrics": [
     {
@@ -40,9 +43,9 @@
       "threshold": 1.0,
       "passed": true,
       "gate": true,
-      "reason": "19/19 evidence items verified against KB lines",
+      "reason": "18/18 evidence items verified against KB lines",
       "details": {
-        "checked": 19,
+        "checked": 18,
         "bad": []
       },
       "error": ""
@@ -55,7 +58,7 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "19/19 components found in catalog and KB",
+      "reason": "18/18 components found in catalog and KB",
       "details": {
         "bad": []
       },
@@ -69,7 +72,7 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "19/19 components linked to valid requirements; 22/22 covered requirements have a component",
+      "reason": "18/18 components linked to valid requirements; 23/23 covered requirements have a component",
       "details": {
         "component_problems": [],
         "covered_but_unserved_requirements": []
@@ -80,31 +83,21 @@
       "id": "D5",
       "name": "Coverage",
       "type": "deterministic",
-      "score": 0.9167,
+      "score": 0.9583,
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "22/24 requirements covered; unaddressed list has 1",
+      "reason": "23/24 requirements covered; unaddressed list has 0",
       "details": {
         "dispositions": {
-          "covered": 22,
-          "deferred_sizing": 1,
-          "unaddressed": 1
+          "covered": 23,
+          "deferred_sizing": 1
         },
-        "unaddressed_requirements": [
-          {
-            "id": "R22",
-            "reason": "Traces, structured logs, operational metrics (processing time, queue depth, error rate) and on-call alerting have no matching allowed component; only extraction accuracy monitoring is partly covered by Responsible AI & Quality."
-          }
-        ],
+        "unaddressed_requirements": [],
         "not_covered": [
           {
             "id": "R16",
             "disposition": "deferred_sizing"
-          },
-          {
-            "id": "R22",
-            "disposition": "unaddressed"
           }
         ]
       },
@@ -148,9 +141,9 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "0 of 8 numbers not found in input or evidence",
+      "reason": "0 of 1 numbers not found in input or evidence",
       "details": {
-        "numbers_checked": 8,
+        "numbers_checked": 1,
         "unsupported": []
       },
       "error": ""
@@ -163,7 +156,7 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "6/6 dependency items closed",
+      "reason": "5/5 dependency items closed",
       "details": {
         "blocking": [],
         "recommended_but_missing": []
@@ -265,15 +258,19 @@
       "threshold": null,
       "passed": null,
       "gate": false,
-      "reason": "85.2s, 1 attempt(s), 19 components",
+      "reason": "77.2s, 1 attempt(s), 18 components",
       "details": {
-        "duration_seconds": 85.2,
+        "duration_seconds": 77.2,
         "attempts": 1,
         "retries_in_output": 0,
-        "components": 19,
-        "rejected_components": 25,
+        "components": 18,
+        "rejected_components": 26,
         "agent_model": "claude-sonnet-5-5",
-        "trace_id": "lb-20261130-114919-db794e"
+        "trace_id": "lb-20261203-090245-dc7888",
+        "http_status": 200,
+        "kb_version": "sha256:6713429c8b54",
+        "prompt_version": "103c65d8bd14",
+        "likely_gateway_cached": false
       },
       "error": ""
     },
@@ -285,7 +282,7 @@
       "threshold": 0.8,
       "passed": true,
       "gate": false,
-      "reason": "The score is 1.00 because the output aligns with the retrieval context with no contradictions.",
+      "reason": "The score is 1.00 because the actual output aligns with the retrieval context and contains no contradictions.",
       "details": {
         "success": true,
         "context_items": 20
@@ -296,11 +293,11 @@
       "id": "J1",
       "name": "Requirement Coverage Quality",
       "type": "deepeval",
-      "score": 0.8,
+      "score": 0.7,
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "All 12 FRs and 12 NFRs map to R1–R24, with fitting links for OCR and field extraction, below-90% review routing, Epic lookup and writes, and the 95% accuracy gate on 500 forms. The output sensibly flags the tension between 200 GB, 5 GB/month growth, and seven-year retention, and explicitly leaves R22 observability and alerting open. Some links overclaim coverage: browsers do not establish the 2-second p95 target, generic hosting does not establish 99.9% availability during Pacific clinic hours, and lifecycle controls do not show a four-hour RTO or quarterly restore testing. Upload limits and detailed validation checks are also underspecified.",
+      "reason": "All 24 FRs and NFRs are mapped. OCR and field extraction, review below 90% confidence, and Epic matching and write-back have fitting components. The 200 GB sizing deferral is justified by 5 GB/month growth and seven-year retention. Several links are weaker: Enterprise Users does not enforce SSO or clinic isolation, and generic deployment, monitoring, and lifecycle components do not show how to meet the p95 latency targets, deliver the specified error alerts, or test restores quarterly. Extraction monitoring also does not establish the 95% pre-release accuracy gate on 500 labelled forms.",
       "details": {
         "success": true,
         "context_items": 20
@@ -315,7 +312,7 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "The BOM preserves the input’s numeric targets and maps queue-depth scaling, encryption, clinic-scoped access, HIPAA auditing, retention, and extraction-quality testing to relevant components. It also flags the tension between the 200 GB cap, 5 GB/month growth, and seven-year retention, and asks for clarification on monitoring rather than claiming coverage. However, generic deployment and lifecycle entries do not show how the design would meet 99.9% availability, the 30-second and 2-second p95 targets, the four-hour RTO, or the $6,000 Prod budget and off-hours Dev/UAT scaling. US residency is stated but not tied to concrete controls for us-west-2, including model processing, logs, and backups.",
+      "reason": "The BOM maps queue-depth scaling, clinic-scoped SSO/MFA, HIPAA auditing, and retention to relevant components. It preserves the stated numeric targets and explicitly flags the tension between 200 GB, 5 GB/month growth, and seven-year retention. However, generic deployment and lifecycle layers do not show how the design would meet 99.9% availability, the p95 latency targets, the 12-hour RPO and 4-hour RTO, or the $6,000 monthly cap, nor how AWS us-west-2 placement would enforce US-only residency for backups and model processing.",
       "details": {
         "success": true,
         "context_items": 20
@@ -326,11 +323,11 @@
       "id": "J3",
       "name": "Scale Appropriateness",
       "type": "deepeval",
-      "score": 0.5,
+      "score": 0.6,
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "For a T2 clinic group with 250 employees, 250 end users, 50 concurrent users, and a 10 RPS peak, the response appropriately avoids multi-region deployment and includes queue-based scaling and backups justified by explicit requirements. However, separate BPM and agent orchestration, a generative model, MCP connectors, and a data lake or warehouse make the BOM heavier than the fixed claims workflow warrants. It also leaves required monitoring and alerting unaddressed and does not specify how the generic components would be deployed across Dev, UAT, and Prod in us-west-2.",
+      "reason": "For a T2 clinic group with 250 employees and 250 end users, the BOM avoids multi-region infrastructure and includes queue-based scaling, monitoring, and backup/recovery justified by the 10 requests/sec peak, 99.9% availability target, and 12-hour RPO/4-hour RTO. However, the generative model, overlapping agent and BPM orchestration, and data lake/warehouse are not justified for this fixed workflow and modest storage footprint. The output also stops short of a concrete, right-sized AWS BOM for us-west-2.",
       "details": {
         "success": false,
         "context_items": 20
@@ -345,7 +342,7 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "Most justifications tie components to concrete needs, including staff review below 90% confidence or after ambiguous Epic matches, six-year HIPAA audit retention, and 95% extraction accuracy on 500 labelled forms. Some merely restate their purpose, notably Identity & Delegation, while others assume without evidence that an LLM, agent orchestration, or MCP is necessary. The GCP references support several logical roles but do not substantiate deployment on AWS in us-west-2 across Dev, UAT, and Prod.",
+      "reason": "Most justifications fit the authoritative file 04 roles and tie them to concrete needs, including staff review for fields below 90% confidence or ambiguous Epic matches, storage of returned Epic references, and HIPAA audit logging. The model, orchestration, and deployment rationales lean on generic claims about what agentic systems need; the deployment justification notably omits AWS us-west-2 and Dev/UAT/Prod. The perimeter rationale assumes private Epic connectivity and conflates processing-error alerts with threat monitoring.",
       "details": {
         "success": true,
         "context_items": 20
@@ -356,53 +353,28 @@
       "id": "J5",
       "name": "Component Selection Quality",
       "type": "deepeval",
-      "score": 0.6,
+      "score": 0.7,
       "threshold": 0.7,
-      "passed": false,
+      "passed": true,
       "gate": false,
-      "reason": "The selection covers staff SSO/MFA and clinic-level access, encryption and secrets, HIPAA auditing, retention, and backup and recovery. Most rejections are justified, and deferring the 200 GB sizing is reasonable given 5 GB/month growth and seven-year retention. However, mandatory PHI-free telemetry and five-minute on-call alerting are left unaddressed. The fixed workflow and Epic web API do not justify separate agent orchestration or MCP, and the need for a generative model and warehouse is not established. The retrieval context confirms the logical component names through GCP examples, but does not validate an AWS us-west-2 deployment across Dev, UAT, and Prod.",
+      "reason": "File 04 confirms most selections, including BPM, HITL Gateway, and lifecycle controls. The set covers Epic lookup and write-back, clinic-scoped SSO/MFA, HIPAA data protection, retention, and backup/recovery. Most rejections are justified, especially multi-agent protocols and memory. However, threat monitoring does not cover the required traces, PHI-free structured logs, processing metrics, and five-minute on-call alerts. Rejecting a model gateway because routing is unnecessary leaves governed, US-only model access unexplained. The response also does not show why a fixed claims workflow needs both BPM and agent orchestration, why OCR and field extraction require a generative model, or why scan storage needs a data lake or warehouse.",
       "details": {
-        "success": false,
+        "success": true,
         "context_items": 20
-      },
-      "error": ""
-    },
-    {
-      "id": "V1",
-      "name": "Outcome gate",
-      "type": "deepeval",
-      "score": 0.0,
-      "threshold": 0.7,
-      "passed": false,
-      "gate": false,
-      "reason": "Outcome gate scored 0.0 because both judgment nodes returned False. First, the status was NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, with R16 deferred and R22 unaddressed. Second, although some questions concerned genuinely missing details, the input already specified Epic’s web API for patient lookup and claim writes and confirmed an existing SSO provider. R22 was also specified in the input, so leaving it unaddressed was an output gap. The traversal ended at the deterministic False verdict.",
-      "details": {
-        "success": false
       },
       "error": ""
     }
   ],
-  "composite": 0.7637,
-  "grade": "B",
+  "composite": 0.8577,
+  "grade": "A",
   "hard_fail": [],
   "group_scores": {
-    "D": 0.9306,
+    "D": 0.934,
     "F": 1.0,
-    "J": 0.68,
-    "V": 0.0
+    "J": 0.7
   },
   "missing_groups": [],
   "components": [
-    {
-      "id": "enterprise-users",
-      "name": "Enterprise Users",
-      "layer": "User",
-      "satisfies": [
-        "R1",
-        "R8",
-        "R17"
-      ]
-    },
     {
       "id": "web-browsers",
       "name": "Web Browsers",
@@ -411,43 +383,30 @@
         "R1",
         "R8",
         "R11",
-        "R12",
-        "R14"
+        "R12"
+      ]
+    },
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "layer": "Users",
+      "satisfies": [
+        "R1",
+        "R8",
+        "R17"
       ]
     },
     {
       "id": "document-processing",
       "name": "Document Processing",
-      "layer": "Business Process – Workflows & Applications",
+      "layer": "Business Process",
       "satisfies": [
         "R2",
         "R3",
         "R4",
         "R5",
         "R6",
-        "R12",
-        "R14"
-      ]
-    },
-    {
-      "id": "bpm-rpa",
-      "name": "BPM / RPA",
-      "layer": "Business Process – Workflows & Applications",
-      "satisfies": [
-        "R7",
-        "R9",
-        "R11",
         "R12"
-      ]
-    },
-    {
-      "id": "agent-orchestration",
-      "name": "Agent Orchestration",
-      "layer": "Agentic Orchestration",
-      "satisfies": [
-        "R7",
-        "R10",
-        "R14"
       ]
     },
     {
@@ -455,10 +414,25 @@
       "name": "Generative AI Model",
       "layer": "AI Model",
       "satisfies": [
+        "R2",
         "R3",
         "R4",
         "R5",
-        "R6"
+        "R6",
+        "R23"
+      ]
+    },
+    {
+      "id": "agent-orchestration",
+      "name": "Agent Orchestration",
+      "layer": "Agentic Orchestration",
+      "satisfies": [
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R14",
+        "R15"
       ]
     },
     {
@@ -472,12 +446,16 @@
       ]
     },
     {
-      "id": "model-tool-connectors-mcp",
-      "name": "Model-Tool Connectors (MCP)",
-      "layer": "Tool & Integration",
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "layer": "Business Process",
       "satisfies": [
+        "R7",
         "R9",
-        "R10"
+        "R10",
+        "R11",
+        "R12",
+        "R15"
       ]
     },
     {
@@ -494,9 +472,9 @@
       "name": "RDBMS / No-SQL",
       "layer": "Enterprise Data & Systems",
       "satisfies": [
-        "R6",
+        "R9",
         "R11",
-        "R14",
+        "R16",
         "R18"
       ]
     },
@@ -523,6 +501,17 @@
       ]
     },
     {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R17",
+        "R18",
+        "R21",
+        "R22"
+      ]
+    },
+    {
       "id": "identity-delegation",
       "name": "Identity & Delegation",
       "layer": "Security & Governance",
@@ -544,8 +533,8 @@
       "layer": "Security & Governance",
       "satisfies": [
         "R17",
-        "R18",
-        "R21"
+        "R21",
+        "R22"
       ]
     },
     {
@@ -554,16 +543,8 @@
       "layer": "Security & Governance",
       "satisfies": [
         "R17",
-        "R21"
-      ]
-    },
-    {
-      "id": "security-governance",
-      "name": "Security & Governance",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R17",
-        "R18"
+        "R21",
+        "R22"
       ]
     },
     {
@@ -571,6 +552,8 @@
       "name": "Responsible AI & Quality",
       "layer": "Security & Governance",
       "satisfies": [
+        "R18",
+        "R22",
         "R23"
       ]
     },
@@ -586,16 +569,15 @@
     }
   ],
   "needs_info": [
-    "R2 is ambiguous (The target format of the machine-readable representation is not stated.): Read the text of each scanned claim form, including printed and handwritten entries, and produce a machine-readable representation of the page.. What exactly is required?",
-    "R7 is ambiguous (The list of required fields and the accepted code formats are not specified.): Validate extracted data before submission by checking required fields are present, dates are valid, procedure and diagnosis codes are in valid code formats, and line amounts sum to the total.. What exactly is required?",
-    "R9 is ambiguous (The interface used to write to the record system is not stated.): Write approved claim data to the patient's record in Epic and store the returned Epic record reference against the claim.. What exactly is required?",
-    "R12 is ambiguous (The criteria for unreadable or incomplete are not defined.): Reject unreadable or incomplete scans with a stated reason and let staff rescan and resubmit the form.. What exactly is required?",
-    "Conflicting requirements: Storage is capped at 200 GB in total while growing by about 5 GB per month, yet claim images and extracted data must be kept for 7 years after submission, so retained data would exceed the 200 GB cap over the retention period.. Which one applies?",
-    "Which interface does the clinical record system expose for patient search and for writing claim data and returning a record reference, and is a test environment available?",
-    "What is the authoritative source that maps each staff member to their clinic and role?",
-    "Is there an existing workforce identity provider with multi-factor authentication to integrate for single sign-on?",
-    "What quality or completeness criteria define an unreadable or incomplete scan that must be rejected?",
-    "Which fields are mandatory and which procedure and diagnosis code formats are valid for validation?",
-    "Which existing monitoring and alerting capability should record traces, logs and metrics and notify the on-call team?"
+    "R10 is ambiguous (Matching rule is not defined: exact or fuzzy comparison of name, date of birth and member ID.): Match each claim to an existing Epic patient by name, date of birth and member ID, and send claims with no match or multiple matches to staff review.. What exactly is required?",
+    "R12 is ambiguous (No criteria are given for what counts as unreadable or incomplete.): Reject unreadable or incomplete scans with a stated reason and let staff rescan and resubmit the form.. What exactly is required?",
+    "R16 is ambiguous (Unclear whether 200 GB is a hard ceiling or the starting size, given 5 GB monthly growth and multi-year retention.): The solution stores up to 200 GB of claim images, extracted data and audit records in total, growing by about 5 GB per month.. What exactly is required?",
+    "Conflicting requirements: A 200 GB total with growth of about 5 GB per month cannot hold 7 years of retained claim images and 6 years of audit records, as growth alone reaches about 420 GB over 7 years; the capacity limit or retention basis needs clarification.. Which one applies?",
+    "Which Epic interface and access method is available for patient search and for writing claim data, and who provisions it?",
+    "Should patient matching use exact or fuzzy comparison of name, date of birth and member ID?",
+    "What criteria define an unreadable or incomplete scan for rejection?",
+    "How many insurer claim form layouts must be supported, and are sample forms available?",
+    "Is 200 GB the maximum total including 7 years of retained data, or the starting size before growth?",
+    "Which existing identity provider supports single sign-on with multi-factor authentication, and how are clinics mapped to users?"
   ]
 }

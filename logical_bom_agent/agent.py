@@ -30,7 +30,7 @@ PROMPT = """You are an enterprise architect. From the application requirements a
 {kb}
 
 # How to read the reference architecture
-The first file, 04_L3_Logical_Component_Reference.md, is the HIGHEST-PRIORITY source: it is the reference page's own text for each layer (its purpose, its components and what each one does). It is always present and you must use it. Decide whether a requirement really needs a component from what 04 says that layer and component are for, word the purpose and justification from it, and when 04 and another file differ on what a layer or component is for, 04 wins. Prefer an evidence_quote from 04 when 04 names the component. 04 does not add components: only the allowed list below does.
+The first file, 04_L3_Logical_Component_Reference.md, is the HIGHEST-PRIORITY source: it is the reference page's own text for each layer (its purpose, its components and what each one does). It is always present and you must use it. Decide whether a requirement really needs a component from what 04 says that layer and component are for, word the purpose and justification from it, and when 04 and another file differ on what a layer or component is for, 04 wins. Prefer an evidence_quote from 04 when 04 names the component, even when 04 words the name a little differently (for example BPM for BPM / RPA, API Gateway for API Gateway / Tool Registry, Agentic Orchestration for Agent Orchestration); copy that line exactly. For a component that is itself a layer (Deployment Layer, Security & Governance), any line of that layer's section in 04 is valid evidence. 04 does not add components: only the allowed list below does.
 
 # Allowed logical components (use these names exactly; nothing else may be selected)
 {allowed}

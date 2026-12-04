@@ -1,0 +1,1812 @@
+{
+  "schema_version": "1.0",
+  "request_id": "0f5f8f469edb467e801a7b6d8ad7e69e",
+  "trace_id": "lb-20261203-090245-dc7888",
+  "status": "NEEDS_INFO",
+  "versions": {
+    "module": "1.0.0",
+    "prompt": "103c65d8bd14",
+    "kb": "sha256:6713429c8b54"
+  },
+  "requirements": [
+    {
+      "id": "R1",
+      "type": "FR",
+      "category": "channel",
+      "text": "Accept scanned insurance claim forms uploaded by clinic staff as PDF, TIFF, JPEG or PNG files up to 20 MB each.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R2",
+      "type": "FR",
+      "category": "extraction",
+      "text": "Read the text of each scanned claim form, including printed and handwritten entries, and produce a machine-readable representation of the page.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R3",
+      "type": "FR",
+      "category": "extraction",
+      "text": "Extract patient fields from each claim form: full name, date of birth, member ID, and insurer name.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R4",
+      "type": "FR",
+      "category": "extraction",
+      "text": "Extract procedure fields from each claim form: procedure codes, diagnosis codes, date of service and treating provider.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R5",
+      "type": "FR",
+      "category": "extraction",
+      "text": "Extract billing fields from each claim form: billed amount per line, total amount, billing provider ID and policy number.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R6",
+      "type": "FR",
+      "category": "extraction",
+      "text": "Assign a confidence score to every extracted field and flag fields scoring below 90% for human review.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R7",
+      "type": "FR",
+      "category": "validation",
+      "text": "Validate extracted data before submission by checking required fields are present, dates are valid, procedure and diagnosis codes are in valid code formats, and line amounts sum to the total.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R8",
+      "type": "FR",
+      "category": "review",
+      "text": "Provide a review screen where staff see the original form image beside the extracted values, correct any field, and approve the claim for submission.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R9",
+      "type": "FR",
+      "category": "integration",
+      "text": "Write approved claim data to the patient's record in Epic and store the returned Epic record reference against the claim.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R10",
+      "type": "FR",
+      "category": "integration",
+      "text": "Match each claim to an existing Epic patient by name, date of birth and member ID, and send claims with no match or multiple matches to staff review.",
+      "ambiguous": true,
+      "ambiguity_note": "Matching rule is not defined: exact or fuzzy comparison of name, date of birth and member ID.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R11",
+      "type": "FR",
+      "category": "workflow",
+      "text": "Show staff the processing status of each claim (received, extracted, in review, approved, written to Epic, rejected) and list claims by status and date.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R12",
+      "type": "FR",
+      "category": "workflow",
+      "text": "Reject unreadable or incomplete scans with a stated reason and let staff rescan and resubmit the form.",
+      "ambiguous": true,
+      "ambiguity_note": "No criteria are given for what counts as unreadable or incomplete.",
+      "disposition": "covered"
+    },
+    {
+      "id": "R13",
+      "type": "NFR",
+      "category": "availability",
+      "text": "The solution is available at least 99.9% of each calendar month in Prod during clinic operating hours of 06:00 to 20:00 Pacific time.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R14",
+      "type": "NFR",
+      "category": "performance",
+      "text": "Extraction and validation of a single one-to-three-page claim form completes within 30 seconds at p95, and review screen pages load within 2 seconds at p95.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R15",
+      "type": "NFR",
+      "category": "scalability",
+      "text": "The solution supports 50 concurrent users and a peak of 10 requests per second, with processing capacity scaling automatically with queue depth.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R16",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "The solution stores up to 200 GB of claim images, extracted data and audit records in total, growing by about 5 GB per month.",
+      "ambiguous": true,
+      "ambiguity_note": "Unclear whether 200 GB is a hard ceiling or the starting size, given 5 GB monthly growth and multi-year retention.",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R17",
+      "type": "NFR",
+      "category": "security",
+      "text": "All patient data is encrypted in transit with TLS 1.2 or higher and at rest with AES-256, access uses single sign-on with multi-factor authentication and role-based permissions, and staff see only claims for their own clinic.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R18",
+      "type": "NFR",
+      "category": "compliance",
+      "text": "The solution complies with HIPAA Security and Privacy Rules, including an audit record of every view, change and write of patient data, retained for 6 years.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R19",
+      "type": "NFR",
+      "category": "retention",
+      "text": "Claim images and extracted data are retained for 7 years after submission and then deleted automatically.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R20",
+      "type": "NFR",
+      "category": "resilience",
+      "text": "Claim data and backups are backed up at least every 12 hours with a recovery point objective of 12 hours and a recovery time objective of 4 hours, and a restore is tested at least once every quarter.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R21",
+      "type": "NFR",
+      "category": "data residency",
+      "text": "All patient data, including images, extracted fields, backups, logs and model processing, stays within the United States.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R22",
+      "type": "NFR",
+      "category": "observability",
+      "text": "The solution records traces, structured logs without patient identifiers, and metrics for processing time, queue depth, error rate and extraction accuracy, with alerts sent to the on-call team within 5 minutes when the error rate exceeds 5% over 15 minutes.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R23",
+      "type": "NFR",
+      "category": "quality",
+      "text": "Extraction accuracy reaches at least 95% of fields correct on a test set of 500 labelled claim forms before Prod release.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R24",
+      "type": "NFR",
+      "category": "cost",
+      "text": "Total monthly running cost for Prod stays under 6,000 USD, with Dev and UAT scaled down outside working hours.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    }
+  ],
+  "components": [
+    {
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "layer": "Channels",
+      "purpose": "Web channel where clinic staff upload scanned claim forms, use the review screen and see claim status lists.",
+      "justification": "Staff upload files, review the form image beside extracted values and list claims by status, which needs an interactive web channel.",
+      "satisfies": [
+        "R1",
+        "R8",
+        "R11",
+        "R12"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:63",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "2. Channels",
+          "quote": "| Web Browsers | Channel | — |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Review pages must load within the stated p95 time"
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "layer": "Users",
+      "purpose": "Clinic staff who upload, review, correct and approve claims.",
+      "justification": "The human consumers of the workflow are internal clinic staff who need single sign-on and clinic-scoped access.",
+      "satisfies": [
+        "R1",
+        "R8",
+        "R17"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:18",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "1. Users",
+          "quote": "| Enterprise Users | Marketing, Finance, HR |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Clinic staff are treated as the enterprise user group"
+      ],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "document-processing",
+      "name": "Document Processing",
+      "layer": "Business Process",
+      "purpose": "Read printed and handwritten text from scanned claim pages and produce a machine-readable page representation with per-field confidence.",
+      "justification": "The application is built around reading scanned forms and extracting patient, procedure and billing fields, and it must detect unreadable scans.",
+      "satisfies": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R12"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "02:66",
+          "source": "02_L3_GCP_Component_Overview.md",
+          "section": "Layer: Business Process – Workflows & Applications",
+          "quote": "| Document AI | Document Processing |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Handwriting accuracy must be proven against the labelled test set"
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "generative-ai-model",
+      "name": "Generative AI Model",
+      "layer": "AI Model",
+      "purpose": "Interpret the page representation and map entries to the required claim fields.",
+      "justification": "An agentic solution always needs a generative model, here supporting field extraction and interpretation of handwritten entries.",
+      "satisfies": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R23"
+      ],
+      "required_by": [
+        "agent-orchestration"
+      ],
+      "evidence": [
+        {
+          "id": "04:226",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "7. AI Model",
+          "quote": "| Generative AI Model | Core | Core model type |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Model processing must stay in the United States"
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "agent-orchestration",
+      "name": "Agent Orchestration",
+      "layer": "Agentic Orchestration",
+      "purpose": "Coordinate the extraction pipeline from page reading through field extraction, confidence scoring and hand-off to validation and review.",
+      "justification": "An agentic solution always has an orchestrator, and it sequences the extraction steps within the stated latency and load.",
+      "satisfies": [
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R14",
+        "R15"
+      ],
+      "required_by": [
+        "skill-mgmt-hitl-gateway"
+      ],
+      "evidence": [
+        {
+          "id": "04:123",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "4. Agentic Orchestration",
+          "quote": "| Agentic Orchestration | Core | Central component |"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "generative-ai-model",
+          "kind": "requires"
+        }
+      ],
+      "constraints_assumptions": [],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "skill-mgmt-hitl-gateway",
+      "name": "Skill Mgmt / HITL Gateway",
+      "layer": "Agentic Orchestration",
+      "purpose": "Hold low-confidence fields, unmatched or multiply matched claims and unapproved claims for human review before submission.",
+      "justification": "Fields below 90% confidence and claims with no or multiple patient matches must go to staff, and approval is required before the Epic write.",
+      "satisfies": [
+        "R6",
+        "R8",
+        "R10"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:128",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "4. Agentic Orchestration",
+          "quote": "| HITL Gateway | Capability | Human-In-The-Loop |"
+        }
+      ],
+      "depends_on": [
+        {
+          "id": "agent-orchestration",
+          "kind": "requires"
+        }
+      ],
+      "constraints_assumptions": [],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "layer": "Business Process",
+      "purpose": "Run the claim workflow: statuses, validation rules, rejection and resubmission, patient matching step and the Epic write.",
+      "justification": "The claim passes through defined states with validation checks and a controlled system update, which a process engine handles with queue-based scaling.",
+      "satisfies": [
+        "R7",
+        "R9",
+        "R10",
+        "R11",
+        "R12",
+        "R15"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:95",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "3. Business Process – Workflows & Applications",
+          "quote": "| BPM | Process | — |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Validation rules for dates, code formats and amount totals are rule-based"
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "erp-crm-itsm",
+      "name": "ERP / CRM / ITSM",
+      "layer": "Enterprise Data & Systems",
+      "purpose": "Represent the Epic system of record that is searched for patient matching and receives approved claim data.",
+      "justification": "Claims are matched to existing Epic patients and written to the patient record, returning an Epic record reference.",
+      "satisfies": [
+        "R9",
+        "R10"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:260",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "8. Enterprise Data & Systems",
+          "quote": "| ERP / CRM / ITSM | Applications | — |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Epic is mapped to this application category as the nearest allowed component"
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "layer": "Enterprise Data & Systems",
+      "purpose": "Store claim records, extracted fields, statuses, Epic references and audit records.",
+      "justification": "Staff list claims by status and date and the Epic reference is stored against each claim, with audit records kept.",
+      "satisfies": [
+        "R9",
+        "R11",
+        "R16",
+        "R18"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:256",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "8. Enterprise Data & Systems",
+          "quote": "| RDBMS (Structured) | Structured | — |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "data-lake-warehouse",
+      "name": "Data Lake / Warehouse",
+      "layer": "Enterprise Data & Systems",
+      "purpose": "Store uploaded claim images and long-retention data.",
+      "justification": "Original images up to the stated file size must be kept for review and for the retention period.",
+      "satisfies": [
+        "R1",
+        "R16",
+        "R19"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:261",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "8. Enterprise Data & Systems",
+          "quote": "| Data Lake / Warehouse | Warehouse | — |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Capacity versus retention needs confirmation"
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "layer": "Deployment Layer",
+      "purpose": "Host and run the platform with automatic scaling by queue depth, US-only placement and separate environments.",
+      "justification": "An agentic solution always needs a deployment layer, and availability, scaling and cost targets depend on it.",
+      "satisfies": [
+        "R13",
+        "R14",
+        "R15",
+        "R21",
+        "R24"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:283",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "9. Deployment Layer",
+          "quote": "*Purpose:* Host and run the platform across cloud and on-premise environments with Kubernetes, serverless and hybrid deployment options."
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Non-Prod environments scaled down outside working hours"
+      ],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "layer": "Security & Governance",
+      "purpose": "Provide end-to-end protection, authorization, auditing and monitoring across all layers.",
+      "justification": "HIPAA compliance, audit of every view, change and write, and PHI-free monitoring need a cross-cutting security and governance layer.",
+      "satisfies": [
+        "R17",
+        "R18",
+        "R21",
+        "R22"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:309",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "10. Security & Governance",
+          "quote": "*Purpose:* Protect, authorize and govern the platform end-to-end, across every layer — a cross-cutting concern."
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "layer": "Security & Governance",
+      "purpose": "Authenticate staff and carry scoped identity and tokens for calls from the solution to Epic.",
+      "justification": "Single sign-on with multi-factor authentication is required, and workloads should act with scoped delegated identity.",
+      "satisfies": [
+        "R17"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:315",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "Security components",
+          "quote": "| Identity & Delegation | Engagement & Multi-Agent | Agent Workload Identity & Token Delegation (OAuth OBO / SPIFFE) |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Staff identity provider must support multi-factor authentication"
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "layer": "Security & Governance",
+      "purpose": "Enforce role-based and attribute-based permissions including clinic-level isolation of claims.",
+      "justification": "Staff may see only claims for their own clinic and permissions are role-based.",
+      "satisfies": [
+        "R17"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:336",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "Governance components",
+          "quote": "| Access & Model Registry | Users & AI Model | RBAC/ABAC |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Clinic is used as an access attribute"
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "layer": "Security & Governance",
+      "purpose": "Manage encryption keys and protect patient identifiers in stored data and logs.",
+      "justification": "Patient data must be encrypted at rest, stay in the United States, and logs must not contain patient identifiers.",
+      "satisfies": [
+        "R17",
+        "R21",
+        "R22"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:323",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "Security components",
+          "quote": "| Data, Secrets & Privacy | Knowledge & Enterprise Data | HSM Key Vault & Ephemeral Secret Brokerage |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "perimeter-threat-posture",
+      "name": "Perimeter & Threat Posture",
+      "layer": "Security & Governance",
+      "purpose": "Keep traffic private and encrypted in transit and detect anomalies and raise alerts.",
+      "justification": "Encryption in transit, private connectivity to Epic and model processing, and alerting to the on-call team depend on perimeter controls and threat monitoring.",
+      "satisfies": [
+        "R17",
+        "R21",
+        "R22"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:324",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "Security components",
+          "quote": "| Perimeter & Threat Posture | Deployment Infra | Zero-Trust Network & Private Endpoints |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "responsible-ai-quality",
+      "name": "Responsible AI & Quality",
+      "layer": "Security & Governance",
+      "purpose": "Record decision provenance and audit trails and monitor extraction quality and drift.",
+      "justification": "Every view, change and write needs an audit record, and extraction accuracy must be shown and tracked.",
+      "satisfies": [
+        "R18",
+        "R22",
+        "R23"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:337",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "Governance components",
+          "quote": "| Responsible AI & Quality | Multi-Agent & Knowledge | Decision Provenance |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "layer": "Security & Governance",
+      "purpose": "Enforce retention and automatic deletion, backup and recovery, and cost control.",
+      "justification": "Data must be deleted automatically after the retention period, be backed up with stated recovery objectives, and run within the monthly cost limit.",
+      "satisfies": [
+        "R19",
+        "R20",
+        "R24"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:345",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "Governance components",
+          "quote": "| FinOps & Data Lifecycle | Data & Infra | Retention Policy |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Audit records are kept longer than the stated minimum retention if claim data retention is longer"
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    }
+  ],
+  "rejected_components": [
+    {
+      "id": "model-tool-connectors-mcp",
+      "name": "Model-Tool Connectors (MCP)",
+      "reason": "Epic access is handled by the process layer and the system-of-record connection; no runtime tool discovery is needed.",
+      "detail": ""
+    },
+    {
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "reason": "No requirement for a managed API front door or tool catalogue.",
+      "detail": ""
+    },
+    {
+      "id": "a2a-protocol",
+      "name": "A2A Protocol",
+      "reason": "No multi-agent delegation across independent agents is required.",
+      "detail": ""
+    },
+    {
+      "id": "foundation-model-gateway",
+      "name": "Foundation Model Gateway",
+      "reason": "No model routing or multi-model access is required; US residency is a deployment constraint.",
+      "detail": ""
+    },
+    {
+      "id": "guardrail-routing",
+      "name": "Guardrail & Routing",
+      "reason": "No output safety screening or routing need is stated; field confidence and review cover quality.",
+      "detail": ""
+    },
+    {
+      "id": "adversarial-ai-model-defense",
+      "name": "Adversarial AI & Model Defense",
+      "reason": "Not stated as a requirement; may be revisited in a threat model.",
+      "detail": ""
+    },
+    {
+      "id": "tool-runtime-sandboxing",
+      "name": "Tool & Runtime Sandboxing",
+      "reason": "No agent-generated code is executed.",
+      "detail": ""
+    },
+    {
+      "id": "code-execution-sandbox",
+      "name": "Code Execution Sandbox",
+      "reason": "No code execution is required.",
+      "detail": ""
+    },
+    {
+      "id": "code-generation-models",
+      "name": "Code Generation Models",
+      "reason": "No code generation need.",
+      "detail": ""
+    },
+    {
+      "id": "coding-agent",
+      "name": "Coding Agent",
+      "reason": "No coding agent need.",
+      "detail": ""
+    },
+    {
+      "id": "classical-ml-model",
+      "name": "Classical ML Model",
+      "reason": "Extraction is covered by document processing and the generative model; no separate classical model is required.",
+      "detail": ""
+    },
+    {
+      "id": "task-decomposition-planning",
+      "name": "Task Decomposition & Planning",
+      "reason": "The claim pipeline is a fixed sequence, not a planned goal.",
+      "detail": ""
+    },
+    {
+      "id": "reasoning-action",
+      "name": "Reasoning & Action",
+      "reason": "No multi-step reasoning with tool actions is required beyond the orchestrator.",
+      "detail": ""
+    },
+    {
+      "id": "reflection",
+      "name": "Reflection",
+      "reason": "Quality is handled by confidence scoring and human review.",
+      "detail": ""
+    },
+    {
+      "id": "context-engineering",
+      "name": "Context Engineering",
+      "reason": "No conversational or grounding context is needed.",
+      "detail": ""
+    },
+    {
+      "id": "short-term-session-memory",
+      "name": "Short-Term Session Memory",
+      "reason": "No conversation memory is required.",
+      "detail": ""
+    },
+    {
+      "id": "long-term-knowledge-memory",
+      "name": "Long-Term Knowledge Memory",
+      "reason": "No agent memory is required.",
+      "detail": ""
+    },
+    {
+      "id": "vector-db-rag-pipeline",
+      "name": "Vector DB / RAG Pipeline",
+      "reason": "No retrieval over a knowledge base is required.",
+      "detail": ""
+    },
+    {
+      "id": "knowledge-graph-vector-db",
+      "name": "Knowledge Graph / Vector DB",
+      "reason": "No graph or vector data need.",
+      "detail": ""
+    },
+    {
+      "id": "mobile-applications",
+      "name": "Mobile Applications",
+      "reason": "Only web upload and review are required.",
+      "detail": ""
+    },
+    {
+      "id": "voice-interaction",
+      "name": "Voice Interaction",
+      "reason": "No voice channel.",
+      "detail": ""
+    },
+    {
+      "id": "co-pilot-chat",
+      "name": "Co-pilot Chat",
+      "reason": "No conversational interface is required.",
+      "detail": ""
+    },
+    {
+      "id": "external-users",
+      "name": "External Users",
+      "reason": "Only clinic staff use the solution.",
+      "detail": ""
+    },
+    {
+      "id": "it-users",
+      "name": "IT Users",
+      "reason": "Not stated as a user group; on-call alert receipt is covered by monitoring.",
+      "detail": ""
+    },
+    {
+      "id": "finance-transformation",
+      "name": "Finance Transformation",
+      "reason": "Out of scope; this is claim intake, not finance process change.",
+      "detail": ""
+    },
+    {
+      "id": "hr-talent",
+      "name": "HR & Talent",
+      "reason": "Not relevant.",
+      "detail": ""
+    }
+  ],
+  "unaddressed_requirements": [],
+  "needs_info": [
+    {
+      "key": "clarify_R10",
+      "question": "R10 is ambiguous (Matching rule is not defined: exact or fuzzy comparison of name, date of birth and member ID.): Match each claim to an existing Epic patient by name, date of birth and member ID, and send claims with no match or multiple matches to staff review.. What exactly is required?",
+      "requirement_ids": [
+        "R10"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R12",
+      "question": "R12 is ambiguous (No criteria are given for what counts as unreadable or incomplete.): Reject unreadable or incomplete scans with a stated reason and let staff rescan and resubmit the form.. What exactly is required?",
+      "requirement_ids": [
+        "R12"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "clarify_R16",
+      "question": "R16 is ambiguous (Unclear whether 200 GB is a hard ceiling or the starting size, given 5 GB monthly growth and multi-year retention.): The solution stores up to 200 GB of claim images, extracted data and audit records in total, growing by about 5 GB per month.. What exactly is required?",
+      "requirement_ids": [
+        "R16"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "conflict_1",
+      "question": "Conflicting requirements: A 200 GB total with growth of about 5 GB per month cannot hold 7 years of retained claim images and 6 years of audit records, as growth alone reaches about 420 GB over 7 years; the capacity limit or retention basis needs clarification.. Which one applies?",
+      "requirement_ids": [
+        "R16",
+        "R19"
+      ],
+      "blocks": []
+    },
+    {
+      "key": "epic_integration_interface",
+      "question": "Which Epic interface and access method is available for patient search and for writing claim data, and who provisions it?",
+      "requirement_ids": [
+        "R9",
+        "R10"
+      ],
+      "blocks": [
+        "ERP / CRM / ITSM",
+        "BPM / RPA"
+      ]
+    },
+    {
+      "key": "patient_match_rule",
+      "question": "Should patient matching use exact or fuzzy comparison of name, date of birth and member ID?",
+      "requirement_ids": [
+        "R10"
+      ],
+      "blocks": [
+        "BPM / RPA",
+        "Skill Mgmt / HITL Gateway"
+      ]
+    },
+    {
+      "key": "unreadable_scan_criteria",
+      "question": "What criteria define an unreadable or incomplete scan for rejection?",
+      "requirement_ids": [
+        "R12"
+      ],
+      "blocks": [
+        "Document Processing",
+        "BPM / RPA"
+      ]
+    },
+    {
+      "key": "form_templates",
+      "question": "How many insurer claim form layouts must be supported, and are sample forms available?",
+      "requirement_ids": [
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R23"
+      ],
+      "blocks": [
+        "Document Processing",
+        "Generative AI Model"
+      ]
+    },
+    {
+      "key": "storage_capacity_basis",
+      "question": "Is 200 GB the maximum total including 7 years of retained data, or the starting size before growth?",
+      "requirement_ids": [
+        "R16",
+        "R19"
+      ],
+      "blocks": [
+        "Data Lake / Warehouse",
+        "FinOps & Data Lifecycle"
+      ]
+    },
+    {
+      "key": "staff_identity_provider",
+      "question": "Which existing identity provider supports single sign-on with multi-factor authentication, and how are clinics mapped to users?",
+      "requirement_ids": [
+        "R17"
+      ],
+      "blocks": [
+        "Identity & Delegation",
+        "Access & Model Registry"
+      ]
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "Epic is treated as the clinic system of record and mapped to the ERP / CRM / ITSM component.",
+      "needs_human_validation": true
+    },
+    {
+      "text": "Clinic staff are treated as enterprise users.",
+      "needs_human_validation": true
+    }
+  ],
+  "human_review": [
+    "web-browsers",
+    "document-processing",
+    "generative-ai-model",
+    "skill-mgmt-hitl-gateway",
+    "bpm-rpa",
+    "erp-crm-itsm",
+    "rdbms-no-sql",
+    "data-lake-warehouse",
+    "identity-delegation",
+    "access-model-registry",
+    "finops-data-lifecycle"
+  ],
+  "warnings": [],
+  "errors": [],
+  "guardrail_summary": {
+    "G1 Structured output": "pass",
+    "G2 KB membership": "pass",
+    "G3 Evidence verification": "pass",
+    "G4 Evidence presence": "pass",
+    "G5 Requirement linkage": "pass",
+    "G6 Requirement id validity": "pass",
+    "G7 Layer validity": "pass",
+    "G8 Dependency closure": "pass",
+    "G9 Redundancy": "pass",
+    "G10 Unsupported specification": "pass",
+    "G11 Coverage": "pass",
+    "G12 Selection consistency": "pass",
+    "G13 Ambiguity gate": "pass",
+    "G14 Justification quality": "pass",
+    "G15 Requirement grounding": "pass"
+  },
+  "summary": {
+    "requirements": 24,
+    "covered": 23,
+    "unaddressed": 0,
+    "components": 18,
+    "rejected": 26,
+    "retries": 0
+  },
+  "catalog": [
+    {
+      "id": "a2a-protocol",
+      "name": "A2A Protocol",
+      "evidence": {
+        "id": "04:155",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "5. Tool & Integration",
+        "quote": "| A2A Protocol | Core | Core protocol |"
+      }
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "evidence": {
+        "id": "04:332",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "Governance components",
+        "quote": "| Access & Model Registry | Users & AI Model | Authorization |"
+      }
+    },
+    {
+      "id": "adversarial-ai-model-defense",
+      "name": "Adversarial AI & Model Defense",
+      "evidence": {
+        "id": "04:316",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "Security components",
+        "quote": "| Adversarial AI & Model Defense | Agentic & AI Model | Prompt Injection & Jailbreak Defense (Prompt Shields) |"
+      }
+    },
+    {
+      "id": "agent-orchestration",
+      "name": "Agent Orchestration",
+      "evidence": {
+        "id": "03:40",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Agent Orchestration | Vertex AI Agent Builder / Agent Engine |"
+      }
+    },
+    {
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "evidence": {
+        "id": "03:46",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| API Gateway / Tool Registry | Apigee / Apigee API Hub |"
+      }
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "evidence": {
+        "id": "03:38",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| BPM / RPA | Cloud Workflows / App Integration |"
+      }
+    },
+    {
+      "id": "classical-ml-model",
+      "name": "Classical ML Model",
+      "evidence": {
+        "id": "04:227",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "7. AI Model",
+        "quote": "| Classical ML Model (CV, NLP, Time Series) | Core | Core model type |"
+      }
+    },
+    {
+      "id": "co-pilot-chat",
+      "name": "Co-pilot Chat",
+      "evidence": {
+        "id": "04:66",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "2. Channels",
+        "quote": "| Co-pilot Chat | Channel | — |"
+      }
+    },
+    {
+      "id": "code-execution-sandbox",
+      "name": "Code Execution Sandbox",
+      "evidence": {
+        "id": "04:158",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "5. Tool & Integration",
+        "quote": "| Code Execution Sandbox | Integration | — |"
+      }
+    },
+    {
+      "id": "code-generation-models",
+      "name": "Code Generation Models",
+      "evidence": {
+        "id": "04:225",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "7. AI Model",
+        "quote": "| Code Generation Models | Core | Core model type |"
+      }
+    },
+    {
+      "id": "coding-agent",
+      "name": "Coding Agent",
+      "evidence": {
+        "id": "04:122",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "4. Agentic Orchestration",
+        "quote": "| Coding Agent | Coding Plane | — |"
+      }
+    },
+    {
+      "id": "context-engineering",
+      "name": "Context Engineering",
+      "evidence": {
+        "id": "04:196",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "6. Knowledge & Memory",
+        "quote": "| Context Engineering | Core | Core capability |"
+      }
+    },
+    {
+      "id": "data-lake-warehouse",
+      "name": "Data Lake / Warehouse",
+      "evidence": {
+        "id": "04:261",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "8. Enterprise Data & Systems",
+        "quote": "| Data Lake / Warehouse | Warehouse | — |"
+      }
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "evidence": {
+        "id": "04:321",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "Security components",
+        "quote": "| Data, Secrets & Privacy | Knowledge & Enterprise Data | Sensitive Data DLP & PII Masking |"
+      }
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "evidence": {
+        "id": "03:64",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Deployment Layer | GKE / Cloud Run / Distributed Cloud |"
+      }
+    },
+    {
+      "id": "document-processing",
+      "name": "Document Processing",
+      "evidence": {
+        "id": "02:66",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: Business Process – Workflows & Applications",
+        "quote": "| Document AI | Document Processing |"
+      }
+    },
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "evidence": {
+        "id": "04:18",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "1. Users",
+        "quote": "| Enterprise Users | Marketing, Finance, HR |"
+      }
+    },
+    {
+      "id": "erp-crm-itsm",
+      "name": "ERP / CRM / ITSM",
+      "evidence": {
+        "id": "04:260",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "8. Enterprise Data & Systems",
+        "quote": "| ERP / CRM / ITSM | Applications | — |"
+      }
+    },
+    {
+      "id": "external-users",
+      "name": "External Users",
+      "evidence": {
+        "id": "04:17",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "1. Users",
+        "quote": "| External Users | Customer, Suppliers, Others |"
+      }
+    },
+    {
+      "id": "finance-transformation",
+      "name": "Finance Transformation",
+      "evidence": {
+        "id": "04:92",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "3. Business Process – Workflows & Applications",
+        "quote": "| Finance Transformation | Process | — |"
+      }
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "evidence": {
+        "id": "04:344",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "Governance components",
+        "quote": "| FinOps & Data Lifecycle | Data & Infra | FinOps |"
+      }
+    },
+    {
+      "id": "foundation-model-gateway",
+      "name": "Foundation Model Gateway",
+      "evidence": {
+        "id": "04:229",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "7. AI Model",
+        "quote": "| Foundation Model Gateway | Integration | — |"
+      }
+    },
+    {
+      "id": "generative-ai-model",
+      "name": "Generative AI Model",
+      "evidence": {
+        "id": "04:226",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "7. AI Model",
+        "quote": "| Generative AI Model | Core | Core model type |"
+      }
+    },
+    {
+      "id": "guardrail-routing",
+      "name": "Guardrail & Routing",
+      "evidence": {
+        "id": "04:230",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "7. AI Model",
+        "quote": "| Guardrail & Routing | Integration | — |"
+      }
+    },
+    {
+      "id": "hr-talent",
+      "name": "HR & Talent",
+      "evidence": {
+        "id": "04:94",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "3. Business Process – Workflows & Applications",
+        "quote": "| HR & Talent Transformation | Process | — |"
+      }
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "evidence": {
+        "id": "04:315",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "Security components",
+        "quote": "| Identity & Delegation | Engagement & Multi-Agent | Agent Workload Identity & Token Delegation (OAuth OBO / SPIFFE) |"
+      }
+    },
+    {
+      "id": "it-users",
+      "name": "IT Users",
+      "evidence": {
+        "id": "04:19",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "1. Users",
+        "quote": "| IT Users | Engineers, Supports, Others |"
+      }
+    },
+    {
+      "id": "knowledge-graph-vector-db",
+      "name": "Knowledge Graph / Vector DB",
+      "evidence": {
+        "id": "03:61",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Knowledge Graph / Vector DB | Spanner Graph / Vector Search |"
+      }
+    },
+    {
+      "id": "long-term-knowledge-memory",
+      "name": "Long-Term Knowledge Memory",
+      "evidence": {
+        "id": "04:198",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "6. Knowledge & Memory",
+        "quote": "| Long-term Knowledge Memory | Memory | — |"
+      }
+    },
+    {
+      "id": "mobile-applications",
+      "name": "Mobile Applications",
+      "evidence": {
+        "id": "04:64",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "2. Channels",
+        "quote": "| Mobile Applications | Channel | — |"
+      }
+    },
+    {
+      "id": "model-tool-connectors-mcp",
+      "name": "Model-Tool Connectors (MCP)",
+      "evidence": {
+        "id": "03:44",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Model-Tool Connectors (MCP) | Custom MCP server (Cloud Run) |"
+      }
+    },
+    {
+      "id": "perimeter-threat-posture",
+      "name": "Perimeter & Threat Posture",
+      "evidence": {
+        "id": "04:324",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "Security components",
+        "quote": "| Perimeter & Threat Posture | Deployment Infra | Zero-Trust Network & Private Endpoints |"
+      }
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "evidence": {
+        "id": "03:60",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| RDBMS / No-SQL | Cloud SQL/AlloyDB / Firestore |"
+      }
+    },
+    {
+      "id": "reasoning-action",
+      "name": "Reasoning & Action",
+      "evidence": {
+        "id": "04:125",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "4. Agentic Orchestration",
+        "quote": "| Reasoning & Action | Capability | — |"
+      }
+    },
+    {
+      "id": "reflection",
+      "name": "Reflection",
+      "evidence": {
+        "id": "04:126",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "4. Agentic Orchestration",
+        "quote": "| Reflection | Capability | — |"
+      }
+    },
+    {
+      "id": "responsible-ai-quality",
+      "name": "Responsible AI & Quality",
+      "evidence": {
+        "id": "04:337",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "Governance components",
+        "quote": "| Responsible AI & Quality | Multi-Agent & Knowledge | Decision Provenance |"
+      }
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "evidence": {
+        "id": "03:23",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Security & Governance | Auth, Data/Model/Network/Perimeter Security, RBAC, FinOps, Guardrails | Cloud Identity, Cloud KMS, Sensitive Data Protection, Cloud Armor, Cloud Billing, Vertex AI Safety Filters |"
+      }
+    },
+    {
+      "id": "short-term-session-memory",
+      "name": "Short-Term Session Memory",
+      "evidence": {
+        "id": "04:197",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "6. Knowledge & Memory",
+        "quote": "| Short-term Session Memory | Memory | — |"
+      }
+    },
+    {
+      "id": "skill-mgmt-hitl-gateway",
+      "name": "Skill Mgmt / HITL Gateway",
+      "evidence": {
+        "id": "03:43",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Skill Mgmt / HITL Gateway | Agent Tools / Workflows + Pub/Sub |"
+      }
+    },
+    {
+      "id": "task-decomposition-planning",
+      "name": "Task Decomposition & Planning",
+      "evidence": {
+        "id": "04:124",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "4. Agentic Orchestration",
+        "quote": "| Task Decomposition & Planning | Capability | — |"
+      }
+    },
+    {
+      "id": "tool-runtime-sandboxing",
+      "name": "Tool & Runtime Sandboxing",
+      "evidence": {
+        "id": "04:320",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "Security components",
+        "quote": "| Tool & Runtime Sandboxing | Tool & Integration | Secure Tool Sandbox (MicroVM / Dynamic Sessions) |"
+      }
+    },
+    {
+      "id": "vector-db-rag-pipeline",
+      "name": "Vector DB / RAG Pipeline",
+      "evidence": {
+        "id": "04:199",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "6. Knowledge & Memory",
+        "quote": "| Vector DB / RAG Pipeline | Memory | — |"
+      }
+    },
+    {
+      "id": "voice-interaction",
+      "name": "Voice Interaction",
+      "evidence": {
+        "id": "04:65",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "2. Channels",
+        "quote": "| Voice Interaction | Channel | — |"
+      }
+    },
+    {
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "evidence": {
+        "id": "04:63",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "2. Channels",
+        "quote": "| Web Browsers | Channel | — |"
+      }
+    }
+  ],
+  "dependency_rules": [
+    {
+      "subject": "agent-orchestration",
+      "object": "generative-ai-model",
+      "kind": "requires"
+    },
+    {
+      "subject": "reasoning-action",
+      "object": "generative-ai-model",
+      "kind": "requires"
+    },
+    {
+      "subject": "foundation-model-gateway",
+      "object": "generative-ai-model",
+      "kind": "requires"
+    },
+    {
+      "subject": "task-decomposition-planning",
+      "object": "agent-orchestration",
+      "kind": "requires"
+    },
+    {
+      "subject": "skill-mgmt-hitl-gateway",
+      "object": "agent-orchestration",
+      "kind": "requires"
+    },
+    {
+      "subject": "agent-orchestration",
+      "object": "short-term-session-memory",
+      "kind": "recommends"
+    },
+    {
+      "subject": "model-tool-connectors-mcp",
+      "object": "api-gateway-tool-registry",
+      "kind": "recommends"
+    }
+  ]
+}

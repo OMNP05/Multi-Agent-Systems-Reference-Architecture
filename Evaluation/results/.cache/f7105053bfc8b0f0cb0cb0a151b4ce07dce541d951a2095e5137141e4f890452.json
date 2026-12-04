@@ -1,1 +1,0 @@
-{"model": "gpt-6.2-sol", "text": "{\"verdict\":false,\"reason\":\"The outcome summary and actual output both explicitly list the status as REJECTED, not ACCEPTED or ACCEPTED_WITH_WARNINGS.\"}"}

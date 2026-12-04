@@ -1,7 +1,7 @@
 {
   "case_id": "case_05",
   "input_file": "case_05_T1_education.jsonld",
-  "output_file": "output_sample/output_05.json",
+  "output_file": "output_sample/case_05_T1_education/output_05.json",
   "tier": "T1",
   "industry": "education",
   "title": "Student help chatbot for a small training college",
@@ -10,10 +10,13 @@
   "judge": {
     "provider": "openai",
     "model": "gpt-6.2-sol",
-    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+    "endpoint": "https://api.servicesessentials.ibm.com/v1",
+    "temperature_requested": 0,
+    "temperature_effective": "provider default (gateway rejects temperature while reasoning is active)",
+    "reasoning_effort": "high"
   },
   "agent_model": "claude-sonnet-5-5",
-  "evaluated_at": "2026-12-01T06:24:55+00:00",
+  "evaluated_at": "2026-12-03T09:49:00+00:00",
   "partial": false,
   "metrics": [
     {
@@ -40,9 +43,9 @@
       "threshold": 1.0,
       "passed": true,
       "gate": true,
-      "reason": "17/17 evidence items verified against KB lines",
+      "reason": "18/18 evidence items verified against KB lines",
       "details": {
-        "checked": 17,
+        "checked": 18,
         "bad": []
       },
       "error": ""
@@ -55,7 +58,7 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "17/17 components found in catalog and KB",
+      "reason": "18/18 components found in catalog and KB",
       "details": {
         "bad": []
       },
@@ -69,7 +72,7 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "17/17 components linked to valid requirements; 20/20 covered requirements have a component",
+      "reason": "18/18 components linked to valid requirements; 17/17 covered requirements have a component",
       "details": {
         "component_problems": [],
         "covered_but_unserved_requirements": []
@@ -80,27 +83,17 @@
       "id": "D5",
       "name": "Coverage",
       "type": "deterministic",
-      "score": 0.9091,
+      "score": 1.0,
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "20/22 requirements covered; unaddressed list has 0",
+      "reason": "17/17 requirements covered; unaddressed list has 0",
       "details": {
         "dispositions": {
-          "covered": 20,
-          "deferred_sizing": 2
+          "covered": 17
         },
         "unaddressed_requirements": [],
-        "not_covered": [
-          {
-            "id": "R12",
-            "disposition": "deferred_sizing"
-          },
-          {
-            "id": "R16",
-            "disposition": "deferred_sizing"
-          }
-        ]
+        "not_covered": []
       },
       "error": ""
     },
@@ -112,28 +105,11 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "17/17 input FR/NFR found in output; 4 output requirement(s) with no input counterpart",
+      "reason": "17/17 input FR/NFR found in output; 0 output requirement(s) with no input counterpart",
       "details": {
         "expected": 17,
         "dropped": [],
-        "invented": [
-          {
-            "id": "R14",
-            "text": "Access to staff functions limited to named staff roles."
-          },
-          {
-            "id": "R16",
-            "text": "Total data volume under 20 GB and growth under 5 GB per year."
-          },
-          {
-            "id": "R19",
-            "text": "Alert when the error rate exceeds 5% over 15 minutes."
-          },
-          {
-            "id": "R22",
-            "text": "Releases deployable in under 1 hour."
-          }
-        ]
+        "invented": []
       },
       "error": ""
     },
@@ -159,9 +135,9 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "0 of 5 numbers not found in input or evidence",
+      "reason": "0 of 2 numbers not found in input or evidence",
       "details": {
-        "numbers_checked": 5,
+        "numbers_checked": 2,
         "unsupported": []
       },
       "error": ""
@@ -189,11 +165,11 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 15",
+      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 19",
       "details": {
         "duplicate_names": [],
         "similar_pairs": [],
-        "same_layer_pairs": 15
+        "same_layer_pairs": 19
       },
       "error": ""
     },
@@ -276,15 +252,19 @@
       "threshold": null,
       "passed": null,
       "gate": false,
-      "reason": "79.5s, 1 attempt(s), 17 components",
+      "reason": "70.2s, 1 attempt(s), 18 components",
       "details": {
-        "duration_seconds": 79.5,
+        "duration_seconds": 70.2,
         "attempts": 1,
         "retries_in_output": 0,
-        "components": 17,
-        "rejected_components": 27,
+        "components": 18,
+        "rejected_components": 26,
         "agent_model": "claude-sonnet-5-5",
-        "trace_id": "lb-20261130-114410-de0411"
+        "trace_id": "lb-20261203-090233-cfc099",
+        "http_status": 200,
+        "kb_version": "sha256:6713429c8b54",
+        "prompt_version": "103c65d8bd14",
+        "likely_gateway_cached": false
       },
       "error": ""
     },
@@ -292,14 +272,14 @@
       "id": "F1",
       "name": "Faithfulness",
       "type": "deepeval",
-      "score": 1.0,
+      "score": 0.9583,
       "threshold": 0.8,
       "passed": true,
       "gate": false,
-      "reason": "The score is 1.00 because the output aligns with the retrieval context with no contradictions.",
+      "reason": "The score is 0.96 because the output incorrectly presents answer ratings and staff reporting as mandatory rather than optional, but correctly states the 12-month retention period for conversation history and the 24-month period for forwarded questions.",
       "details": {
         "success": true,
-        "context_items": 18
+        "context_items": 20
       },
       "error": ""
     },
@@ -311,10 +291,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "All FRs and NFRs are mapped, with strong links for handbook, timetable and policy retrieval, page or section citations, unsupported-answer refusal, and contextual email escalation. Some links overclaim: user actors do not implement authentication or reporting, session memory does not establish peak throughput, and generic hosting and governance do not establish the latency, recovery, or telemetry retention targets. Throughput and storage growth are explicitly deferred but lack a sizing plan. The output also rejects document processing on the mistaken premise that formats are unknown, although PDF, Word, and spreadsheets are specified.",
+      "reason": "All 17 FRs and NFRs are mapped. The RAG, guardrails, Moodle identity, and escalation components credibly support cited answers, refusals, sign-in, and context handoff. But several links overstate coverage: user actors do not implement authentication or reporting, and document storage plus reindexing does not establish staff controls or one-hour updates for the specified PDF, Word, and spreadsheet files. Generic hosting, backup, and governance components do not show how the availability and recovery targets, five-second p95, australiaeast-only storage, or 90-day telemetry retention will be met. Questions about staff roles and timetable refresh are useful, but other gaps are marked covered without explanation.",
       "details": {
         "success": true,
-        "context_items": 18
+        "context_items": 20
       },
       "error": ""
     },
@@ -322,14 +302,14 @@
       "id": "J2",
       "name": "NFR Alignment",
       "type": "deepeval",
-      "score": 0.6,
+      "score": 0.7,
       "threshold": 0.7,
-      "passed": false,
+      "passed": true,
       "gate": false,
-      "reason": "The output preserves the numeric targets and maps TLS, encryption at rest, staff RBAC, retention deletion, and the 80% budget alert to relevant components. But the generic BOM does not show how the Azure australiaeast deployment achieves 99.5% availability, 24-hour RPO, 8-hour RTO, 5-second p95 latency, or the $1,500 monthly cap. It defers sizing for 20 concurrent users, 4 requests per second, and data growth, and does not establish in-region storage for logs, indexes, and backups or specify 90-day telemetry retention.",
+      "reason": "The BOM preserves the input’s numeric targets and maps encryption, named staff roles, retention and deletion, monitoring, and budget alerts to plausible components. However, generic hosting and backup entries do not show how 99.5% availability, a 24-hour RPO, or an 8-hour RTO would be met. There is no sizing rationale for 5-second p95 latency at 20 concurrent users and 4 requests per second, no cost estimate against the $1,500 monthly ceiling, and no clear enforcement of australiaeast-only storage or its volume limits. Regional model inference is explicitly flagged for clarification.",
       "details": {
-        "success": false,
-        "context_items": 18
+        "success": true,
+        "context_items": 20
       },
       "error": ""
     },
@@ -341,10 +321,10 @@
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "The BOM avoids multi-region deployment and heavy scaling for a T1 college with 50 staff and 2,000 students. Basic backup and recovery and observability are justified by the stated requirements. However, the data lake/warehouse, dedicated HITL gateway, and separate session-memory layer are heavier than needed for under 20 GB and 20 concurrent users. The output also defers sizing despite an explicit peak of 4 requests per second and does not specify lean Azure services for the single australiaeast Prod deployment.",
+      "reason": "For a T1 college with 50 employees, 2,000 students and only 20 concurrent users, the core RAG stack fits a single Azure Prod deployment in australiaeast. The response avoids multi-region infrastructure, and monitoring and backups are justified by explicit requirements. However, a data lake or warehouse for under 20 GB, MCP connectors and a dedicated human-escalation gateway for a simple email handoff, and private networking add complexity without a clear need at this scale.",
       "details": {
         "success": false,
-        "context_items": 18
+        "context_items": 20
       },
       "error": ""
     },
@@ -352,14 +332,14 @@
       "id": "J4",
       "name": "Justification Quality",
       "type": "deepeval",
-      "score": 0.8,
+      "score": 0.7,
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "Most justifications tie components to concrete college needs, including page or section citations, one-hour document updates, email escalation with conversation context, distinct retention periods, and the 80% budget alert. The GCP references support logical roles but do not validate deployment on Azure in australiaeast for Prod only. Some justifications restate the purpose or rely on generic claims that every agentic solution needs orchestration or a runtime. The rejection rationales also contradict the stated PDF, Word, and spreadsheet ingestion formats and overlook the Moodle login API and email integration.",
+      "reason": "Most justifications are grounded in the college’s needs and consistent with file 04: the RAG pipeline supports page or section citations and timely document updates, the HITL gateway passes unanswered questions with context, and the database supports distinct 12- and 24-month retention periods. Some entries merely restate requirements, and the deployment rationale omits the Azure australiaeast, Prod-only constraints. Identity & Delegation does not explain how Moodle login relates to file 04’s workload identity and token delegation role, and Perimeter & Threat Posture conflates threat monitoring with the chatbot’s error-rate alert. Rejecting Document Processing as unstated also overlooks the explicit PDF, Word, and spreadsheet ingestion requirement.",
       "details": {
         "success": true,
-        "context_items": 18
+        "context_items": 20
       },
       "error": ""
     },
@@ -367,75 +347,28 @@
       "id": "J5",
       "name": "Component Selection Quality",
       "type": "deepeval",
-      "score": 0.6,
+      "score": 0.7,
       "threshold": 0.7,
-      "passed": false,
+      "passed": true,
       "gate": false,
-      "reason": "The selection covers core RAG, identity, secrets, data protection, alerting, retention, cost controls, and recovery at a logical level. The retrieval context confirms the component names but supplies only GCP mappings, so deployment and data residency in Azure australiaeast remain unverified. Rejecting Document Processing because formats are unknown contradicts the explicit PDF, Word, and spreadsheet requirement, and the HITL gateway triggers escalation without identifying an email delivery mechanism. A separate session store and broad lake/warehouse layer are not justified for a 20-concurrent-user, under-20-GB deployment.",
+      "reason": "File 04 supports the core RAG, model, orchestration and governance selections. The response covers cited answers, Moodle identity, staff roles, encryption, retention, budget alerts and backup/recovery. Most exclusions are reasonable for this small Azure australiaeast Prod deployment, but rejecting Document Processing contradicts D-2’s explicit PDF, Word and spreadsheet ingestion requirement. HITL and MCP describe the handoff and tool interface without identifying an email delivery capability, and generic Security & Governance leaves 90-day telemetry and error alerting underspecified. MCP, private connectivity and a warehouse are not clearly justified over simpler integrations, TLS and file storage for a workload under 20 GB.",
       "details": {
-        "success": false,
-        "context_items": 18
-      },
-      "error": ""
-    },
-    {
-      "id": "V1",
-      "name": "Outcome gate",
-      "type": "deepeval",
-      "score": 0.0,
-      "threshold": 0.7,
-      "passed": false,
-      "gate": false,
-      "reason": "Outcome gate [DAG] scored 0.0 because both checks returned False: the output was NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, and some clarification questions repeated information already in the input—D-2 specified the file formats, and FR-7 required staff to upload timetables. The traversal therefore ended at VerdictNode: False.",
-      "details": {
-        "success": false
+        "success": true,
+        "context_items": 20
       },
       "error": ""
     }
   ],
-  "composite": 0.7565,
+  "composite": 0.842,
   "grade": "B",
   "hard_fail": [],
   "group_scores": {
-    "D": 0.9299,
-    "F": 1.0,
-    "J": 0.66,
-    "V": 0.0
+    "D": 0.9375,
+    "F": 0.9583,
+    "J": 0.68
   },
   "missing_groups": [],
   "components": [
-    {
-      "id": "external-users",
-      "name": "External Users",
-      "layer": "User",
-      "satisfies": [
-        "R8",
-        "R9"
-      ]
-    },
-    {
-      "id": "enterprise-users",
-      "name": "Enterprise Users",
-      "layer": "User",
-      "satisfies": [
-        "R7",
-        "R9",
-        "R14"
-      ]
-    },
-    {
-      "id": "co-pilot-chat",
-      "name": "Co-pilot Chat",
-      "layer": "Channels",
-      "satisfies": [
-        "R1",
-        "R2",
-        "R3",
-        "R4",
-        "R5",
-        "R9"
-      ]
-    },
     {
       "id": "agent-orchestration",
       "name": "Agent Orchestration",
@@ -444,8 +377,9 @@
         "R1",
         "R2",
         "R3",
+        "R4",
         "R5",
-        "R21"
+        "R6"
       ]
     },
     {
@@ -456,8 +390,132 @@
         "R1",
         "R2",
         "R3",
+        "R4"
+      ]
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "layer": "Deployment Layer",
+      "satisfies": [
+        "R10",
+        "R11",
+        "R13",
+        "R17"
+      ]
+    },
+    {
+      "id": "vector-db-rag-pipeline",
+      "name": "Vector DB / RAG Pipeline",
+      "layer": "Knowledge & Memory",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R3",
         "R4",
-        "R11"
+        "R5",
+        "R7"
+      ]
+    },
+    {
+      "id": "data-lake-warehouse",
+      "name": "Data Lake / Warehouse",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R7",
+        "R13"
+      ]
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R6",
+        "R9",
+        "R16",
+        "R13"
+      ]
+    },
+    {
+      "id": "co-pilot-chat",
+      "name": "Co-pilot Chat",
+      "layer": "Channels",
+      "satisfies": [
+        "R1",
+        "R9"
+      ]
+    },
+    {
+      "id": "external-users",
+      "name": "External Users",
+      "layer": "Users",
+      "satisfies": [
+        "R1",
+        "R8"
+      ]
+    },
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "layer": "Users",
+      "satisfies": [
+        "R6",
+        "R7",
+        "R9"
+      ]
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R8"
+      ]
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R12"
+      ]
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R12",
+        "R13"
+      ]
+    },
+    {
+      "id": "perimeter-threat-posture",
+      "name": "Perimeter & Threat Posture",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R12",
+        "R15"
+      ]
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R10",
+        "R14",
+        "R16"
+      ]
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R12",
+        "R15"
       ]
     },
     {
@@ -479,117 +537,23 @@
       ]
     },
     {
-      "id": "short-term-session-memory",
-      "name": "Short-Term Session Memory",
-      "layer": "Knowledge & Memory",
+      "id": "model-tool-connectors-mcp",
+      "name": "Model-Tool Connectors (MCP)",
+      "layer": "Tool & Integration",
       "satisfies": [
-        "R6",
-        "R12"
-      ]
-    },
-    {
-      "id": "vector-db-rag-pipeline",
-      "name": "Vector DB / RAG Pipeline",
-      "layer": "Knowledge & Memory",
-      "satisfies": [
-        "R1",
-        "R2",
-        "R3",
-        "R4",
-        "R7",
-        "R11"
-      ]
-    },
-    {
-      "id": "data-lake-warehouse",
-      "name": "Data Lake / Warehouse",
-      "layer": "Enterprise Data & Systems",
-      "satisfies": [
-        "R7",
-        "R15",
-        "R16"
-      ]
-    },
-    {
-      "id": "rdbms-no-sql",
-      "name": "RDBMS / No-SQL",
-      "layer": "Enterprise Data & Systems",
-      "satisfies": [
-        "R6",
-        "R9",
-        "R15",
-        "R16",
-        "R20"
-      ]
-    },
-    {
-      "id": "identity-delegation",
-      "name": "Identity & Delegation",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R8"
-      ]
-    },
-    {
-      "id": "access-model-registry",
-      "name": "Access & Model Registry",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R14"
-      ]
-    },
-    {
-      "id": "data-secrets-privacy",
-      "name": "Data, Secrets & Privacy",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R13",
-        "R14"
-      ]
-    },
-    {
-      "id": "security-governance",
-      "name": "Security & Governance",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R13",
-        "R18",
-        "R19"
-      ]
-    },
-    {
-      "id": "finops-data-lifecycle",
-      "name": "FinOps & Data Lifecycle",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R10",
-        "R17",
-        "R20"
-      ]
-    },
-    {
-      "id": "deployment-layer",
-      "name": "Deployment Layer",
-      "layer": "Deployment Layer",
-      "satisfies": [
-        "R10",
-        "R11",
-        "R12",
-        "R15",
-        "R21",
-        "R22"
+        "R6"
       ]
     }
   ],
   "needs_info": [
-    "R9 is ambiguous (The content, format and frequency of the ratings report are not stated.): Let students rate each answer as helpful or not helpful and give staff a report of the ratings.. What exactly is required?",
-    "R14 is ambiguous (The staff roles are not named or listed.): Access to staff functions limited to named staff roles.. What exactly is required?",
-    "R21 is ambiguous (Which configuration items must be changeable without code is not specified.): Maintainable by a team of no more than 2 staff, with configuration changes and document updates made without code changes.. What exactly is required?",
-    "Where do students access the chatbot (embedded in the learning platform, standalone web page, other)?",
-    "Which sign-in standard does the college login offer for federation (for example SAML or OIDC)?",
-    "Which named staff roles may upload documents, view reports and receive forwarded questions?",
-    "Which mailbox or distribution list receives forwarded questions, and is an existing mail service available for sending?",
-    "In what file formats are handbooks, timetables and policies supplied, and are timetables uploaded as documents or read from a timetable system?",
-    "What should the ratings report contain, in what format and how often is it needed?"
+    "R2 is ambiguous (The source and refresh pattern of the current timetables is not stated (document files or a live system).): Answer student questions about class schedules using the current timetables.. What exactly is required?",
+    "R12 is ambiguous (The named staff roles are not listed.): All traffic encrypted in transit with TLS 1.2 or higher and all stored data encrypted at rest, with access to staff functions limited to named staff roles.. What exactly is required?",
+    "Which sign-in method does the college Moodle offer for authenticating students (for example single sign-on protocol), and does it also carry roles for staff?",
+    "Which named staff roles may upload documents, view the ratings report and receive forwarded questions?",
+    "Are the current timetables provided as uploaded documents or must they be read from a live timetable system, and how often do they change?",
+    "Is the chatbot embedded in Moodle or a standalone web page, and is a mobile channel needed?",
+    "What is the support staff mailbox or distribution list for forwarded questions, and what mail service is available to send from?",
+    "Can the language model inference run inside the required region so that student data never leaves it?",
+    "Which document formats are used for handbooks, timetables and policies, and do any need text extraction or scanning?"
   ]
 }

@@ -1,7 +1,7 @@
 {
   "case_id": "case_25",
   "input_file": "case_25_T6_healthcare.jsonld",
-  "output_file": "output_sample/output_25.json",
+  "output_file": "output_sample/case_25_T6_healthcare/output_25.json",
   "tier": "T6",
   "industry": "healthcare",
   "title": "Clinician knowledge assistant for a health system",
@@ -10,10 +10,13 @@
   "judge": {
     "provider": "openai",
     "model": "gpt-6.2-sol",
-    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+    "endpoint": "https://api.servicesessentials.ibm.com/v1",
+    "temperature_requested": 0,
+    "temperature_effective": "provider default (gateway rejects temperature while reasoning is active)",
+    "reasoning_effort": "high"
   },
   "agent_model": "claude-sonnet-5-5",
-  "evaluated_at": "2026-12-01T06:59:21+00:00",
+  "evaluated_at": "2026-12-03T09:41:23+00:00",
   "partial": false,
   "metrics": [
     {
@@ -69,7 +72,7 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "20/20 components linked to valid requirements; 30/30 covered requirements have a component",
+      "reason": "20/20 components linked to valid requirements; 31/31 covered requirements have a component",
       "details": {
         "component_problems": [],
         "covered_but_unserved_requirements": []
@@ -80,28 +83,18 @@
       "id": "D5",
       "name": "Coverage",
       "type": "deterministic",
-      "score": 0.9091,
+      "score": 0.9394,
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "30/33 requirements covered; unaddressed list has 1",
+      "reason": "31/33 requirements covered; unaddressed list has 0",
       "details": {
         "dispositions": {
-          "covered": 30,
-          "unaddressed": 1,
+          "covered": 31,
           "deferred_sizing": 2
         },
-        "unaddressed_requirements": [
-          {
-            "id": "R16",
-            "reason": "No allowed component covers integration with the EHR launch mechanism, it is an integration constraint that no patient identifier is passed."
-          }
-        ],
+        "unaddressed_requirements": [],
         "not_covered": [
-          {
-            "id": "R16",
-            "disposition": "unaddressed"
-          },
           {
             "id": "R23",
             "disposition": "deferred_sizing"
@@ -152,9 +145,9 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "0 of 4 numbers not found in input or evidence",
+      "reason": "0 of 7 numbers not found in input or evidence",
       "details": {
-        "numbers_checked": 4,
+        "numbers_checked": 7,
         "unsupported": []
       },
       "error": ""
@@ -167,7 +160,7 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "4/4 dependency items closed",
+      "reason": "6/6 dependency items closed",
       "details": {
         "blocking": [],
         "recommended_but_missing": []
@@ -182,11 +175,11 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 27",
+      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 23",
       "details": {
         "duplicate_names": [],
         "similar_pairs": [],
-        "same_layer_pairs": 27
+        "same_layer_pairs": 23
       },
       "error": ""
     },
@@ -269,15 +262,19 @@
       "threshold": null,
       "passed": null,
       "gate": false,
-      "reason": "88.5s, 1 attempt(s), 20 components",
+      "reason": "85.4s, 1 attempt(s), 20 components",
       "details": {
-        "duration_seconds": 88.5,
+        "duration_seconds": 85.4,
         "attempts": 1,
         "retries_in_output": 0,
         "components": 20,
         "rejected_components": 24,
         "agent_model": "claude-sonnet-5-5",
-        "trace_id": "lb-20261130-123151-064945"
+        "trace_id": "lb-20261203-090932-949394",
+        "http_status": 200,
+        "kb_version": "sha256:6713429c8b54",
+        "prompt_version": "103c65d8bd14",
+        "likely_gateway_cached": false
       },
       "error": ""
     },
@@ -289,10 +286,10 @@
       "threshold": 0.8,
       "passed": true,
       "gate": false,
-      "reason": "The score is 1.00 because the output aligns with the retrieval context with no contradictions.",
+      "reason": "The score is 1.00 because the actual output aligns with the retrieval context and contains no contradictions.",
       "details": {
         "success": true,
-        "context_items": 21
+        "context_items": 10
       },
       "error": ""
     },
@@ -304,10 +301,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "All 20 FRs and 13 NFRs are mapped, with fitting links for grounded retrieval, citation metadata, no-answer fallback, role-filtered retrieval, and ingestion. Some links overclaim: Enterprise Users does not implement SSO, storing version metadata does not display publication dates or superseded status, and generic deployment and governance components do not establish the latency, DR, or HIPAA controls claimed. The 5,000-RPS and 100-TB targets are explicitly deferred, but Epic launch is left unaddressed despite the specified context-free link, and the cost clarification overlooks the five listed environments.",
+      "reason": "All 20 FRs and 13 NFRs are mapped. The RAG pipeline, guardrails, SSO and privacy controls fit source grounding, unsupported-answer refusal, role-filtered retrieval and pre-model redaction. Some links overclaim: Enterprise Users does not authenticate clinicians, drug-only routing does not show a dose table, and generic deployment and governance components do not substantiate the latency, DR or HIPAA obligations. The 5,000 RPS and 100 TB targets are explicitly deferred without focused sizing questions. The cost clarification also asks which environments exist despite Dev, SIT, UAT, Prod and DR being specified for the Azure eastus deployment.",
       "details": {
         "success": true,
-        "context_items": 21
+        "context_items": 10
       },
       "error": ""
     },
@@ -319,10 +316,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "The BOM maps every requested NFR category to a component and preserves the input’s numeric targets. It gives concrete rationale for health-system-controlled keys, MFA, US-only processing, and automatic deletion after 7 years for audits and 90 days for transcripts. However, the generic deployment and DR entries do not explain how to reach 99.95% endpoint availability, 3/8-second p95 latency, or 5-minute RPO and 15-minute RTO. Sizing for 5,000 requests per second and 100 TB is deferred; HIPAA controls and cost enforcement are thin, and the output asks which environments exist even though all five are listed.",
+      "reason": "The BOM maps each target to a component and preserves the input numbers, with concrete support for MFA, customer-controlled keys, US-only inference, and 7-year audit and 90-day transcript retention. However, generic deployment and FinOps entries do not show how Azure eastus will meet 99.95% availability, 3/8-second p95 latency, 5-minute RPO and 15-minute RTO, or the cost caps. Sizing for 5,000 requests per second and 100 TB is explicitly deferred, HIPAA agreements and review processes are not addressed, and the cost question overlooks the five specified environments.",
       "details": {
         "success": true,
-        "context_items": 21
+        "context_items": 10
       },
       "error": ""
     },
@@ -330,14 +327,14 @@
       "id": "J3",
       "name": "Scale Appropriateness",
       "type": "deepeval",
-      "score": 0.6,
+      "score": 0.7,
       "threshold": 0.7,
-      "passed": false,
+      "passed": true,
       "gate": false,
-      "reason": "For a T6 Azure deployment with 100,000 employees and 100,000 end users, the BOM appropriately includes autoscaling, second-US-region DR, backups, and centralized observability. However, it treats 99.95% availability and the 5-minute RPO/15-minute RTO as covered without specifying zone redundancy, replication, or failover components. It also defers sizing for 20,000 concurrent users, 5,000 requests per second, and 100 TB, leaving the BOM too generic to demonstrate T6 readiness.",
+      "reason": "The component set is broadly appropriate for a T6 health system with 100,000 employees and 100,000 end users: it includes autoscaling, second-US-region DR, backups, telemetry and alerting. However, it leaves high availability and failover to a generic deployment layer, defers sizing for 20,000 concurrent users, 5,000 requests per second and 100 TB, and asks which environments exist despite all five being specified.",
       "details": {
-        "success": false,
-        "context_items": 21
+        "success": true,
+        "context_items": 10
       },
       "error": ""
     },
@@ -349,10 +346,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "Most justifications tie components to concrete clinical requirements, including drug-only retrieval with dose-table citations, role and specialty filters, and separate 7-year audit and 90-day transcript retention. Some merely repeat the purpose, notably session memory’s 10-turn window, while deployment omits Azure eastus and the 5,000-RPS peak. The GCP references support logical component roles, not Azure residency or performance claims. The output also asks for information already supplied: Epic’s context-free launch link and the five named environments.",
+      "reason": "Most justifications connect the file 04 roles to concrete clinical requirements, including drug-only routing for dosing and interactions, 4-hour protocol indexing versus 24-hour guideline and drug updates, and patient-identifier redaction before storage or inference. Some largely restate their purpose, notably Enterprise Users and Generative AI Model. Others blur component responsibilities by tying short-term session memory to transcript retention or perimeter monitoring to application telemetry. The Deployment Layer cites U.S. disaster recovery but omits the binding Azure eastus and Dev/SIT/UAT/Prod/DR requirements.",
       "details": {
         "success": true,
-        "context_items": 21
+        "context_items": 10
       },
       "error": ""
     },
@@ -360,47 +357,32 @@
       "id": "J5",
       "name": "Component Selection Quality",
       "type": "deepeval",
-      "score": 0.6,
+      "score": 0.8,
       "threshold": 0.7,
-      "passed": false,
+      "passed": true,
       "gate": false,
-      "reason": "The set covers the main RAG, SSO/MFA, role-filtered retrieval, redaction, customer-controlled keys, retention, and DR capabilities. Retrieval confirms the logical components, but only with GCP mappings, so Azure eastus and US-only model deployment remain unverified. The output leaves Epic launch unaddressed despite the specified context-free link, asks for environments already listed, and omits the security-event stream. It claims monitoring and recovery coverage without explaining one-minute alerting or the 5-minute RPO and 15-minute RTO. Most rejections are reasonable, but the API gateway rationale addresses tool registration rather than ingress at 5,000 requests per second, and overlapping security selections weaken leanness.",
+      "reason": "File 04 confirms the core selections for clinician SSO, role-filtered RAG, identifier redaction, customer-controlled keys, US-only model access, retention, and second-region backup and recovery. Most exclusions are justified, but BPM supports the ingestion and librarian workflows without a demonstrated need for RPA. Threat monitoring and model telemetry do not fully account for end-to-end tracing, centralized logs, one-minute operational alerts, or the security event stream. The NEEDS_INFO questions also reopen facts already supplied: Dev, SIT, UAT, Prod, and DR are named, and the source feeds, APIs, and approval event are described.",
       "details": {
-        "success": false,
-        "context_items": 21
-      },
-      "error": ""
-    },
-    {
-      "id": "V1",
-      "name": "Outcome gate",
-      "type": "deepeval",
-      "score": 0.0,
-      "threshold": 0.7,
-      "passed": false,
-      "gate": false,
-      "reason": "Outcome gate [DAG] scored 0.0 because both judgment nodes returned False: the status was NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, and some clarification questions treated details already in the input as missing, including the context-free Epic launch, source delivery methods, and all five environments. The final VerdictNode therefore returned False.",
-      "details": {
-        "success": false
+        "success": true,
+        "context_items": 10
       },
       "error": ""
     }
   ],
-  "composite": 0.7635,
-  "grade": "B",
+  "composite": 0.8726,
+  "grade": "A",
   "hard_fail": [],
   "group_scores": {
-    "D": 0.9299,
+    "D": 0.9324,
     "F": 1.0,
-    "J": 0.68,
-    "V": 0.0
+    "J": 0.74
   },
   "missing_groups": [],
   "components": [
     {
       "id": "enterprise-users",
       "name": "Enterprise Users",
-      "layer": "User",
+      "layer": "Users",
       "satisfies": [
         "R1",
         "R12",
@@ -413,10 +395,38 @@
       "layer": "Channels",
       "satisfies": [
         "R1",
-        "R10",
         "R14",
+        "R16"
+      ]
+    },
+    {
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "layer": "Channels",
+      "satisfies": [
+        "R9",
+        "R10",
         "R15",
+        "R17",
         "R19"
+      ]
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R12",
+        "R26"
+      ]
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R13",
+        "R26"
       ]
     },
     {
@@ -436,22 +446,29 @@
       "layer": "AI Model",
       "satisfies": [
         "R1",
-        "R2"
+        "R33"
       ]
     },
     {
-      "id": "vector-db-rag-pipeline",
-      "name": "Vector DB / RAG Pipeline",
-      "layer": "Knowledge & Memory",
+      "id": "foundation-model-gateway",
+      "name": "Foundation Model Gateway",
+      "layer": "AI Model",
       "satisfies": [
-        "R1",
+        "R5",
+        "R22",
+        "R28",
+        "R31",
+        "R32"
+      ]
+    },
+    {
+      "id": "guardrail-routing",
+      "name": "Guardrail & Routing",
+      "layer": "AI Model",
+      "satisfies": [
         "R2",
         "R3",
-        "R6",
-        "R7",
-        "R8",
-        "R11",
-        "R13"
+        "R33"
       ]
     },
     {
@@ -468,101 +485,38 @@
       "name": "Short-Term Session Memory",
       "layer": "Knowledge & Memory",
       "satisfies": [
-        "R14"
+        "R14",
+        "R29"
       ]
     },
     {
-      "id": "guardrail-routing",
-      "name": "Guardrail & Routing",
-      "layer": "AI Model",
+      "id": "vector-db-rag-pipeline",
+      "name": "Vector DB / RAG Pipeline",
+      "layer": "Knowledge & Memory",
       "satisfies": [
-        "R3",
-        "R4",
+        "R1",
+        "R2",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "R10",
         "R11",
-        "R33"
-      ]
-    },
-    {
-      "id": "data-secrets-privacy",
-      "name": "Data, Secrets & Privacy",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R4",
-        "R13",
-        "R26"
-      ]
-    },
-    {
-      "id": "identity-delegation",
-      "name": "Identity & Delegation",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R12",
-        "R26"
-      ]
-    },
-    {
-      "id": "access-model-registry",
-      "name": "Access & Model Registry",
-      "layer": "Security & Governance",
-      "satisfies": [
         "R13",
         "R17",
-        "R26"
-      ]
-    },
-    {
-      "id": "perimeter-threat-posture",
-      "name": "Perimeter & Threat Posture",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R5",
-        "R26",
-        "R28"
-      ]
-    },
-    {
-      "id": "security-governance",
-      "name": "Security & Governance",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R18",
-        "R27",
-        "R31"
-      ]
-    },
-    {
-      "id": "responsible-ai-quality",
-      "name": "Responsible AI & Quality",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R15",
-        "R31",
         "R33"
       ]
     },
     {
-      "id": "finops-data-lifecycle",
-      "name": "FinOps & Data Lifecycle",
-      "layer": "Security & Governance",
+      "id": "data-lake-warehouse",
+      "name": "Data Lake / Warehouse",
+      "layer": "Enterprise Data & Systems",
       "satisfies": [
-        "R29",
-        "R30",
-        "R32"
-      ]
-    },
-    {
-      "id": "deployment-layer",
-      "name": "Deployment Layer",
-      "layer": "Deployment Layer",
-      "satisfies": [
-        "R5",
-        "R21",
-        "R22",
-        "R23",
-        "R24",
-        "R28",
-        "R30"
+        "R6",
+        "R7",
+        "R8",
+        "R10",
+        "R25"
       ]
     },
     {
@@ -579,18 +533,6 @@
       ]
     },
     {
-      "id": "data-lake-warehouse",
-      "name": "Data Lake / Warehouse",
-      "layer": "Enterprise Data & Systems",
-      "satisfies": [
-        "R6",
-        "R7",
-        "R8",
-        "R10",
-        "R25"
-      ]
-    },
-    {
       "id": "bpm-rpa",
       "name": "BPM / RPA",
       "layer": "Business Process",
@@ -598,35 +540,76 @@
         "R6",
         "R7",
         "R8",
-        "R17",
         "R20"
       ]
     },
     {
-      "id": "document-processing",
-      "name": "Document Processing",
-      "layer": "Business Process",
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R4",
+        "R26",
+        "R27"
+      ]
+    },
+    {
+      "id": "perimeter-threat-posture",
+      "name": "Perimeter & Threat Posture",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R5",
+        "R26",
+        "R28",
+        "R31"
+      ]
+    },
+    {
+      "id": "responsible-ai-quality",
+      "name": "Responsible AI & Quality",
+      "layer": "Security & Governance",
       "satisfies": [
         "R2",
-        "R6",
-        "R7",
-        "R8",
-        "R10"
+        "R18",
+        "R33"
+      ]
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R27",
+        "R29",
+        "R30",
+        "R32"
+      ]
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "layer": "Deployment Layer",
+      "satisfies": [
+        "R5",
+        "R21",
+        "R22",
+        "R23",
+        "R24",
+        "R25",
+        "R28",
+        "R30"
       ]
     }
   ],
   "needs_info": [
-    "R3 is ambiguous (The relevance threshold is not defined.): Reply that no supported answer was found, without generating clinical advice, when no source passage meets the relevance threshold.. What exactly is required?",
+    "R3 is ambiguous (The relevance threshold value and how it is measured are not given.): Reply that no supported answer was found, without generating clinical advice, when no source passage meets the relevance threshold.. What exactly is required?",
     "R13 is ambiguous (The mapping of roles and specialties to permitted sources is not given.): Restrict retrieval to the sources that the clinician's role and specialty are permitted to see.. What exactly is required?",
-    "R16 is ambiguous (The launch mechanism and the surface used inside Epic are not specified.): Let the clinician launch the assistant from within Epic without passing any patient identifier to the assistant.. What exactly is required?",
     "R24 is ambiguous (Baseline load is not quantified.): Scale automatically from baseline load to peak load within 5 minutes, keeping the error rate below 0.1% and scaling back down when load falls.. What exactly is required?",
-    "R31 is ambiguous (The alert thresholds are not defined.): Provide end-to-end tracing, centralized logs without patient identifiers, and metrics for latency, errors and token usage, with alerts raised within 1 minute of a threshold breach.. What exactly is required?",
-    "R32 is ambiguous (The set of environments is not listed.): Keep total run cost across all environments below USD 1,000,000 per month and average cost per answer below USD 0.02.. What exactly is required?",
-    "What relevance threshold decides that no supported answer exists?",
-    "How is the assistant launched from within Epic and what client surface does it run in?",
-    "Which roles and specialties may see which sources, and where is this maintained?",
-    "What formats and delivery methods do guideline, drug reference and protocol sources use?",
-    "Which environments exist besides Prod and what is the size of each?",
-    "What threshold values trigger alerts for latency, errors and token usage?"
+    "R32 is ambiguous (The number and type of environments is not stated.): Keep total run cost across all environments below USD 1,000,000 per month and average cost per answer below USD 0.02.. What exactly is required?",
+    "What relevance threshold and measure decide that no supported answer was found?",
+    "Which roles and specialties may see which source collections, and where is role data sourced?",
+    "What is the baseline load from which scaling to peak must occur?",
+    "Which environments exist besides Prod and what is the expected size of each for the cost limit?",
+    "How are publication, release and approval events delivered from guideline publishers, drug reference providers and the hospital protocol library?"
   ]
 }

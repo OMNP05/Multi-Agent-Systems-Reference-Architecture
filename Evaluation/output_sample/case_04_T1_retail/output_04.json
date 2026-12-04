@@ -1,0 +1,1535 @@
+{
+  "schema_version": "1.0",
+  "request_id": "0ea3f7b06aa440118cc0fcf2f2c7ad6d",
+  "trace_id": "lb-20261203-090134-937bd7",
+  "status": "NEEDS_INFO",
+  "versions": {
+    "module": "1.0.0",
+    "prompt": "103c65d8bd14",
+    "kb": "sha256:6713429c8b54"
+  },
+  "requirements": [
+    {
+      "id": "R1",
+      "type": "FR",
+      "category": "catalogue",
+      "text": "Customers can browse the product catalogue by category and view product pages with images, price, description and stock status.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R2",
+      "type": "FR",
+      "category": "search",
+      "text": "Customers can search the catalogue by keyword and filter results by category and price range.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R3",
+      "type": "FR",
+      "category": "cart",
+      "text": "Customers can add, change and remove items in a shopping cart, and the cart shows item totals, GST and the order total.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R4",
+      "type": "FR",
+      "category": "checkout",
+      "text": "Customers can check out as a guest or with a registered account by entering a delivery address and choosing a delivery option.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R5",
+      "type": "FR",
+      "category": "payment",
+      "text": "Customers can pay by credit or debit card at checkout, and the store shows a clear payment success or failure result.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "unaddressed"
+    },
+    {
+      "id": "R6",
+      "type": "FR",
+      "category": "identity",
+      "text": "Customers can create an account, sign in, reset their password and view their past orders.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R7",
+      "type": "FR",
+      "category": "order tracking",
+      "text": "Customers can track the status of an order (received, packed, shipped, delivered) and receive an email confirmation when the order is placed and when it ships.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R8",
+      "type": "FR",
+      "category": "integration",
+      "text": "Each confirmed order is sent automatically to the accounting system as a sales invoice with line items, GST and payment status.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R9",
+      "type": "FR",
+      "category": "administration",
+      "text": "Staff can add, edit and retire products, set prices and update stock levels through an administration area.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R10",
+      "type": "FR",
+      "category": "administration",
+      "text": "Staff can view, search and update the status of customer orders and issue full or partial refunds.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R11",
+      "type": "NFR",
+      "category": "availability",
+      "text": "The store must reach 99.5% monthly availability in Prod, measured at the public web address.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R12",
+      "type": "NFR",
+      "category": "performance",
+      "text": "The p95 page response time must be under 2 seconds for catalogue and cart pages, and under 4 seconds for checkout submission, for customers in Australia.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R13",
+      "type": "NFR",
+      "category": "scalability",
+      "text": "The store must support 300 concurrent shoppers and a peak of 20 requests per second during sale events, scaling automatically for peaks and back down afterwards.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R14",
+      "type": "NFR",
+      "category": "security",
+      "text": "All traffic must be encrypted in transit with TLS 1.2 or higher and all stored customer and order data must be encrypted at rest. Staff access must require multi-factor authentication and role-based permissions.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R15",
+      "type": "NFR",
+      "category": "compliance",
+      "text": "The store must comply with PCI-DSS. Card numbers must never be stored or processed by the store's own systems, and card entry must be handled by a PCI-DSS compliant payment provider.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R16",
+      "type": "NFR",
+      "category": "resilience",
+      "text": "Prod data must be backed up daily with an RPO of 24 hours and an RTO of 8 hours, and backups must be kept for 35 days.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R17",
+      "type": "NFR",
+      "category": "sizing",
+      "text": "Data volume must stay under 50 GB in the first year, with growth of up to 20 GB per year.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "deferred_sizing"
+    },
+    {
+      "id": "R18",
+      "type": "NFR",
+      "category": "data lifecycle",
+      "text": "Order records must be retained for 7 years and customer data must stay in Australia.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R19",
+      "type": "NFR",
+      "category": "cost",
+      "text": "Monthly running cost for Dev and Prod combined must stay under USD 1,500, and Dev must be switchable off outside working hours.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R20",
+      "type": "NFR",
+      "category": "observability",
+      "text": "The store must provide centralised logs, availability and error-rate metrics, and alerts to staff within 5 minutes of an outage.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    },
+    {
+      "id": "R21",
+      "type": "NFR",
+      "category": "delivery",
+      "text": "All deployments to Dev and Prod must be automated from version control so a small team can release a change in under 30 minutes.",
+      "ambiguous": false,
+      "ambiguity_note": "",
+      "disposition": "covered"
+    }
+  ],
+  "components": [
+    {
+      "id": "external-users",
+      "name": "External Users",
+      "layer": "Users",
+      "purpose": "Represents customers and guests who browse, buy, sign in and track orders.",
+      "justification": "The store serves public customers, both guest and registered, who use public-facing channels.",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R6",
+        "R7"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:17",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "1. Users",
+          "quote": "| External Users | Customer, Suppliers, Others |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "layer": "Users",
+      "purpose": "Represents internal store staff who manage products, stock, orders and refunds.",
+      "justification": "Staff use an administration area to maintain the catalogue and handle customer orders.",
+      "satisfies": [
+        "R9",
+        "R10"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:18",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "1. Users",
+          "quote": "| Enterprise Users | Marketing, Finance, HR |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Staff access needs multi-factor authentication and role-based permissions"
+      ],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "it-users",
+      "name": "IT Users",
+      "layer": "Users",
+      "purpose": "Represents the small team that deploys, operates and monitors the store.",
+      "justification": "A small team must release changes through automated deployments and respond to outage alerts.",
+      "satisfies": [
+        "R20",
+        "R21"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:19",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "1. Users",
+          "quote": "| IT Users | Engineers, Supports, Others |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "layer": "Channels",
+      "purpose": "Provides the web storefront and the staff administration area.",
+      "justification": "All customer and staff interactions described are web based and measured at a public web address.",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R6",
+        "R9",
+        "R10",
+        "R11",
+        "R12"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:63",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "2. Channels",
+          "quote": "| Web Browsers | Channel | — |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Page response targets apply to customers in Australia"
+      ],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "layer": "Business Process - Workflows & Applications",
+      "purpose": "Runs the order lifecycle (received, packed, shipped, delivered), triggers email notifications and sends each confirmed order to the accounting system.",
+      "justification": "Order status changes, notifications and automatic invoice posting are multi-step automated processes.",
+      "satisfies": [
+        "R7",
+        "R8",
+        "R10"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:95",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "3. Business Process – Workflows & Applications",
+          "quote": "| BPM | Process | — |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Email delivery has no matching allowed component; assumed triggered from the process engine"
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "warn",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "erp-crm-itsm",
+      "name": "ERP / CRM / ITSM",
+      "layer": "Enterprise Data & Systems",
+      "purpose": "Represents the accounting system that receives each confirmed order as a sales invoice.",
+      "justification": "Orders must be written to an external system of record with line items, GST and payment status.",
+      "satisfies": [
+        "R8"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:260",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "8. Enterprise Data & Systems",
+          "quote": "| ERP / CRM / ITSM | Applications | — |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Interface of the accounting system is not stated"
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "layer": "Enterprise Data & Systems",
+      "purpose": "Stores catalogue, prices, stock, carts, customer accounts, orders and refunds, and serves keyword search and filters.",
+      "justification": "The store needs transactional structured data for products, orders and stock, kept in Australia and within the stated volume.",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R6",
+        "R7",
+        "R9",
+        "R10",
+        "R17",
+        "R18"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:256",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "8. Enterprise Data & Systems",
+          "quote": "| RDBMS (Structured) | Structured | — |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Keyword search is assumed served from the same data store; no separate search component in the allowed list"
+      ],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "layer": "Security & Governance",
+      "purpose": "Authenticates customers and staff, including account sign-in, password reset and multi-factor authentication for staff.",
+      "justification": "Registered accounts and staff access need authentication, and staff access must require multi-factor authentication.",
+      "satisfies": [
+        "R6",
+        "R14"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:315",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "Security components",
+          "quote": "| Identity & Delegation | Engagement & Multi-Agent | Agent Workload Identity & Token Delegation (OAuth OBO / SPIFFE) |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Reference component is worded for agent workloads; used here for human identity"
+      ],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "layer": "Security & Governance",
+      "purpose": "Enforces role-based permissions so staff only perform actions their role allows.",
+      "justification": "Staff need role-based permissions for product, order and refund administration.",
+      "satisfies": [
+        "R9",
+        "R10",
+        "R14"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:336",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "Governance components",
+          "quote": "| Access & Model Registry | Users & AI Model | RBAC/ABAC |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Only the RBAC aspect is needed; no model registry"
+      ],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "layer": "Security & Governance",
+      "purpose": "Manages encryption keys and secrets and protects sensitive data such as card data and personal data.",
+      "justification": "Customer and order data must be encrypted at rest and card numbers must never reach the store's own systems.",
+      "satisfies": [
+        "R14",
+        "R15"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:323",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "Security components",
+          "quote": "| Data, Secrets & Privacy | Knowledge & Enterprise Data | HSM Key Vault & Ephemeral Secret Brokerage |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Card entry itself is handled by an external payment provider"
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "perimeter-threat-posture",
+      "name": "Perimeter & Threat Posture",
+      "layer": "Security & Governance",
+      "purpose": "Secures network traffic with encryption in transit and private connectivity, and monitors for threats and outages with alerting.",
+      "justification": "All traffic must use TLS and staff must be alerted within 5 minutes of an outage.",
+      "satisfies": [
+        "R14",
+        "R20"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:324",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "Security components",
+          "quote": "| Perimeter & Threat Posture | Deployment Infra | Zero-Trust Network & Private Endpoints |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Centralised logs and availability and error-rate metrics assumed delivered with this monitoring"
+      ],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "layer": "Security & Governance",
+      "purpose": "Provides daily backup and recovery, retention of order records and cost control.",
+      "justification": "Backups with stated RPO and RTO, 7-year order retention and a monthly cost cap are required.",
+      "satisfies": [
+        "R16",
+        "R18",
+        "R19"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:346",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "Governance components",
+          "quote": "| FinOps & Data Lifecycle | Data & Infra | Backup/Recovery |"
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Backups kept 35 days; order records kept 7 years"
+      ],
+      "validation_status": "VALIDATED",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "layer": "Deployment Layer",
+      "purpose": "Hosts the storefront, administration area and supporting services, scaling automatically for sale peaks and back down afterwards.",
+      "justification": "The store must meet availability and response targets, scale to its stated peak load and be deployed by automation to Dev and Prod.",
+      "satisfies": [
+        "R11",
+        "R12",
+        "R13",
+        "R18",
+        "R19",
+        "R21"
+      ],
+      "required_by": [],
+      "evidence": [
+        {
+          "id": "04:283",
+          "source": "04_L3_Logical_Component_Reference.md",
+          "section": "9. Deployment Layer",
+          "quote": "*Purpose:* Host and run the platform across cloud and on-premise environments with Kubernetes, serverless and hybrid deployment options."
+        }
+      ],
+      "depends_on": [],
+      "constraints_assumptions": [
+        "Hosting must keep customer data in Australia",
+        "Dev must be switchable off outside working hours",
+        "Deployments automated from version control"
+      ],
+      "validation_status": "NEEDS_HUMAN_REVIEW",
+      "guardrail_results": {
+        "G1": "pass",
+        "G2": "pass",
+        "G3": "pass",
+        "G4": "pass",
+        "G5": "pass",
+        "G6": "pass",
+        "G7": "pass",
+        "G8": "pass",
+        "G9": "pass",
+        "G10": "pass",
+        "G11": "pass",
+        "G12": "pass",
+        "G13": "pass",
+        "G14": "pass",
+        "G15": "pass"
+      }
+    }
+  ],
+  "rejected_components": [
+    {
+      "id": "agent-orchestration",
+      "name": "Agent Orchestration",
+      "reason": "No requirement asks for autonomous agents; the store is a conventional web application.",
+      "detail": ""
+    },
+    {
+      "id": "generative-ai-model",
+      "name": "Generative AI Model",
+      "reason": "No requirement needs generative AI.",
+      "detail": ""
+    },
+    {
+      "id": "mobile-applications",
+      "name": "Mobile Applications",
+      "reason": "Only web access is stated; no mobile app is required.",
+      "detail": ""
+    },
+    {
+      "id": "voice-interaction",
+      "name": "Voice Interaction",
+      "reason": "No voice channel is required.",
+      "detail": ""
+    },
+    {
+      "id": "co-pilot-chat",
+      "name": "Co-pilot Chat",
+      "reason": "No conversational assistant is required.",
+      "detail": ""
+    },
+    {
+      "id": "finance-transformation",
+      "name": "Finance Transformation",
+      "reason": "Accounting is an integration target, not a finance transformation process.",
+      "detail": ""
+    },
+    {
+      "id": "document-processing",
+      "name": "Document Processing",
+      "reason": "No document handling is required.",
+      "detail": ""
+    },
+    {
+      "id": "hr-talent",
+      "name": "HR & Talent",
+      "reason": "No HR process is required.",
+      "detail": ""
+    },
+    {
+      "id": "vector-db-rag-pipeline",
+      "name": "Vector DB / RAG Pipeline",
+      "reason": "Search is keyword and filter based, not semantic retrieval.",
+      "detail": ""
+    },
+    {
+      "id": "knowledge-graph-vector-db",
+      "name": "Knowledge Graph / Vector DB",
+      "reason": "No graph or vector data is needed.",
+      "detail": ""
+    },
+    {
+      "id": "data-lake-warehouse",
+      "name": "Data Lake / Warehouse",
+      "reason": "Data volume is small and no analytics requirement is stated.",
+      "detail": ""
+    },
+    {
+      "id": "foundation-model-gateway",
+      "name": "Foundation Model Gateway",
+      "reason": "No models are used.",
+      "detail": ""
+    },
+    {
+      "id": "guardrail-routing",
+      "name": "Guardrail & Routing",
+      "reason": "No model access to govern.",
+      "detail": ""
+    },
+    {
+      "id": "adversarial-ai-model-defense",
+      "name": "Adversarial AI & Model Defense",
+      "reason": "No AI models are involved.",
+      "detail": ""
+    },
+    {
+      "id": "responsible-ai-quality",
+      "name": "Responsible AI & Quality",
+      "reason": "No AI decisions are made.",
+      "detail": ""
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "reason": "Needed concerns are covered by the specific security and governance groups selected.",
+      "detail": ""
+    },
+    {
+      "id": "tool-runtime-sandboxing",
+      "name": "Tool & Runtime Sandboxing",
+      "reason": "No agent-generated code is executed.",
+      "detail": ""
+    },
+    {
+      "id": "code-execution-sandbox",
+      "name": "Code Execution Sandbox",
+      "reason": "No code execution requirement.",
+      "detail": ""
+    },
+    {
+      "id": "model-tool-connectors-mcp",
+      "name": "Model-Tool Connectors (MCP)",
+      "reason": "No agent tools are needed.",
+      "detail": ""
+    },
+    {
+      "id": "a2a-protocol",
+      "name": "A2A Protocol",
+      "reason": "No agent-to-agent communication.",
+      "detail": ""
+    },
+    {
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "reason": "No requirement calls for a managed API gateway or tool registry.",
+      "detail": ""
+    },
+    {
+      "id": "short-term-session-memory",
+      "name": "Short-Term Session Memory",
+      "reason": "Cart state is handled by the data store; no agent session memory needed.",
+      "detail": ""
+    },
+    {
+      "id": "long-term-knowledge-memory",
+      "name": "Long-Term Knowledge Memory",
+      "reason": "No agent memory required.",
+      "detail": ""
+    },
+    {
+      "id": "context-engineering",
+      "name": "Context Engineering",
+      "reason": "No agent context is built.",
+      "detail": ""
+    },
+    {
+      "id": "reasoning-action",
+      "name": "Reasoning & Action",
+      "reason": "No agent reasoning required.",
+      "detail": ""
+    },
+    {
+      "id": "reflection",
+      "name": "Reflection",
+      "reason": "No agent reflection required.",
+      "detail": ""
+    },
+    {
+      "id": "task-decomposition-planning",
+      "name": "Task Decomposition & Planning",
+      "reason": "No agent planning required.",
+      "detail": ""
+    },
+    {
+      "id": "skill-mgmt-hitl-gateway",
+      "name": "Skill Mgmt / HITL Gateway",
+      "reason": "No agent skills or human-in-the-loop checkpoints required.",
+      "detail": ""
+    },
+    {
+      "id": "coding-agent",
+      "name": "Coding Agent",
+      "reason": "No coding agent required.",
+      "detail": ""
+    },
+    {
+      "id": "code-generation-models",
+      "name": "Code Generation Models",
+      "reason": "No code generation required.",
+      "detail": ""
+    },
+    {
+      "id": "classical-ml-model",
+      "name": "Classical ML Model",
+      "reason": "No machine learning requirement.",
+      "detail": ""
+    }
+  ],
+  "unaddressed_requirements": [
+    {
+      "id": "R5",
+      "reason": "Card payment through an external PCI-DSS compliant payment provider has no matching allowed logical component."
+    }
+  ],
+  "needs_info": [
+    {
+      "key": "payment_provider_integration",
+      "question": "Which external payment provider and hosted card-entry method will be used, and how is the result returned to the store?",
+      "requirement_ids": [
+        "R5",
+        "R15"
+      ],
+      "blocks": [
+        "Data, Secrets & Privacy"
+      ]
+    },
+    {
+      "key": "email_notification_service",
+      "question": "How will order confirmation and shipping emails be sent, and from which sender service?",
+      "requirement_ids": [
+        "R7"
+      ],
+      "blocks": [
+        "BPM / RPA"
+      ]
+    },
+    {
+      "key": "accounting_system_interface",
+      "question": "Which accounting system is used and what interface (API or file) does it offer for sales invoices?",
+      "requirement_ids": [
+        "R8"
+      ],
+      "blocks": [
+        "ERP / CRM / ITSM",
+        "BPM / RPA"
+      ]
+    },
+    {
+      "key": "dev_environment_hours",
+      "question": "What are the working hours during which Dev must be available?",
+      "requirement_ids": [
+        "R19"
+      ],
+      "blocks": [
+        "Deployment Layer"
+      ]
+    }
+  ],
+  "assumptions": [
+    {
+      "text": "The store is a conventional web application and no agentic AI capability is requested, so agent components are not selected.",
+      "needs_human_validation": true
+    }
+  ],
+  "human_review": [
+    "bpm-rpa",
+    "erp-crm-itsm",
+    "data-secrets-privacy",
+    "deployment-layer"
+  ],
+  "warnings": [
+    {
+      "guardrail": "G7",
+      "component": "BPM / RPA",
+      "message": "BPM / RPA: layer 'Business Process - Workflows & Applications' is not one of the knowledge-base layers"
+    }
+  ],
+  "errors": [],
+  "guardrail_summary": {
+    "G1 Structured output": "pass",
+    "G2 KB membership": "pass",
+    "G3 Evidence verification": "pass",
+    "G4 Evidence presence": "pass",
+    "G5 Requirement linkage": "pass",
+    "G6 Requirement id validity": "pass",
+    "G7 Layer validity": "warn",
+    "G8 Dependency closure": "pass",
+    "G9 Redundancy": "pass",
+    "G10 Unsupported specification": "pass",
+    "G11 Coverage": "pass",
+    "G12 Selection consistency": "pass",
+    "G13 Ambiguity gate": "pass",
+    "G14 Justification quality": "pass",
+    "G15 Requirement grounding": "pass"
+  },
+  "summary": {
+    "requirements": 21,
+    "covered": 19,
+    "unaddressed": 1,
+    "components": 13,
+    "rejected": 31,
+    "retries": 0
+  },
+  "catalog": [
+    {
+      "id": "a2a-protocol",
+      "name": "A2A Protocol",
+      "evidence": {
+        "id": "04:155",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "5. Tool & Integration",
+        "quote": "| A2A Protocol | Core | Core protocol |"
+      }
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "evidence": {
+        "id": "04:332",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "Governance components",
+        "quote": "| Access & Model Registry | Users & AI Model | Authorization |"
+      }
+    },
+    {
+      "id": "adversarial-ai-model-defense",
+      "name": "Adversarial AI & Model Defense",
+      "evidence": {
+        "id": "04:316",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "Security components",
+        "quote": "| Adversarial AI & Model Defense | Agentic & AI Model | Prompt Injection & Jailbreak Defense (Prompt Shields) |"
+      }
+    },
+    {
+      "id": "agent-orchestration",
+      "name": "Agent Orchestration",
+      "evidence": {
+        "id": "03:40",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Agent Orchestration | Vertex AI Agent Builder / Agent Engine |"
+      }
+    },
+    {
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "evidence": {
+        "id": "03:46",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| API Gateway / Tool Registry | Apigee / Apigee API Hub |"
+      }
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "evidence": {
+        "id": "03:38",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| BPM / RPA | Cloud Workflows / App Integration |"
+      }
+    },
+    {
+      "id": "classical-ml-model",
+      "name": "Classical ML Model",
+      "evidence": {
+        "id": "04:227",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "7. AI Model",
+        "quote": "| Classical ML Model (CV, NLP, Time Series) | Core | Core model type |"
+      }
+    },
+    {
+      "id": "co-pilot-chat",
+      "name": "Co-pilot Chat",
+      "evidence": {
+        "id": "04:66",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "2. Channels",
+        "quote": "| Co-pilot Chat | Channel | — |"
+      }
+    },
+    {
+      "id": "code-execution-sandbox",
+      "name": "Code Execution Sandbox",
+      "evidence": {
+        "id": "04:158",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "5. Tool & Integration",
+        "quote": "| Code Execution Sandbox | Integration | — |"
+      }
+    },
+    {
+      "id": "code-generation-models",
+      "name": "Code Generation Models",
+      "evidence": {
+        "id": "04:225",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "7. AI Model",
+        "quote": "| Code Generation Models | Core | Core model type |"
+      }
+    },
+    {
+      "id": "coding-agent",
+      "name": "Coding Agent",
+      "evidence": {
+        "id": "04:122",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "4. Agentic Orchestration",
+        "quote": "| Coding Agent | Coding Plane | — |"
+      }
+    },
+    {
+      "id": "context-engineering",
+      "name": "Context Engineering",
+      "evidence": {
+        "id": "04:196",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "6. Knowledge & Memory",
+        "quote": "| Context Engineering | Core | Core capability |"
+      }
+    },
+    {
+      "id": "data-lake-warehouse",
+      "name": "Data Lake / Warehouse",
+      "evidence": {
+        "id": "04:261",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "8. Enterprise Data & Systems",
+        "quote": "| Data Lake / Warehouse | Warehouse | — |"
+      }
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "evidence": {
+        "id": "04:321",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "Security components",
+        "quote": "| Data, Secrets & Privacy | Knowledge & Enterprise Data | Sensitive Data DLP & PII Masking |"
+      }
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "evidence": {
+        "id": "03:64",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Deployment Layer | GKE / Cloud Run / Distributed Cloud |"
+      }
+    },
+    {
+      "id": "document-processing",
+      "name": "Document Processing",
+      "evidence": {
+        "id": "02:66",
+        "source": "02_L3_GCP_Component_Overview.md",
+        "section": "Layer: Business Process – Workflows & Applications",
+        "quote": "| Document AI | Document Processing |"
+      }
+    },
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "evidence": {
+        "id": "04:18",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "1. Users",
+        "quote": "| Enterprise Users | Marketing, Finance, HR |"
+      }
+    },
+    {
+      "id": "erp-crm-itsm",
+      "name": "ERP / CRM / ITSM",
+      "evidence": {
+        "id": "04:260",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "8. Enterprise Data & Systems",
+        "quote": "| ERP / CRM / ITSM | Applications | — |"
+      }
+    },
+    {
+      "id": "external-users",
+      "name": "External Users",
+      "evidence": {
+        "id": "04:17",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "1. Users",
+        "quote": "| External Users | Customer, Suppliers, Others |"
+      }
+    },
+    {
+      "id": "finance-transformation",
+      "name": "Finance Transformation",
+      "evidence": {
+        "id": "04:92",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "3. Business Process – Workflows & Applications",
+        "quote": "| Finance Transformation | Process | — |"
+      }
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "evidence": {
+        "id": "04:344",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "Governance components",
+        "quote": "| FinOps & Data Lifecycle | Data & Infra | FinOps |"
+      }
+    },
+    {
+      "id": "foundation-model-gateway",
+      "name": "Foundation Model Gateway",
+      "evidence": {
+        "id": "04:229",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "7. AI Model",
+        "quote": "| Foundation Model Gateway | Integration | — |"
+      }
+    },
+    {
+      "id": "generative-ai-model",
+      "name": "Generative AI Model",
+      "evidence": {
+        "id": "04:226",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "7. AI Model",
+        "quote": "| Generative AI Model | Core | Core model type |"
+      }
+    },
+    {
+      "id": "guardrail-routing",
+      "name": "Guardrail & Routing",
+      "evidence": {
+        "id": "04:230",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "7. AI Model",
+        "quote": "| Guardrail & Routing | Integration | — |"
+      }
+    },
+    {
+      "id": "hr-talent",
+      "name": "HR & Talent",
+      "evidence": {
+        "id": "04:94",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "3. Business Process – Workflows & Applications",
+        "quote": "| HR & Talent Transformation | Process | — |"
+      }
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "evidence": {
+        "id": "04:315",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "Security components",
+        "quote": "| Identity & Delegation | Engagement & Multi-Agent | Agent Workload Identity & Token Delegation (OAuth OBO / SPIFFE) |"
+      }
+    },
+    {
+      "id": "it-users",
+      "name": "IT Users",
+      "evidence": {
+        "id": "04:19",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "1. Users",
+        "quote": "| IT Users | Engineers, Supports, Others |"
+      }
+    },
+    {
+      "id": "knowledge-graph-vector-db",
+      "name": "Knowledge Graph / Vector DB",
+      "evidence": {
+        "id": "03:61",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| Knowledge Graph / Vector DB | Spanner Graph / Vector Search |"
+      }
+    },
+    {
+      "id": "long-term-knowledge-memory",
+      "name": "Long-Term Knowledge Memory",
+      "evidence": {
+        "id": "04:198",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "6. Knowledge & Memory",
+        "quote": "| Long-term Knowledge Memory | Memory | — |"
+      }
+    },
+    {
+      "id": "mobile-applications",
+      "name": "Mobile Applications",
+      "evidence": {
+        "id": "04:64",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "2. Channels",
+        "quote": "| Mobile Applications | Channel | — |"
+      }
+    },
+    {
+      "id": "model-tool-connectors-mcp",
+      "name": "Model-Tool Connectors (MCP)",
+      "evidence": {
+        "id": "03:44",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Model-Tool Connectors (MCP) | Custom MCP server (Cloud Run) |"
+      }
+    },
+    {
+      "id": "perimeter-threat-posture",
+      "name": "Perimeter & Threat Posture",
+      "evidence": {
+        "id": "04:324",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "Security components",
+        "quote": "| Perimeter & Threat Posture | Deployment Infra | Zero-Trust Network & Private Endpoints |"
+      }
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "evidence": {
+        "id": "03:60",
+        "source": "03_GCP_BOM.md",
+        "section": "Table B (right)",
+        "quote": "| RDBMS / No-SQL | Cloud SQL/AlloyDB / Firestore |"
+      }
+    },
+    {
+      "id": "reasoning-action",
+      "name": "Reasoning & Action",
+      "evidence": {
+        "id": "04:125",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "4. Agentic Orchestration",
+        "quote": "| Reasoning & Action | Capability | — |"
+      }
+    },
+    {
+      "id": "reflection",
+      "name": "Reflection",
+      "evidence": {
+        "id": "04:126",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "4. Agentic Orchestration",
+        "quote": "| Reflection | Capability | — |"
+      }
+    },
+    {
+      "id": "responsible-ai-quality",
+      "name": "Responsible AI & Quality",
+      "evidence": {
+        "id": "04:337",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "Governance components",
+        "quote": "| Responsible AI & Quality | Multi-Agent & Knowledge | Decision Provenance |"
+      }
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "evidence": {
+        "id": "03:23",
+        "source": "03_GCP_BOM.md",
+        "section": "1. Recommended GCP services per logical layer",
+        "quote": "| Security & Governance | Auth, Data/Model/Network/Perimeter Security, RBAC, FinOps, Guardrails | Cloud Identity, Cloud KMS, Sensitive Data Protection, Cloud Armor, Cloud Billing, Vertex AI Safety Filters |"
+      }
+    },
+    {
+      "id": "short-term-session-memory",
+      "name": "Short-Term Session Memory",
+      "evidence": {
+        "id": "04:197",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "6. Knowledge & Memory",
+        "quote": "| Short-term Session Memory | Memory | — |"
+      }
+    },
+    {
+      "id": "skill-mgmt-hitl-gateway",
+      "name": "Skill Mgmt / HITL Gateway",
+      "evidence": {
+        "id": "03:43",
+        "source": "03_GCP_BOM.md",
+        "section": "Table A (left)",
+        "quote": "| Skill Mgmt / HITL Gateway | Agent Tools / Workflows + Pub/Sub |"
+      }
+    },
+    {
+      "id": "task-decomposition-planning",
+      "name": "Task Decomposition & Planning",
+      "evidence": {
+        "id": "04:124",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "4. Agentic Orchestration",
+        "quote": "| Task Decomposition & Planning | Capability | — |"
+      }
+    },
+    {
+      "id": "tool-runtime-sandboxing",
+      "name": "Tool & Runtime Sandboxing",
+      "evidence": {
+        "id": "04:320",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "Security components",
+        "quote": "| Tool & Runtime Sandboxing | Tool & Integration | Secure Tool Sandbox (MicroVM / Dynamic Sessions) |"
+      }
+    },
+    {
+      "id": "vector-db-rag-pipeline",
+      "name": "Vector DB / RAG Pipeline",
+      "evidence": {
+        "id": "04:199",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "6. Knowledge & Memory",
+        "quote": "| Vector DB / RAG Pipeline | Memory | — |"
+      }
+    },
+    {
+      "id": "voice-interaction",
+      "name": "Voice Interaction",
+      "evidence": {
+        "id": "04:65",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "2. Channels",
+        "quote": "| Voice Interaction | Channel | — |"
+      }
+    },
+    {
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "evidence": {
+        "id": "04:63",
+        "source": "04_L3_Logical_Component_Reference.md",
+        "section": "2. Channels",
+        "quote": "| Web Browsers | Channel | — |"
+      }
+    }
+  ],
+  "dependency_rules": [
+    {
+      "subject": "agent-orchestration",
+      "object": "generative-ai-model",
+      "kind": "requires"
+    },
+    {
+      "subject": "reasoning-action",
+      "object": "generative-ai-model",
+      "kind": "requires"
+    },
+    {
+      "subject": "foundation-model-gateway",
+      "object": "generative-ai-model",
+      "kind": "requires"
+    },
+    {
+      "subject": "task-decomposition-planning",
+      "object": "agent-orchestration",
+      "kind": "requires"
+    },
+    {
+      "subject": "skill-mgmt-hitl-gateway",
+      "object": "agent-orchestration",
+      "kind": "requires"
+    },
+    {
+      "subject": "agent-orchestration",
+      "object": "short-term-session-memory",
+      "kind": "recommends"
+    },
+    {
+      "subject": "model-tool-connectors-mcp",
+      "object": "api-gateway-tool-registry",
+      "kind": "recommends"
+    }
+  ]
+}

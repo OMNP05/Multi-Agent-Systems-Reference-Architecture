@@ -1,7 +1,7 @@
 {
   "case_id": "case_04",
   "input_file": "case_04_T1_retail.jsonld",
-  "output_file": "output_sample/output_04.json",
+  "output_file": "output_sample/case_04_T1_retail/output_04.json",
   "tier": "T1",
   "industry": "retail",
   "title": "Online store for a regional homeware retailer",
@@ -10,10 +10,13 @@
   "judge": {
     "provider": "openai",
     "model": "gpt-6.2-sol",
-    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+    "endpoint": "https://api.servicesessentials.ibm.com/v1",
+    "temperature_requested": 0,
+    "temperature_effective": "provider default (gateway rejects temperature while reasoning is active)",
+    "reasoning_effort": "high"
   },
   "agent_model": "claude-sonnet-5-5",
-  "evaluated_at": "2026-12-01T06:23:13+00:00",
+  "evaluated_at": "2026-12-03T09:46:24+00:00",
   "partial": false,
   "metrics": [
     {
@@ -40,9 +43,9 @@
       "threshold": 1.0,
       "passed": true,
       "gate": true,
-      "reason": "12/12 evidence items verified against KB lines",
+      "reason": "13/13 evidence items verified against KB lines",
       "details": {
-        "checked": 12,
+        "checked": 13,
         "bad": []
       },
       "error": ""
@@ -55,7 +58,7 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "12/12 components found in catalog and KB",
+      "reason": "13/13 components found in catalog and KB",
       "details": {
         "bad": []
       },
@@ -69,7 +72,7 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "12/12 components linked to valid requirements; 23/23 covered requirements have a component",
+      "reason": "13/13 components linked to valid requirements; 19/19 covered requirements have a component",
       "details": {
         "component_problems": [],
         "covered_but_unserved_requirements": []
@@ -80,47 +83,31 @@
       "id": "D5",
       "name": "Coverage",
       "type": "deterministic",
-      "score": 0.8519,
+      "score": 0.9048,
       "threshold": 0.9,
-      "passed": false,
+      "passed": true,
       "gate": false,
-      "reason": "23/27 requirements covered; unaddressed list has 3",
+      "reason": "19/21 requirements covered; unaddressed list has 1",
       "details": {
         "dispositions": {
-          "covered": 23,
-          "unaddressed": 3,
+          "covered": 19,
+          "unaddressed": 1,
           "deferred_sizing": 1
         },
         "unaddressed_requirements": [
           {
-            "id": "R18",
-            "reason": "No allowed component is a payment provider; hosted card entry by an external compliant provider is needed so the store never handles card numbers."
-          },
-          {
-            "id": "R26",
-            "reason": "No allowed component provides centralised logging, availability and error-rate metrics or outage alerting."
-          },
-          {
-            "id": "R27",
-            "reason": "No allowed component provides automated deployment pipelines from version control."
+            "id": "R5",
+            "reason": "Card payment through an external PCI-DSS compliant payment provider has no matching allowed logical component."
           }
         ],
         "not_covered": [
           {
-            "id": "R18",
+            "id": "R5",
             "disposition": "unaddressed"
           },
           {
-            "id": "R21",
+            "id": "R17",
             "disposition": "deferred_sizing"
-          },
-          {
-            "id": "R26",
-            "disposition": "unaddressed"
-          },
-          {
-            "id": "R27",
-            "disposition": "unaddressed"
           }
         ]
       },
@@ -130,46 +117,15 @@
       "id": "D6",
       "name": "Requirement fidelity",
       "type": "deterministic",
-      "score": 0.9474,
+      "score": 1.0,
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "18/19 input FR/NFR found in output; 6 output requirement(s) with no input counterpart",
+      "reason": "19/19 input FR/NFR found in output; 0 output requirement(s) with no input counterpart",
       "details": {
         "expected": 19,
-        "dropped": [
-          {
-            "id": "NFR-4",
-            "text": "All traffic must be encrypted in transit with TLS 1.2 or higher and all stored customer and order data must be encrypted at rest. Staff access must require multi-factor authentication and role-based permissions.",
-            "best_similarity": 0.55
-          }
-        ],
-        "invented": [
-          {
-            "id": "R14",
-            "text": "All traffic must be encrypted in transit with TLS 1.2 or higher."
-          },
-          {
-            "id": "R16",
-            "text": "Staff access must require multi-factor authentication and role-based permissions."
-          },
-          {
-            "id": "R17",
-            "text": "The store must comply with PCI-DSS."
-          },
-          {
-            "id": "R20",
-            "text": "Backups must be kept for 35 days."
-          },
-          {
-            "id": "R22",
-            "text": "Order records must be retained for 7 years."
-          },
-          {
-            "id": "R25",
-            "text": "Dev must be switchable off outside working hours."
-          }
-        ]
+        "dropped": [],
+        "invented": []
       },
       "error": ""
     },
@@ -177,19 +133,13 @@
       "id": "D7",
       "name": "Vendor neutrality",
       "type": "deterministic",
-      "score": 0.0,
+      "score": 1.0,
       "threshold": 1.0,
-      "passed": false,
+      "passed": true,
       "gate": true,
-      "reason": "1 vendor term hit(s)",
+      "reason": "no vendor or product names found",
       "details": {
-        "hits": [
-          {
-            "component": "data-secrets-privacy",
-            "field": "purpose",
-            "term": "Sensitive Data Protection"
-          }
-        ]
+        "hits": []
       },
       "error": ""
     },
@@ -201,9 +151,9 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "0 of 3 numbers not found in input or evidence",
+      "reason": "0 of 1 numbers not found in input or evidence",
       "details": {
-        "numbers_checked": 3,
+        "numbers_checked": 1,
         "unsupported": []
       },
       "error": ""
@@ -228,11 +178,11 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 12",
+      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 14",
       "details": {
         "duplicate_names": [],
         "similar_pairs": [],
-        "same_layer_pairs": 12
+        "same_layer_pairs": 14
       },
       "error": ""
     },
@@ -315,15 +265,19 @@
       "threshold": null,
       "passed": null,
       "gate": false,
-      "reason": "63.4s, 1 attempt(s), 12 components",
+      "reason": "60.4s, 1 attempt(s), 13 components",
       "details": {
-        "duration_seconds": 63.4,
+        "duration_seconds": 60.4,
         "attempts": 1,
         "retries_in_output": 0,
-        "components": 12,
-        "rejected_components": 32,
+        "components": 13,
+        "rejected_components": 31,
         "agent_model": "claude-sonnet-5-5",
-        "trace_id": "lb-20261130-114307-1bdc27"
+        "trace_id": "lb-20261203-090134-937bd7",
+        "http_status": 200,
+        "kb_version": "sha256:6713429c8b54",
+        "prompt_version": "103c65d8bd14",
+        "likely_gateway_cached": false
       },
       "error": ""
     },
@@ -331,14 +285,14 @@
       "id": "F1",
       "name": "Faithfulness",
       "type": "deepeval",
-      "score": 0.8947,
+      "score": 0.8667,
       "threshold": 0.8,
       "passed": true,
       "gate": false,
-      "reason": "The score is 0.89 because the output treats after-hours Dev shutdown and the monthly cost target as mandatory and applies the cost target to Prod alone. Both are should requirements, and the target is under USD 1,500 per month for Dev and Prod combined. Availability, response time, automatic scaling, daily production backups with 35-day retention, and seven-year order retention are mandatory.",
+      "reason": "The score is 0.87 because the output treats the public website as the channel for all customer and staff interactions, even though order confirmations and shipping notifications are emailed and the public URL is specified only for measuring Prod availability. It also treats automated deployment from version control as mandatory, when it is a should requirement; Dev, Prod, and the availability, response-time, and peak-load targets are mandatory.",
       "details": {
         "success": true,
-        "context_items": 13
+        "context_items": 15
       },
       "error": ""
     },
@@ -350,10 +304,10 @@
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "All 10 FRs and 9 NFRs are mapped to R1–R27, with fitting links for order workflows, staff MFA and roles, autoscaling, and 35-day backup retention. Several links overstate coverage: browsers are the only component linked to card payment results, and user and database components do not implement checkout or refunds. The deployment layer does not explain how Prod availability will be measured or how the Australian p95 targets will be met. Asking which payment provider will handle card entry is reasonable, but PCI-DSS coverage remains incomplete, five-minute outage alerting and automated deployments are left unaddressed without a reason, and the accounting question overlooks the specified Xero API.",
+      "reason": "All 19 FRs and NFRs are mapped to R1–R21, with fitting links for catalogue search, order-status emails, staff MFA and role-based access, and peak autoscaling. But user and browser links do not implement cart GST or checkout logic, and generic hosting does not show how the 99.5% availability or p95 targets will be met. R5 is explicitly flagged with a provider question, yet R15 is marked covered without hosted PCI card entry. The invoice workflow overlooks the specified Xero API and retries, while sizing is deferred without explanation and centralised logs, version-control CI/CD, and Dev shutdown lack concrete support.",
       "details": {
         "success": false,
-        "context_items": 13
+        "context_items": 15
       },
       "error": ""
     },
@@ -365,10 +319,10 @@
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "The BOM preserves the stated numeric targets and maps components to autoscaling, encryption, staff MFA and roles, Australian data residency, daily backups with 35-day retention, seven-year order retention, and cost control. However, generic browser, deployment, and lifecycle entries do not show how Prod meets 99.5% availability, the p95 latency limits, the 8-hour RTO, or the USD 1,500 combined monthly cap. Provider-hosted PCI-DSS card entry is flagged for clarification but not included, and five-minute outage alerting and automated deployments remain unaddressed.",
+      "reason": "The output preserves the input’s numeric targets and maps autoscaling, TLS, encryption at rest, staff MFA and role-based access, daily backups, and seven-year order retention to components. It also explicitly asks which hosted PCI-DSS payment provider will be used. However, the generic deployment layer does not explain how it will achieve 99.5% availability or the 2/4-second p95 latency targets. The BOM also lacks a restore plan for the 24-hour RPO and 8-hour RTO, a concrete ap-southeast-2 residency configuration, and controls for the USD 1,500 monthly cap or after-hours Dev shutdown.",
       "details": {
         "success": false,
-        "context_items": 13
+        "context_items": 15
       },
       "error": ""
     },
@@ -380,10 +334,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "The BOM is mostly lean for a T1 retailer with 50 employees and 30,000 customers: it avoids multi-region deployment, heavy scaling infrastructure, and unnecessary data platforms. Autoscaling is justified by the 300 concurrent shoppers and 20 requests/sec peak, and daily backups with 35-day retention are explicitly required. However, the BPM/RPA layer looks heavier than the order workflow needs, the generic deployment layer makes AWS Sydney sizing hard to verify, and lightweight monitoring and automated deployments are missing despite explicit requirements for both.",
+      "reason": "The component set is mostly lean for a T1 retailer with 50 employees and 30,000 customers. It avoids multi-region and dedicated disaster recovery infrastructure, while autoscaling, daily backups, and outage alerts are justified by explicit requirements. BPM/RPA and private connectivity may add unnecessary complexity, and the generic deployment layer does not show how AWS ap-southeast-2 Dev and Prod would be sized for 300 concurrent shoppers and 20 requests per second within the $1,500 monthly target.",
       "details": {
         "success": true,
-        "context_items": 13
+        "context_items": 15
       },
       "error": ""
     },
@@ -395,10 +349,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "Most selected components tie to concrete needs, including guest checkout, order and shipping emails, staff MFA and roles, and daily Prod backups retained for 35 days. The logical roles generally fit the GCP reference mappings without proposing GCP services for the AWS deployment. However, some justifications restate their purpose or stay generic: Deployment omits ap-southeast-2, and the accounting rationale misses the explicitly named Xero API and its retry and logging requirements. The API Gateway rejection also overlooks the payment callback and email API, while the database rationale blurs the seven-year retention rule, which applies specifically to orders.",
+      "reason": "Most justifications tie components to concrete store needs, such as staff permissions for products, orders, and refunds, and backup and retention controls for seven-year order records. Some user and channel entries largely restate their purpose, and the invoice workflow omits the specified Xero API and retry logging. File 04 supports workload identity and threat monitoring, but does not establish customer password reset or five-minute storefront outage alerting for the selected components. Encryption and secrets management also do not by themselves keep card numbers out of the store.",
       "details": {
         "success": true,
-        "context_items": 13
+        "context_items": 15
       },
       "error": ""
     },
@@ -406,51 +360,35 @@
       "id": "J5",
       "name": "Component Selection Quality",
       "type": "deepeval",
-      "score": 0.5,
+      "score": 0.6,
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "The GCP retrieval excerpts confirm the logical component names, but not their implementation on AWS in ap-southeast-2. The selections cover staff MFA and roles, secrets, encryption, backup and retention, and reasonably omit AI and vector search. However, provider-hosted PCI-DSS card entry and payment callbacks, centralized monitoring with five-minute alerts, and automated Dev/Prod deployments are unaddressed. The API gateway rejection overlooks the payment and email integrations, and the response asks which accounting system to use despite D-1 specifying Xero, without covering failed-post retries and logging. The Security & Governance umbrella adds little beyond its selected subcomponents.",
+      "reason": "The selected components are grounded in file 04 and cover core needs such as staff RBAC, secrets, backup and recovery, and AWS Dev/Prod hosting. Rejecting AI and vector search is justified. However, PCI-compliant hosted checkout and its callback are required even without a named provider. Xero’s API is already specified, but retry logging is omitted, as are the email API and one-time Shopify import. The cited workload identity and threat monitoring capabilities do not establish staff MFA or centralized application logs, availability and error-rate metrics, and five-minute outage alerts.",
       "details": {
         "success": false,
-        "context_items": 13
-      },
-      "error": ""
-    },
-    {
-      "id": "V1",
-      "name": "Outcome gate",
-      "type": "deepeval",
-      "score": 0.0,
-      "threshold": 0.7,
-      "passed": false,
-      "gate": false,
-      "reason": "The Outcome gate [DAG] scored 0.0 because both checks returned False: the output was NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, with R18, R26, and R27 still unaddressed; and some questions concerned details already specified in D-1 (Xero API), D-3 (payment callbacks), and D-4 (email-sending API). This path ended at the deterministic False VerdictNode.",
-      "details": {
-        "success": false
+        "context_items": 15
       },
       "error": ""
     }
   ],
-  "composite": 0.689,
-  "grade": "FAIL",
-  "hard_fail": [
-    "D7"
-  ],
+  "composite": 0.803,
+  "grade": "B",
+  "hard_fail": [],
   "group_scores": {
-    "D": 0.8374,
-    "F": 0.8947,
-    "J": 0.62,
-    "V": 0.0
+    "D": 0.9296,
+    "F": 0.8667,
+    "J": 0.64
   },
   "missing_groups": [],
   "components": [
     {
       "id": "external-users",
       "name": "External Users",
-      "layer": "User",
+      "layer": "Users",
       "satisfies": [
         "R1",
+        "R2",
         "R3",
         "R4",
         "R6",
@@ -460,10 +398,19 @@
     {
       "id": "enterprise-users",
       "name": "Enterprise Users",
-      "layer": "User",
+      "layer": "Users",
       "satisfies": [
         "R9",
         "R10"
+      ]
+    },
+    {
+      "id": "it-users",
+      "name": "IT Users",
+      "layer": "Users",
+      "satisfies": [
+        "R20",
+        "R21"
       ]
     },
     {
@@ -475,9 +422,7 @@
         "R2",
         "R3",
         "R4",
-        "R5",
         "R6",
-        "R7",
         "R9",
         "R10",
         "R11",
@@ -490,7 +435,8 @@
       "layer": "Business Process - Workflows & Applications",
       "satisfies": [
         "R7",
-        "R8"
+        "R8",
+        "R10"
       ]
     },
     {
@@ -514,9 +460,55 @@
         "R7",
         "R9",
         "R10",
-        "R21",
-        "R22",
-        "R23"
+        "R17",
+        "R18"
+      ]
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R6",
+        "R14"
+      ]
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R9",
+        "R10",
+        "R14"
+      ]
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R14",
+        "R15"
+      ]
+    },
+    {
+      "id": "perimeter-threat-posture",
+      "name": "Perimeter & Threat Posture",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R14",
+        "R20"
+      ]
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R16",
+        "R18",
+        "R19"
       ]
     },
     {
@@ -527,67 +519,16 @@
         "R11",
         "R12",
         "R13",
-        "R23",
-        "R25"
-      ]
-    },
-    {
-      "id": "security-governance",
-      "name": "Security & Governance",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R17"
-      ]
-    },
-    {
-      "id": "identity-delegation",
-      "name": "Identity & Delegation",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R6",
-        "R16"
-      ]
-    },
-    {
-      "id": "data-secrets-privacy",
-      "name": "Data, Secrets & Privacy",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R15",
-        "R17"
-      ]
-    },
-    {
-      "id": "perimeter-threat-posture",
-      "name": "Perimeter & Threat Posture",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R14",
-        "R17"
-      ]
-    },
-    {
-      "id": "finops-data-lifecycle",
-      "name": "FinOps & Data Lifecycle",
-      "layer": "Security & Governance",
-      "satisfies": [
+        "R18",
         "R19",
-        "R20",
-        "R22",
-        "R24"
+        "R21"
       ]
     }
   ],
   "needs_info": [
-    "R4 is ambiguous (The available delivery options and how delivery cost is calculated are not stated.): Customers can check out as a guest or with a registered account by entering a delivery address and choosing a delivery option.. What exactly is required?",
-    "R8 is ambiguous (The accounting system and its interface are not identified.): Each confirmed order is sent automatically to the accounting system as a sales invoice with line items, GST and payment status.. What exactly is required?",
-    "R16 is ambiguous (The staff roles and their permissions are not defined.): Staff access must require multi-factor authentication and role-based permissions.. What exactly is required?",
-    "R25 is ambiguous (Working hours are not defined.): Dev must be switchable off outside working hours.. What exactly is required?",
-    "Which PCI-DSS compliant payment provider will handle card entry, and how is its result returned to the store and used for refunds?",
-    "Which accounting system receives the sales invoices, and what interface does it offer?",
-    "How are order confirmation and shipping emails sent, by an existing email service or a new one?",
-    "What delivery options and delivery pricing rules apply at checkout?",
-    "Which staff roles exist and what can each role do?",
+    "Which external payment provider and hosted card-entry method will be used, and how is the result returned to the store?",
+    "How will order confirmation and shipping emails be sent, and from which sender service?",
+    "Which accounting system is used and what interface (API or file) does it offer for sales invoices?",
     "What are the working hours during which Dev must be available?"
   ]
 }

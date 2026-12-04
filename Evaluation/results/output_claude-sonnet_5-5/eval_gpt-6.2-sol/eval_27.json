@@ -1,7 +1,7 @@
 {
   "case_id": "case_27",
   "input_file": "case_27_T6_manufacturing.jsonld",
-  "output_file": "output_sample/output_27.json",
+  "output_file": "output_sample/case_27_T6_manufacturing/output_27.json",
   "tier": "T6",
   "industry": "manufacturing",
   "title": "Supply chain event platform for a global manufacturer",
@@ -10,10 +10,13 @@
   "judge": {
     "provider": "openai",
     "model": "gpt-6.2-sol",
-    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+    "endpoint": "https://api.servicesessentials.ibm.com/v1",
+    "temperature_requested": 0,
+    "temperature_effective": "provider default (gateway rejects temperature while reasoning is active)",
+    "reasoning_effort": "high"
   },
   "agent_model": "claude-sonnet-5-5",
-  "evaluated_at": "2026-12-01T07:03:03+00:00",
+  "evaluated_at": "2026-12-03T09:47:23+00:00",
   "partial": false,
   "metrics": [
     {
@@ -69,7 +72,7 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "18/18 components linked to valid requirements; 29/29 covered requirements have a component",
+      "reason": "18/18 components linked to valid requirements; 30/30 covered requirements have a component",
       "details": {
         "component_problems": [],
         "covered_but_unserved_requirements": []
@@ -80,32 +83,28 @@
       "id": "D5",
       "name": "Coverage",
       "type": "deterministic",
-      "score": 0.8788,
+      "score": 0.9091,
       "threshold": 0.9,
-      "passed": false,
+      "passed": true,
       "gate": false,
-      "reason": "29/33 requirements covered; unaddressed list has 4",
+      "reason": "30/33 requirements covered; unaddressed list has 3",
       "details": {
         "dispositions": {
-          "covered": 29,
-          "unaddressed": 4
+          "covered": 30,
+          "unaddressed": 3
         },
         "unaddressed_requirements": [
           {
             "id": "R5",
-            "reason": "No allowed component provides event schema versioning, validation or a review queue for rejected events."
+            "reason": "Schema versioning, validation and a review queue need event streaming and validation capability that is not in the allowed component list."
           },
           {
-            "id": "R10",
-            "reason": "No allowed component provides rule-based stream processing to compare expected and planned shipment dates against a threshold."
+            "id": "R6",
+            "reason": "Idempotent duplicate discarding needs event processing capability that is not in the allowed component list."
           },
           {
-            "id": "R11",
-            "reason": "No allowed component provides rule-based processing to compare a changed completion date to the order due date."
-          },
-          {
-            "id": "R30",
-            "reason": "No allowed component covers end-to-end trace IDs, operational dashboards and alerting on ingestion rate, delay and error rate."
+            "id": "R31",
+            "reason": "Zero-downtime releases, schema version rollout and automated test coverage are delivery pipeline practices, not covered by an allowed component."
           }
         ],
         "not_covered": [
@@ -114,15 +113,11 @@
             "disposition": "unaddressed"
           },
           {
-            "id": "R10",
+            "id": "R6",
             "disposition": "unaddressed"
           },
           {
-            "id": "R11",
-            "disposition": "unaddressed"
-          },
-          {
-            "id": "R30",
+            "id": "R31",
             "disposition": "unaddressed"
           }
         ]
@@ -167,9 +162,9 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "0 of 3 numbers not found in input or evidence",
+      "reason": "0 of 10 numbers not found in input or evidence",
       "details": {
-        "numbers_checked": 3,
+        "numbers_checked": 10,
         "unsupported": []
       },
       "error": ""
@@ -284,15 +279,19 @@
       "threshold": null,
       "passed": null,
       "gate": false,
-      "reason": "92.6s, 1 attempt(s), 18 components",
+      "reason": "84.0s, 1 attempt(s), 18 components",
       "details": {
-        "duration_seconds": 92.6,
+        "duration_seconds": 84.0,
         "attempts": 1,
         "retries_in_output": 0,
         "components": 18,
         "rejected_components": 26,
         "agent_model": "claude-sonnet-5-5",
-        "trace_id": "lb-20261130-123615-23909a"
+        "trace_id": "lb-20261203-091034-ea1437",
+        "http_status": 200,
+        "kb_version": "sha256:6713429c8b54",
+        "prompt_version": "103c65d8bd14",
+        "likely_gateway_cached": false
       },
       "error": ""
     },
@@ -300,14 +299,14 @@
       "id": "F1",
       "name": "Faithfulness",
       "type": "deepeval",
-      "score": 0.95,
+      "score": 0.9333,
       "threshold": 0.8,
       "passed": true,
       "gate": false,
-      "reason": "The score is 0.95 because the output incorrectly makes filtered event-history exports mandatory. The context makes exports optional, requires three-year retention and event-history search, and lists replay as a preference.",
+      "reason": "The score is 0.93 because the output misnames MCP (Model Context Protocol) and implies it is required for an integration that specifies only the Kinaxis API. It also blurs the distinction between mandatory three-year event retention and history search, replay that the platform should support, and optional export.",
       "details": {
         "success": true,
-        "context_items": 19
+        "context_items": 15
       },
       "error": ""
     },
@@ -319,10 +318,10 @@
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "All 21 FRs and 12 NFRs are mapped, with fitting links for the live view, access controls, and event history. The output flags but does not adequately explain the gaps in schema validation, both delay rules, and end-to-end observability (R5, R10, R11, R30). Other links overstate coverage: an MCP connector that reads ERP data does not publish SAP purchase-order events, and a generic deployment layer does not establish 5,000 events per second without loss or the 5-minute RPO and 15-minute RTO. It also asks which non-production environments exist even though Dev, SIT, and UAT are specified.",
+      "reason": "All 33 FRs/NFRs are mapped, with fitting links for the planner view and filters, role-based access, event retention, and alert acknowledgment. R5/R6 are explicitly flagged with a question about missing validation and deduplication capabilities, but R31 has no explanation. The API gateway does not cover batch uploads, the orchestrator does not implement either delay rule, and the generative model does not deliver notifications. The Kinaxis API is already specified in D-2, so asking which interface it offers is unnecessary. Generic deployment and monitoring links also leave the 5/10-second event latency, lossless 5,000-event/s peak, end-to-end tracing, and six-month DR failover tests inadequately addressed.",
       "details": {
         "success": false,
-        "context_items": 19
+        "context_items": 15
       },
       "error": ""
     },
@@ -334,10 +333,10 @@
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "The output preserves the numeric targets and gives plausible components for SSO/MFA, 90-day credential rotation, three-year retention, and non-Prod scale-down. However, the generic BOM does not show how it will meet 99.95% availability, the 5-minute RPO and 15-minute RTO, peak throughput and latency, or the USD 250,000 monthly cap. It proposes second-region DR without anchoring the deployment to GCP asia-northeast1, and leaves the two-minute observability alert target unaddressed. No separate compliance target is stated.",
+      "reason": "The output preserves the numeric targets and maps SSO/MFA, encryption, three-year retention, and cost control to relevant components, including non-Prod scale-down. But generic deployment and backup layers do not show how the platform meets 99.95% availability or the 5-minute RPO and 15-minute RTO. The BOM lacks a defined event broker and a credible path to the ingestion and query latency targets, does not anchor deployment to GCP asia-northeast1, and leaves release maintainability unaddressed. Audit logging is included, and the input names no formal compliance standard.",
       "details": {
         "success": false,
-        "context_items": 19
+        "context_items": 15
       },
       "error": ""
     },
@@ -349,10 +348,10 @@
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "For a T6 manufacturer with 100,000 employees and 100,000 end users, the BOM appropriately includes autoscaling, second-region DR, and separate live-view and history stores. But it lacks a durable event backbone for 5,000 events per second, concrete high-availability and failover mechanisms for the 99.95% availability and 5-minute RPO/15-minute RTO targets, and end-to-end tracing and alerting. Meanwhile, agent orchestration, generative AI, and MCP add complexity to a rule-based workflow.",
+      "reason": "For a T6 manufacturer with 100,000 employees, 100,000 users, and a peak of 5,000 events per second, the BOM recognizes autoscaling, second-region DR, monitoring, and separate live and historical stores. But it lacks a durable event broker, stream processing, schema validation, and deduplication, and leaves multi-zone HA in asia-northeast1, DR replication and failover, and end-to-end tracing largely unspecified. Generative AI and agent tooling add complexity to a rule-based workflow without addressing those gaps.",
       "details": {
         "success": false,
-        "context_items": 19
+        "context_items": 15
       },
       "error": ""
     },
@@ -360,14 +359,14 @@
       "id": "J4",
       "name": "Justification Quality",
       "type": "deepeval",
-      "score": 0.7,
+      "score": 0.8,
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "Most justifications tie components to concrete needs, such as per-sender authentication, three-year event retention and replay, and the delay workflow’s notifications and planner decisions. Several merely restate their purpose, and the agent, Gemini, and MCP selections lack a requirement-driven rationale: the input specifies rule-based delay detection and a Kinaxis API call within 60 seconds. The deployment rationale mentions second-region DR but omits the binding GCP asia-northeast1 and Dev/SIT/UAT setup, and the cited Cloud Identity/KMS/DLP mapping does not substantiate the claimed audit logging.",
+      "reason": "Most justifications align with file 04 and cite concrete needs: authenticated supplier intake at 5,000 events per second, three-year event retention and replay, and recovery targets of 5 minutes RPO and 15 minutes RTO. The 60-second Kinaxis workflow does not establish a need for agent orchestration or MCP, and no requirement calls for generative AI. The browser and enterprise-user justifications largely restate their purposes, and the output asks which interface Kinaxis offers even though D-2 specifies an API.",
       "details": {
         "success": true,
-        "context_items": 19
+        "context_items": 15
       },
       "error": ""
     },
@@ -375,85 +374,65 @@
       "id": "J5",
       "name": "Component Selection Quality",
       "type": "deepeval",
-      "score": 0.5,
+      "score": 0.6,
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "The retrieval context confirms all selected component names, and the set covers SSO/MFA, scoped access, encryption, 90-day credential rotation, event retention, and second-region DR at a high level. It does not explain how DR meets the 5-minute RPO and 15-minute RTO, and it leaves event tracing, dashboards, two-minute breach alerts, schema validation, and both deterministic delay checks unaddressed. It flags the lack of a messaging component but does not resolve lossless ingestion at 5,000 events/sec. Most exclusions are justified, but selecting agent orchestration, generative AI, and MCP is unnecessary for rule-based Kinaxis integration and contradicts the stated lack of a model-reasoning requirement.",
+      "reason": "File 04 confirms the selected components, and the set covers SSO/MFA, scoped access, credential rotation, encryption, and second-region recovery with a 5-minute RPO and 15-minute RTO. Most rejections fit the rule-based workflow, but Agentic Orchestration, a generative model, and MCP are unnecessary for calling the Kinaxis API already specified in D-2. The set lacks a durable event broker for the 5,000-event/s peak, versioned schema validation with a review queue, event-ID deduplication, and automated release testing. Generic security monitoring also does not establish end-to-end tracing or alerts within two minutes.",
       "details": {
         "success": false,
-        "context_items": 19
-      },
-      "error": ""
-    },
-    {
-      "id": "V1",
-      "name": "Outcome gate",
-      "type": "deepeval",
-      "score": 0.0,
-      "threshold": 0.7,
-      "passed": false,
-      "gate": false,
-      "reason": "Outcome gate [DAG] scored 0.0 because both judgments were False. Level 1 found NEEDS_INFO rather than an accepted status. Level 2 found that some questions repeated information already in the input, such as the listed Dev, SIT, and UAT environments, and that the four unaddressed requirements were design gaps, not missing input. This path led to the deterministic False verdict.",
-      "details": {
-        "success": false
+        "context_items": 15
       },
       "error": ""
     }
   ],
-  "composite": 0.7106,
+  "composite": 0.8024,
   "grade": "B",
   "hard_fail": [],
   "group_scores": {
-    "D": 0.9274,
-    "F": 0.95,
-    "J": 0.56,
-    "V": 0.0
+    "D": 0.9299,
+    "F": 0.9333,
+    "J": 0.6
   },
   "missing_groups": [],
   "components": [
     {
-      "id": "external-users",
-      "name": "External Users",
-      "layer": "User",
+      "id": "agent-orchestration",
+      "name": "Agent Orchestration",
+      "layer": "Agentic Orchestration",
       "satisfies": [
-        "R2",
-        "R7",
-        "R29"
+        "R10",
+        "R11",
+        "R12",
+        "R13"
       ]
     },
     {
-      "id": "enterprise-users",
-      "name": "Enterprise Users",
-      "layer": "User",
+      "id": "generative-ai-model",
+      "name": "Generative AI Model",
+      "layer": "AI Model",
       "satisfies": [
-        "R8",
-        "R9",
-        "R15",
-        "R16",
-        "R17",
-        "R21",
-        "R28"
+        "R14"
       ]
     },
     {
-      "id": "web-browsers",
-      "name": "Web Browsers",
-      "layer": "Channels",
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "layer": "Deployment Layer",
       "satisfies": [
-        "R8",
-        "R9",
-        "R15",
-        "R16",
-        "R17",
-        "R21",
-        "R26"
+        "R22",
+        "R23",
+        "R24",
+        "R25",
+        "R26",
+        "R32",
+        "R33"
       ]
     },
     {
       "id": "bpm-rpa",
       "name": "BPM / RPA",
-      "layer": "Business Process – Workflows & Applications",
+      "layer": "Business Process",
       "satisfies": [
         "R12",
         "R13",
@@ -462,25 +441,10 @@
       ]
     },
     {
-      "id": "agent-orchestration",
-      "name": "Agent Orchestration",
-      "layer": "Agentic Orchestration",
-      "satisfies": [
-        "R12"
-      ]
-    },
-    {
-      "id": "generative-ai-model",
-      "name": "Generative AI Model",
-      "layer": "AI Model",
-      "satisfies": []
-    },
-    {
       "id": "model-tool-connectors-mcp",
       "name": "Model-Tool Connectors (MCP)",
       "layer": "Tool & Integration",
       "satisfies": [
-        "R1",
         "R12"
       ]
     },
@@ -489,11 +453,11 @@
       "name": "API Gateway / Tool Registry",
       "layer": "Tool & Integration",
       "satisfies": [
+        "R1",
         "R2",
         "R3",
         "R4",
         "R7",
-        "R25",
         "R29"
       ]
     },
@@ -502,8 +466,7 @@
       "name": "ERP / CRM / ITSM",
       "layer": "Enterprise Data & Systems",
       "satisfies": [
-        "R1",
-        "R12"
+        "R1"
       ]
     },
     {
@@ -511,14 +474,12 @@
       "name": "RDBMS / No-SQL",
       "layer": "Enterprise Data & Systems",
       "satisfies": [
-        "R6",
         "R8",
         "R9",
         "R13",
         "R15",
         "R16",
-        "R19",
-        "R23",
+        "R20",
         "R24"
       ]
     },
@@ -534,17 +495,46 @@
       ]
     },
     {
-      "id": "deployment-layer",
-      "name": "Deployment Layer",
-      "layer": "Deployment Layer",
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "layer": "Channels",
       "satisfies": [
-        "R22",
-        "R23",
-        "R25",
-        "R26",
-        "R31",
-        "R32",
-        "R33"
+        "R8",
+        "R9",
+        "R15",
+        "R16",
+        "R17",
+        "R21"
+      ]
+    },
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "layer": "Users",
+      "satisfies": [
+        "R8",
+        "R15",
+        "R16",
+        "R21"
+      ]
+    },
+    {
+      "id": "external-users",
+      "name": "External Users",
+      "layer": "Users",
+      "satisfies": [
+        "R2",
+        "R7"
+      ]
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R20",
+        "R28",
+        "R30"
       ]
     },
     {
@@ -552,17 +542,8 @@
       "name": "Identity & Delegation",
       "layer": "Security & Governance",
       "satisfies": [
-        "R19",
         "R28",
         "R29"
-      ]
-    },
-    {
-      "id": "access-model-registry",
-      "name": "Access & Model Registry",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R19"
       ]
     },
     {
@@ -579,7 +560,16 @@
       "name": "Perimeter & Threat Posture",
       "layer": "Security & Governance",
       "satisfies": [
-        "R28"
+        "R28",
+        "R30"
+      ]
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R19"
       ]
     },
     {
@@ -591,30 +581,19 @@
         "R32",
         "R33"
       ]
-    },
-    {
-      "id": "security-governance",
-      "name": "Security & Governance",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R20",
-        "R28"
-      ]
     }
   ],
   "needs_info": [
-    "R7 is ambiguous (Batch file format, size and upload mechanism are not stated.): Let suppliers send events through an authenticated API or by uploading a batch file.. What exactly is required?",
-    "R14 is ambiguous (How the responsible planners are determined for each delay is not stated.): Notify the responsible planners by email and in-app alert when a delay is detected.. What exactly is required?",
-    "R19 is ambiguous (The roles and their plant, region and supplier scopes are not defined.): Restrict each user to the plants, regions and suppliers that match their role.. What exactly is required?",
-    "R21 is ambiguous (File format and maximum export size are not stated.): Let analysts export event history for a chosen filter as a file.. What exactly is required?",
-    "R27 is ambiguous (Unclear whether the 100 TB is the starting size or the ceiling over the 3-year retention.): Data volume: the platform stores up to 100 TB of event and history data, growing by 30 TB per year, and keeps events for 3 years.. What exactly is required?",
-    "How are events transported and published between the ERP, senders and the live view, given that no streaming or messaging component is available in the allowed list?",
-    "What interface does the external planning system expose for re-planning requests and results, and is it synchronous or asynchronous?",
-    "How does the ERP emit purchase order create, change and cancel events (native event interface, change documents or polling)?",
-    "What file format, maximum size and upload mechanism should be used for supplier batch files?",
-    "Which roles exist and how are plant, region and supplier scopes assigned to each role and user?",
-    "How is the responsible planner for a delay determined (by plant, material group or order)?",
-    "Is 100 TB the starting size or the ceiling over the 3-year retention, and is the 30 TB yearly growth added on top?",
-    "Which environments exist besides Prod and DR, and what working hours apply to scale-down?"
+    "R12 is ambiguous (The interface of the planning system (API, file, event) is not stated.): Trigger re-planning in the external planning system for the affected orders and materials within 60 seconds of a detected delay.. What exactly is required?",
+    "R14 is ambiguous (How the responsible planners are determined is not stated.): Notify the responsible planners by email and in-app alert when a delay is detected.. What exactly is required?",
+    "R21 is ambiguous (File format and size limits are not stated.): Let analysts export event history for a chosen filter as a file.. What exactly is required?",
+    "R27 is ambiguous (Unclear whether 100 TB is a cap or the starting volume, since 3 years of growth may exceed it.): Store up to 100 TB of event and history data, growing by 30 TB per year, and keep events for 3 years.. What exactly is required?",
+    "What interface does the external planning system offer for triggering re-planning and returning results (API, file, event)?",
+    "How are the responsible planners for a delay determined, and what is the email and in-app alert channel?",
+    "Which event broker, validation and deduplication capability will be used, as none is in the logical component list?",
+    "Is 100 TB the maximum total or the starting volume, given growth of 30 TB per year over 3 years?",
+    "Which corporate identity provider and MFA method are used for single sign-on?",
+    "How many environments exist besides Prod and DR, and what is the working-hours window for non-Prod scale-down?",
+    "What file formats and size limits apply to history exports?"
   ]
 }

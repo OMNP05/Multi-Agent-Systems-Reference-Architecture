@@ -1,0 +1,1 @@
+{"model": "gpt-6.2-sol", "text": "{\n  \"reason\": \"The score is 0.97 because the output correctly identifies browser access from plant terminals as required but incorrectly treats answer ratings and comments as mandatory when the context makes them optional.\"\n}"}

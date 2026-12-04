@@ -1,0 +1,1 @@
+{"model": "gpt-6.2-sol", "text": "{\n  \"reason\": \"The score is 0.97 because the dashboard display and performance requirements are supported, but the output incorrectly treats CSV export for a selected region and time period as mandatory when it is explicitly optional.\"\n}"}

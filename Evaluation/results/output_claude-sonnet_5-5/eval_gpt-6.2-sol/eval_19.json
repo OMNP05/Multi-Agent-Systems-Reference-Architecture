@@ -1,7 +1,7 @@
 {
   "case_id": "case_19",
   "input_file": "case_19_T5_banking.jsonld",
-  "output_file": "output_sample/output_19.json",
+  "output_file": "output_sample/case_19_T5_banking/output_19.json",
   "tier": "T5",
   "industry": "banking",
   "title": "Card fraud detection for a retail bank",
@@ -10,10 +10,13 @@
   "judge": {
     "provider": "openai",
     "model": "gpt-6.2-sol",
-    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+    "endpoint": "https://api.servicesessentials.ibm.com/v1",
+    "temperature_requested": 0,
+    "temperature_effective": "provider default (gateway rejects temperature while reasoning is active)",
+    "reasoning_effort": "high"
   },
   "agent_model": "claude-sonnet-5-5",
-  "evaluated_at": "2026-12-01T09:14:05+00:00",
+  "evaluated_at": "2026-12-03T09:46:51+00:00",
   "partial": false,
   "metrics": [
     {
@@ -40,9 +43,9 @@
       "threshold": 1.0,
       "passed": true,
       "gate": true,
-      "reason": "22/22 evidence items verified against KB lines",
+      "reason": "21/21 evidence items verified against KB lines",
       "details": {
-        "checked": 22,
+        "checked": 21,
         "bad": []
       },
       "error": ""
@@ -55,7 +58,7 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "22/22 components found in catalog and KB",
+      "reason": "21/21 components found in catalog and KB",
       "details": {
         "bad": []
       },
@@ -69,7 +72,7 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "22/22 components linked to valid requirements; 31/31 covered requirements have a component",
+      "reason": "21/21 components linked to valid requirements; 31/31 covered requirements have a component",
       "details": {
         "component_problems": [],
         "covered_but_unserved_requirements": []
@@ -142,9 +145,9 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "0 of 6 numbers not found in input or evidence",
+      "reason": "0 of 5 numbers not found in input or evidence",
       "details": {
-        "numbers_checked": 6,
+        "numbers_checked": 5,
         "unsupported": []
       },
       "error": ""
@@ -157,7 +160,7 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "6/6 dependency items closed",
+      "reason": "5/5 dependency items closed",
       "details": {
         "blocking": [],
         "recommended_but_missing": []
@@ -172,11 +175,11 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 30",
+      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 24",
       "details": {
         "duplicate_names": [],
         "similar_pairs": [],
-        "same_layer_pairs": 30
+        "same_layer_pairs": 24
       },
       "error": ""
     },
@@ -259,15 +262,19 @@
       "threshold": null,
       "passed": null,
       "gate": false,
-      "reason": "181.7s, 1 attempt(s), 22 components",
+      "reason": "2.8s, 1 attempt(s), 21 components (fast: likely served from the gateway cache)",
       "details": {
-        "duration_seconds": 181.7,
+        "duration_seconds": 2.8,
         "attempts": 1,
-        "retries_in_output": 1,
-        "components": 22,
-        "rejected_components": 22,
+        "retries_in_output": 0,
+        "components": 21,
+        "rejected_components": 23,
         "agent_model": "claude-sonnet-5-5",
-        "trace_id": "lb-20261201-085056-bb388f"
+        "trace_id": "lb-20261203-090638-68bbdb",
+        "http_status": 200,
+        "kb_version": "sha256:6713429c8b54",
+        "prompt_version": "103c65d8bd14",
+        "likely_gateway_cached": true
       },
       "error": ""
     },
@@ -275,14 +282,14 @@
       "id": "F1",
       "name": "Faithfulness",
       "type": "deepeval",
-      "score": 0.9545,
+      "score": 1.0,
       "threshold": 0.8,
       "passed": true,
       "gate": false,
-      "reason": "The score is 0.95 because the output incorrectly makes the mobile app mandatory, while FR-7 allows either SMS or an app notification within 30 seconds of a block or referral.",
+      "reason": "The score is 1.00 because the actual output aligns with the retrieval context and contains no contradictions.",
       "details": {
         "success": true,
-        "context_items": 23
+        "context_items": 2
       },
       "error": ""
     },
@@ -294,10 +301,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "The output maps all 18 FRs and 15 NFRs and provides credible links for 0–1000 scoring, dual approval of rule changes, Temenos block/unblock, and immutable decision logging. It asks useful questions about queue ordering and fallback timing, but defers sizing for 3,000 TPS and 25 TB without a validation plan. Several links overstate coverage: browsers do not establish sub-2-second case loads for 1,500 concurrent staff, generic deployment does not substantiate 99.95% model-decision availability or the 50/100 ms latency targets, and cost tracking alone does not demonstrate the $150,000 monthly Prod/DR cap. The generative model also rephrases reason codes that the classical model already supplies.",
+      "reason": "All 18 FRs and 15 NFRs are mapped. Classical ML fits the 0–1000 scoring requirement, routing fits threshold decisions and the 20 ms fallback, and workflow components support analyst review and two-person rule approval. The output sensibly flags sizing deferrals and asks about fallback availability and GDPR erasure. However, Temenos supplies history without a linked velocity-feature computation component, decision storage does not establish immutability, and browsers and staff roles do not address the p95 case-load target for 1,500 users. Generic deployment and threat monitoring also do not establish per-transaction telemetry or 60-second alerting.",
       "details": {
         "success": true,
-        "context_items": 23
+        "context_items": 2
       },
       "error": ""
     },
@@ -309,10 +316,10 @@
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "The BOM preserves the input’s numeric targets and maps most NFRs to relevant components, including MFA, bank-controlled encryption, EU egress controls, and seven-year archival. But generic deployment and FinOps entries do not show how to achieve 99.95% model-decision availability, 50/100 ms p95/p99 latency, 15-minute RPO and 30-minute RTO, or the $150,000 monthly Prod/DR cap. Peak throughput and storage sizing are explicitly deferred, and DR topology is flagged for clarification. EU-only processing and backups, PCI-DSS assessment, GDPR request handling, and 24-month searchability remain under-specified.",
+      "reason": "The output preserves the numeric targets and maps EU residency, security, backups, and retention to relevant controls such as egress restrictions, bank-controlled keys, MFA, and lifecycle policies. It flags the availability measurement and GDPR erasure scope for clarification and defers throughput and storage sizing. However, the generic deployment layer does not show how AWS eu-central-1 would achieve 99.95% availability, 50/100 ms p95/p99 latency, scaling to 6,000 TPS within 5 minutes, or 15-minute RPO and 30-minute RTO. PCI-DSS assessment support and a cost estimate against the $150,000 monthly cap are also missing.",
       "details": {
         "success": false,
-        "context_items": 23
+        "context_items": 2
       },
       "error": ""
     },
@@ -320,14 +327,14 @@
       "id": "J3",
       "name": "Scale Appropriateness",
       "type": "deepeval",
-      "score": 0.6,
+      "score": 0.5,
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "For a T5 bank with 25,000 employees and 6 million cardholders, the BOM appropriately includes autoscaling, DR, frequent backups, multi-terabyte storage and transaction monitoring. However, high availability, EU failover and observability are described generically rather than as concrete AWS components, and sizing is deferred despite stated targets of 3,000 TPS peak, scaling to 6,000 TPS and 25 TB in year one. Agent orchestration and generative AI also add complexity to a largely deterministic, latency-sensitive workflow.",
+      "reason": "For a T5 bank with 25,000 employees and 6 million cardholders, the BOM identifies autoscaling, EU disaster recovery, backups, and monitoring, but leaves them generic. It lacks explicit multi-AZ high availability, a concrete failover and observability design, and sizing for 3,000–6,000 TPS and 25 TB of first-year data. Generative AI and agentic orchestration add complexity to a fixed scoring pipeline without meeting a stated need.",
       "details": {
         "success": false,
-        "context_items": 23
+        "context_items": 2
       },
       "error": ""
     },
@@ -335,14 +342,14 @@
       "id": "J4",
       "name": "Justification Quality",
       "type": "deepeval",
-      "score": 0.7,
+      "score": 0.8,
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "Most justifications tie components to concrete banking needs, including monthly retraining on analyst-confirmed outcomes with shadow testing, the 20 ms fallback, scaling to 6,000 transactions per second, and EU-only data handling. Some merely restate their purpose or assume unsupported requirements: the input does not require agentic orchestration, MCP, or generative AI for reason codes, and it specifies SMS or app delivery through an existing gateway, not mandatory app delivery. The retrieved catalog mostly supports logical categories, but its GCP mappings do not validate deployment on AWS in eu-central-1 or the claimed fraud-specific routing behavior.",
+      "reason": "Most justifications align with file 04 and tie components to concrete banking needs, including the 20 ms fallback, monthly retraining and shadow testing, second-user rule approval, and 15-minute backups. The Generative AI Model explicitly serves no stated requirement, and the need to coordinate a fixed scoring pipeline does not establish a need for autonomous orchestration. Some channel and user justifications merely restate their purposes, and durable database storage alone does not justify coverage of the immutable audit requirement.",
       "details": {
         "success": true,
-        "context_items": 23
+        "context_items": 2
       },
       "error": ""
     },
@@ -350,40 +357,25 @@
       "id": "J5",
       "name": "Component Selection Quality",
       "type": "deepeval",
-      "score": 0.6,
+      "score": 0.7,
       "threshold": 0.7,
-      "passed": false,
+      "passed": true,
       "gate": false,
-      "reason": "The selection covers classical ML and model versioning, MFA/RBAC, secrets and encryption, and 15-minute backups and DR. Most rejections fit the fixed fraud workflow, but agent orchestration, MCP, and generative AI add complexity without a requirement; native reason codes suffice. Rejecting an API gateway may be reasonable, but no alternative is shown for the synchronous authorization API at 3,000 TPS, the Temenos event stream with five-second freshness, or the existing messaging gateway. The cited monitoring component does not establish per-transaction tracing and 60-second alerting, and non-production masking is not addressed. Retrieval confirms the logical component names, but its GCP mappings do not validate deployment on AWS in eu-central-1.",
+      "reason": "The selection uses valid File 04 components, including BPM and Agentic Orchestration, and covers classical fraud scoring, MFA/RBAC, bank-controlled keys, EU data protection, and 15-minute backups. Most exclusions are justified, notably RAG and code execution. However, no requirement calls for generative AI or autonomous orchestration in the fixed scoring pipeline. The design also leaves Temenos event ingestion and the existing messaging gateway unmapped, treats durable storage as sufficient for an immutable audit log, and cites deployment and threat monitoring without explaining per-transaction telemetry or the required 60-second performance alerts.",
       "details": {
-        "success": false,
-        "context_items": 23
-      },
-      "error": ""
-    },
-    {
-      "id": "V1",
-      "name": "Outcome gate",
-      "type": "deepeval",
-      "score": 0.0,
-      "threshold": 0.7,
-      "passed": false,
-      "gate": false,
-      "reason": "Outcome gate [DAG] scored 0.0 because Level 1 returned False: the status was NEEDS_INFO, not ACCEPTED or ACCEPTED_WITH_WARNINGS. Level 2 also returned False: although some questions addressed genuine gaps, the output asked about Temenos interfaces already specified in D-1 (the block/unblock API) and D-3 (the event stream). The path ended at a deterministic False verdict.",
-      "details": {
-        "success": false
+        "success": true,
+        "context_items": 2
       },
       "error": ""
     }
   ],
-  "composite": 0.7413,
+  "composite": 0.8415,
   "grade": "B",
   "hard_fail": [],
   "group_scores": {
     "D": 0.9324,
-    "F": 0.9545,
-    "J": 0.64,
-    "V": 0.0
+    "F": 1.0,
+    "J": 0.66
   },
   "missing_groups": [],
   "components": [
@@ -392,20 +384,15 @@
       "name": "Agent Orchestration",
       "layer": "Agentic Orchestration",
       "satisfies": [
-        "R1",
         "R2",
-        "R3",
-        "R4",
-        "R8"
+        "R3"
       ]
     },
     {
       "id": "generative-ai-model",
       "name": "Generative AI Model",
       "layer": "AI Model",
-      "satisfies": [
-        "R15"
-      ]
+      "satisfies": []
     },
     {
       "id": "classical-ml-model",
@@ -418,34 +405,24 @@
       ]
     },
     {
-      "id": "deployment-layer",
-      "name": "Deployment Layer",
-      "layer": "Deployment Layer",
+      "id": "guardrail-routing",
+      "name": "Guardrail & Routing",
+      "layer": "AI Model",
       "satisfies": [
-        "R19",
-        "R20",
-        "R22",
-        "R29"
+        "R3",
+        "R11",
+        "R13"
       ]
     },
     {
-      "id": "skill-mgmt-hitl-gateway",
-      "name": "Skill Mgmt / HITL Gateway",
-      "layer": "Agentic Orchestration",
-      "satisfies": [
-        "R4",
-        "R5",
-        "R6",
-        "R8"
-      ]
-    },
-    {
-      "id": "model-tool-connectors-mcp",
-      "name": "Model-Tool Connectors (MCP)",
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
       "layer": "Tool & Integration",
       "satisfies": [
-        "R9",
-        "R12"
+        "R1",
+        "R12",
+        "R20",
+        "R21"
       ]
     },
     {
@@ -462,12 +439,12 @@
       "name": "RDBMS / No-SQL",
       "layer": "Enterprise Data & Systems",
       "satisfies": [
+        "R4",
         "R6",
-        "R9",
         "R10",
         "R14",
         "R24",
-        "R30"
+        "R32"
       ]
     },
     {
@@ -480,6 +457,28 @@
         "R17",
         "R24",
         "R32"
+      ]
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "layer": "Business Process – Workflows & Applications",
+      "satisfies": [
+        "R4",
+        "R6",
+        "R8",
+        "R10",
+        "R12"
+      ]
+    },
+    {
+      "id": "skill-mgmt-hitl-gateway",
+      "name": "Skill Mgmt / HITL Gateway",
+      "layer": "Agentic Orchestration",
+      "satisfies": [
+        "R2",
+        "R4",
+        "R10"
       ]
     },
     {
@@ -500,50 +499,44 @@
       "name": "Mobile Applications",
       "layer": "Channels",
       "satisfies": [
-        "R7"
-      ]
-    },
-    {
-      "id": "bpm-rpa",
-      "name": "BPM / RPA",
-      "layer": "Business Process - Workflows & Applications",
-      "satisfies": [
         "R7",
-        "R8",
-        "R10",
-        "R11",
-        "R17"
-      ]
-    },
-    {
-      "id": "guardrail-routing",
-      "name": "Guardrail & Routing",
-      "layer": "AI Model",
-      "satisfies": [
-        "R3",
-        "R13",
-        "R20"
-      ]
-    },
-    {
-      "id": "enterprise-users",
-      "name": "Enterprise Users",
-      "layer": "User",
-      "satisfies": [
-        "R5",
-        "R10",
-        "R16",
-        "R18",
-        "R23"
+        "R8"
       ]
     },
     {
       "id": "external-users",
       "name": "External Users",
-      "layer": "User",
+      "layer": "Users",
       "satisfies": [
         "R7",
         "R8"
+      ]
+    },
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "layer": "Users",
+      "satisfies": [
+        "R5",
+        "R10",
+        "R17",
+        "R18",
+        "R23"
+      ]
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "layer": "Deployment Layer",
+      "satisfies": [
+        "R19",
+        "R20",
+        "R21",
+        "R22",
+        "R28",
+        "R29",
+        "R31",
+        "R33"
       ]
     },
     {
@@ -556,6 +549,17 @@
       ]
     },
     {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R10",
+        "R11",
+        "R14",
+        "R18"
+      ]
+    },
+    {
       "id": "data-secrets-privacy",
       "name": "Data, Secrets & Privacy",
       "layer": "Security & Governance",
@@ -563,7 +567,8 @@
         "R18",
         "R25",
         "R26",
-        "R27"
+        "R27",
+        "R28"
       ]
     },
     {
@@ -572,17 +577,8 @@
       "layer": "Security & Governance",
       "satisfies": [
         "R26",
-        "R28"
-      ]
-    },
-    {
-      "id": "access-model-registry",
-      "name": "Access & Model Registry",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R10",
-        "R11",
-        "R18"
+        "R28",
+        "R31"
       ]
     },
     {
@@ -591,8 +587,8 @@
       "layer": "Security & Governance",
       "satisfies": [
         "R11",
-        "R15",
-        "R31"
+        "R14",
+        "R15"
       ]
     },
     {
@@ -606,29 +602,18 @@
         "R32",
         "R33"
       ]
-    },
-    {
-      "id": "security-governance",
-      "name": "Security & Governance",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R14",
-        "R25",
-        "R26",
-        "R27",
-        "R31"
-      ]
     }
   ],
   "needs_info": [
-    "R4 is ambiguous (Order of precedence between risk score and amount is not stated.): Place a transaction in the analyst review queue when its score falls between the review threshold and the block threshold, ordered by risk score and transaction amount.. What exactly is required?",
-    "R5 is ambiguous (Customer contact status is not defined.): Show the analyst a case view with transaction details, score, reason codes, the last 90 days of card activity and the customer's contact status.. What exactly is required?",
-    "R13 is ambiguous (The fallback rule content and the time-out after which it applies are not given.): Apply a fallback rule set that approves or blocks transactions within 20 ms when the fraud scoring model cannot respond in time.. What exactly is required?",
-    "R16 is ambiguous (Definitions of fraud rate and false-positive rate are not given.): Provide a fraud operations dashboard showing fraud rate, block rate, false-positive rate, review queue size and average case handling time, refreshed at least every 60 seconds.. What exactly is required?",
-    "Which SMS delivery channel and provider category does the bank use, since no allowed component covers SMS?",
-    "What interface (API, events, batch) does Temenos offer for history reads and card block or unblock, and what are its response times?",
-    "What rules make up the fallback set and after how long without a model response does it apply?",
-    "How are fraud rate and false-positive rate defined for the dashboard and monthly report?",
-    "Is the DR environment active-active or warm standby, and in which EU location?"
+    "R5 is ambiguous (Customer contact status is not defined and its source is not given.): Show the analyst a case view with transaction details, score, reason codes, the last 90 days of card activity and the customer's contact status.. What exactly is required?",
+    "R13 is ambiguous (The model timeout that triggers the fallback and the approve versus block default are not stated.): Apply a fallback rule set that approves or blocks transactions within 20 ms when the fraud scoring model cannot respond in time.. What exactly is required?",
+    "R19 is ambiguous (Measuring only on transactions that receive a model decision excludes fallback-handled transactions; the exclusion rule needs confirmation.): Scoring availability of 99.95% per month in Prod, measured on transactions that receive a model decision.. What exactly is required?",
+    "R27 is ambiguous (The lawful basis is not stated; erasure scope versus audit retention is not defined.): Meet GDPR requirements, including data minimisation, a lawful basis for processing, and handling of access and erasure requests within 30 days.. What exactly is required?",
+    "Conflicting requirements: An immutable audit log kept for 7 years may conflict with GDPR erasure requests handled within 30 days; the audit records need a defined erasure or pseudonymisation treatment.. Which one applies?",
+    "Which route delivers SMS notifications, since only app notification maps to an allowed channel component?",
+    "Are velocity and history features precomputed and served from a low-latency store, or read from the core banking platform per transaction?",
+    "What model timeout triggers the fallback, and should the default be approve or block when no rule matches?",
+    "What is the lawful basis for processing and the scope of erasure given the 7-year audit retention?",
+    "Do fallback-handled transactions count toward or against the 99.95% availability measure?"
   ]
 }

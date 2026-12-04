@@ -1,7 +1,7 @@
 {
   "case_id": "case_21",
   "input_file": "case_21_T5_logistics.jsonld",
-  "output_file": "output_sample/output_21.json",
+  "output_file": "output_sample/case_21_T5_logistics/output_21.json",
   "tier": "T5",
   "industry": "logistics",
   "title": "Container and truck telemetry for a freight company",
@@ -10,10 +10,13 @@
   "judge": {
     "provider": "openai",
     "model": "gpt-6.2-sol",
-    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+    "endpoint": "https://api.servicesessentials.ibm.com/v1",
+    "temperature_requested": 0,
+    "temperature_effective": "provider default (gateway rejects temperature while reasoning is active)",
+    "reasoning_effort": "high"
   },
   "agent_model": "claude-sonnet-5-5",
-  "evaluated_at": "2026-12-01T06:51:24+00:00",
+  "evaluated_at": "2026-12-03T09:52:28+00:00",
   "partial": false,
   "metrics": [
     {
@@ -40,9 +43,9 @@
       "threshold": 1.0,
       "passed": true,
       "gate": true,
-      "reason": "12/12 evidence items verified against KB lines",
+      "reason": "15/15 evidence items verified against KB lines",
       "details": {
-        "checked": 12,
+        "checked": 15,
         "bad": []
       },
       "error": ""
@@ -55,7 +58,7 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "12/12 components found in catalog and KB",
+      "reason": "15/15 components found in catalog and KB",
       "details": {
         "bad": []
       },
@@ -69,7 +72,7 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "12/12 components linked to valid requirements; 26/26 covered requirements have a component",
+      "reason": "15/15 components linked to valid requirements; 23/23 covered requirements have a component",
       "details": {
         "component_problems": [],
         "covered_but_unserved_requirements": []
@@ -80,45 +83,32 @@
       "id": "D5",
       "name": "Coverage",
       "type": "deterministic",
-      "score": 0.7647,
+      "score": 0.8519,
       "threshold": 0.9,
       "passed": false,
       "gate": false,
-      "reason": "26/34 requirements covered; unaddressed list has 7",
+      "reason": "23/27 requirements covered; unaddressed list has 4",
       "details": {
         "dispositions": {
-          "covered": 26,
-          "unaddressed": 7,
-          "deferred_sizing": 1
+          "covered": 23,
+          "unaddressed": 4
         },
         "unaddressed_requirements": [
           {
             "id": "R5",
-            "reason": "Validation, de-duplication and reason-coded rejection are custom pipeline logic; no allowed component provides it."
+            "reason": "No allowed component performs stream validation, duplicate removal and reject recording; this must be built as custom ingestion processing."
           },
           {
             "id": "R9",
-            "reason": "Threshold and duration alert evaluation is custom stream logic; no allowed component provides it."
+            "reason": "No allowed component evaluates time-window rules on temperature readings; a custom rules and stream processing capability is needed."
           },
           {
             "id": "R10",
-            "reason": "Door-open duration alert evaluation is custom logic; no allowed component provides it."
+            "reason": "No allowed component evaluates door-open duration rules for in-transit assets; a custom rules and stream processing capability is needed."
           },
           {
             "id": "R15",
-            "reason": "No allowed component generates PDF and CSV shipment reports."
-          },
-          {
-            "id": "R29",
-            "reason": "No allowed component covers pipeline metrics, logs and traces."
-          },
-          {
-            "id": "R30",
-            "reason": "No allowed component provides an operations dashboard for ingestion delay and rejected-reading rate."
-          },
-          {
-            "id": "R31",
-            "reason": "No allowed component provides on-call notification on ingestion health."
+            "reason": "No allowed component generates per-shipment PDF and CSV reports; a custom reporting capability is needed."
           }
         ],
         "not_covered": [
@@ -137,22 +127,6 @@
           {
             "id": "R15",
             "disposition": "unaddressed"
-          },
-          {
-            "id": "R21",
-            "disposition": "deferred_sizing"
-          },
-          {
-            "id": "R29",
-            "disposition": "unaddressed"
-          },
-          {
-            "id": "R30",
-            "disposition": "unaddressed"
-          },
-          {
-            "id": "R31",
-            "disposition": "unaddressed"
           }
         ]
       },
@@ -162,63 +136,15 @@
       "id": "D6",
       "name": "Requirement fidelity",
       "type": "deterministic",
-      "score": 0.9259,
+      "score": 1.0,
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "25/27 input FR/NFR found in output; 9 output requirement(s) with no input counterpart",
+      "reason": "27/27 input FR/NFR found in output; 0 output requirement(s) with no input counterpart",
       "details": {
         "expected": 27,
-        "dropped": [
-          {
-            "id": "NFR-8",
-            "text": "Security: encrypt all data in transit with TLS 1.2 or higher and at rest with AES-256, give each device a unique credential that can be revoked within 5 minutes, require multi-factor sign-in and role-based access for dispatchers and administrators, and keep an audit log of configuration changes and alert actions for 12 months.",
-            "best_similarity": 0.42
-          },
-          {
-            "id": "NFR-10",
-            "text": "Cost: keep the Prod monthly run cost at or below USD 60,000 (USD 0.40 per device), keep the combined run cost of Dev, SIT, UAT and DR at or below 40% of Prod, and report cost per environment every month.",
-            "best_similarity": 0.55
-          }
-        ],
-        "invented": [
-          {
-            "id": "R25",
-            "text": "Encrypt all data in transit with TLS 1.2 or higher and at rest with AES-256."
-          },
-          {
-            "id": "R26",
-            "text": "Give each device a unique credential that can be revoked within 5 minutes."
-          },
-          {
-            "id": "R27",
-            "text": "Require multi-factor sign-in and role-based access for dispatchers and administrators."
-          },
-          {
-            "id": "R28",
-            "text": "Keep an audit log of configuration changes and alert actions for 12 months."
-          },
-          {
-            "id": "R29",
-            "text": "Capture metrics, logs and traces for every pipeline stage."
-          },
-          {
-            "id": "R30",
-            "text": "Show ingestion delay and rejected-reading rate on a live dashboard."
-          },
-          {
-            "id": "R32",
-            "text": "Keep the Prod monthly run cost at or below USD 60,000 (USD 0.40 per device)."
-          },
-          {
-            "id": "R33",
-            "text": "Keep the combined run cost of Dev, SIT, UAT and DR at or below 40% of Prod."
-          },
-          {
-            "id": "R34",
-            "text": "Report cost per environment every month."
-          }
-        ]
+        "dropped": [],
+        "invented": []
       },
       "error": ""
     },
@@ -244,9 +170,9 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "0 of 15 numbers not found in input or evidence",
+      "reason": "0 of 14 numbers not found in input or evidence",
       "details": {
-        "numbers_checked": 15,
+        "numbers_checked": 14,
         "unsupported": []
       },
       "error": ""
@@ -271,11 +197,11 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 13",
+      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 19",
       "details": {
         "duplicate_names": [],
         "similar_pairs": [],
-        "same_layer_pairs": 13
+        "same_layer_pairs": 19
       },
       "error": ""
     },
@@ -358,15 +284,19 @@
       "threshold": null,
       "passed": null,
       "gate": false,
-      "reason": "268.4s, 1 attempt(s), 12 components",
+      "reason": "166.7s, 1 attempt(s), 15 components",
       "details": {
-        "duration_seconds": 268.4,
+        "duration_seconds": 166.7,
         "attempts": 1,
-        "retries_in_output": 2,
-        "components": 12,
-        "rejected_components": 32,
+        "retries_in_output": 1,
+        "components": 15,
+        "rejected_components": 29,
         "agent_model": "claude-sonnet-5-5",
-        "trace_id": "lb-20261130-122137-fe4534"
+        "trace_id": "lb-20261203-090748-f377cb",
+        "http_status": 200,
+        "kb_version": "sha256:6713429c8b54",
+        "prompt_version": "103c65d8bd14",
+        "likely_gateway_cached": false
       },
       "error": ""
     },
@@ -374,14 +304,14 @@
       "id": "F1",
       "name": "Faithfulness",
       "type": "deepeval",
-      "score": 0.9333,
+      "score": 1.0,
       "threshold": 0.8,
       "passed": true,
       "gate": false,
-      "reason": "The score is 0.93 because the output confuses the 12-month telemetry retention requirement with the 90-day query window and misapplies the under-two-second 95th-percentile target to alert state changes and per-cargo configuration. That target applies only to the most recent 90 days of telemetry, while alert actions and configuration changes belong in a 12-month audit log.",
+      "reason": "The score is 1.00 because the actual output aligns with the retrieval context and contains no contradictions.",
       "details": {
         "success": true,
-        "context_items": 13
+        "context_items": 15
       },
       "error": ""
     },
@@ -393,10 +323,10 @@
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "All 17 FRs and 10 NFRs are mapped, with fitting links for timestamped storage, live map filters, alert workflows, and retention. Questions sensibly flag plausible ranges and how to identify assets in transit, but validation and deduplication remain uncovered, and there is no substantive handling of cold-chain breach detection, PDF/CSV reporting, pipeline observability, or the deferred 25 TB sizing. Some links overclaim: user roles do not implement map or configuration features, generic deployment does not establish 99.95% availability or lossless ingestion at 5,000 readings/s, and the Oracle link does not implement the specified five-minute REST polling.",
+      "reason": "All 17 FRs and 10 NFRs are mapped. Device identity, timestamp-ordered telemetry storage, and hot/archive retention have relevant components. The R5 question about plausible ranges is useful, but validation and deduplication remain unmapped, and cold-chain detection (R9), door-alert detection (R10), and PDF/CSV reporting (R15) are left unaddressed without explanation. R11 covers dashboard display but not delivery through the specified corporate email and SMS gateways. User-role entries link to functions they do not implement, and generic deployment links do not substantiate the 99.95% availability, lossless 5,000 readings/s peak, or 10-second p95 breach-alert target.",
       "details": {
         "success": false,
-        "context_items": 13
+        "context_items": 15
       },
       "error": ""
     },
@@ -408,10 +338,10 @@
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "The BOM preserves the input's numeric targets and maps retention, security, and cost to storage tiers, identity and encryption controls, audit logging, and FinOps. However, the generic deployment layer asserts 99.95% availability, five-minute scale-out, and 15-minute RPO/30-minute RTO without showing how they are met. The browser and database do not substantiate end-to-end latency, especially with breach detection unaddressed. The BOM omits observability and does not make the binding AWS ap-southeast-1 placement explicit. No separate compliance mandate was stated.",
+      "reason": "The BOM preserves the input’s numeric targets and gives credible component mappings for 90-day queryable storage, 12-month archival and deletion, encryption, per-device credentials, and audit logging. But the generic deployment layer does not show how it will meet 99.95% availability, five-minute autoscaling, or the 15-minute RPO and 30-minute RTO, and it omits twice-yearly failover testing. No breach-detection component supports the 10-second alert target, and browser auto-refresh alone does not establish the latency targets. FinOps names the cost caps without sizing or estimates, and no component explicitly enforces deployment in AWS ap-southeast-1.",
       "details": {
         "success": false,
-        "context_items": 13
+        "context_items": 15
       },
       "error": ""
     },
@@ -419,14 +349,14 @@
       "id": "J3",
       "name": "Scale Appropriateness",
       "type": "deepeval",
-      "score": 0.4,
+      "score": 0.6,
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "For a T5 organisation with 25,000 employees and 25,000 end users, the BOM appropriately separates hot and archival storage, calls for autoscaling and DR, and avoids unnecessary AI components. However, for 150,000 devices peaking at 5,000 readings per second, a generic deployment layer does not establish resilient ingestion, multi-AZ availability, or replication and failover for the 15-minute RPO and 30-minute RTO. Deferring 25 TB sizing and omitting pipeline metrics, logs, traces and on-call alarms leaves the BOM under-engineered for T5.",
+      "reason": "For a T5 logistics platform with 25,000 employees, 25,000 end users and 150,000 devices, the BOM appropriately includes autoscaling, synchronized DR, observability and tiered storage without adding unnecessary AI components. However, a generic deployment layer does not show how AWS components would deliver 99.95% availability, absorb peaks of 5,000 readings per second or meet the 15-minute RPO and 30-minute RTO. The lack of explicit streaming buffers, multi-AZ redundancy and failover mechanisms leaves the BOM under-specified for T5.",
       "details": {
         "success": false,
-        "context_items": 13
+        "context_items": 15
       },
       "error": ""
     },
@@ -434,14 +364,14 @@
       "id": "J4",
       "name": "Justification Quality",
       "type": "deepeval",
-      "score": 0.7,
+      "score": 0.8,
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "Most selected components cite concrete needs, including 5,000 concurrent dispatcher sessions, 2,500 sustained and 5,000 peak readings per second, and 12-month telemetry retrieval within 15 minutes. Several security justifications mostly repeat their purposes, and the cited GCP mappings support logical roles but do not establish AWS deployment in ap-southeast-1 or per-device credential revocation. The output also calls the Oracle interface unspecified despite the explicit REST API dependency.",
+      "reason": "Most justifications tie components to concrete needs and align with file 04, especially Deployment’s 99.95% availability and 5,000-reading-per-second peak, and the database’s 90-day query window at under two seconds p95. Some mostly restate their purpose, such as Enterprise Users and Web Browsers. The API Gateway justification assumes all cellular telemetry and Oracle Transportation Management traffic passes through it, which neither the input nor the reference establishes. Identity & Delegation also goes beyond file 04’s stated workload identity role without explaining how device credentials or corporate SSO would be handled.",
       "details": {
         "success": true,
-        "context_items": 13
+        "context_items": 15
       },
       "error": ""
     },
@@ -449,43 +379,48 @@
       "id": "J5",
       "name": "Component Selection Quality",
       "type": "deepeval",
-      "score": 0.5,
+      "score": 0.6,
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "The selection covers device credentials, staff RBAC, encryption and secrets, audit retention, and storage lifecycle. The retrieval context confirms the logical component names but provides only GCP mappings, so deployment on AWS in ap-southeast-1 remains unsubstantiated. For 150,000 devices, the design lacks explicit ingestion and validation, deduplication, stateful breach detection, and pipeline monitoring with two-minute on-call notification. It also claims DR coverage without explaining how to meet the 15-minute RPO and 30-minute RTO, and does not show integration with corporate SSO or the required email/SMS gateways. Rejecting AI components is justified, but dismissing gateway and perimeter needs is weakly reasoned, and asking how to interface with Oracle overlooks the specified REST API.",
+      "reason": "File 04 supports the selected components, including BPM for alert handling and Access & Model Registry for RBAC. The response covers secrets, encryption, monitoring, retention and DR, and correctly rejects AI components for rule-based telemetry. However, it leaves mandatory validation, deduplication and cold-chain breach detection unmapped. It also marks alert delivery and security as covered without mapping the required corporate SSO or existing email/SMS gateway APIs. The API Gateway is justified, but the Tool Registry portion has no stated need.",
       "details": {
         "success": false,
-        "context_items": 13
-      },
-      "error": ""
-    },
-    {
-      "id": "V1",
-      "name": "Outcome gate",
-      "type": "deepeval",
-      "score": 0.0,
-      "threshold": 0.7,
-      "passed": false,
-      "gate": false,
-      "reason": "Outcome gate scored 0.0 because both judgment nodes returned False. Level 1 found that the status was NEEDS_INFO, not ACCEPTED or ACCEPTED_WITH_WARNINGS, with seven requirements unaddressed. Level 2 found that some clarification questions revisited details already specified, including the Oracle Transportation Management REST API and the 15-minute retrieval target for telemetry older than 90 days. This path led to the deterministic False verdict at level 3.",
-      "details": {
-        "success": false
+        "context_items": 15
       },
       "error": ""
     }
   ],
-  "composite": 0.7018,
+  "composite": 0.8309,
   "grade": "B",
   "hard_fail": [],
   "group_scores": {
-    "D": 0.9117,
-    "F": 0.9333,
-    "J": 0.56,
-    "V": 0.0
+    "D": 0.9252,
+    "F": 1.0,
+    "J": 0.64
   },
   "missing_groups": [],
   "components": [
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "layer": "Users",
+      "satisfies": [
+        "R7",
+        "R8",
+        "R11",
+        "R12",
+        "R13"
+      ]
+    },
+    {
+      "id": "it-users",
+      "name": "IT Users",
+      "layer": "Users",
+      "satisfies": [
+        "R26"
+      ]
+    },
     {
       "id": "web-browsers",
       "name": "Web Browsers",
@@ -494,27 +429,30 @@
         "R7",
         "R8",
         "R11",
+        "R12",
         "R14",
         "R23"
       ]
     },
     {
-      "id": "enterprise-users",
-      "name": "Enterprise Users",
-      "layer": "User",
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "layer": "Tool & Integration",
       "satisfies": [
-        "R7",
-        "R8",
-        "R12",
-        "R13"
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R16",
+        "R17",
+        "R19"
       ]
     },
     {
       "id": "bpm-rpa",
       "name": "BPM / RPA",
-      "layer": "Business Process - Workflows & Applications",
+      "layer": "Business Process",
       "satisfies": [
-        "R11",
         "R12",
         "R17"
       ]
@@ -540,8 +478,8 @@
         "R12",
         "R13",
         "R14",
-        "R22",
-        "R23"
+        "R21",
+        "R22"
       ]
     },
     {
@@ -549,19 +487,29 @@
       "name": "Data Lake / Warehouse",
       "layer": "Enterprise Data & Systems",
       "satisfies": [
-        "R14",
+        "R21",
         "R22"
       ]
     },
     {
       "id": "deployment-layer",
       "name": "Deployment Layer",
-      "layer": "Deployment Layer",
+      "layer": "Deployment",
       "satisfies": [
         "R18",
         "R19",
         "R20",
+        "R23",
         "R24"
+      ]
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R25",
+        "R26"
       ]
     },
     {
@@ -570,8 +518,7 @@
       "layer": "Security & Governance",
       "satisfies": [
         "R4",
-        "R26",
-        "R27"
+        "R25"
       ]
     },
     {
@@ -580,7 +527,7 @@
       "layer": "Security & Governance",
       "satisfies": [
         "R13",
-        "R27"
+        "R25"
       ]
     },
     {
@@ -592,11 +539,12 @@
       ]
     },
     {
-      "id": "security-governance",
-      "name": "Security & Governance",
+      "id": "perimeter-threat-posture",
+      "name": "Perimeter & Threat Posture",
       "layer": "Security & Governance",
       "satisfies": [
-        "R28"
+        "R25",
+        "R26"
       ]
     },
     {
@@ -606,23 +554,18 @@
       "satisfies": [
         "R22",
         "R24",
-        "R32",
-        "R33",
-        "R34"
+        "R27"
       ]
     }
   ],
   "needs_info": [
-    "R5 is ambiguous (Plausible value ranges are not defined.): Validate each reading for format and plausible value ranges, discard duplicate readings from the same device and timestamp, and record rejected readings with a reason code.. What exactly is required?",
-    "R10 is ambiguous (How in transit is determined is not defined.): Raise a door alert when a door of a refrigerated asset stays open longer than the configured duration while the asset is in transit.. What exactly is required?",
-    "R11 is ambiguous (The source of the responsible-dispatcher mapping is not given.): Deliver each alert to the dispatcher dashboard and by email and text message to the dispatchers responsible for the asset.. What exactly is required?",
-    "R14 is ambiguous (Retention period is 90 days for fast queries and 12 months in lower-cost storage; which applies is unclear.): Show the location trail, temperature chart and door events of any asset for any time range within the retention period.. What exactly is required?",
-    "R16 is ambiguous (The interface method with Oracle Transportation Management is not specified.): Link each asset to its current shipment, route and customer using shipment assignments received from Oracle Transportation Management, refreshed at least every 5 minutes.. What exactly is required?",
-    "What interface and data format does Oracle Transportation Management offer for shipment assignments and breach status updates?",
-    "Where is the mapping of assets to responsible dispatchers kept, and who maintains it?",
-    "Which email and text message gateways are approved for alert delivery?",
-    "What are the plausible value ranges for location, speed, heading and temperature readings?",
-    "How is an asset determined to be in transit for door alerts?",
-    "Must history views and reports beyond 90 days be served within the 2 second target, or is the 15 minute retrieval acceptable?"
+    "R5 is ambiguous (Plausible value ranges per reading type are not defined.): Validate each reading for format and plausible value ranges, discard duplicate readings from the same device and timestamp, and record rejected readings with a reason code.. What exactly is required?",
+    "R11 is ambiguous (How dispatchers are mapped to assets is not stated.): Deliver each alert to the dispatcher dashboard and by email and text message to the dispatchers responsible for the asset.. What exactly is required?",
+    "R22 is ambiguous (It is not stated whether the 12 months of lower-cost storage includes the first 90 days.): Retention: keep 90 days of telemetry available for queries answered in under 2 seconds at p95, keep 12 months of telemetry in lower-cost storage retrievable within 15 minutes, and delete telemetry older than 12 months.. What exactly is required?",
+    "Which email and text message delivery services must be used for alert delivery, and how are dispatchers mapped to assets?",
+    "Which protocol and message format do the truck, container and door sensor devices use to send readings?",
+    "Which interfaces does Oracle Transportation Management offer for reading shipment assignments and receiving breach status?",
+    "Does the 12 months of lower-cost storage include the first 90 days of telemetry?",
+    "What are the plausible value ranges for each reading type used in validation?"
   ]
 }

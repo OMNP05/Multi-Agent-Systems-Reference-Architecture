@@ -1,0 +1,1 @@
+{"model": "gpt-6.2-sol", "text": "{\n  \"verdict\": false,\n  \"reason\": \"Neither. Both the outcome summary and the actual output explicitly state NEEDS_INFO. Although all 25 requirements are marked covered, questions about model promotion, rollback, and merchandiser rules remain unresolved.\"\n}"}

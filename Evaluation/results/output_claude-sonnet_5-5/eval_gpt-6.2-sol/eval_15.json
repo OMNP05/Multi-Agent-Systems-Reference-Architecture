@@ -1,7 +1,7 @@
 {
   "case_id": "case_15",
   "input_file": "case_15_T4_retail.jsonld",
-  "output_file": "output_sample/output_15.json",
+  "output_file": "output_sample/case_15_T4_retail/output_15.json",
   "tier": "T4",
   "industry": "retail",
   "title": "Product recommendation service for an online retailer",
@@ -10,10 +10,13 @@
   "judge": {
     "provider": "openai",
     "model": "gpt-6.2-sol",
-    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+    "endpoint": "https://api.servicesessentials.ibm.com/v1",
+    "temperature_requested": 0,
+    "temperature_effective": "provider default (gateway rejects temperature while reasoning is active)",
+    "reasoning_effort": "high"
   },
   "agent_model": "claude-sonnet-5-5",
-  "evaluated_at": "2026-12-01T06:42:21+00:00",
+  "evaluated_at": "2026-12-03T09:56:31+00:00",
   "partial": false,
   "metrics": [
     {
@@ -40,9 +43,9 @@
       "threshold": 1.0,
       "passed": true,
       "gate": true,
-      "reason": "18/18 evidence items verified against KB lines",
+      "reason": "20/20 evidence items verified against KB lines",
       "details": {
-        "checked": 18,
+        "checked": 20,
         "bad": []
       },
       "error": ""
@@ -55,7 +58,7 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "18/18 components found in catalog and KB",
+      "reason": "20/20 components found in catalog and KB",
       "details": {
         "bad": []
       },
@@ -69,7 +72,7 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "18/18 components linked to valid requirements; 25/25 covered requirements have a component",
+      "reason": "20/20 components linked to valid requirements; 25/25 covered requirements have a component",
       "details": {
         "component_problems": [],
         "covered_but_unserved_requirements": []
@@ -132,10 +135,9 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "0 of 2 numbers not found in input or evidence",
+      "reason": "no numbers used in purpose or justification",
       "details": {
-        "numbers_checked": 2,
-        "unsupported": []
+        "numbers_checked": 0
       },
       "error": ""
     },
@@ -162,11 +164,11 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 15",
+      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 22",
       "details": {
         "duplicate_names": [],
         "similar_pairs": [],
-        "same_layer_pairs": 15
+        "same_layer_pairs": 22
       },
       "error": ""
     },
@@ -249,15 +251,19 @@
       "threshold": null,
       "passed": null,
       "gate": false,
-      "reason": "86.3s, 1 attempt(s), 18 components",
+      "reason": "73.7s, 1 attempt(s), 20 components",
       "details": {
-        "duration_seconds": 86.3,
+        "duration_seconds": 73.7,
         "attempts": 1,
         "retries_in_output": 0,
-        "components": 18,
-        "rejected_components": 26,
+        "components": 20,
+        "rejected_components": 24,
         "agent_model": "claude-sonnet-5-5",
-        "trace_id": "lb-20261130-120600-c45ec3"
+        "trace_id": "lb-20261203-090524-3e68ec",
+        "http_status": 200,
+        "kb_version": "sha256:6713429c8b54",
+        "prompt_version": "103c65d8bd14",
+        "likely_gateway_cached": false
       },
       "error": ""
     },
@@ -265,14 +271,14 @@
       "id": "F1",
       "name": "Faithfulness",
       "type": "deepeval",
-      "score": 0.9667,
+      "score": 0.9545,
       "threshold": 0.8,
       "passed": true,
       "gate": false,
-      "reason": "The score is 0.97 because the output implies that signing in guarantees a personalized list, while FR-8 requires a popular-products list for both anonymous visitors and signed-in customers without purchase history.",
+      "reason": "The score is 0.95 because the output says customer-facing recommendations are delivered only through web browsers, but the context says they are delivered through both the web store and email campaigns.",
       "details": {
         "success": true,
-        "context_items": 19
+        "context_items": 18
       },
       "error": ""
     },
@@ -280,14 +286,14 @@
       "id": "J1",
       "name": "Requirement Coverage Quality",
       "type": "deepeval",
-      "score": 0.8,
+      "score": 0.6,
       "threshold": 0.7,
-      "passed": true,
+      "passed": false,
       "gate": false,
-      "reason": "All 15 FRs and 10 NFRs are mapped to R1–R25, and most links fit: scheduled pipelines support daily ingestion and weekly retraining, while the model registry supports gated promotion and rollback. However, user personas do not implement recommendations, and the generative model has no demonstrated role in ranked serving. R24 is linked only to model-quality reporting, leaving request traces, structured logs, 90-day telemetry retention, and five-minute alerts unaddressed. Asking about promotion thresholds is sensible, but the questions about email delivery and stock freshness overlook D-4’s daily file and D-3’s hourly Salesforce Commerce Cloud API feed.",
+      "reason": "All 15 FRs and 10 NFRs are mapped, with fitting links for contextual ranking, daily ingestion, weekly retraining, and promotion and rollback controls. Some links overstate coverage: catalog data does not enforce filtering on every list, storage does not capture impressions and clicks, and naming merchandisers does not let them configure rules. Gateway and deployment links also leave the p95/p99 latency targets and 400-request-per-second burst unsubstantiated. Clarifying quality thresholds is warranted, but D-3 and D-4 already specify hourly Salesforce catalog and stock reads and a daily campaign file.",
       "details": {
-        "success": true,
-        "context_items": 19
+        "success": false,
+        "context_items": 18
       },
       "error": ""
     },
@@ -299,10 +305,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "The BOM maps most targets to plausible components and preserves the input’s numeric targets. Multi-AZ hosting supports 99.9% Prod availability, the gateway and fast store address latency and bursts, and lifecycle, identity, privacy, and FinOps components cover retention, security, deletion, and cost. However, it does not explicitly constrain data to AWS us-east-1, show how recovery meets the 1-hour RPO and RTO, substantiate 400 RPS bursts or five-minute scale-out, or cover request tracing, structured logging, and operational alerting beyond model-quality metrics. It also labels the 5 TB capacity and growth figures as conflicting without enough evidence.",
+      "reason": "The BOM preserves the stated numeric targets and maps most NFRs to relevant components: multi-AZ deployment for 99.9% availability, identity and data controls for security and privacy, and lifecycle automation for retention. It omits the binding AWS us-east-1 residency constraint. Backup and recovery are named without a design supporting the 1-hour RPO and RTO, and the gateway, autoscaling, and cost controls lack enough detail to show that 400 requests per second for 10 minutes can meet the latency targets or that both monthly budgets are achievable.",
       "details": {
         "success": true,
-        "context_items": 19
+        "context_items": 18
       },
       "error": ""
     },
@@ -314,10 +320,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "For a T4 retailer with 5,000 employees and 2.5 million customers, the data lake, classical ML, and single-region, multi-AZ serving with autoscaling are proportionate to 5 TB of data and bursts of 400 requests per second. The generative model and agentic orchestration add complexity without a stated need, while generic backup and recovery coverage does not show how the one-hour RPO and RTO will be met, and request tracing and operational alerting lack explicit components.",
+      "reason": "For a T4 retailer with 5,000 employees and 2.5 million customers, single-region multi-AZ serving, autoscaling, and observability are proportionate to 200 requests/s at peak and 400 requests/s in bursts. The data lake and classical ML fit weekly retraining on up to 5 TB of data. Generative AI and agent orchestration add unjustified complexity, while the generic backup and recovery entry does not show how the one-hour RPO and RTO would be met.",
       "details": {
         "success": true,
-        "context_items": 19
+        "context_items": 18
       },
       "error": ""
     },
@@ -329,10 +335,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "Most selections tie components to concrete needs: session memory supports cart and product-page recommendations across 1,000 concurrent sessions, the data lake supports daily ingestion and weekly retraining over up to 5 TB, and the registry supports rollback, A/B testing, and 12-month model retention. Some justifications restate their purposes, and the agentic and generative AI selections rely on an unstated baseline. The output also overlooks the specified daily e-mail file and hourly Salesforce Commerce Cloud catalog and stock reads. The GCP references broadly support the logical roles but do not validate deployment on AWS in us-east-1.",
+      "reason": "Most justifications are tied to concrete needs: session memory supports recommendations based on viewed and cart items, the data lake supports weekly retraining on full purchase history and interaction signals, and routing supports A/B groups and rollback. Some entries mostly restate their purpose, and the deployment rationale omits AWS us-east-1 and the four environments. The integration rationales overlook Salesforce Commerce Cloud’s hourly catalog and stock API and the daily per-customer e-mail file. File 04 lists Generative AI as a core model type, not a mandatory component, and the output does not establish why ranked recommendations need autonomous agent orchestration.",
       "details": {
         "success": true,
-        "context_items": 19
+        "context_items": 18
       },
       "error": ""
     },
@@ -340,70 +346,73 @@
       "id": "J5",
       "name": "Component Selection Quality",
       "type": "deepeval",
-      "score": 0.6,
+      "score": 0.7,
       "threshold": 0.7,
-      "passed": false,
+      "passed": true,
       "gate": false,
-      "reason": "The selection covers classical ML, model versioning and rollback, staff MFA and least privilege, secrets and data protection, and backup and recovery for the one-hour RPO/RTO. The retrieval context confirms the logical component names but provides only GCP mappings, so deployment on AWS us-east-1 across Dev, SIT, UAT and Prod remains unverified. Model-quality monitoring does not cover the required request traces, structured logs, 90-day retention and five-minute service alerts. Most rejections are sound, but the claimed agentic baseline does not justify a generative model or duplicate orchestration. The clarification questions also overlook the specified daily e-mail file and at-least-hourly Salesforce catalog and stock API reads.",
+      "reason": "File 04 confirms the selected components, including BPM and Agentic Orchestration. The set covers weekly classical ML retraining, model promotion and rollback, staff MFA, data protection, retention, and one-hour recovery targets. Most rejections are justified, but neither generative AI nor autonomous orchestration is needed for this recommender. Five-minute alerting is assigned only to generic governance, and the response does not explain how current stock and merchandiser rules are served within the 100 ms p95 target. It also asks about details already specified: hourly Salesforce Commerce Cloud catalog and stock reads and a daily recommendation file for the email process.",
       "details": {
-        "success": false,
-        "context_items": 19
-      },
-      "error": ""
-    },
-    {
-      "id": "V1",
-      "name": "Outcome gate",
-      "type": "deepeval",
-      "score": 0.0,
-      "threshold": 0.7,
-      "passed": false,
-      "gate": false,
-      "reason": "The Outcome gate [DAG] scored 0.0 because the Level 1 check found NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, and the Level 2 check found that some questions asked for details already provided, including the daily e-mail recommendation file and the hourly Salesforce Commerce Cloud catalog and stock feeds. Both checks returned False, leading to a deterministic False verdict.",
-      "details": {
-        "success": false
+        "success": true,
+        "context_items": 18
       },
       "error": ""
     }
   ],
-  "composite": 0.7665,
+  "composite": 0.8411,
   "grade": "B",
   "hard_fail": [],
   "group_scores": {
     "D": 0.9375,
-    "F": 0.9667,
-    "J": 0.7,
-    "V": 0.0
+    "F": 0.9545,
+    "J": 0.68
   },
   "missing_groups": [],
   "components": [
     {
-      "id": "web-browsers",
-      "name": "Web Browsers",
-      "layer": "Channels",
-      "satisfies": [
-        "R1",
-        "R2",
-        "R11"
-      ]
-    },
-    {
       "id": "external-users",
       "name": "External Users",
-      "layer": "User",
+      "layer": "Users",
       "satisfies": [
         "R1",
-        "R2",
         "R8"
       ]
     },
     {
       "id": "enterprise-users",
       "name": "Enterprise Users",
-      "layer": "User",
+      "layer": "Users",
       "satisfies": [
         "R3",
         "R12"
+      ]
+    },
+    {
+      "id": "it-users",
+      "name": "IT Users",
+      "layer": "Users",
+      "satisfies": [
+        "R15",
+        "R10"
+      ]
+    },
+    {
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "layer": "Channels",
+      "satisfies": [
+        "R1",
+        "R2"
+      ]
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "layer": "Business Process",
+      "satisfies": [
+        "R3",
+        "R4",
+        "R5",
+        "R6"
       ]
     },
     {
@@ -411,30 +420,9 @@
       "name": "Agent Orchestration",
       "layer": "Agentic Orchestration",
       "satisfies": [
-        "R6",
-        "R10"
-      ]
-    },
-    {
-      "id": "generative-ai-model",
-      "name": "Generative AI Model",
-      "layer": "AI Model",
-      "satisfies": [
-        "R7"
-      ]
-    },
-    {
-      "id": "classical-ml-model",
-      "name": "Classical ML Model",
-      "layer": "AI Model",
-      "satisfies": [
         "R1",
         "R2",
-        "R4",
-        "R6",
-        "R8",
-        "R13",
-        "R22"
+        "R7"
       ]
     },
     {
@@ -442,10 +430,11 @@
       "name": "API Gateway / Tool Registry",
       "layer": "Tool & Integration",
       "satisfies": [
+        "R3",
         "R7",
-        "R13",
         "R16",
-        "R17"
+        "R17",
+        "R18"
       ]
     },
     {
@@ -458,29 +447,31 @@
       ]
     },
     {
-      "id": "rdbms-no-sql",
-      "name": "RDBMS / No-SQL",
-      "layer": "Enterprise Data & Systems",
+      "id": "classical-ml-model",
+      "name": "Classical ML Model",
+      "layer": "AI Model",
       "satisfies": [
+        "R1",
+        "R2",
+        "R4",
+        "R6",
         "R8",
-        "R9",
-        "R11",
-        "R12",
-        "R14",
-        "R16"
+        "R22"
       ]
     },
     {
-      "id": "data-lake-warehouse",
-      "name": "Data Lake / Warehouse",
-      "layer": "Enterprise Data & Systems",
+      "id": "generative-ai-model",
+      "name": "Generative AI Model",
+      "layer": "AI Model",
+      "satisfies": []
+    },
+    {
+      "id": "guardrail-routing",
+      "name": "Guardrail & Routing",
+      "layer": "AI Model",
       "satisfies": [
-        "R4",
-        "R5",
-        "R11",
-        "R14",
-        "R20",
-        "R21"
+        "R10",
+        "R13"
       ]
     },
     {
@@ -493,35 +484,37 @@
       ]
     },
     {
-      "id": "bpm-rpa",
-      "name": "BPM / RPA",
-      "layer": "Business Process",
+      "id": "data-lake-warehouse",
+      "name": "Data Lake / Warehouse",
+      "layer": "Enterprise Data & Systems",
       "satisfies": [
-        "R3",
         "R4",
-        "R5"
+        "R5",
+        "R11",
+        "R20",
+        "R21",
+        "R22"
       ]
     },
     {
-      "id": "responsible-ai-quality",
-      "name": "Responsible AI & Quality",
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "layer": "Deployment Layer",
+      "satisfies": [
+        "R17",
+        "R18",
+        "R19",
+        "R22",
+        "R25"
+      ]
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
       "layer": "Security & Governance",
       "satisfies": [
-        "R6",
-        "R10",
-        "R15",
+        "R23",
         "R24"
-      ]
-    },
-    {
-      "id": "access-model-registry",
-      "name": "Access & Model Registry",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R6",
-        "R10",
-        "R13",
-        "R21"
       ]
     },
     {
@@ -542,41 +535,47 @@
       ]
     },
     {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R6",
+        "R10",
+        "R13",
+        "R23"
+      ]
+    },
+    {
+      "id": "responsible-ai-quality",
+      "name": "Responsible AI & Quality",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R6",
+        "R10",
+        "R15",
+        "R24"
+      ]
+    },
+    {
       "id": "finops-data-lifecycle",
       "name": "FinOps & Data Lifecycle",
       "layer": "Security & Governance",
       "satisfies": [
+        "R14",
         "R19",
         "R21",
-        "R25"
-      ]
-    },
-    {
-      "id": "deployment-layer",
-      "name": "Deployment Layer",
-      "layer": "Deployment Layer",
-      "satisfies": [
-        "R16",
-        "R17",
-        "R18",
-        "R19",
-        "R22",
         "R25"
       ]
     }
   ],
   "needs_info": [
-    "R3 is ambiguous (Delivery mode to the e-mail campaign process (batch file, API, event) and refresh frequency are not stated.): Provide recommended products for each customer to the e-mail campaign process so that e-mails contain personalised product lists.. What exactly is required?",
-    "R6 is ambiguous (The agreed quality metrics and thresholds are not specified.): Evaluate each newly trained model against the current production model on a held-out dataset and promote it only if it meets the agreed quality metrics.. What exactly is required?",
-    "R9 is ambiguous (The source and freshness of stock and discontinuation status are not stated.): Exclude out-of-stock and discontinued products from every recommendation list.. What exactly is required?",
-    "R10 is ambiguous (The definition of degradation and whether rollback is automatic or manual are not stated.): Roll back to the previous model version within 15 minutes when a promoted model degrades recommendation quality.. What exactly is required?",
-    "R20 is ambiguous (Unclear whether 5 TB is the starting volume or the ceiling, given growth of 1 TB per year and 5-year retention.): The platform stores up to 5 TB of purchase history, interaction events and model artefacts, with growth of up to 1 TB per year.. What exactly is required?",
-    "Conflicting requirements: A 5 TB limit with growth of up to 1 TB per year conflicts with 5-year retention of purchase history and events unless 5 TB is only the starting volume; the intended ceiling needs confirmation.. Which one applies?",
-    "Which quality metrics and thresholds define that a new model is good enough to promote?",
-    "How is degradation defined, and is rollback within 15 minutes automatic or manual?",
-    "Which system provides product stock and discontinuation status, and how fresh must it be?",
-    "How does the e-mail campaign process receive recommendations (batch file, API call or event) and how often?",
-    "Must existing model artefacts be retrained or purged to remove a deleted customer's influence, given models are kept for 12 months?",
-    "How are customer groups assigned for A/B tests and how long does a test run?"
+    "R3 is ambiguous (Delivery mechanism and format of the feed to the e-mail campaign process are not stated.): Provide recommended products for each customer to the e-mail campaign process so that e-mails contain personalised product lists.. What exactly is required?",
+    "R6 is ambiguous (The agreed quality metrics and thresholds are not defined.): Evaluate each newly trained model against the current production model on a held-out dataset and promote it only if it meets the agreed quality metrics.. What exactly is required?",
+    "R9 is ambiguous (The source and freshness of stock and discontinued status are not stated.): Exclude out-of-stock and discontinued products from every recommendation list.. What exactly is required?",
+    "R10 is ambiguous (The criteria for degraded quality and who triggers the rollback are not defined.): Roll back to the previous model version within 15 minutes when a promoted model degrades recommendation quality.. What exactly is required?",
+    "Which system provides stock and discontinued status, and how fresh must it be when filtering recommendations?",
+    "How does the e-mail campaign process consume recommendations (batch file, interface call) and how often?",
+    "What are the agreed quality metrics and thresholds for promotion and for detecting degradation?",
+    "Where and how will merchandiser pin and suppress rules be defined and stored?"
   ]
 }

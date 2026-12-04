@@ -1,1 +1,0 @@
-{"model": "gpt-6.2-sol", "text": "{\n  \"reason\": \"The score is 0.95 because the output incorrectly makes filtered event-history exports mandatory. The context makes exports optional, requires three-year retention and event-history search, and lists replay as a preference.\"\n}"}

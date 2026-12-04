@@ -1,7 +1,7 @@
 {
   "case_id": "case_22",
   "input_file": "case_22_T5_retail.jsonld",
-  "output_file": "output_sample/output_22.json",
+  "output_file": "output_sample/case_22_T5_retail/output_22.json",
   "tier": "T5",
   "industry": "retail",
   "title": "Shopping app backend for a national retail chain",
@@ -10,10 +10,13 @@
   "judge": {
     "provider": "openai",
     "model": "gpt-6.2-sol",
-    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+    "endpoint": "https://api.servicesessentials.ibm.com/v1",
+    "temperature_requested": 0,
+    "temperature_effective": "provider default (gateway rejects temperature while reasoning is active)",
+    "reasoning_effort": "high"
   },
   "agent_model": "claude-sonnet-5-5",
-  "evaluated_at": "2026-12-01T06:53:18+00:00",
+  "evaluated_at": "2026-12-03T09:55:17+00:00",
   "partial": false,
   "metrics": [
     {
@@ -40,9 +43,9 @@
       "threshold": 1.0,
       "passed": true,
       "gate": true,
-      "reason": "16/16 evidence items verified against KB lines",
+      "reason": "18/18 evidence items verified against KB lines",
       "details": {
-        "checked": 16,
+        "checked": 18,
         "bad": []
       },
       "error": ""
@@ -55,7 +58,7 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "16/16 components found in catalog and KB",
+      "reason": "18/18 components found in catalog and KB",
       "details": {
         "bad": []
       },
@@ -69,7 +72,7 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "16/16 components linked to valid requirements; 28/28 covered requirements have a component",
+      "reason": "18/18 components linked to valid requirements; 29/29 covered requirements have a component",
       "details": {
         "component_problems": [],
         "covered_but_unserved_requirements": []
@@ -80,39 +83,25 @@
       "id": "D5",
       "name": "Coverage",
       "type": "deterministic",
-      "score": 0.9032,
+      "score": 0.9355,
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "28/31 requirements covered; unaddressed list has 2",
+      "reason": "29/31 requirements covered; unaddressed list has 0",
       "details": {
         "dispositions": {
-          "covered": 28,
-          "unaddressed": 2,
-          "deferred_sizing": 1
+          "covered": 29,
+          "deferred_sizing": 2
         },
-        "unaddressed_requirements": [
-          {
-            "id": "R13",
-            "reason": "No allowed component provides payment authorisation with an external card processor; only the surrounding workflow and token storage are covered."
-          },
-          {
-            "id": "R29",
-            "reason": "No allowed component covers end-to-end tracing, structured logs, metrics and on-call alerting."
-          }
-        ],
+        "unaddressed_requirements": [],
         "not_covered": [
-          {
-            "id": "R13",
-            "disposition": "unaddressed"
-          },
           {
             "id": "R22",
             "disposition": "deferred_sizing"
           },
           {
-            "id": "R29",
-            "disposition": "unaddressed"
+            "id": "R28",
+            "disposition": "deferred_sizing"
           }
         ]
       },
@@ -156,9 +145,9 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "0 of 2 numbers not found in input or evidence",
+      "reason": "0 of 1 numbers not found in input or evidence",
       "details": {
-        "numbers_checked": 2,
+        "numbers_checked": 1,
         "unsupported": []
       },
       "error": ""
@@ -186,11 +175,11 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 18",
+      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 20",
       "details": {
         "duplicate_names": [],
         "similar_pairs": [],
-        "same_layer_pairs": 18
+        "same_layer_pairs": 20
       },
       "error": ""
     },
@@ -273,15 +262,19 @@
       "threshold": null,
       "passed": null,
       "gate": false,
-      "reason": "170.6s, 1 attempt(s), 16 components",
+      "reason": "84.3s, 1 attempt(s), 18 components",
       "details": {
-        "duration_seconds": 170.6,
+        "duration_seconds": 84.3,
         "attempts": 1,
-        "retries_in_output": 1,
-        "components": 16,
-        "rejected_components": 28,
+        "retries_in_output": 0,
+        "components": 18,
+        "rejected_components": 26,
         "agent_model": "claude-sonnet-5-5",
-        "trace_id": "lb-20261130-122606-3878be"
+        "trace_id": "lb-20261203-090808-c713e6",
+        "http_status": 200,
+        "kb_version": "sha256:6713429c8b54",
+        "prompt_version": "103c65d8bd14",
+        "likely_gateway_cached": false
       },
       "error": ""
     },
@@ -293,10 +286,10 @@
       "threshold": 0.8,
       "passed": true,
       "gate": false,
-      "reason": "The score is 1.00 because the output aligns with the retrieval context with no contradictions.",
+      "reason": "The score is 1.00 because the actual output aligns with the retrieval context and contains no contradictions.",
       "details": {
         "success": true,
-        "context_items": 17
+        "context_items": 15
       },
       "error": ""
     },
@@ -304,14 +297,14 @@
       "id": "J1",
       "name": "Requirement Coverage Quality",
       "type": "deepeval",
-      "score": 0.6,
+      "score": 0.7,
       "threshold": 0.7,
-      "passed": false,
+      "passed": true,
       "gate": false,
-      "reason": "All 19 FRs and 12 NFRs are mapped, with fitting links for identity, checkout discounts, refunds with points reversal, and cost controls. Saved-card payment (R13) and observability with two-minute alerts (R29) are explicitly flagged with questions. Several covered links are weak: a gateway does not validate coupons, storage alone does not ensure five-minute stock freshness, and generic deployment does not establish the backend-edge latency or DR targets. The output also treats scaling from 1,000 to 3,000 requests/sec as conflicting with the 4,000 requests/sec peak capacity target and overlooks Salesforce's stated five-minute outbound sync deadline.",
+      "reason": "All 19 FRs and 12 NFRs are mapped, with fitting links for verification-code sign-in, loyalty workflows, and bidirectional Salesforce sync. But saved-card payment and opt-in push are linked only to the mobile channel, and the gateway link does not show how the 300/800 ms latency targets will be met. Observability lacks a clear path to end-to-end tracing and two-minute alerts. Peak sizing (4,000 requests/sec and 50,000 concurrent users) and storage sizing are deferred without a clear next step, while user personas and generative offer wording receive credit for requirements they do not implement.",
       "details": {
-        "success": false,
-        "context_items": 17
+        "success": true,
+        "context_items": 15
       },
       "error": ""
     },
@@ -323,10 +316,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "The BOM maps all nine target areas and preserves the input’s numeric targets. Security, PCI-DSS, US residency, retention and cost have plausible component mappings. However, generic deployment, gateway and backup entries do not show how the design meets 99.95% availability, 300/800 ms p95 latency, or 15-minute RPO and 30-minute RTO in a second US region. Peak sizing is deferred based on a false conflict: the 3,000 RPS seasonal scaling milestone can coexist with a 4,000 RPS peak requirement. Observability, including two-minute alerting, is explicitly flagged for clarification.",
+      "reason": "The BOM maps every target to a component and preserves the input’s numeric values. Security and governance support tokenization, MFA, and PCI-DSS, while FinOps and lifecycle controls address 7-year transaction retention, 13-month log retention, and cost. But generic hosting and gateway entries do not show how the backend in Azure eastus and its second US DR region would meet 99.95% availability, the 15-minute RPO and 30-minute RTO, or the 300/800 ms p95 latency targets. Peak sizing for 4,000 requests per second and 50,000 concurrent users is deferred, and no cost estimate validates the $180,000 monthly production cap.",
       "details": {
         "success": true,
-        "context_items": 17
+        "context_items": 15
       },
       "error": ""
     },
@@ -334,14 +327,14 @@
       "id": "J3",
       "name": "Scale Appropriateness",
       "type": "deepeval",
-      "score": 0.5,
+      "score": 0.4,
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "For a T5 Azure retailer with 25,000 employees and 3 million end users, the BOM recognizes high availability, autoscaling, and disaster recovery, but groups them under a generic deployment layer without specifying zone redundancy or failover from eastus to a second US region. It defers sizing for 4,000 peak requests per second and 50,000 concurrent users, leaves tracing and alerting unaddressed, and adds agent orchestration and generative AI for optional coupon personalization without a demonstrated need.",
+      "reason": "For a T5 Azure deployment serving 25,000 employees and 3 million end users, the response recognizes autoscaling, DR, backups, and tracing, but leaves them as generic capabilities rather than concrete components. It lacks zone-redundant production, replication and failover to a second US region, and a dedicated observability stack. It also defers sizing for 4,000 peak requests per second and 25 TB of first-year data while adding unnecessary agent orchestration and generative AI for optional coupon personalization.",
       "details": {
         "success": false,
-        "context_items": 17
+        "context_items": 15
       },
       "error": ""
     },
@@ -349,14 +342,14 @@
       "id": "J4",
       "name": "Justification Quality",
       "type": "deepeval",
-      "score": 0.7,
+      "score": 0.8,
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "Most justifications name concrete needs, such as verification-code sign-in and admin MFA, reversing loyalty points on refunds, and retaining 25 TB of data. Some merely restate the purpose, and neither agent orchestration nor generative AI is required for coupon personalization. The Salesforce rationale omits the five-minute app-to-CRM deadline, and the deployment rationale omits Azure eastus and a separate US DR region. The cited GCP mappings support the logical roles but do not validate an Azure implementation.",
+      "reason": "Most justifications tie file 04 capabilities to concrete needs: BPM supports checkout rules and 30-day privacy requests, CRM supports bidirectional Salesforce sync, and FinOps addresses the 7-year transaction and 13-month log retention periods. External Users mostly restates its purpose, FR-8 does not establish a need for agent orchestration or generative AI, and Identity & Delegation is justified by customer verification codes and admin MFA rather than file 04’s workload identity and token delegation role.",
       "details": {
         "success": true,
-        "context_items": 17
+        "context_items": 15
       },
       "error": ""
     },
@@ -364,49 +357,50 @@
       "id": "J5",
       "name": "Component Selection Quality",
       "type": "deepeval",
-      "score": 0.5,
+      "score": 0.7,
       "threshold": 0.7,
-      "passed": false,
+      "passed": true,
       "gate": false,
-      "reason": "The selection covers identity and admin RBAC, secrets and PCI data protection, and backup/DR for the 15-minute RPO and 30-minute RTO. Most rejections are justified, but optional coupon personalization does not justify generative AI or agent orchestration. The response flags missing payment authorization and observability, yet the specified processor API already justifies a payment integration, and no component covers end-to-end tracing and two-minute alerts. Event ingestion for Salesforce, inventory, and POS is also not explicit. Retrieval confirms the logical component names, but provides only GCP mappings, not Azure validation for eastus and a second US DR region.",
+      "reason": "File 04 confirms the selected components, including BPM and Agentic Orchestration under their reference names. The set covers customer verification, admin MFA/RBAC, secrets and PCI data protection, retention, and backup/recovery for the 15-minute RPO and 30-minute RTO. Most rejections are justified, but optional coupon personalization does not require agent orchestration or generative AI. Perimeter threat monitoring does not establish end-to-end tracing, structured logs, metrics, or two-minute on-call alerts, and the API gateway does not clearly cover Salesforce, inventory, and POS event ingestion or catalog file imports.",
       "details": {
-        "success": false,
-        "context_items": 17
-      },
-      "error": ""
-    },
-    {
-      "id": "V1",
-      "name": "Outcome gate",
-      "type": "deepeval",
-      "score": 0.0,
-      "threshold": 0.7,
-      "passed": false,
-      "gate": false,
-      "reason": "Outcome gate [DAG] scored 0.0 because Level 1 returned False: the status was NEEDS_INFO, not ACCEPTED or ACCEPTED_WITH_WARNINGS. Level 2 also returned False: some questions revisited details already specified, such as stock update frequency and the app-to-Salesforce sync deadline, while other gaps were omissions in the output rather than missing input. This path ended at the deterministic False VerdictNode.",
-      "details": {
-        "success": false
+        "success": true,
+        "context_items": 15
       },
       "error": ""
     }
   ],
-  "composite": 0.7353,
+  "composite": 0.8414,
   "grade": "B",
   "hard_fail": [],
   "group_scores": {
-    "D": 0.9294,
+    "D": 0.9321,
     "F": 1.0,
-    "J": 0.6,
-    "V": 0.0
+    "J": 0.66
   },
   "missing_groups": [],
   "components": [
     {
       "id": "external-users",
       "name": "External Users",
-      "layer": "User",
+      "layer": "Users",
       "satisfies": [
-        "R1"
+        "R1",
+        "R2",
+        "R6",
+        "R9",
+        "R10",
+        "R11",
+        "R12",
+        "R16",
+        "R19"
+      ]
+    },
+    {
+      "id": "it-users",
+      "name": "IT Users",
+      "layer": "Users",
+      "satisfies": [
+        "R24"
       ]
     },
     {
@@ -417,26 +411,52 @@
         "R1",
         "R2",
         "R6",
+        "R9",
+        "R10",
         "R11",
+        "R12",
+        "R13",
+        "R14",
         "R16",
-        "R18"
+        "R18",
+        "R19"
       ]
     },
     {
-      "id": "identity-delegation",
-      "name": "Identity & Delegation",
-      "layer": "Security & Governance",
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "layer": "Business Process – Workflows & Applications",
       "satisfies": [
-        "R1",
-        "R24"
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R12",
+        "R15",
+        "R19"
       ]
     },
     {
-      "id": "access-model-registry",
-      "name": "Access & Model Registry",
-      "layer": "Security & Governance",
+      "id": "erp-crm-itsm",
+      "name": "ERP / CRM / ITSM",
+      "layer": "Enterprise Data & Systems",
       "satisfies": [
-        "R24"
+        "R3",
+        "R9",
+        "R17",
+        "R30"
+      ]
+    },
+    {
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "layer": "Tool & Integration",
+      "satisfies": [
+        "R3",
+        "R9",
+        "R17",
+        "R21",
+        "R22"
       ]
     },
     {
@@ -456,37 +476,11 @@
       ]
     },
     {
-      "id": "bpm-rpa",
-      "name": "BPM / RPA",
-      "layer": "Business Process",
+      "id": "classical-ml-model",
+      "name": "Classical ML Model",
+      "layer": "AI Model",
       "satisfies": [
-        "R3",
-        "R4",
-        "R12",
-        "R15",
-        "R17",
-        "R19"
-      ]
-    },
-    {
-      "id": "api-gateway-tool-registry",
-      "name": "API Gateway / Tool Registry",
-      "layer": "Tool & Integration",
-      "satisfies": [
-        "R7",
-        "R9",
-        "R17",
-        "R21",
-        "R22",
-        "R24"
-      ]
-    },
-    {
-      "id": "erp-crm-itsm",
-      "name": "ERP / CRM / ITSM",
-      "layer": "Enterprise Data & Systems",
-      "satisfies": [
-        "R17"
+        "R8"
       ]
     },
     {
@@ -496,17 +490,14 @@
       "satisfies": [
         "R2",
         "R3",
-        "R4",
         "R5",
         "R6",
-        "R7",
         "R9",
         "R10",
         "R11",
-        "R12",
         "R14",
-        "R15",
         "R16",
+        "R17",
         "R30"
       ]
     },
@@ -515,9 +506,7 @@
       "name": "Data Lake / Warehouse",
       "layer": "Enterprise Data & Systems",
       "satisfies": [
-        "R5",
-        "R8",
-        "R28"
+        "R8"
       ]
     },
     {
@@ -526,7 +515,6 @@
       "layer": "Deployment Layer",
       "satisfies": [
         "R20",
-        "R21",
         "R22",
         "R23",
         "R26",
@@ -540,7 +528,16 @@
       "satisfies": [
         "R24",
         "R25",
-        "R26"
+        "R29"
+      ]
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R1",
+        "R24"
       ]
     },
     {
@@ -551,7 +548,7 @@
         "R14",
         "R19",
         "R24",
-        "R25"
+        "R26"
       ]
     },
     {
@@ -561,7 +558,16 @@
       "satisfies": [
         "R24",
         "R25",
-        "R26"
+        "R26",
+        "R29"
+      ]
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R24"
       ]
     },
     {
@@ -578,17 +584,16 @@
   ],
   "needs_info": [
     "R3 is ambiguous (The rules that make a purchase eligible and the points rate are not given.): Award loyalty points automatically for every eligible purchase made in the app or in a store when the customer is identified by their loyalty account.. What exactly is required?",
-    "R5 is ambiguous (Tier thresholds and benefits are not defined.): Assign each customer a loyalty tier based on the points earned in the last 12 months and apply the tier benefits automatically.. What exactly is required?",
-    "R8 is ambiguous (The method of personalisation (rules or machine learning) is not stated.): Offer personalised coupons to each customer based on their purchase history and loyalty tier.. What exactly is required?",
-    "R9 is ambiguous (The threshold for low stock is not defined.): Let customers check the stock level of a product in a chosen store and show it as in stock, low stock or out of stock.. What exactly is required?",
-    "R17 is ambiguous (Conflict resolution when both sides change the same field and the allowed sync delay are not stated.): Synchronise customer profiles between the app backend and the CRM in both directions, so a change made on either side appears on the other.. What exactly is required?",
-    "Conflicting requirements: Scaling to 3 times the normal load of 1,000 requests per second gives less than the stated peak of 4,000 requests per second, so the design target is unclear.. Which one applies?",
-    "Which external payment processor will authorise payments and refunds, and who holds the card vault?",
-    "Which tracing, logging, metrics and alerting capability is required, since none is in the allowed component list?",
-    "What are the purchase eligibility rules, points rate, tier thresholds and tier benefits?",
-    "How do stores send stock updates, and what is the low stock threshold?",
-    "Is personalisation rule-based or model-driven, and is an agentic component really wanted?",
-    "What is the allowed sync delay and the conflict rule when both sides change the same field?",
-    "Which service delivers verification codes by email and SMS?"
+    "R5 is ambiguous (Tier thresholds and tier benefits are not defined.): Assign each customer a loyalty tier based on the points earned in the last 12 months and apply the tier benefits automatically.. What exactly is required?",
+    "R8 is ambiguous (The personalisation method is not stated.): Offer personalised coupons to each customer based on their purchase history and loyalty tier.. What exactly is required?",
+    "R9 is ambiguous (The low stock threshold and the source of store inventory are not defined.): Let customers check the stock level of a product in a chosen store and show it as in stock, low stock or out of stock.. What exactly is required?",
+    "Conflicting requirements: An RTO of 30 minutes is longer than the roughly 22 minutes of unplanned downtime allowed per month by the availability target, so a single full failover to the DR environment would breach the availability target.. Which one applies?",
+    "Conflicting requirements: Deletion of personal data on request must be reconciled with keeping transaction records for 7 years; some records may need to be retained in anonymised form.. Which one applies?",
+    "Which payment processor or gateway will authorise payments and refunds, and is it PCI-DSS certified and US-based?",
+    "Which store inventory and point-of-sale systems provide stock and in-store purchases, and how often can they feed the platform?",
+    "How are email and SMS verification codes delivered, and by which provider?",
+    "Are agent-based or generative features really intended, for example for coupon personalisation, or is this a conventional backend?",
+    "What are the rules for eligible purchases, points rate, tier thresholds and tier benefits?",
+    "What quantity defines low stock, and is customer location sharing consent handled in the app?"
   ]
 }

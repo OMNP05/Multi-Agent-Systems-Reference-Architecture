@@ -1,7 +1,7 @@
 {
   "case_id": "case_31",
   "input_file": "case_31_T7_hr.jsonld",
-  "output_file": "output_sample/output_31.json",
+  "output_file": "output_sample/case_31_T7_hr/output_31.json",
   "tier": "T7",
   "industry": "HR",
   "title": "Global employee portal for a multinational",
@@ -10,10 +10,13 @@
   "judge": {
     "provider": "openai",
     "model": "gpt-6.2-sol",
-    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+    "endpoint": "https://api.servicesessentials.ibm.com/v1",
+    "temperature_requested": 0,
+    "temperature_effective": "provider default (gateway rejects temperature while reasoning is active)",
+    "reasoning_effort": "high"
   },
   "agent_model": "claude-sonnet-5-5",
-  "evaluated_at": "2026-12-01T07:06:26+00:00",
+  "evaluated_at": "2026-12-03T10:01:26+00:00",
   "partial": false,
   "metrics": [
     {
@@ -40,9 +43,9 @@
       "threshold": 1.0,
       "passed": true,
       "gate": true,
-      "reason": "17/17 evidence items verified against KB lines",
+      "reason": "18/18 evidence items verified against KB lines",
       "details": {
-        "checked": 17,
+        "checked": 18,
         "bad": []
       },
       "error": ""
@@ -55,7 +58,7 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "17/17 components found in catalog and KB",
+      "reason": "18/18 components found in catalog and KB",
       "details": {
         "bad": []
       },
@@ -69,7 +72,7 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "17/17 components linked to valid requirements; 33/33 covered requirements have a component",
+      "reason": "18/18 components linked to valid requirements; 35/35 covered requirements have a component",
       "details": {
         "component_problems": [],
         "covered_but_unserved_requirements": []
@@ -80,39 +83,21 @@
       "id": "D5",
       "name": "Coverage",
       "type": "deterministic",
-      "score": 0.9167,
+      "score": 0.9722,
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "33/36 requirements covered; unaddressed list has 2",
+      "reason": "35/36 requirements covered; unaddressed list has 0",
       "details": {
         "dispositions": {
-          "covered": 33,
-          "unaddressed": 2,
+          "covered": 35,
           "deferred_sizing": 1
         },
-        "unaddressed_requirements": [
-          {
-            "id": "R16",
-            "reason": "No allowed component provides localisation of labels, messages and dates in 20 languages."
-          },
-          {
-            "id": "R35",
-            "reason": "No allowed component provides end-to-end tracing, metrics, log retention and on-call alerting."
-          }
-        ],
+        "unaddressed_requirements": [],
         "not_covered": [
-          {
-            "id": "R16",
-            "disposition": "unaddressed"
-          },
           {
             "id": "R25",
             "disposition": "deferred_sizing"
-          },
-          {
-            "id": "R35",
-            "disposition": "unaddressed"
           }
         ]
       },
@@ -156,9 +141,10 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "no numbers used in purpose or justification",
+      "reason": "0 of 1 numbers not found in input or evidence",
       "details": {
-        "numbers_checked": 0
+        "numbers_checked": 1,
+        "unsupported": []
       },
       "error": ""
     },
@@ -272,15 +258,19 @@
       "threshold": null,
       "passed": null,
       "gate": false,
-      "reason": "169.3s, 1 attempt(s), 17 components",
+      "reason": "6.0s, 1 attempt(s), 18 components (fast: likely served from the gateway cache)",
       "details": {
-        "duration_seconds": 169.3,
+        "duration_seconds": 6.0,
         "attempts": 1,
         "retries_in_output": 1,
-        "components": 17,
-        "rejected_components": 14,
+        "components": 18,
+        "rejected_components": 26,
         "agent_model": "claude-sonnet-5-5",
-        "trace_id": "lb-20261130-124537-e5d2b1"
+        "trace_id": "lb-20261203-091143-ad1e4a",
+        "http_status": 200,
+        "kb_version": "sha256:6713429c8b54",
+        "prompt_version": "103c65d8bd14",
+        "likely_gateway_cached": true
       },
       "error": ""
     },
@@ -288,14 +278,14 @@
       "id": "F1",
       "name": "Faithfulness",
       "type": "deepeval",
-      "score": 0.8824,
+      "score": 1.0,
       "threshold": 0.8,
       "passed": true,
       "gate": false,
-      "reason": "The score is 0.88 because the output incorrectly attributes the course catalog and enrolment status to Workday rather than the organisation’s learning platform API, treats optional keyword search as mandatory, and presents the GCP Vector DB/RAG reference as the portal’s chosen search implementation.",
+      "reason": "The score is 1.00 because the actual output aligns with the retrieval context and contains no contradictions.",
       "details": {
         "success": true,
-        "context_items": 18
+        "context_items": 11
       },
       "error": ""
     },
@@ -307,10 +297,10 @@
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "All 22 FRs and 14 NFRs are mapped, with fitting links for corporate SSO/MFA, direct-report access, and ServiceNow case creation and updates. But browsers do not implement the personalized home page, and the AI and agent components do not serve the keyword-search requirement. Deployment and lifecycle links only partially address the exact latency, recovery, archive retrieval, and cost targets. Sizing for 90,000 concurrent users and 25,000 requests per second is explicitly deferred, and observability has a follow-up question, but the unaddressed 20-language requirement has neither a plan nor a question.",
+      "reason": "All 22 FRs and 14 NFRs are mapped, with fitting links for corporate SSO/MFA, direct-report access, Workday profile reads, and synchronous ServiceNow case creation. But R17 links the Workday language preference without covering employee overrides, and R35 links perimeter monitoring without providing end-to-end tracing or two-minute paging. For the 500,000-employee Azure centralindia portal, generic deployment links leave global latency and two-region recovery targets unsupported, while R25 defers sizing for 90,000 concurrent users and 25,000 requests per second without a reason or follow-up question. The perimeter link to R34 does not serve release or rollback requirements.",
       "details": {
         "success": false,
-        "context_items": 18
+        "context_items": 11
       },
       "error": ""
     },
@@ -322,10 +312,10 @@
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "The output preserves the stated numeric targets and maps most NFRs to relevant components, including India-only deployment, encryption, MFA, audit logging, and retention. However, the generic BOM does not show how Azure would deliver 99.99% availability, global p95 latency of 800 ms, a 15-second RPO and 5-minute RTO, or 30-second archive retrieval. Sizing for 90,000 concurrent users and 25,000 requests per second is deferred, and monitoring is explicitly flagged for clarification. GDPR controls remain vague, and cost reporting does not demonstrate compliance with the USD 250,000 monthly cap.",
+      "reason": "The output restates the numeric targets accurately and maps MFA, role-based access, audit logging, key rotation, retention, and per-environment cost reporting to relevant components. But generic deployment and backup layers do not show how Azure Central India and a second Indian region would achieve 99.99% availability, a 15-second RPO, or a 5-minute RTO. The BOM lacks a credible global edge latency design, defers sizing for 90,000 concurrent users and 25,000 requests per second, and does not explain how to enforce India-only processing, meet GDPR deadlines, retrieve archived documents within 30 seconds, or stay under the $250,000 monthly Prod/DR cap.",
       "details": {
         "success": false,
-        "context_items": 18
+        "context_items": 11
       },
       "error": ""
     },
@@ -333,14 +323,14 @@
       "id": "J3",
       "name": "Scale Appropriateness",
       "type": "deepeval",
-      "score": 0.6,
+      "score": 0.5,
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "For a T7 Azure portal serving 500,000 employees and 500,000 end users, the response appropriately proposes two-region Indian failover, autoscaling, and large-scale storage. However, it offers generic component categories rather than a concrete Azure BOM, defers sizing for 90,000 concurrent users and 25,000 requests per second, and leaves required tracing, metrics, and paging unaddressed. Agent orchestration and generative AI also add unnecessary complexity to optional keyword search.",
+      "reason": "For a T7 portal serving 500,000 employees and end users, the BOM appropriately calls for two Indian regions, failover, autoscaling, and monitoring. But it defers sizing for 90,000 concurrent users and 25,000 requests per second, and does not specify Azure components for 99.99% availability, replication and failover within the 15-second RPO and 5-minute RTO, or end-to-end tracing. Meanwhile, generative AI, agent orchestration, and vector search over-engineer an optional keyword search feature.",
       "details": {
         "success": false,
-        "context_items": 18
+        "context_items": 11
       },
       "error": ""
     },
@@ -348,14 +338,14 @@
       "id": "J4",
       "name": "Justification Quality",
       "type": "deepeval",
-      "score": 0.6,
+      "score": 0.7,
       "threshold": 0.7,
-      "passed": false,
+      "passed": true,
       "gate": false,
-      "reason": "Several justifications identify concrete needs: corporate SSO with MFA, managers approving only direct reports’ leave, audit logging for payslip access, and case creation at submission. Others restate the purpose or omit key details, such as the 25,000 requests/sec target and centralindia deployment. Keyword search does not justify vector retrieval, agent orchestration, or generative AI, and HR & Talent incorrectly groups learning with Workday despite the separate learning-platform API. The cited GCP mappings support some logical roles but do not validate the required Azure deployment.",
+      "reason": "Most justifications connect the components to concrete needs and fit the authoritative reference, especially BPM for manager leave approvals, enterprise integration for Workday and ServiceNow, and FinOps for per-environment cost reporting and automatic deletion. Some justifications mostly restate their purpose, and the deployment rationale omits Azure centralindia and the five named environments. The largest mismatch is using vector RAG, agent orchestration, and generative AI for optional keyword search and routine home-page aggregation without an input requirement for semantic search or autonomous behavior.",
       "details": {
-        "success": false,
-        "context_items": 18
+        "success": true,
+        "context_items": 11
       },
       "error": ""
     },
@@ -363,40 +353,25 @@
       "id": "J5",
       "name": "Component Selection Quality",
       "type": "deepeval",
-      "score": 0.5,
+      "score": 0.6,
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "The selection covers corporate SSO/MFA, role-based access, secrets, encryption keys, audit logging, and backup and recovery at a high level. The retrieved KB confirms the logical component names but provides only GCP mappings, so it does not validate deployment on Azure in centralindia and a second Indian region. Mandatory 20-language localization and observability (including two-minute paging) remain unaddressed, and the 15-second RPO and five-minute RTO are asserted rather than substantiated. Most rejections are reasonable, but adding vector/RAG, agent orchestration, and generative AI for optional keyword search is unjustified and undermines the rationale for rejecting AI controls.",
+      "reason": "File 04 supports the selected BPM, identity and RBAC, key management, and backup/recovery components for the 500,000-user Azure HR portal. Most rejections are justified, including separate mobile and chat channels. However, optional keyword search does not justify RAG, agent orchestration, or a generative model. The selected SIEM and perimeter controls do not establish end-to-end tracing, 90-day online logs, or two-minute on-call paging. The component mapping also leaves Workday file ingestion, ServiceNow event handling, and email delivery unclear, and does not explain how recovery meets the two-India-region requirement with a 15-second RPO and five-minute RTO.",
       "details": {
         "success": false,
-        "context_items": 18
-      },
-      "error": ""
-    },
-    {
-      "id": "V1",
-      "name": "Outcome gate",
-      "type": "deepeval",
-      "score": 0.0,
-      "threshold": 0.7,
-      "passed": false,
-      "gate": false,
-      "reason": "Outcome gate [DAG] scored 0.0 because Level 1 found NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, and Level 2 found that not all questions reflected genuine input gaps: D-2 already specified a scheduled Workday PDF export, localization and observability were explicit requirements omitted from the output, and the budget conflict was a feasibility issue. The final VerdictNode was therefore False.",
-      "details": {
-        "success": false
+        "context_items": 11
       },
       "error": ""
     }
   ],
-  "composite": 0.7052,
+  "composite": 0.8192,
   "grade": "B",
   "hard_fail": [],
   "group_scores": {
-    "D": 0.9306,
-    "F": 0.8824,
-    "J": 0.58,
-    "V": 0.0
+    "D": 0.9352,
+    "F": 1.0,
+    "J": 0.6
   },
   "missing_groups": [],
   "components": [
@@ -407,16 +382,25 @@
       "satisfies": [
         "R1",
         "R2",
-        "R24"
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R9",
+        "R11",
+        "R13",
+        "R16",
+        "R22"
       ]
     },
     {
       "id": "enterprise-users",
       "name": "Enterprise Users",
-      "layer": "User",
+      "layer": "Users",
       "satisfies": [
         "R1",
-        "R7"
+        "R2",
+        "R20"
       ]
     },
     {
@@ -439,48 +423,9 @@
       ]
     },
     {
-      "id": "data-secrets-privacy",
-      "name": "Data, Secrets & Privacy",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R28",
-        "R30",
-        "R31"
-      ]
-    },
-    {
-      "id": "perimeter-threat-posture",
-      "name": "Perimeter & Threat Posture",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R28",
-        "R31"
-      ]
-    },
-    {
-      "id": "security-governance",
-      "name": "Security & Governance",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R29",
-        "R30"
-      ]
-    },
-    {
-      "id": "finops-data-lifecycle",
-      "name": "FinOps & Data Lifecycle",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R27",
-        "R32",
-        "R33",
-        "R36"
-      ]
-    },
-    {
       "id": "bpm-rpa",
       "name": "BPM / RPA",
-      "layer": "Business Process - Workflows & Applications",
+      "layer": "Business Process",
       "satisfies": [
         "R6",
         "R7",
@@ -495,17 +440,16 @@
     {
       "id": "hr-talent",
       "name": "HR & Talent",
-      "layer": "Business Process - Workflows & Applications",
+      "layer": "Business Process",
       "satisfies": [
-        "R2",
         "R3",
+        "R4",
         "R5",
         "R9",
         "R10",
         "R11",
         "R12",
-        "R17",
-        "R18"
+        "R15"
       ]
     },
     {
@@ -513,9 +457,22 @@
       "name": "ERP / CRM / ITSM",
       "layer": "Enterprise Data & Systems",
       "satisfies": [
-        "R13",
+        "R5",
         "R14",
-        "R15"
+        "R15",
+        "R17",
+        "R18"
+      ]
+    },
+    {
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "layer": "Tool & Integration",
+      "satisfies": [
+        "R14",
+        "R15",
+        "R18",
+        "R25"
       ]
     },
     {
@@ -525,10 +482,8 @@
       "satisfies": [
         "R2",
         "R6",
-        "R8",
         "R15",
-        "R21",
-        "R25"
+        "R21"
       ]
     },
     {
@@ -536,10 +491,9 @@
       "name": "Data Lake / Warehouse",
       "layer": "Enterprise Data & Systems",
       "satisfies": [
-        "R3",
         "R4",
-        "R13",
-        "R32"
+        "R32",
+        "R33"
       ]
     },
     {
@@ -547,7 +501,6 @@
       "name": "Vector DB / RAG Pipeline",
       "layer": "Knowledge & Memory",
       "satisfies": [
-        "R11",
         "R22"
       ]
     },
@@ -556,6 +509,7 @@
       "name": "Agent Orchestration",
       "layer": "Agentic Orchestration",
       "satisfies": [
+        "R2",
         "R22"
       ]
     },
@@ -577,19 +531,57 @@
         "R25",
         "R26",
         "R27",
-        "R34"
+        "R31",
+        "R34",
+        "R36"
+      ]
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R28",
+        "R29",
+        "R30",
+        "R31"
+      ]
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R28",
+        "R30",
+        "R31"
+      ]
+    },
+    {
+      "id": "perimeter-threat-posture",
+      "name": "Perimeter & Threat Posture",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R31",
+        "R34",
+        "R35"
+      ]
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R27",
+        "R30",
+        "R32",
+        "R33",
+        "R36"
       ]
     }
   ],
   "needs_info": [
-    "R2 is ambiguous (Pending actions are not defined (which systems and which action types).): Show each employee a home page with their name, job title, department, pending actions and open HR cases.. What exactly is required?",
-    "R10 is ambiguous (The qualifying life events and how they are verified are not defined.): Let an employee change benefit elections during an open enrolment window or after a qualifying life event.. What exactly is required?",
-    "Conflicting requirements: Erasure requests within 30 days can clash with retention of payslips, benefits, HR cases and audit logs for 7 to 10 years; a legal basis for retention overrides is needed.. Which one applies?",
-    "Conflicting requirements: The monthly cost ceiling for Prod and DR may not be achievable together with 99.99 percent availability, two-region recovery and the stated peak load; this needs validation.. Which one applies?",
-    "Which system produces and holds payslips (HR system, payroll or finance), and are PDFs pre-generated or generated on demand?",
-    "Which existing email delivery service should the portal use for notifications?",
-    "Which pending action types and source systems feed the home page pending actions?",
-    "Which qualifying life events are allowed and how are they verified?",
-    "Which existing monitoring and alerting tooling should be used for tracing, logs, metrics and on-call paging?"
+    "Should search be plain keyword matching or semantic, and which content sources and languages must it cover?",
+    "Which email delivery service and in-portal notification mechanism are available to the portal?"
   ]
 }

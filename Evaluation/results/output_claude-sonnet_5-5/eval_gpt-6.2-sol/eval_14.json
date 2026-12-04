@@ -1,7 +1,7 @@
 {
   "case_id": "case_14",
   "input_file": "case_14_T3_saas.jsonld",
-  "output_file": "output_sample/output_14.json",
+  "output_file": "output_sample/case_14_T3_saas/output_14.json",
   "tier": "T3",
   "industry": "SaaS",
   "title": "Nightly customer data ETL for a B2B software vendor",
@@ -10,10 +10,13 @@
   "judge": {
     "provider": "openai",
     "model": "gpt-6.2-sol",
-    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+    "endpoint": "https://api.servicesessentials.ibm.com/v1",
+    "temperature_requested": 0,
+    "temperature_effective": "provider default (gateway rejects temperature while reasoning is active)",
+    "reasoning_effort": "high"
   },
   "agent_model": "claude-sonnet-5-5",
-  "evaluated_at": "2026-12-01T06:39:56+00:00",
+  "evaluated_at": "2026-12-03T09:53:52+00:00",
   "partial": false,
   "metrics": [
     {
@@ -40,9 +43,9 @@
       "threshold": 1.0,
       "passed": true,
       "gate": true,
-      "reason": "11/11 evidence items verified against KB lines",
+      "reason": "12/12 evidence items verified against KB lines",
       "details": {
-        "checked": 11,
+        "checked": 12,
         "bad": []
       },
       "error": ""
@@ -55,7 +58,7 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "11/11 components found in catalog and KB",
+      "reason": "12/12 components found in catalog and KB",
       "details": {
         "bad": []
       },
@@ -69,7 +72,7 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "11/11 components linked to valid requirements; 18/18 covered requirements have a component",
+      "reason": "12/12 components linked to valid requirements; 19/19 covered requirements have a component",
       "details": {
         "component_problems": [],
         "covered_but_unserved_requirements": []
@@ -80,33 +83,29 @@
       "id": "D5",
       "name": "Coverage",
       "type": "deterministic",
-      "score": 0.7826,
+      "score": 0.8261,
       "threshold": 0.9,
       "passed": false,
       "gate": false,
-      "reason": "18/23 requirements covered; unaddressed list has 4",
+      "reason": "19/23 requirements covered; unaddressed list has 3",
       "details": {
         "dispositions": {
-          "covered": 18,
-          "unaddressed": 4,
+          "covered": 19,
+          "unaddressed": 3,
           "deferred_sizing": 1
         },
         "unaddressed_requirements": [
           {
             "id": "R4",
-            "reason": "Rule-based validation of records is custom pipeline logic and no allowed component provides a data validation capability."
+            "reason": "Rule-based validation of fields, types, ranges and duplicate keys is data processing logic and no allowed component provides it."
           },
           {
             "id": "R5",
-            "reason": "Cross-system customer identifier matching is custom data logic and no allowed component provides an entity matching capability."
-          },
-          {
-            "id": "R21",
-            "reason": "No allowed component covers a run status dashboard with job failure and window overrun alerting for a data pipeline."
+            "reason": "Cross-system customer identifier matching is data processing logic and no allowed component provides it."
           },
           {
             "id": "R22",
-            "reason": "Release speed and automated test coverage are engineering process targets and no allowed component satisfies them."
+            "reason": "Release speed and automated test coverage are engineering practices, not a logical component in the allowed list."
           }
         ],
         "not_covered": [
@@ -121,10 +120,6 @@
           {
             "id": "R14",
             "disposition": "deferred_sizing"
-          },
-          {
-            "id": "R21",
-            "disposition": "unaddressed"
           },
           {
             "id": "R22",
@@ -172,9 +167,9 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "0 of 1 numbers not found in input or evidence",
+      "reason": "0 of 2 numbers not found in input or evidence",
       "details": {
-        "numbers_checked": 1,
+        "numbers_checked": 2,
         "unsupported": []
       },
       "error": ""
@@ -199,11 +194,11 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 13",
+      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 14",
       "details": {
         "duplicate_names": [],
         "similar_pairs": [],
-        "same_layer_pairs": 13
+        "same_layer_pairs": 14
       },
       "error": ""
     },
@@ -286,15 +281,19 @@
       "threshold": null,
       "passed": null,
       "gate": false,
-      "reason": "78.4s, 1 attempt(s), 11 components",
+      "reason": "64.3s, 1 attempt(s), 12 components",
       "details": {
-        "duration_seconds": 78.4,
+        "duration_seconds": 64.3,
         "attempts": 1,
         "retries_in_output": 0,
-        "components": 11,
-        "rejected_components": 33,
+        "components": 12,
+        "rejected_components": 9,
         "agent_model": "claude-sonnet-5-5",
-        "trace_id": "lb-20261130-120441-a962c8"
+        "trace_id": "lb-20261203-090523-636794",
+        "http_status": 200,
+        "kb_version": "sha256:6713429c8b54",
+        "prompt_version": "103c65d8bd14",
+        "likely_gateway_cached": false
       },
       "error": ""
     },
@@ -302,14 +301,14 @@
       "id": "F1",
       "name": "Faithfulness",
       "type": "deepeval",
-      "score": 1.0,
+      "score": 0.85,
       "threshold": 0.8,
       "passed": true,
       "gate": false,
-      "reason": "The score is 1.00 because the output aligns with the retrieval context with no contradictions.",
+      "reason": "The score is 0.85 because the output incorrectly treats ERP/CRM/ITSM, a combined RDBMS/NoSQL category, and Data Lake/Warehouse as separate layers. The reference instead places them within Enterprise Data & Systems as Applications, Structured and Unstructured components, and a Warehouse component, respectively. It also requires SQL access to the clean tables without specifying their storage technology.",
       "details": {
         "success": true,
-        "context_items": 12
+        "context_items": 14
       },
       "error": ""
     },
@@ -317,14 +316,14 @@
       "id": "J1",
       "name": "Requirement Coverage Quality",
       "type": "deepeval",
-      "score": 0.6,
+      "score": 0.7,
       "threshold": 0.7,
-      "passed": false,
+      "passed": true,
       "gate": false,
-      "reason": "All 12 FRs and 11 NFRs are mapped. Scheduling, retention, and security have fitting components, and the output reasonably asks for validation rules, customer matching keys, and clarification of the 30 GB/month growth versus the 2 TB cap. But monitoring has only a tooling question, and maintainability has no component or explanation. Several covered links overstate what they deliver: source systems do not perform incremental extraction, warehouse storage does not generate rejection reports, and workflow plus durable state does not ensure exactly-once loading. Generic compute scaling also does not substantiate 1,500 records/sec or the 01:00–05:00 Singapore load window.",
+      "reason": "All 23 FRs and NFRs are mapped. Orchestration fits the nightly source collection and scheduling, and the warehouse and lifecycle components fit clean-table storage and retention. The questions about validation rules, customer matching, and the conflict between 30 GB/month growth and the 2 TB cap are sensible, but R22 has no component or explanation. User roles are incorrectly credited with loading tables and providing query capacity. Transactional commit checks alone do not establish exactly-once restarts, and generic scaling does not substantiate 1,500 records/sec or completion within the 01:00–05:00 Singapore window.",
       "details": {
-        "success": false,
-        "context_items": 12
+        "success": true,
+        "context_items": 14
       },
       "error": ""
     },
@@ -332,14 +331,14 @@
       "id": "J2",
       "name": "NFR Alignment",
       "type": "deepeval",
-      "score": 0.6,
+      "score": 0.7,
       "threshold": 0.7,
-      "passed": false,
+      "passed": true,
       "gate": false,
-      "reason": "The BOM preserves the input’s numeric targets and maps retention, security, SOC 2 auditing, throughput scaling, and cost controls to relevant components. It appropriately flags the conflict between 1 TB at launch, 30 GB/month growth, and the 2 TB ceiling. However, it neither addresses nor asks about southeastasia-only residency for processing, backups, and rejection reports. Multi-zone pipeline compute does not establish 99.9% clean-table availability, and generic recovery and warehouse entries do not substantiate the 4-hour RPO, 2-hour RTO, or sub-3-second p95 at the stated query load. Monitoring is queried but not implemented in the BOM, and maintainability has no corresponding component.",
+      "reason": "The BOM links multi-zone deployment to 99.9% availability, scaling to nightly throughput and cost, and governance components to security, SOC 2 audit logging, retention, and recovery. It preserves the numeric targets and correctly flags the 1 TB launch size, 30 GB/month growth, and 2 TB ceiling for clarification. However, it omits southeastasia-only residency for processing, backups, and rejection reports, leaves maintainability unaddressed, and gives too little sizing or implementation detail to substantiate the sub-3-second p95, 4-hour RPO, 2-hour RTO, or monthly cost caps.",
       "details": {
-        "success": false,
-        "context_items": 12
+        "success": true,
+        "context_items": 14
       },
       "error": ""
     },
@@ -351,10 +350,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "For a T3 SaaS organisation with 1,000 employees and 1,000 end users, the BOM is broadly proportionate: it keeps Azure deployment in southeastasia and includes multi-zone availability, recovery points and elastic compute to support up to 20 million records in four hours. It falls short by leaving the required dashboard and five-minute alerts unaddressed and by not sizing compute or storage for Prod separately from Dev, SIT and UAT.",
+      "reason": "The BOM broadly fits a T3 SaaS organization with 1,000 employees and 1,000 end users: it includes a warehouse, multi-zone availability, recovery, monitoring, and scale-down without adding cross-region infrastructure. However, it does not size Azure services for 20 million records in four hours or about 200 concurrent readers, and it leaves the in-region recovery design and leaner sizing for Dev, SIT, and UAT unspecified.",
       "details": {
         "success": true,
-        "context_items": 12
+        "context_items": 14
       },
       "error": ""
     },
@@ -362,14 +361,14 @@
       "id": "J4",
       "name": "Justification Quality",
       "type": "deepeval",
-      "score": 0.8,
+      "score": 0.7,
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "Most justifications connect components to concrete needs, such as exactly-once nightly restarts, retention by table type, and scaling down outside the load window. ERP/CRM and secrets management mostly restate their purposes and omit specifics such as the read-only NetSuite and Salesforce APIs and 90-day rotation. The logical choices broadly fit the GCP mappings without proposing GCP services, but the deployment rationale omits the binding Azure southeastasia and four-environment constraints, and the cited security mapping does not substantiate audit logging.",
+      "reason": "Most justifications fit the authoritative reference and tie to concrete ETL needs, such as 90-day credential rotation, 99.9% Prod availability, and the 7-year and 24-month retention periods. The warehouse and user-role explanations mostly restate their purposes rather than using details like the 200-user SQL workload. BPM's claim that it confirms commits to support exactly-once restarts is not supported by the reference, and private endpoints are a supported capability, not an input requirement.",
       "details": {
         "success": true,
-        "context_items": 12
+        "context_items": 14
       },
       "error": ""
     },
@@ -381,36 +380,21 @@
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "The selection covers named-role access and MFA, secret rotation, SOC 2 auditing, retention, and backup and recovery, and correctly rejects AI and agent components for a deterministic ETL. The retrieval context confirms the logical components but provides only GCP mappings, so it does not verify an Azure southeastasia deployment or in-region backups. The required run dashboard and five-minute failure or overrun alerts are missing, as are automated validation testing and masked or synthetic non-production data. Exact rules and match keys need clarification, but validation and customer matching are already clear capability needs. Listing existing source systems and users as selected components also makes the set less lean unless they are explicitly treated as dependencies and actors.",
+      "reason": "File 04 confirms the selected components, and the set covers nightly orchestration, source systems, SQL serving, secrets, audit logging, and backup/recovery. Excluding AI components and flagging the 2 TB sizing tension are justified. But missing rule definitions and match keys do not prevent selecting validation and customer-matching capabilities, and automated testing is unaddressed. Named-role authorization does not cover MFA, and the design does not show how Azure southeastasia residency or masking in Dev, SIT, and UAT will be enforced. Monitoring is assigned only to generic governance, private source connectivity is presented as mandatory without support, and the browser rejection overlooks the specified SQL access path.",
       "details": {
         "success": false,
-        "context_items": 12
-      },
-      "error": ""
-    },
-    {
-      "id": "V1",
-      "name": "Outcome gate",
-      "type": "deepeval",
-      "score": 0.0,
-      "threshold": 0.7,
-      "passed": false,
-      "gate": false,
-      "reason": "The Outcome gate scored 0.0 because both DAG checks returned False. The output was marked NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, and its questions and gaps were not limited to missing information: D-4 already specified SQL queries with named roles, NFR-9 and NFR-10 specified R21 and R22, and the storage concern flagged a possible inconsistency rather than a missing requirement. The traversal therefore ended at VerdictNode False.",
-      "details": {
-        "success": false
+        "context_items": 14
       },
       "error": ""
     }
   ],
-  "composite": 0.7528,
+  "composite": 0.8123,
   "grade": "B",
   "hard_fail": [],
   "group_scores": {
-    "D": 0.9194,
-    "F": 1.0,
-    "J": 0.66,
-    "V": 0.0
+    "D": 0.923,
+    "F": 0.85,
+    "J": 0.68
   },
   "missing_groups": [],
   "components": [
@@ -419,6 +403,7 @@
       "name": "BPM / RPA",
       "layer": "Business Process – Workflows & Applications",
       "satisfies": [
+        "R1",
         "R2",
         "R3",
         "R8",
@@ -442,8 +427,8 @@
       "layer": "Enterprise Data & Systems",
       "satisfies": [
         "R1",
-        "R12",
-        "R17"
+        "R10",
+        "R12"
       ]
     },
     {
@@ -453,19 +438,8 @@
       "satisfies": [
         "R6",
         "R7",
-        "R10",
         "R14",
         "R15",
-        "R18"
-      ]
-    },
-    {
-      "id": "enterprise-users",
-      "name": "Enterprise Users",
-      "layer": "User",
-      "satisfies": [
-        "R6",
-        "R7",
         "R18"
       ]
     },
@@ -481,20 +455,30 @@
       ]
     },
     {
-      "id": "identity-delegation",
-      "name": "Identity & Delegation",
-      "layer": "Security & Governance",
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "layer": "Users",
       "satisfies": [
-        "R19"
+        "R6",
+        "R7",
+        "R18"
       ]
     },
     {
-      "id": "access-model-registry",
-      "name": "Access & Model Registry",
+      "id": "it-users",
+      "name": "IT Users",
+      "layer": "Users",
+      "satisfies": [
+        "R21"
+      ]
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
       "layer": "Security & Governance",
       "satisfies": [
-        "R19",
-        "R20"
+        "R20",
+        "R21"
       ]
     },
     {
@@ -506,11 +490,19 @@
       ]
     },
     {
-      "id": "security-governance",
-      "name": "Security & Governance",
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
       "layer": "Security & Governance",
       "satisfies": [
-        "R20"
+        "R19"
+      ]
+    },
+    {
+      "id": "perimeter-threat-posture",
+      "name": "Perimeter & Threat Posture",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R19"
       ]
     },
     {
@@ -525,15 +517,13 @@
     }
   ],
   "needs_info": [
-    "R4 is ambiguous (The defined rules are not listed, so their number and content are unknown.): Validate every record against defined rules for required fields, data types, value ranges and duplicate keys before loading.. What exactly is required?",
-    "R5 is ambiguous (The identifiers to match on and the handling of unmatched or conflicting identifiers are not stated.): Match customer identifiers across usage, billing and CRM records so each clean table row links to one customer account.. What exactly is required?",
-    "R14 is ambiguous (The stated growth over the 7-year retention does not appear to stay under the stated 2 TB total unless data is pruned.): Data volume: hold 1 TB of clean tables at launch and support growth of up to 30 GB per month, which keeps total volume under 2 TB through the 7-year retention period of finance data.. What exactly is required?",
-    "Conflicting requirements: Starting at 1 TB and growing up to 30 GB per month for the 7-year finance retention would exceed the stated 2 TB total, unless usage detail and rejection reports are pruned much faster than stated or growth is lower.. Which one applies?",
-    "What is the full list of validation rules per source and what are the value ranges and required fields?",
-    "Which identifiers link usage, billing and CRM records, and how are unmatched or conflicting identifiers handled?",
-    "What type of database holds the product usage records and how are new and changed rows identified?",
-    "How do finance and customer success users query the clean tables (SQL client, BI tool or other)?",
-    "Do the billing system and CRM support change-based extraction, or must full extracts be compared?",
-    "Is there an existing monitoring and alerting capability the data team already uses for the dashboard and 5-minute alerts?"
+    "R4 is ambiguous (The actual rule definitions are not given.): Validate every record against defined rules for required fields, data types, value ranges and duplicate keys before loading.. What exactly is required?",
+    "R5 is ambiguous (The matching keys and the handling of unmatched records are not stated.): Match customer identifiers across usage, billing and CRM records so each clean table row links to one customer account.. What exactly is required?",
+    "R14 is ambiguous (1 TB plus 30 GB per month for 84 months exceeds 2 TB unless data is removed.): Hold 1 TB of clean tables at launch and support growth of up to 30 GB per month, keeping total volume under 2 TB through the 7-year retention period of finance data.. What exactly is required?",
+    "Conflicting requirements: 1 TB at launch plus 30 GB per month over the 7-year finance retention gives about 3.5 TB, which is above the stated 2 TB limit, unless data is removed or growth is lower.. Which one applies?",
+    "What are the defined validation rules per source for required fields, data types, value ranges and duplicate keys?",
+    "Which identifiers are used to match customers across usage, billing and CRM records, and how are unmatched records handled?",
+    "How do finance and customer success users access the clean tables, for example through a reporting tool or direct query?",
+    "Which existing identity provider supplies named roles and multi-factor sign-in?"
   ]
 }

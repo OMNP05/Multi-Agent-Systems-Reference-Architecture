@@ -1,7 +1,7 @@
 {
   "case_id": "case_10",
   "input_file": "case_10_T3_banking.jsonld",
-  "output_file": "output_sample/output_10.json",
+  "output_file": "output_sample/case_10_T3_banking/output_10.json",
   "tier": "T3",
   "industry": "banking",
   "title": "Open banking API platform for a mid-size bank",
@@ -10,10 +10,13 @@
   "judge": {
     "provider": "openai",
     "model": "gpt-6.2-sol",
-    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+    "endpoint": "https://api.servicesessentials.ibm.com/v1",
+    "temperature_requested": 0,
+    "temperature_effective": "provider default (gateway rejects temperature while reasoning is active)",
+    "reasoning_effort": "high"
   },
   "agent_model": "claude-sonnet-5-5",
-  "evaluated_at": "2026-12-01T06:32:28+00:00",
+  "evaluated_at": "2026-12-03T09:43:10+00:00",
   "partial": false,
   "metrics": [
     {
@@ -40,9 +43,9 @@
       "threshold": 1.0,
       "passed": true,
       "gate": true,
-      "reason": "14/14 evidence items verified against KB lines",
+      "reason": "15/15 evidence items verified against KB lines",
       "details": {
-        "checked": 14,
+        "checked": 15,
         "bad": []
       },
       "error": ""
@@ -55,7 +58,7 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "14/14 components found in catalog and KB",
+      "reason": "15/15 components found in catalog and KB",
       "details": {
         "bad": []
       },
@@ -69,7 +72,7 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "14/14 components linked to valid requirements; 23/23 covered requirements have a component",
+      "reason": "15/15 components linked to valid requirements; 24/24 covered requirements have a component",
       "details": {
         "component_problems": [],
         "covered_but_unserved_requirements": []
@@ -80,23 +83,17 @@
       "id": "D5",
       "name": "Coverage",
       "type": "deterministic",
-      "score": 0.9583,
+      "score": 1.0,
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "23/24 requirements covered; unaddressed list has 0",
+      "reason": "24/24 requirements covered; unaddressed list has 0",
       "details": {
         "dispositions": {
-          "covered": 23,
-          "deferred_sizing": 1
+          "covered": 24
         },
         "unaddressed_requirements": [],
-        "not_covered": [
-          {
-            "id": "R16",
-            "disposition": "deferred_sizing"
-          }
-        ]
+        "not_covered": []
       },
       "error": ""
     },
@@ -120,19 +117,13 @@
       "id": "D7",
       "name": "Vendor neutrality",
       "type": "deterministic",
-      "score": 0.0,
+      "score": 1.0,
       "threshold": 1.0,
-      "passed": false,
+      "passed": true,
       "gate": true,
-      "reason": "1 vendor term hit(s)",
+      "reason": "no vendor or product names found",
       "details": {
-        "hits": [
-          {
-            "component": "data-secrets-privacy",
-            "field": "purpose",
-            "term": "Sensitive Data Protection"
-          }
-        ]
+        "hits": []
       },
       "error": ""
     },
@@ -144,9 +135,10 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "no numbers used in purpose or justification",
+      "reason": "0 of 1 numbers not found in input or evidence",
       "details": {
-        "numbers_checked": 0
+        "numbers_checked": 1,
+        "unsupported": []
       },
       "error": ""
     },
@@ -170,11 +162,11 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 17",
+      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 19",
       "details": {
         "duplicate_names": [],
         "similar_pairs": [],
-        "same_layer_pairs": 17
+        "same_layer_pairs": 19
       },
       "error": ""
     },
@@ -257,15 +249,19 @@
       "threshold": null,
       "passed": null,
       "gate": false,
-      "reason": "78.1s, 1 attempt(s), 14 components",
+      "reason": "66.8s, 1 attempt(s), 15 components",
       "details": {
-        "duration_seconds": 78.1,
+        "duration_seconds": 66.8,
         "attempts": 1,
         "retries_in_output": 0,
-        "components": 14,
-        "rejected_components": 30,
+        "components": 15,
+        "rejected_components": 29,
         "agent_model": "claude-sonnet-5-5",
-        "trace_id": "lb-20261130-115313-d3cc59"
+        "trace_id": "lb-20261203-090349-e5404b",
+        "http_status": 200,
+        "kb_version": "sha256:6713429c8b54",
+        "prompt_version": "103c65d8bd14",
+        "likely_gateway_cached": false
       },
       "error": ""
     },
@@ -273,14 +269,14 @@
       "id": "F1",
       "name": "Faithfulness",
       "type": "deepeval",
-      "score": 0.9333,
+      "score": 1.0,
       "threshold": 0.8,
       "passed": true,
       "gate": false,
-      "reason": "The score is 0.93 because the output overstates two requirements: active consent applies to account and payment calls, not to the request that creates consent, and versioning applies to portal documentation, with previous versions available for at least 12 months, not to every API call at the entry point.",
+      "reason": "The score is 1.00 because the actual output aligns with the retrieval context and contains no contradictions.",
       "details": {
         "success": true,
-        "context_items": 15
+        "context_items": 17
       },
       "error": ""
     },
@@ -292,10 +288,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "All 13 FRs and 11 NFRs are mapped, with fitting links for licence-gated onboarding, partner authentication and throttling, and seven-year tamper-evident audit storage. Some links overclaim coverage: user actors do not enforce consent or revocation, and the gateway and database do not provide Temenos-backed account and payment behavior. The generic deployment and governance components do not substantiate the latency targets, 900 RPS scale-out within five minutes, or two-minute alerting. Deferring 300 RPS sizing is reasonable, but the questions overlook the supplied Temenos and regulator-register dependencies and the named Dev, SIT, UAT and Prod environments.",
+      "reason": "All 13 FRs and 11 NFRs are mapped, with credible links for licence-gated onboarding, consent enforcement, partner authentication, and account and payment processing. Some links identify participants rather than implementing components, and several requirements are marked covered without mechanisms for sample data, five-minute revocation, or 12-month API version coexistence. Generic deployment and governance links do not substantiate the latency targets, 15-minute RPO and 30-minute RTO, or EUR 45,000 monthly cap. The clarification questions also repeat details already supplied about Temenos and the Dev, SIT, UAT, and Prod environments.",
       "details": {
         "success": true,
-        "context_items": 15
+        "context_items": 17
       },
       "error": ""
     },
@@ -307,10 +303,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "The BOM preserves the input’s numeric targets and maps all NFRs to components, with credible support for 99.9% availability through availability zones, security and compliance through mTLS and key management, and seven-year audit retention through tamper-evident storage. Several mappings are too generic to verify: the deployment layer does not demonstrate the 300/800 ms p95 limits or sizing for 300–900 requests/s, and backup, residency, and monitoring controls do not show how they meet the 15-minute RPO, 30-minute RTO, North Europe-only copies, or two-minute alerting. FinOps addresses the EUR 45,000 cap but provides no cost estimate and incorrectly asks which environments are in scope despite Dev, SIT, UAT, and Prod being named.",
+      "reason": "All numeric targets are preserved, and every NFR maps to a component. Multi-zone deployment and autoscaling support 99.9% availability and peak capacity; mTLS, key management, audit storage, and monitoring address security, compliance, retention, and alerting. However, the generic BOM does not show how it would meet the 300/800 ms p95 targets or the 15-minute RPO and 30-minute RTO, enforce North Europe residency for backups and logs, or keep all four environments under EUR 45,000 per month.",
       "details": {
         "success": true,
-        "context_items": 15
+        "context_items": 17
       },
       "error": ""
     },
@@ -322,10 +318,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "The component set broadly fits a T3 bank with 1,000 employees and 400,000 customers: an API gateway, North Europe multi-zone deployment, autoscaling, backups, and audit retention address explicit requirements without adding multi-region infrastructure. However, sizing for 300 peak requests per second and 2,000 concurrent connections is deferred, and the generic deployment and monitoring components do not show how scaling to 900 requests per second, recovery targets, or two-minute alerting would be met within the €45,000 monthly budget across four environments.",
+      "reason": "For a T3 bank with 1,000 employees and 400,000 customers, the output proposes a proportionate design: multi-zone deployment within Azure North Europe, autoscaling from 300 to 900 requests per second, backups and observability without adding multi-region infrastructure. But it gives a logical component list rather than a sized Azure BOM, so capacity, recovery readiness and fit within the €45,000 monthly budget across all four environments remain unverified.",
       "details": {
         "success": true,
-        "context_items": 15
+        "context_items": 17
       },
       "error": ""
     },
@@ -333,14 +329,14 @@
       "id": "J4",
       "name": "Justification Quality",
       "type": "deepeval",
-      "score": 0.7,
+      "score": 0.8,
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "Most component justifications tie back to concrete banking needs, such as verifying licences before issuing credentials, checking consent scopes, and enforcing partner revocation. Some merely restate their purpose or claim capabilities the cited GCP mappings do not establish, notably audit logging and alerting from the Security & Governance component. The output also treats Temenos and the four environments as unknown even though the input names both, and overlooks the stated customer authentication service and regulator-register dependencies.",
+      "reason": "Most justifications are specific and consistent with file 04: BPM ties approval to licence validation, the gateway addresses per-partner throttling, and access controls enforce active consent scopes and partner revocation. The browser rationale largely repeats its purpose and conflates the web channel with portal hosting. The systems-of-record rationale omits Temenos, the deployment rationale lists target categories without naming Azure northeurope or the 300-to-900 RPS scaling target, and the audit rationale cites seven-year retention without explaining how the store would be tamper-evident.",
       "details": {
         "success": true,
-        "context_items": 15
+        "context_items": 17
       },
       "error": ""
     },
@@ -348,42 +344,25 @@
       "id": "J5",
       "name": "Component Selection Quality",
       "type": "deepeval",
-      "score": 0.6,
+      "score": 0.7,
       "threshold": 0.7,
-      "passed": false,
+      "passed": true,
       "gate": false,
-      "reason": "The logical set covers partner identity and mTLS, secrets and data protection, seven-year audit retention, and backup and recovery. Rejecting AI and agent components is justified. The retrieval confirms the logical component names but provides only GCP mappings, so it does not validate an Azure North Europe implementation. The generic governance layer does not explain how to meet 90-day telemetry retention and two-minute alerting, and the design omits explicit Temenos and bank authentication integrations. It also asks for the core banking system and environment names already supplied and overlooks the regulator register dependency. Overlapping governance selections weaken leanness.",
+      "reason": "File 04 supports the core selections for API throttling, partner identity, consent enforcement, key management and backup, and rejecting AI components is appropriate. However, the response does not explicitly cover the bank’s customer-authentication API or daily regulator-register import, and it asks for the Temenos systems and four environments already specified. The audit and monitoring selections identify the right needs but do not explain how they meet seven-year tamper-evident retention and two-minute alerting. BPM and API Gateway are justified; the bundled RPA and Tool Registry capabilities are not.",
       "details": {
-        "success": false,
-        "context_items": 15
-      },
-      "error": ""
-    },
-    {
-      "id": "V1",
-      "name": "Outcome gate",
-      "type": "deepeval",
-      "score": 0.0,
-      "threshold": 0.7,
-      "passed": false,
-      "gate": false,
-      "reason": "Outcome gate [DAG] scored 0.0 because both checks returned False: the output was marked NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, and several follow-up questions repeated details already in the input, including the deployment environments, Temenos API integration, existing authentication service, and daily regulator-register import. Those repeated questions caused the second check to fail despite genuine gaps in consent scopes, the approval channel, and per-environment sizing. The final VerdictNode was therefore False.",
-      "details": {
-        "success": false
+        "success": true,
+        "context_items": 17
       },
       "error": ""
     }
   ],
-  "composite": 0.7224,
-  "grade": "FAIL",
-  "hard_fail": [
-    "D7"
-  ],
+  "composite": 0.8668,
+  "grade": "A",
+  "hard_fail": [],
   "group_scores": {
-    "D": 0.8507,
-    "F": 0.9333,
-    "J": 0.68,
-    "V": 0.0
+    "D": 0.9375,
+    "F": 1.0,
+    "J": 0.72
   },
   "missing_groups": [],
   "components": [
@@ -401,7 +380,7 @@
     {
       "id": "external-users",
       "name": "External Users",
-      "layer": "User",
+      "layer": "Users",
       "satisfies": [
         "R1",
         "R6"
@@ -410,7 +389,7 @@
     {
       "id": "enterprise-users",
       "name": "Enterprise Users",
-      "layer": "User",
+      "layer": "Users",
       "satisfies": [
         "R11"
       ]
@@ -418,7 +397,7 @@
     {
       "id": "bpm-rpa",
       "name": "BPM / RPA",
-      "layer": "Business Process - Workflows & Applications",
+      "layer": "Business Process",
       "satisfies": [
         "R1",
         "R2"
@@ -433,11 +412,40 @@
         "R4",
         "R5",
         "R6",
-        "R7",
-        "R8",
         "R9",
         "R12",
-        "R13"
+        "R15"
+      ]
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R4",
+        "R5",
+        "R6",
+        "R7"
+      ]
+    },
+    {
+      "id": "erp-crm-itsm",
+      "name": "ERP / CRM / ITSM",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R3",
+        "R4",
+        "R5"
+      ]
+    },
+    {
+      "id": "data-lake-warehouse",
+      "name": "Data Lake / Warehouse",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R10",
+        "R13",
+        "R21"
       ]
     },
     {
@@ -446,7 +454,6 @@
       "layer": "Security & Governance",
       "satisfies": [
         "R2",
-        "R7",
         "R8",
         "R18"
       ]
@@ -456,7 +463,8 @@
       "name": "Access & Model Registry",
       "layer": "Security & Governance",
       "satisfies": [
-        "R2",
+        "R6",
+        "R7",
         "R11"
       ]
     },
@@ -466,8 +474,7 @@
       "layer": "Security & Governance",
       "satisfies": [
         "R18",
-        "R19",
-        "R20"
+        "R19"
       ]
     },
     {
@@ -480,37 +487,25 @@
       ]
     },
     {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R19",
+        "R21",
+        "R23",
+        "R24"
+      ]
+    },
+    {
       "id": "security-governance",
       "name": "Security & Governance",
       "layer": "Security & Governance",
       "satisfies": [
         "R10",
+        "R13",
         "R19",
         "R22"
-      ]
-    },
-    {
-      "id": "rdbms-no-sql",
-      "name": "RDBMS / No-SQL",
-      "layer": "Enterprise Data & Systems",
-      "satisfies": [
-        "R1",
-        "R3",
-        "R4",
-        "R5",
-        "R6",
-        "R7",
-        "R23"
-      ]
-    },
-    {
-      "id": "data-lake-warehouse",
-      "name": "Data Lake / Warehouse",
-      "layer": "Enterprise Data & Systems",
-      "satisfies": [
-        "R10",
-        "R13",
-        "R21"
       ]
     },
     {
@@ -526,26 +521,14 @@
         "R20",
         "R23"
       ]
-    },
-    {
-      "id": "finops-data-lifecycle",
-      "name": "FinOps & Data Lifecycle",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R21",
-        "R23",
-        "R24"
-      ]
     }
   ],
   "needs_info": [
-    "R1 is ambiguous (It is not stated how or against which authority the licence is confirmed as valid.): Provide a developer portal where third-party providers register, submit their licence details and receive approval only after the licence is confirmed as valid.. What exactly is required?",
-    "R6 is ambiguous (The list of scopes is not defined, and the channel the customer uses to approve is not stated.): Expose a consent API that lets a partner create a consent request with defined scopes and an expiry date, and lets a customer approve, view and revoke it.. What exactly is required?",
-    "R24 is ambiguous (The four environments are not named, and the cost cap is a target that no component can guarantee by itself.): Keep total monthly running cost for all four environments under EUR 45,000.. What exactly is required?",
-    "Which authority or register is used to confirm that a partner licence is valid, and is the check automatic or manual?",
-    "Which existing core banking or payment systems hold account, balance, transaction and payment data, and how do the APIs reach them?",
-    "What consent scopes exist and how does a customer authenticate and approve a consent?",
-    "Which four environments are in scope and what is the size of each, for the cost cap?",
-    "Which monitoring, tracing and alerting capability is to be used, given the reference architecture has no dedicated component for it?"
+    "R1 is ambiguous (It is not stated how or by whom the licence is confirmed as valid (automatic check or manual review).): Provide a developer portal where third-party providers register, submit their licence details and receive approval only after the licence is confirmed as valid.. What exactly is required?",
+    "How is a partner licence confirmed as valid (external regulator register lookup, manual review, or both)?",
+    "How are customers authenticated when they approve, view or revoke a consent?",
+    "Which core banking and payment systems supply accounts and process payments, and how are they integrated?",
+    "Which four environments are in scope and what is the size of each non-production environment?",
+    "What are the agreed maintenance windows excluded from the availability target?"
   ]
 }

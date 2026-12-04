@@ -1,7 +1,7 @@
 {
   "case_id": "case_18",
   "input_file": "case_18_T4_healthcare.jsonld",
-  "output_file": "output_sample/output_18.json",
+  "output_file": "output_sample/case_18_T4_healthcare/output_18.json",
   "tier": "T4",
   "industry": "healthcare",
   "title": "Patient flow events for a hospital network",
@@ -10,10 +10,13 @@
   "judge": {
     "provider": "openai",
     "model": "gpt-6.2-sol",
-    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+    "endpoint": "https://api.servicesessentials.ibm.com/v1",
+    "temperature_requested": 0,
+    "temperature_effective": "provider default (gateway rejects temperature while reasoning is active)",
+    "reasoning_effort": "high"
   },
   "agent_model": "claude-sonnet-5-5",
-  "evaluated_at": "2026-12-01T06:48:41+00:00",
+  "evaluated_at": "2026-12-03T09:43:38+00:00",
   "partial": false,
   "metrics": [
     {
@@ -40,9 +43,9 @@
       "threshold": 1.0,
       "passed": true,
       "gate": true,
-      "reason": "19/19 evidence items verified against KB lines",
+      "reason": "15/15 evidence items verified against KB lines",
       "details": {
-        "checked": 19,
+        "checked": 15,
         "bad": []
       },
       "error": ""
@@ -55,7 +58,7 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "19/19 components found in catalog and KB",
+      "reason": "15/15 components found in catalog and KB",
       "details": {
         "bad": []
       },
@@ -69,7 +72,7 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "19/19 components linked to valid requirements; 25/25 covered requirements have a component",
+      "reason": "15/15 components linked to valid requirements; 25/25 covered requirements have a component",
       "details": {
         "component_problems": [],
         "covered_but_unserved_requirements": []
@@ -138,9 +141,9 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "0 of 5 numbers not found in input or evidence",
+      "reason": "0 of 11 numbers not found in input or evidence",
       "details": {
-        "numbers_checked": 5,
+        "numbers_checked": 11,
         "unsupported": []
       },
       "error": ""
@@ -153,11 +156,8 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "7/7 dependency items closed",
-      "details": {
-        "blocking": [],
-        "recommended_but_missing": []
-      },
+      "reason": "no dependencies to check",
+      "details": {},
       "error": ""
     },
     {
@@ -168,11 +168,11 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 21",
+      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 19",
       "details": {
         "duplicate_names": [],
         "similar_pairs": [],
-        "same_layer_pairs": 21
+        "same_layer_pairs": 19
       },
       "error": ""
     },
@@ -255,15 +255,19 @@
       "threshold": null,
       "passed": null,
       "gate": false,
-      "reason": "161.7s, 1 attempt(s), 19 components",
+      "reason": "80.0s, 1 attempt(s), 15 components",
       "details": {
-        "duration_seconds": 161.7,
+        "duration_seconds": 80.0,
         "attempts": 1,
-        "retries_in_output": 1,
-        "components": 19,
-        "rejected_components": 25,
+        "retries_in_output": 0,
+        "components": 15,
+        "rejected_components": 29,
         "agent_model": "claude-sonnet-5-5",
-        "trace_id": "lb-20261130-120958-32bb4f"
+        "trace_id": "lb-20261203-090628-4fb3dc",
+        "http_status": 200,
+        "kb_version": "sha256:6713429c8b54",
+        "prompt_version": "103c65d8bd14",
+        "likely_gateway_cached": false
       },
       "error": ""
     },
@@ -271,14 +275,14 @@
       "id": "F1",
       "name": "Faithfulness",
       "type": "deepeval",
-      "score": 0.9474,
+      "score": 1.0,
       "threshold": 0.8,
       "passed": true,
       "gate": false,
-      "reason": "The score is 0.95 because the output overgeneralizes event routing: bed management must receive all four event types without manual entry, but only transfers and discharges require porter tasks, and only admissions, transfers, and discharges require pharmacy notifications. The output also assigns these functions to BPM/RPA without support from the context.",
+      "reason": "The score is 1.00 because the actual output aligns with the retrieval context and contains no contradictions.",
       "details": {
         "success": true,
-        "context_items": 20
+        "context_items": 17
       },
       "error": ""
     },
@@ -290,10 +294,10 @@
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "The output maps all 15 FRs and 11 NFRs, with fitting links for automated bed updates, porter tasks, pharmacy notifications, MFA and long-term retention. But storing IDs and sequence numbers does not itself enforce per-subscriber deduplication or ordering; browsers and staff do not produce live metrics; and entitlement registries do not enforce patient-attribute filtering. Generic deployment and governance links leave the Cerner-to-subscriber latency targets and PHIPA's 24-hour notification requirement unsupported. The 200 events/s and 1,000-user sizing requirement is explicitly deferred without a sizing question. The output also asks for interfaces and environments already specified and incorrectly treats separate publication and delivery targets as conflicting.",
+      "reason": "All 15 FRs and 11 NFRs are mapped, with fitting links for porter workflows, subscriber entitlements, and 2-year event and 10-year audit retention. But several links name participants rather than delivery mechanisms: Cerner and the gateway do not establish the 2-second publication target or p95/p99 delivery latency, and database state alone does not ensure ordered, duplicate-free processing. The 200-events/sec and 1,000-user sizing deferral lacks a validation plan, while the clarification questions overlook the specified Azure canadacentral region, four environments, and downstream interfaces.",
       "details": {
         "success": false,
-        "context_items": 20
+        "context_items": 17
       },
       "error": ""
     },
@@ -305,10 +309,10 @@
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "The output preserves the numeric targets and maps retention, encryption, MFA, least privilege, and PHIPA access auditing to relevant components. However, the generic Deployment Layer does not show how Azure canadacentral will meet 99.9% availability, the p95/p99 latency targets, or 3× scaling within five minutes, and sizing for 200 events/s and 1,000 concurrent users is explicitly deferred. FinOps names hourly backups and cost control but supplies no design for the one-hour RPO/RTO or estimate against the CAD 35,000 total and CAD 25,000 Prod caps. Canada-only handling of backups and telemetry and PHIPA's 24-hour breach notification also lack concrete mechanisms.",
+      "reason": "The BOM preserves the numeric targets and maps PHIPA read auditing, MFA, least privilege, 2-year event and 10-year audit retention, and hourly backups to relevant components. But generic gateway and deployment entries do not explain how the platform will meet 99.9% availability, the 2 s p95 and 5 s p99 latency thresholds, or lossless 3× scaling; capacity sizing is deferred. The BOM also lacks a restore-test plan for the 1-hour RPO and RTO and a cost estimate against the CAD 35,000 total and CAD 25,000 Prod caps. It asks for the region and environments even though canadacentral and Dev, SIT, UAT, and Prod are specified.",
       "details": {
         "success": false,
-        "context_items": 20
+        "context_items": 17
       },
       "error": ""
     },
@@ -316,14 +320,14 @@
       "id": "J3",
       "name": "Scale Appropriateness",
       "type": "deepeval",
-      "score": 0.4,
+      "score": 0.5,
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "For a mid-tier T4 hospital network with 5,000 employees and 5,000 end users, the BOM appropriately includes durable storage, monitoring, autoscaling, and backup and recovery without adding multi-region infrastructure. But it over-engineers deterministic workflows with agent orchestration, generative AI, and MCP while omitting a dedicated event broker and leaving Azure capacity and resilience generic. It defers sizing despite explicit targets of 200 events per second at peak, 3× burst scaling, and 1,000 concurrent users across a deployment with four environments.",
+      "reason": "For a T4 hospital network with 5,000 employees and 5,000 end users, the response appropriately calls for high availability, autoscaling, hourly backups, and monitoring without adding unnecessary multi-region infrastructure. But it offers generic categories rather than an Azure Canada Central BOM, omits a dedicated messaging component, and defers sizing despite explicit targets of 200 events/sec at peak, 3× burst capacity, and 1,000 concurrent users.",
       "details": {
         "success": false,
-        "context_items": 20
+        "context_items": 17
       },
       "error": ""
     },
@@ -331,14 +335,14 @@
       "id": "J4",
       "name": "Justification Quality",
       "type": "deepeval",
-      "score": 0.7,
+      "score": 0.8,
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "Most justifications cite concrete needs, such as event-ID deduplication, per-patient ordering, two-year event and ten-year audit retention, and PHIPA access logging. The workflow rationale largely repeats its purpose, while agent orchestration, generative AI, and MCP lack a clear need in the deterministic Cerner feed and subscriber interfaces. The cited GCP mappings neither establish those components as mandatory nor validate deployment on Azure in canadacentral.",
+      "reason": "Most justifications tie the roles in the authoritative file 04 to concrete needs: BPM creates porter tasks on transfers and discharges, database state supports event-ID deduplication and per-patient ordering, and FinOps addresses two-year event retention, ten-year audit retention, and hourly backups. Some claims go beyond the evidence: the gateway/registry is not shown to manage event subscriptions, and private endpoints and threat monitoring do not establish Canada-only processing or subscriber-delivery alerts. The deployment rationale cites availability and scaling targets but does not name Azure canadacentral or Dev, SIT, UAT, and Prod.",
       "details": {
         "success": true,
-        "context_items": 20
+        "context_items": 17
       },
       "error": ""
     },
@@ -346,129 +350,28 @@
       "id": "J5",
       "name": "Component Selection Quality",
       "type": "deepeval",
-      "score": 0.4,
+      "score": 0.7,
       "threshold": 0.7,
-      "passed": false,
+      "passed": true,
       "gate": false,
-      "reason": "The selection covers MFA and least privilege, secrets and encryption, audit retention, and hourly backup at a logical level; most rejections fit a deterministic Cerner workflow. The retrieval context confirms the logical component names but provides only GCP mappings, not Azure implementations for Canada Central across Dev, SIT, UAT, and Prod. The response acknowledges the broker gap but still marks ordered delivery, retries, and replay as covered without an adequate mechanism. Generic governance also fails to substantiate the five-minute alert or PHIPA breach notification, while the model, agent orchestrator, and MCP connectors add unsupported complexity.",
+      "reason": "File 04 supports the selected components, which cover MFA, subscriber authorization, secrets, PHIPA data protection, retention, and hourly backup and recovery. Rejecting AI and model components is appropriate for this rules-based platform. However, the gateway and database do not establish durable, ordered, deduplicated delivery with retries, and threat monitoring does not explain how the five-minute delivery-delay alert will work. The response marks these needs covered while asking for information already supplied: Azure canadacentral, Dev/SIT/UAT/Prod, and the Cerner and subscriber interfaces.",
       "details": {
-        "success": false,
-        "context_items": 20
-      },
-      "error": ""
-    },
-    {
-      "id": "V1",
-      "name": "Outcome gate",
-      "type": "deepeval",
-      "score": 0.0,
-      "threshold": 0.7,
-      "passed": false,
-      "gate": false,
-      "reason": "Outcome gate [DAG] scored 0.0 because Level 1 rejected NEEDS_INFO as neither ACCEPTED nor ACCEPTED_WITH_WARNINGS, and Level 2 found that several questions repeated details already specified in the input and that the publication deadline did not conflict with the end-to-end delivery targets. This path reached the deterministic False verdict at Level 3.",
-      "details": {
-        "success": false
+        "success": true,
+        "context_items": 17
       },
       "error": ""
     }
   ],
-  "composite": 0.7055,
+  "composite": 0.8344,
   "grade": "B",
   "hard_fail": [],
   "group_scores": {
     "D": 0.9343,
-    "F": 0.9474,
-    "J": 0.54,
-    "V": 0.0
+    "F": 1.0,
+    "J": 0.64
   },
   "missing_groups": [],
   "components": [
-    {
-      "id": "agent-orchestration",
-      "name": "Agent Orchestration",
-      "layer": "Agentic Orchestration",
-      "satisfies": [
-        "R6",
-        "R7"
-      ]
-    },
-    {
-      "id": "generative-ai-model",
-      "name": "Generative AI Model",
-      "layer": "AI Model",
-      "satisfies": []
-    },
-    {
-      "id": "deployment-layer",
-      "name": "Deployment Layer",
-      "layer": "Deployment Layer",
-      "satisfies": [
-        "R16",
-        "R17",
-        "R19",
-        "R20"
-      ]
-    },
-    {
-      "id": "bpm-rpa",
-      "name": "BPM / RPA",
-      "layer": "Business Process - Workflows & Applications",
-      "satisfies": [
-        "R5",
-        "R6",
-        "R7"
-      ]
-    },
-    {
-      "id": "model-tool-connectors-mcp",
-      "name": "Model-Tool Connectors (MCP)",
-      "layer": "Tool & Integration",
-      "satisfies": [
-        "R1",
-        "R2",
-        "R3",
-        "R4",
-        "R5"
-      ]
-    },
-    {
-      "id": "api-gateway-tool-registry",
-      "name": "API Gateway / Tool Registry",
-      "layer": "Tool & Integration",
-      "satisfies": [
-        "R8",
-        "R13",
-        "R14"
-      ]
-    },
-    {
-      "id": "skill-mgmt-hitl-gateway",
-      "name": "Skill Mgmt / HITL Gateway",
-      "layer": "Agentic Orchestration",
-      "satisfies": [
-        "R11",
-        "R12"
-      ]
-    },
-    {
-      "id": "rdbms-no-sql",
-      "name": "RDBMS / No-SQL",
-      "layer": "Enterprise Data & Systems",
-      "satisfies": [
-        "R9",
-        "R10",
-        "R12",
-        "R23"
-      ]
-    },
-    {
-      "id": "data-lake-warehouse",
-      "name": "Data Lake / Warehouse",
-      "layer": "Enterprise Data & Systems",
-      "satisfies": [
-        "R23"
-      ]
-    },
     {
       "id": "erp-crm-itsm",
       "name": "ERP / CRM / ITSM",
@@ -478,7 +381,56 @@
         "R2",
         "R3",
         "R4",
-        "R5"
+        "R5",
+        "R7"
+      ]
+    },
+    {
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "layer": "Tool & Integration",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R7",
+        "R8",
+        "R13",
+        "R14",
+        "R17"
+      ]
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "layer": "Business Process – Workflows & Applications",
+      "satisfies": [
+        "R6",
+        "R7",
+        "R11"
+      ]
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R9",
+        "R10",
+        "R11",
+        "R12",
+        "R13"
+      ]
+    },
+    {
+      "id": "data-lake-warehouse",
+      "name": "Data Lake / Warehouse",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R12",
+        "R23"
       ]
     },
     {
@@ -486,27 +438,53 @@
       "name": "Web Browsers",
       "layer": "Channels",
       "satisfies": [
-        "R15"
+        "R12",
+        "R15",
+        "R18"
       ]
     },
     {
       "id": "it-users",
       "name": "IT Users",
-      "layer": "User",
+      "layer": "Users",
       "satisfies": [
         "R11",
         "R12",
-        "R15"
+        "R15",
+        "R25"
       ]
     },
     {
       "id": "enterprise-users",
       "name": "Enterprise Users",
-      "layer": "User",
+      "layer": "Users",
       "satisfies": [
         "R5",
         "R6",
-        "R7"
+        "R7",
+        "R18"
+      ]
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "layer": "Deployment Layer",
+      "satisfies": [
+        "R16",
+        "R17",
+        "R18",
+        "R19",
+        "R20",
+        "R24"
+      ]
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R21",
+        "R25"
       ]
     },
     {
@@ -523,6 +501,7 @@
       "name": "Access & Model Registry",
       "layer": "Security & Governance",
       "satisfies": [
+        "R12",
         "R14",
         "R22"
       ]
@@ -544,15 +523,8 @@
       "layer": "Security & Governance",
       "satisfies": [
         "R20",
-        "R22"
-      ]
-    },
-    {
-      "id": "security-governance",
-      "name": "Security & Governance",
-      "layer": "Security & Governance",
-      "satisfies": [
         "R21",
+        "R22",
         "R25"
       ]
     },
@@ -568,13 +540,16 @@
     }
   ],
   "needs_info": [
-    "R7 is ambiguous (The notification channel and the pharmacy system interface are not stated.): Notify the pharmacy of each admission, transfer and discharge event so that medication preparation and reconciliation can start immediately.. What exactly is required?",
-    "R14 is ambiguous (The patient attributes each subscriber may receive are not defined.): Restrict each subscriber to the event types and patient attributes it is authorised to receive.. What exactly is required?",
-    "Conflicting requirements: R1 requires publishing an admission event within 2 seconds, while R17 allows end-to-end delivery up to 5 seconds at p99; the target for publishing versus delivery needs to be clarified.. Which one applies?",
-    "How can events be captured from Cerner (message feed, API or database change capture) and does Cerner allow this?",
-    "What interfaces do the bed management, porter and pharmacy applications offer for receiving events and tasks?",
-    "Which patient attributes may each subscriber receive?",
-    "Is a dedicated event broker or streaming service expected for ordering, retry and replay, as none is in the allowed component list?",
-    "Which four environments are in scope and how should cost be split between them?"
+    "R5 is ambiguous (The bed management application and its interface are not described.): Deliver every admission, transfer, bed change and discharge event to the bed management application so that bed availability is updated without manual entry.. What exactly is required?",
+    "R6 is ambiguous (It is not stated whether an existing porter system receives the task or a new one is needed.): Create a porter task automatically for each transfer and each discharge event, showing pickup location, destination and time of request.. What exactly is required?",
+    "R7 is ambiguous (The pharmacy system and notification mechanism are not described.): Notify the pharmacy of each admission, transfer and discharge event so that medication preparation and reconciliation can start immediately.. What exactly is required?",
+    "R14 is ambiguous (The rules mapping each subscriber to event types and patient attributes are not given.): Restrict each subscriber to the event types and patient attributes it is authorised to receive.. What exactly is required?",
+    "R26 is ambiguous (Only some environments are named in the wider context; the four environments are not listed.): Total running cost across all four environments stays below CAD 35,000 per month, with Prod below CAD 25,000.. What exactly is required?",
+    "Which hosting region or environment inside Canada will be used, and are on-premise or hybrid options allowed?",
+    "How are admission, transfer, bed change and discharge records exposed by Cerner for event capture?",
+    "What interfaces do the bed management application, porter system and pharmacy system offer for receiving events?",
+    "Which event types and patient attributes is each subscriber allowed to receive?",
+    "Which messaging capability will provide duplicate suppression and per-patient ordering, since none is in the allowed component list?",
+    "Which four environments are included in the cost limit and what is the split outside Prod?"
   ]
 }

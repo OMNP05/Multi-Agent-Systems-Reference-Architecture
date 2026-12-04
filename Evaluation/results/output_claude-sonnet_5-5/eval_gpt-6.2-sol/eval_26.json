@@ -1,7 +1,7 @@
 {
   "case_id": "case_26",
   "input_file": "case_26_T6_public_sector.jsonld",
-  "output_file": "output_sample/output_26.json",
+  "output_file": "output_sample/case_26_T6_public_sector/output_26.json",
   "tier": "T6",
   "industry": "public sector",
   "title": "Tax return document processing for a revenue authority",
@@ -10,10 +10,13 @@
   "judge": {
     "provider": "openai",
     "model": "gpt-6.2-sol",
-    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+    "endpoint": "https://api.servicesessentials.ibm.com/v1",
+    "temperature_requested": 0,
+    "temperature_effective": "provider default (gateway rejects temperature while reasoning is active)",
+    "reasoning_effort": "high"
   },
   "agent_model": "claude-sonnet-5-5",
-  "evaluated_at": "2026-12-01T07:01:13+00:00",
+  "evaluated_at": "2026-12-03T09:44:17+00:00",
   "partial": false,
   "metrics": [
     {
@@ -146,10 +149,9 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "0 of 6 numbers not found in input or evidence",
+      "reason": "no numbers used in purpose or justification",
       "details": {
-        "numbers_checked": 6,
-        "unsupported": []
+        "numbers_checked": 0
       },
       "error": ""
     },
@@ -176,11 +178,11 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 33",
+      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 26",
       "details": {
         "duplicate_names": [],
         "similar_pairs": [],
-        "same_layer_pairs": 33
+        "same_layer_pairs": 26
       },
       "error": ""
     },
@@ -263,15 +265,19 @@
       "threshold": null,
       "passed": null,
       "gate": false,
-      "reason": "174.7s, 1 attempt(s), 20 components",
+      "reason": "95.1s, 1 attempt(s), 20 components",
       "details": {
-        "duration_seconds": 174.7,
+        "duration_seconds": 95.1,
         "attempts": 1,
-        "retries_in_output": 1,
+        "retries_in_output": 0,
         "components": 20,
         "rejected_components": 24,
         "agent_model": "claude-sonnet-5-5",
-        "trace_id": "lb-20261130-123320-d4c9c1"
+        "trace_id": "lb-20261203-091008-9f95bf",
+        "http_status": 200,
+        "kb_version": "sha256:6713429c8b54",
+        "prompt_version": "103c65d8bd14",
+        "likely_gateway_cached": false
       },
       "error": ""
     },
@@ -279,14 +285,14 @@
       "id": "F1",
       "name": "Faithfulness",
       "type": "deepeval",
-      "score": 0.9524,
+      "score": 1.0,
       "threshold": 0.8,
       "passed": true,
       "gate": false,
-      "reason": "The score is 0.95 because the output correctly states the AES-256 and annual rotation requirements for authority-managed keys, but incorrectly says masked data is mandatory in non-production environments, where either synthetic or masked data is allowed.",
+      "reason": "The score is 1.00 because the actual output aligns with the retrieval context and contains no contradictions.",
       "details": {
         "success": true,
-        "context_items": 21
+        "context_items": 2
       },
       "error": ""
     },
@@ -298,10 +304,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "All 22 FRs and 13 NFRs are mapped, with strong links for classification, handwriting extraction, sub-90% human review, case-based access and retention. Deferring sizing is reasonable given the conflict between 200 documents per second and 90 million per year. However, sandboxing does not itself scan for malware, the records store does not implement attachment through the required taxpayer-system API, and generic deployment links do not establish FIFO processing or peak latency. The UK-only perimeter also does not establish that backups and model processing stay in the UK.",
+      "reason": "All 22 FRs and 13 NFRs are mapped and linked. The workflow fits the below-90% review rule and durable intake queue, and lifecycle controls address deletion and legal holds. The sizing deferrals are reasonable, especially given the mismatch between 200 documents per second and 90 million per year. Several covered links are weak: generic governance does not specify pre-processing malware scanning and quarantine, the data lake only supports rather than delivers the five-working-day export, and deployment and perimeter controls do not establish end-to-end tracing, one-minute alerts or the UK recovery targets and failover tests.",
       "details": {
         "success": true,
-        "context_items": 21
+        "context_items": 2
       },
       "error": ""
     },
@@ -313,10 +319,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "The BOM maps all major NFRs to components, preserves the stated numeric targets, and flags the mismatch between 200 documents/s and 90 million documents/year before sizing. It gives concrete support for MFA, authority-managed encryption keys, retention with legal holds, and monitoring. However, generic deployment and governance entries do not show how AWS eu-west-2 and a second UK site would deliver 99.95% availability, a 5-minute RPO and 15-minute RTO, or the latency targets at 5,000 documents/s. The UK-only model and backup controls, DPIA and breach-reporting workflows, and GBP 0.03-per-document cost controls are also underspecified.",
+      "reason": "The output preserves the numeric targets, maps all NFRs to components, and flags sizing and cost uncertainties, including the mismatch between 200 documents per second and 90 million documents per year. MFA, authority-managed keys, non-Prod masking, and retention with legal holds have clear component support. However, the generic deployment and orchestration entries do not show how AWS eu-west-2 would deliver 99.95% availability, p95 latency at 5,000 documents per second, or a 5-minute RPO and 15-minute RTO. Private connectivity alone does not establish UK-only processing, logs, and backups, and the BOM lacks concrete tracing, DPIA, and cost-validation mechanisms.",
       "details": {
         "success": true,
-        "context_items": 21
+        "context_items": 2
       },
       "error": ""
     },
@@ -328,10 +334,10 @@
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "For a T6 revenue authority with 100,000 employees and 30 million taxpayers, the response identifies durable queuing, autoscaling, UK disaster recovery, and end-to-end observability. It reasonably flags the conflicting volume figures, but leaves these capabilities in generic layers rather than specifying a multi-AZ AWS design in eu-west-2, a credible UK recovery setup for the 5-minute RPO and 15-minute RTO, or a capacity plan for 5,000 documents per second and full-scale Perf testing. Agent orchestration and generative AI add complexity without a clear need in the fixed workflow.",
+      "reason": "For a T6 AWS deployment serving 100,000 employees and 30 million taxpayers, the BOM recognizes the need for durable queueing, autoscaling and a second UK recovery site. However, it leaves 99.95% availability, scaling to 5,000 documents per second and recovery within a 5-minute RPO and 15-minute RTO largely to a generic deployment layer. It does not specify multi-AZ redundancy, replication and failover, or end-to-end tracing and alerting components, and defers full-scale Perf sizing. Flagging the inconsistent throughput and annual volume figures is useful, but does not close those design gaps.",
       "details": {
         "success": false,
-        "context_items": 21
+        "context_items": 2
       },
       "error": ""
     },
@@ -339,14 +345,14 @@
       "id": "J4",
       "name": "Justification Quality",
       "type": "deepeval",
-      "score": 0.7,
+      "score": 0.8,
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "Most selections cite concrete needs, such as 98% classification accuracy, human review below 90% confidence, 100 TB of storage, and a 5,000-document-per-second peak. Browser and user justifications largely repeat their purposes, and the input does not establish a need for agents or generative AI. The GCP references support several logical roles but do not validate deployment on AWS eu-west-2 or UK-only recovery; the sandbox reference supports isolation, not malware scanning. The records-store assumption and API gateway rejection also fail to account for the mandated secure integration with the authority’s existing taxpayer record system.",
+      "reason": "Most justifications tie components to concrete needs and align with file 04, including low-confidence human review, case-assigned access, decision provenance for taxpayer matches, and retention with legal holds. Some user and channel justifications mostly restate their purposes. The Generative AI justification calls the model mandatory without showing why handwriting extraction requires it, the API gateway justification assigns receipt issuance without explaining that role, and the deployment rationale omits AWS eu-west-2 and the five required environments.",
       "details": {
         "success": true,
-        "context_items": 21
+        "context_items": 2
       },
       "error": ""
     },
@@ -354,56 +360,43 @@
       "id": "J5",
       "name": "Component Selection Quality",
       "type": "deepeval",
-      "score": 0.5,
+      "score": 0.6,
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "The selection covers staff MFA, case-based access, secrets, encryption, and retention, and correctly flags the conflict between 200 documents per second and 90 million per year. The retrieval context confirms most logical components, but only through GCP mappings, so it does not validate deployment on AWS in eu-west-2. Sandboxing does not satisfy mandatory malware scanning, and generic layers do not substantiate durable ordered queuing at 5,000 documents per second, one-minute alerts, or UK-only recovery with a five-minute RPO and 15-minute RTO. Rejecting the API integration component overlooks the required portal and taxpayer-record APIs, while agent orchestration and generative AI are not clearly justified for the fixed OCR and matching workflow.",
+      "reason": "The selection covers staff MFA and case-based access, key rotation and masking, retention and legal holds, and UK-only backup and recovery. Most components are verified in file 04, including BPM and Agentic Orchestration under the reference’s wording; Document Processing is not verified in the supplied context. Most rejections are justified for a fixed workflow, but generative AI and overlapping orchestration are not shown to be necessary. Generic deployment and security entries do not adequately explain end-to-end tracing and one-minute alerts at 5,000 documents per second, staff SSO and taxpayer-record integration, or how model access and the second recovery site will meet the UK-only constraint.",
       "details": {
         "success": false,
-        "context_items": 21
-      },
-      "error": ""
-    },
-    {
-      "id": "V1",
-      "name": "Outcome gate",
-      "type": "deepeval",
-      "score": 0.0,
-      "threshold": 0.7,
-      "passed": false,
-      "gate": false,
-      "reason": "Outcome gate [DAG] scored 0.0 because Level 1 returned False: the status was NEEDS_INFO, not ACCEPTED or ACCEPTED_WITH_WARNINGS. Level 2 also returned False: although some details were genuinely missing, D-1 already identified the taxpayer record system, and the sizing question concerned conflicting throughput figures rather than a missing figure. The path ended at the deterministic False verdict.",
-      "details": {
-        "success": false
+        "context_items": 2
       },
       "error": ""
     }
   ],
-  "composite": 0.7331,
+  "composite": 0.8407,
   "grade": "B",
   "hard_fail": [],
   "group_scores": {
     "D": 0.9304,
-    "F": 0.9524,
-    "J": 0.62,
-    "V": 0.0
+    "F": 1.0,
+    "J": 0.66
   },
   "missing_groups": [],
   "components": [
     {
       "id": "external-users",
       "name": "External Users",
-      "layer": "User",
+      "layer": "Users",
       "satisfies": [
         "R1",
+        "R3",
+        "R13",
         "R15"
       ]
     },
     {
       "id": "enterprise-users",
       "name": "Enterprise Users",
-      "layer": "User",
+      "layer": "Users",
       "satisfies": [
         "R10",
         "R17",
@@ -416,30 +409,32 @@
       "layer": "Channels",
       "satisfies": [
         "R1",
-        "R15"
+        "R10",
+        "R15",
+        "R17"
+      ]
+    },
+    {
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "layer": "Tool & Integration",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R3",
+        "R23",
+        "R26"
       ]
     },
     {
       "id": "bpm-rpa",
       "name": "BPM / RPA",
-      "layer": "Business Process – Workflows & Applications",
+      "layer": "Business Process",
       "satisfies": [
-        "R2",
-        "R3",
+        "R9",
         "R13",
-        "R14",
+        "R15",
         "R16"
-      ]
-    },
-    {
-      "id": "document-processing",
-      "name": "Document Processing",
-      "layer": "Business Process – Workflows & Applications",
-      "satisfies": [
-        "R1",
-        "R5",
-        "R6",
-        "R13"
       ]
     },
     {
@@ -453,25 +448,8 @@
         "R8",
         "R9",
         "R12",
-        "R14"
-      ]
-    },
-    {
-      "id": "generative-ai-model",
-      "name": "Generative AI Model",
-      "layer": "AI Model",
-      "satisfies": [
-        "R6",
-        "R14"
-      ]
-    },
-    {
-      "id": "classical-ml-model",
-      "name": "Classical ML Model",
-      "layer": "AI Model",
-      "satisfies": [
-        "R5",
-        "R11"
+        "R14",
+        "R25"
       ]
     },
     {
@@ -480,15 +458,38 @@
       "layer": "Agentic Orchestration",
       "satisfies": [
         "R9",
-        "R10"
+        "R10",
+        "R11"
       ]
     },
     {
-      "id": "tool-runtime-sandboxing",
-      "name": "Tool & Runtime Sandboxing",
-      "layer": "Security & Governance",
+      "id": "generative-ai-model",
+      "name": "Generative AI Model",
+      "layer": "AI Model",
       "satisfies": [
-        "R4"
+        "R6",
+        "R13"
+      ]
+    },
+    {
+      "id": "classical-ml-model",
+      "name": "Classical ML Model",
+      "layer": "AI Model",
+      "satisfies": [
+        "R5",
+        "R6",
+        "R7",
+        "R11"
+      ]
+    },
+    {
+      "id": "document-processing",
+      "name": "Document Processing",
+      "layer": "Business Process",
+      "satisfies": [
+        "R5",
+        "R6",
+        "R13"
       ]
     },
     {
@@ -496,13 +497,11 @@
       "name": "RDBMS / No-SQL",
       "layer": "Enterprise Data & Systems",
       "satisfies": [
-        "R7",
         "R8",
         "R12",
         "R15",
         "R17",
-        "R19",
-        "R22"
+        "R19"
       ]
     },
     {
@@ -514,7 +513,8 @@
         "R2",
         "R21",
         "R22",
-        "R28"
+        "R28",
+        "R29"
       ]
     },
     {
@@ -522,22 +522,15 @@
       "name": "Deployment Layer",
       "layer": "Deployment Layer",
       "satisfies": [
-        "R16",
         "R23",
         "R24",
         "R25",
         "R26",
         "R27",
-        "R33"
-      ]
-    },
-    {
-      "id": "security-governance",
-      "name": "Security & Governance",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R19",
-        "R34"
+        "R32",
+        "R33",
+        "R34",
+        "R35"
       ]
     },
     {
@@ -571,7 +564,8 @@
       "name": "Perimeter & Threat Posture",
       "layer": "Security & Governance",
       "satisfies": [
-        "R32"
+        "R32",
+        "R34"
       ]
     },
     {
@@ -579,7 +573,9 @@
       "name": "Responsible AI & Quality",
       "layer": "Security & Governance",
       "satisfies": [
-        "R11"
+        "R5",
+        "R11",
+        "R19"
       ]
     },
     {
@@ -592,16 +588,30 @@
         "R33",
         "R35"
       ]
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R4",
+        "R19",
+        "R31"
+      ]
     }
   ],
   "needs_info": [
-    "R6 is ambiguous (The fields per document type are not listed.): Read printed text and handwritten entries from each document and extract the fields defined for its document type.. What exactly is required?",
-    "R13 is ambiguous (No criteria for illegible or incomplete are given.): Detect illegible, incomplete or unsupported documents and send the taxpayer a resubmission request that states the reason.. What exactly is required?",
-    "R14 is ambiguous (No tolerance for a discrepancy is given.): Check extracted income and tax figures on supporting documents against the totals declared in the tax return and flag discrepancies for review.. What exactly is required?",
-    "Conflicting requirements: An average of 200 documents per second is about 6 billion documents per year, but the storage requirement states about 90 million documents per year, which is under 3 documents per second on average. The volumes must be reconciled before sizing.. Which one applies?",
-    "Is the taxpayer record an existing system of record that documents must be linked to, or is it created by this service?",
-    "Which malware scanning capability is mandated for uploaded and batch files, given the reference architecture only provides isolation?",
-    "What difference between document figures and declared totals counts as a discrepancy, and what makes a document illegible or incomplete?",
-    "Where is the legal hold status of a taxpayer case maintained, and who can set it?"
+    "R2 is ambiguous (Batch file format and delivery mechanism are not stated.): Accept scanned paper returns and supporting documents delivered as daily batch files from the authority's paper scanning centres.. What exactly is required?",
+    "R13 is ambiguous (No criteria are given for illegible or incomplete, and the notification channel is not stated.): Detect illegible, incomplete or unsupported documents and send the taxpayer a resubmission request that states the reason.. What exactly is required?",
+    "R14 is ambiguous (No tolerance for what counts as a discrepancy is given.): Check extracted income and tax figures on supporting documents against the totals declared in the tax return and flag discrepancies for review.. What exactly is required?",
+    "R35 is ambiguous (Unclear whether the cost covers storage, human review and recovery site, or only automated processing.): The run cost of automated processing stays at or below GBP 0.03 per document, including peak capacity.. What exactly is required?",
+    "Conflicting requirements: An average of 200 documents per second outside the peak implies far more documents per year than the roughly 90 million per year stated in the storage requirement.. Which one applies?",
+    "Conflicting requirements: Retaining 6 years of documents at about 17 TB annual intake, plus up to 30 days after expiry, appears to exceed the stated limit of 100 TB online.. Which one applies?",
+    "Conflicting requirements: A cost ceiling per document including peak capacity may not be achievable alongside the very high peak rate, 99.95% availability and a second recovery site; feasibility needs confirmation.. Which one applies?",
+    "Which existing system holds the taxpayer records that documents are matched and attached to, and how is it accessed?",
+    "How do taxpayers authenticate to the online portal?",
+    "What file format and delivery method do the paper scanning centres use for daily batches?",
+    "How long does the peak intake period last, and what share of review work is expected?",
+    "Which system sets and records legal holds on a taxpayer case?"
   ]
 }

@@ -1,19 +1,22 @@
 {
   "case_id": "case_29",
   "input_file": "case_29_T7_banking.jsonld",
-  "output_file": "output_sample/output_29.json",
+  "output_file": "output_sample/case_29_T7_banking/output_29.json",
   "tier": "T7",
   "industry": "banking",
   "title": "Relationship manager assistant for a global bank",
   "employee_count": 500000,
-  "agent_status": "REJECTED",
+  "agent_status": "NEEDS_INFO",
   "judge": {
     "provider": "openai",
     "model": "gpt-6.2-sol",
-    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+    "endpoint": "https://api.servicesessentials.ibm.com/v1",
+    "temperature_requested": 0,
+    "temperature_effective": "provider default (gateway rejects temperature while reasoning is active)",
+    "reasoning_effort": "high"
   },
   "agent_model": "claude-sonnet-5-5",
-  "evaluated_at": "2026-12-01T09:17:00+00:00",
+  "evaluated_at": "2026-12-03T09:54:43+00:00",
   "partial": false,
   "metrics": [
     {
@@ -24,7 +27,7 @@
       "threshold": 1.0,
       "passed": true,
       "gate": true,
-      "reason": "all 18 keys valid, status REJECTED, layers valid",
+      "reason": "all 18 keys valid, status NEEDS_INFO, layers valid",
       "details": {
         "problems": [],
         "invalid_layers": [],
@@ -36,73 +39,43 @@
       "id": "D2",
       "name": "Evidence verification",
       "type": "deterministic",
-      "score": null,
+      "score": 1.0,
       "threshold": 1.0,
-      "passed": null,
+      "passed": true,
       "gate": true,
-      "reason": "no evidence items to verify (no components)",
-      "details": {},
+      "reason": "28/28 evidence items verified against KB lines",
+      "details": {
+        "checked": 28,
+        "bad": []
+      },
       "error": ""
     },
     {
       "id": "D3",
       "name": "KB membership",
       "type": "deterministic",
-      "score": null,
+      "score": 1.0,
       "threshold": 1.0,
-      "passed": null,
+      "passed": true,
       "gate": false,
-      "reason": "no components",
-      "details": {},
+      "reason": "28/28 components found in catalog and KB",
+      "details": {
+        "bad": []
+      },
       "error": ""
     },
     {
       "id": "D4",
       "name": "Requirement linkage",
       "type": "deterministic",
-      "score": 0.0,
+      "score": 1.0,
       "threshold": 0.9,
-      "passed": false,
+      "passed": true,
       "gate": false,
-      "reason": "0/0 components linked to valid requirements; 0/34 covered requirements have a component",
+      "reason": "28/28 components linked to valid requirements; 35/35 covered requirements have a component",
       "details": {
         "component_problems": [],
-        "covered_but_unserved_requirements": [
-          "R1",
-          "R2",
-          "R3",
-          "R4",
-          "R5",
-          "R6",
-          "R7",
-          "R8",
-          "R9",
-          "R10",
-          "R11",
-          "R12",
-          "R13",
-          "R14",
-          "R15",
-          "R16",
-          "R17",
-          "R18",
-          "R19",
-          "R20",
-          "R21",
-          "R22",
-          "R23",
-          "R24",
-          "R25",
-          "R26",
-          "R28",
-          "R30",
-          "R31",
-          "R32",
-          "R33",
-          "R34",
-          "R35",
-          "R36"
-        ]
+        "covered_but_unserved_requirements": []
       },
       "error": ""
     },
@@ -110,24 +83,20 @@
       "id": "D5",
       "name": "Coverage",
       "type": "deterministic",
-      "score": 0.9444,
+      "score": 0.9722,
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "34/36 requirements covered; unaddressed list has 0",
+      "reason": "35/36 requirements covered; unaddressed list has 0",
       "details": {
         "dispositions": {
-          "covered": 34,
-          "deferred_sizing": 2
+          "covered": 35,
+          "deferred_sizing": 1
         },
         "unaddressed_requirements": [],
         "not_covered": [
           {
             "id": "R27",
-            "disposition": "deferred_sizing"
-          },
-          {
-            "id": "R29",
             "disposition": "deferred_sizing"
           }
         ]
@@ -154,61 +123,73 @@
       "id": "D7",
       "name": "Vendor neutrality",
       "type": "deterministic",
-      "score": null,
+      "score": 1.0,
       "threshold": 1.0,
-      "passed": null,
+      "passed": true,
       "gate": true,
-      "reason": "no components to scan",
-      "details": {},
+      "reason": "no vendor or product names found",
+      "details": {
+        "hits": []
+      },
       "error": ""
     },
     {
       "id": "D8",
       "name": "Unsupported numbers",
       "type": "deterministic",
-      "score": null,
+      "score": 1.0,
       "threshold": 0.9,
-      "passed": null,
+      "passed": true,
       "gate": false,
-      "reason": "no components",
-      "details": {},
+      "reason": "0 of 9 numbers not found in input or evidence",
+      "details": {
+        "numbers_checked": 9,
+        "unsupported": []
+      },
       "error": ""
     },
     {
       "id": "D9",
       "name": "Dependency closure",
       "type": "deterministic",
-      "score": null,
+      "score": 1.0,
       "threshold": 1.0,
-      "passed": null,
+      "passed": true,
       "gate": false,
-      "reason": "no components",
-      "details": {},
+      "reason": "12/12 dependency items closed",
+      "details": {
+        "blocking": [],
+        "recommended_but_missing": []
+      },
       "error": ""
     },
     {
       "id": "D10",
       "name": "Redundancy",
       "type": "deterministic",
-      "score": null,
+      "score": 1.0,
       "threshold": 1.0,
-      "passed": null,
+      "passed": true,
       "gate": false,
-      "reason": "fewer than 2 components",
-      "details": {},
+      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 44",
+      "details": {
+        "duplicate_names": [],
+        "similar_pairs": [],
+        "same_layer_pairs": 44
+      },
       "error": ""
     },
     {
       "id": "D11",
       "name": "Status expectation",
       "type": "deterministic",
-      "score": 0.0,
+      "score": 0.25,
       "threshold": 0.75,
       "passed": false,
       "gate": false,
-      "reason": "status REJECTED; inputs are complete so ACCEPTED is expected",
+      "reason": "status NEEDS_INFO; inputs are complete so ACCEPTED is expected",
       "details": {
-        "status": "REJECTED"
+        "status": "NEEDS_INFO"
       },
       "error": ""
     },
@@ -247,8 +228,8 @@
           {
             "check": "D5",
             "guardrail": "G11 Coverage",
-            "agent_says": "fail",
-            "independent_says": "fail",
+            "agent_says": "pass",
+            "independent_says": "pass",
             "agree": true
           },
           {
@@ -277,15 +258,19 @@
       "threshold": null,
       "passed": null,
       "gate": false,
-      "reason": "268.1s, 1 attempt(s), 0 components",
+      "reason": "4.8s, 1 attempt(s), 28 components (fast: likely served from the gateway cache)",
       "details": {
-        "duration_seconds": 268.1,
+        "duration_seconds": 4.8,
         "attempts": 1,
         "retries_in_output": 2,
-        "components": 0,
-        "rejected_components": 0,
+        "components": 28,
+        "rejected_components": 16,
         "agent_model": "claude-sonnet-5-5",
-        "trace_id": "lb-20261201-085816-6570c8"
+        "trace_id": "lb-20261203-091058-808119",
+        "http_status": 200,
+        "kb_version": "sha256:6713429c8b54",
+        "prompt_version": "103c65d8bd14",
+        "likely_gateway_cached": true
       },
       "error": ""
     },
@@ -293,114 +278,409 @@
       "id": "F1",
       "name": "Faithfulness",
       "type": "deepeval",
-      "score": null,
+      "score": 0.9778,
       "threshold": 0.8,
-      "passed": null,
+      "passed": true,
       "gate": false,
-      "reason": "not scored: agent returned no components (status REJECTED); nothing to judge",
-      "details": {},
+      "reason": "The score is 0.98 because the output states the 13-month deletion requirement but omits the exception for conversation content subject to a legal hold, which must not be deleted on that schedule.",
+      "details": {
+        "success": true,
+        "context_items": 2
+      },
       "error": ""
     },
     {
       "id": "J1",
       "name": "Requirement Coverage Quality",
       "type": "deepeval",
-      "score": null,
+      "score": 0.7,
       "threshold": 0.7,
-      "passed": null,
+      "passed": true,
       "gate": false,
-      "reason": "not scored: agent returned no components (status REJECTED); nothing to judge",
-      "details": {},
+      "reason": "All 24 FRs and 12 NFRs are mapped. The ticket workflow, approval gateway, and EU model routing fit their requirements, and the questions usefully clarify financial-reporting scope and the availability–failover tension. Some links are merely nominal: Enterprise Users does not generate briefs, and generic deployment does not show how the 2-second first-token and 20-second brief p95 targets or the 5-second RPO will be met. The 90,000-user and 25,000-RPS sizing is deferred without a targeted follow-up, and the brief components do not explicitly ensure the last 10 interactions and all open requests are included.",
+      "details": {
+        "success": true,
+        "context_items": 2
+      },
       "error": ""
     },
     {
       "id": "J2",
       "name": "NFR Alignment",
       "type": "deepeval",
-      "score": null,
+      "score": 0.6,
       "threshold": 0.7,
-      "passed": null,
+      "passed": false,
       "gate": false,
-      "reason": "not scored: agent returned no components (status REJECTED); nothing to judge",
-      "details": {},
+      "reason": "The BOM preserves the numeric targets, maps EU-only inference, SSO/MFA, customer-managed keys, GDPR/SOX controls and seven-year write-once retention to relevant components, and flags the tension between 99.99% availability and a five-minute failover. However, the generic deployment layer does not explain how to meet the 2-second and 20-second p95 latency targets or the 5-second RPO and 5-minute RTO. Sizing for 90,000 concurrent users and 25,000 requests per second is explicitly deferred, and cost metering supports reporting without showing how the €1.8 million monthly cap would be maintained.",
+      "details": {
+        "success": false,
+        "context_items": 2
+      },
       "error": ""
     },
     {
       "id": "J3",
       "name": "Scale Appropriateness",
       "type": "deepeval",
-      "score": null,
+      "score": 0.6,
       "threshold": 0.7,
-      "passed": null,
+      "passed": false,
       "gate": false,
-      "reason": "not scored: agent returned no components (status REJECTED); nothing to judge",
-      "details": {},
+      "reason": "The BOM recognizes the needs of a T7 bank with 500,000 employees and 500,000 potential users: it includes high availability, second-EU-region DR, autoscaling, telemetry and alerting, and a data lake for the 1 PB launch footprint. But it defers sizing for 90,000 concurrent users and 25,000 requests per second, and leaves scaling and failover in a generic deployment layer without concrete Azure components to support 99.99% availability or the 5-second RPO and 5-minute RTO.",
+      "details": {
+        "success": false,
+        "context_items": 2
+      },
       "error": ""
     },
     {
       "id": "J4",
       "name": "Justification Quality",
       "type": "deepeval",
-      "score": null,
+      "score": 0.8,
       "threshold": 0.7,
-      "passed": null,
+      "passed": true,
       "gate": false,
-      "reason": "not scored: agent returned no components (status REJECTED); nothing to judge",
-      "details": {},
+      "reason": "Most justifications are specific and consistent with file 04, especially the HITL gateway for named relationship-manager approval and second-person SOX approval, and BPM for duplicate checks and one-minute ticket notifications. Agent Orchestration and Task Decomposition largely restate their purposes, MCP adds an unstated tool-replaceability requirement, and short-term session memory does not explain 13-month retention enforcement. The deployment and audit justifications also miss key specifics: Azure westeurope and streaming to the bank’s existing compliance archive.",
+      "details": {
+        "success": true,
+        "context_items": 2
+      },
       "error": ""
     },
     {
       "id": "J5",
       "name": "Component Selection Quality",
       "type": "deepeval",
-      "score": null,
+      "score": 0.7,
       "threshold": 0.7,
-      "passed": null,
+      "passed": true,
       "gate": false,
-      "reason": "not scored: agent returned no components (status REJECTED); nothing to judge",
-      "details": {},
-      "error": ""
-    },
-    {
-      "id": "V1",
-      "name": "Outcome gate",
-      "type": "deepeval",
-      "score": 0.0,
-      "threshold": 0.7,
-      "passed": false,
-      "gate": false,
-      "reason": "The Outcome gate scored 0.0 because Level 1 found the status was REJECTED, and Level 2 found that some clarification questions treated already-stated availability, recovery, retention, erasure, and peak-load requirements as missing. The traversal ended at a deterministic False verdict.",
+      "reason": "The selection covers scoped identity, approval gates, EU-only model access, key and secret management, seven-year immutable audit retention, and second-EU-region recovery. File 04 confirms aliases such as Agentic Orchestration and BPM, but the supplied excerpts do not verify Responsible AI & Quality or FinOps & Data Lifecycle. The design leaves mandatory audit streaming to the bank’s archive and ServiceNow webhook ingestion unmapped, and treats searchable telemetry and timed alerting generically. Most exclusions are justified, but the sandboxing rejection addresses only code execution, not isolation for tools that can write records. A2A is plausible, but its need beyond the orchestrator’s delegation is not established.",
       "details": {
-        "success": false
+        "success": true,
+        "context_items": 2
       },
       "error": ""
     }
   ],
-  "composite": 0.5113,
-  "grade": "C",
+  "composite": 0.8454,
+  "grade": "B",
   "hard_fail": [],
   "group_scores": {
-    "D": 0.6574,
-    "V": 0.0
+    "D": 0.9352,
+    "F": 0.9778,
+    "J": 0.68
   },
-  "missing_groups": [
-    "F",
-    "J"
+  "missing_groups": [],
+  "components": [
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "layer": "Users",
+      "satisfies": [
+        "R1",
+        "R13"
+      ]
+    },
+    {
+      "id": "it-users",
+      "name": "IT Users",
+      "layer": "Users",
+      "satisfies": [
+        "R24"
+      ]
+    },
+    {
+      "id": "co-pilot-chat",
+      "name": "Co-pilot Chat",
+      "layer": "Channels",
+      "satisfies": [
+        "R1",
+        "R5",
+        "R18",
+        "R19",
+        "R23"
+      ]
+    },
+    {
+      "id": "agent-orchestration",
+      "name": "Agent Orchestration",
+      "layer": "Agentic Orchestration",
+      "satisfies": [
+        "R1",
+        "R4",
+        "R7",
+        "R11",
+        "R20",
+        "R22"
+      ]
+    },
+    {
+      "id": "task-decomposition-planning",
+      "name": "Task Decomposition & Planning",
+      "layer": "Agentic Orchestration",
+      "satisfies": [
+        "R11"
+      ]
+    },
+    {
+      "id": "skill-mgmt-hitl-gateway",
+      "name": "Skill Mgmt / HITL Gateway",
+      "layer": "Agentic Orchestration",
+      "satisfies": [
+        "R5",
+        "R6",
+        "R20",
+        "R21",
+        "R22"
+      ]
+    },
+    {
+      "id": "a2a-protocol",
+      "name": "A2A Protocol",
+      "layer": "Tool & Integration",
+      "satisfies": [
+        "R11"
+      ]
+    },
+    {
+      "id": "model-tool-connectors-mcp",
+      "name": "Model-Tool Connectors (MCP)",
+      "layer": "Tool & Integration",
+      "satisfies": [
+        "R2",
+        "R3",
+        "R7",
+        "R8",
+        "R9",
+        "R20",
+        "R24"
+      ]
+    },
+    {
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "layer": "Tool & Integration",
+      "satisfies": [
+        "R2",
+        "R24",
+        "R31"
+      ]
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "layer": "Business Process",
+      "satisfies": [
+        "R7",
+        "R8",
+        "R9",
+        "R10"
+      ]
+    },
+    {
+      "id": "erp-crm-itsm",
+      "name": "ERP / CRM / ITSM",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R2",
+        "R3",
+        "R7",
+        "R8",
+        "R9",
+        "R14",
+        "R15",
+        "R20"
+      ]
+    },
+    {
+      "id": "generative-ai-model",
+      "name": "Generative AI Model",
+      "layer": "AI Model",
+      "satisfies": [
+        "R1",
+        "R4",
+        "R19",
+        "R20"
+      ]
+    },
+    {
+      "id": "foundation-model-gateway",
+      "name": "Foundation Model Gateway",
+      "layer": "AI Model",
+      "satisfies": [
+        "R16",
+        "R35",
+        "R36"
+      ]
+    },
+    {
+      "id": "guardrail-routing",
+      "name": "Guardrail & Routing",
+      "layer": "AI Model",
+      "satisfies": [
+        "R22"
+      ]
+    },
+    {
+      "id": "context-engineering",
+      "name": "Context Engineering",
+      "layer": "Knowledge & Memory",
+      "satisfies": [
+        "R3",
+        "R4"
+      ]
+    },
+    {
+      "id": "short-term-session-memory",
+      "name": "Short-Term Session Memory",
+      "layer": "Knowledge & Memory",
+      "satisfies": [
+        "R18",
+        "R30"
+      ]
+    },
+    {
+      "id": "vector-db-rag-pipeline",
+      "name": "Vector DB / RAG Pipeline",
+      "layer": "Knowledge & Memory",
+      "satisfies": [
+        "R2",
+        "R3",
+        "R29"
+      ]
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R12",
+        "R13",
+        "R23"
+      ]
+    },
+    {
+      "id": "data-lake-warehouse",
+      "name": "Data Lake / Warehouse",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R12",
+        "R29",
+        "R30"
+      ]
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "layer": "Deployment",
+      "satisfies": [
+        "R25",
+        "R26",
+        "R27",
+        "R28",
+        "R29",
+        "R33",
+        "R34",
+        "R35",
+        "R36"
+      ]
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R12",
+        "R13",
+        "R30",
+        "R32"
+      ]
+    },
+    {
+      "id": "identity-delegation",
+      "name": "Identity & Delegation",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R14",
+        "R15",
+        "R31"
+      ]
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R14",
+        "R15",
+        "R24",
+        "R32"
+      ]
+    },
+    {
+      "id": "adversarial-ai-model-defense",
+      "name": "Adversarial AI & Model Defense",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R31"
+      ]
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R16",
+        "R17",
+        "R31",
+        "R32"
+      ]
+    },
+    {
+      "id": "perimeter-threat-posture",
+      "name": "Perimeter & Threat Posture",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R31",
+        "R33",
+        "R35"
+      ]
+    },
+    {
+      "id": "responsible-ai-quality",
+      "name": "Responsible AI & Quality",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R12",
+        "R13",
+        "R32"
+      ]
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R30",
+        "R34",
+        "R36"
+      ]
+    }
   ],
-  "components": [],
   "needs_info": [
-    "R8 is ambiguous (The allowed values for category and priority are not given.): Populate each ticket with client reference, category, priority, description and a link to the originating service request.. What exactly is required?",
-    "R9 is ambiguous (How the same issue is matched is not defined.): Check for an existing open ticket on the same client and issue before raising a new one, and link to it instead of creating a duplicate.. What exactly is required?",
-    "R10 is ambiguous (The notification channel is not stated.): Notify the relationship manager within 1 minute when the status of a ticket they raised changes.. What exactly is required?",
-    "R18 is ambiguous (The existing workspace product and its integration options are not named.): Provide a chat interface inside the relationship manager's existing workspace for submitting requests and reviewing results.. What exactly is required?",
-    "R21 is ambiguous (Which records count as relevant to financial reporting and who the second authorised person is are not defined.): Flag any request that would change a record relevant to financial reporting and require approval by a second authorised person before the agent proceeds.. What exactly is required?",
-    "Conflicting requirements: Availability allows about 4.4 minutes of downtime per month, but a recovery time objective of 5 minutes means one regional failover can exceed the monthly budget.. Which one applies?",
-    "Conflicting requirements: Write-once audit records kept for 7 years may contain personal data, which conflicts with erasure requests within 30 days.. Which one applies?",
-    "Conflicting requirements: Peak load of 25,000 requests per second with language model drafting may not be achievable within the monthly cost cap for Prod and DR; feasibility needs confirmation.. Which one applies?",
-    "Which existing workspace hosts the chat interface and what integration options does it offer?",
-    "What are the allowed ticket categories and priority values and how is the same issue matched across tickets?",
-    "Which record types are relevant to financial reporting and who qualifies as the second authorised person?",
+    "R10 is ambiguous (Notification channel is not stated.): Notify the relationship manager within 1 minute when the status of a ticket they raised changes.. What exactly is required?",
+    "R18 is ambiguous (The existing workspace product is not identified.): Provide a chat interface inside the relationship manager's existing workspace for submitting requests and reviewing results.. What exactly is required?",
+    "R21 is ambiguous (Which records are relevant to financial reporting is not defined.): Flag any request that would change a record relevant to financial reporting and require approval by a second authorised person before the agent proceeds.. What exactly is required?",
+    "R22 is ambiguous (The assistant's scope boundary is not defined.): Decline requests outside the assistant's scope, state the reason to the user and offer a handover to the responsible support team.. What exactly is required?",
+    "Conflicting requirements: 99.99% availability allows about 4.4 minutes of downtime per month, while the recovery time objective is up to 5 minutes, so a single full regional failover could exceed the monthly budget.. Which one applies?",
+    "Conflicting requirements: Write-once audit records kept for 7 years may conflict with GDPR erasure requests if audit records contain personal data; a lawful basis or pseudonymisation approach is needed.. Which one applies?",
     "Through which channel should the relationship manager be notified of ticket status changes?",
-    "What is the exact scope of the assistant and which support team receives handovers?"
+    "Which existing workspace product will host the chat interface and what extension mechanism does it offer?",
+    "Which record types count as relevant to financial reporting and who are the authorised second approvers?",
+    "What is the defined scope of the assistant and which support teams receive handovers?",
+    "What are the allowed ticket categories and priority values in the ticketing system?"
   ]
 }

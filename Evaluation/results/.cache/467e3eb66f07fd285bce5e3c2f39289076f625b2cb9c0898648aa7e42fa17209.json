@@ -1,1 +1,0 @@
-{"model": "gpt-6.2-sol", "text": "{\n  \"verdict\": false,\n  \"reason\": \"The status is NEEDS_INFO, not ACCEPTED or ACCEPTED_WITH_WARNINGS. Clarification questions remain open, and capacity sizing (R21) and storage sizing (R23) are deferred.\"\n}"}

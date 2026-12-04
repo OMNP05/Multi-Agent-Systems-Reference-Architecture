@@ -56,7 +56,7 @@ def _chat_model(cfg: dict, use_temp: bool = True):
                                api_version="2024-06-01", timeout=240, **t)
     if p == "anthropic":
         from langchain_anthropic import ChatAnthropic
-        return ChatAnthropic(model=cfg["model"], api_key=cfg["api_key"], timeout=240, max_tokens=16000, **t,
+        return ChatAnthropic(model=cfg["model"], api_key=cfg["api_key"], timeout=240, max_tokens=25000, **t,
                              **({"base_url": ep} if ep else {}))
     if p == "gemini":
         from langchain_google_genai import ChatGoogleGenerativeAI

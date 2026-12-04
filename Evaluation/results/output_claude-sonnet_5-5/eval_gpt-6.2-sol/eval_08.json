@@ -1,7 +1,7 @@
 {
   "case_id": "case_08",
   "input_file": "case_08_T2_logistics.jsonld",
-  "output_file": "output_sample/output_08.json",
+  "output_file": "output_sample/case_08_T2_logistics/output_08.json",
   "tier": "T2",
   "industry": "logistics",
   "title": "Shipment event tracking for a European courier",
@@ -10,10 +10,13 @@
   "judge": {
     "provider": "openai",
     "model": "gpt-6.2-sol",
-    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+    "endpoint": "https://api.servicesessentials.ibm.com/v1",
+    "temperature_requested": 0,
+    "temperature_effective": "provider default (gateway rejects temperature while reasoning is active)",
+    "reasoning_effort": "high"
   },
   "agent_model": "claude-sonnet-5-5",
-  "evaluated_at": "2026-12-01T06:28:36+00:00",
+  "evaluated_at": "2026-12-03T09:57:31+00:00",
   "partial": false,
   "metrics": [
     {
@@ -40,9 +43,9 @@
       "threshold": 1.0,
       "passed": true,
       "gate": true,
-      "reason": "12/12 evidence items verified against KB lines",
+      "reason": "13/13 evidence items verified against KB lines",
       "details": {
-        "checked": 12,
+        "checked": 13,
         "bad": []
       },
       "error": ""
@@ -55,7 +58,7 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "12/12 components found in catalog and KB",
+      "reason": "13/13 components found in catalog and KB",
       "details": {
         "bad": []
       },
@@ -69,7 +72,7 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "12/12 components linked to valid requirements; 17/17 covered requirements have a component",
+      "reason": "13/13 components linked to valid requirements; 24/24 covered requirements have a component",
       "details": {
         "component_problems": [],
         "covered_but_unserved_requirements": []
@@ -80,72 +83,24 @@
       "id": "D5",
       "name": "Coverage",
       "type": "deterministic",
-      "score": 0.6071,
+      "score": 0.8571,
       "threshold": 0.9,
       "passed": false,
       "gate": false,
-      "reason": "17/28 requirements covered; unaddressed list has 8",
+      "reason": "24/28 requirements covered; unaddressed list has 1",
       "details": {
         "dispositions": {
-          "unaddressed": 8,
-          "covered": 17,
-          "deferred_sizing": 3
+          "covered": 24,
+          "deferred_sizing": 3,
+          "unaddressed": 1
         },
         "unaddressed_requirements": [
           {
-            "id": "R1",
-            "reason": "No allowed component provides event publishing or an event bus for parcel scan events."
-          },
-          {
-            "id": "R2",
-            "reason": "No allowed component provides event publishing for delay events."
-          },
-          {
-            "id": "R3",
-            "reason": "No allowed component provides event publishing for delivery events."
-          },
-          {
-            "id": "R4",
-            "reason": "No allowed component sends email or webhook notifications within a time limit."
-          },
-          {
-            "id": "R11",
-            "reason": "No allowed component provides event replay; storage is covered but replay and resend are not."
-          },
-          {
-            "id": "R25",
-            "reason": "No allowed component provides monitoring and on-call alerting on backlog or failure rate."
-          },
-          {
             "id": "R26",
-            "reason": "No allowed component provides event schema versioning."
-          },
-          {
-            "id": "R27",
-            "reason": "No allowed component provides an automated deployment pipeline across environments."
+            "reason": "No allowed component provides event schema versioning or a schema registry for zero-downtime field additions."
           }
         ],
         "not_covered": [
-          {
-            "id": "R1",
-            "disposition": "unaddressed"
-          },
-          {
-            "id": "R2",
-            "disposition": "unaddressed"
-          },
-          {
-            "id": "R3",
-            "disposition": "unaddressed"
-          },
-          {
-            "id": "R4",
-            "disposition": "unaddressed"
-          },
-          {
-            "id": "R11",
-            "disposition": "unaddressed"
-          },
           {
             "id": "R14",
             "disposition": "deferred_sizing"
@@ -159,15 +114,7 @@
             "disposition": "deferred_sizing"
           },
           {
-            "id": "R25",
-            "disposition": "unaddressed"
-          },
-          {
             "id": "R26",
-            "disposition": "unaddressed"
-          },
-          {
-            "id": "R27",
             "disposition": "unaddressed"
           }
         ]
@@ -212,10 +159,9 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "0 of 2 numbers not found in input or evidence",
+      "reason": "no numbers used in purpose or justification",
       "details": {
-        "numbers_checked": 2,
-        "unsupported": []
+        "numbers_checked": 0
       },
       "error": ""
     },
@@ -239,11 +185,11 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 11",
+      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 13",
       "details": {
         "duplicate_names": [],
         "similar_pairs": [],
-        "same_layer_pairs": 11
+        "same_layer_pairs": 13
       },
       "error": ""
     },
@@ -326,15 +272,19 @@
       "threshold": null,
       "passed": null,
       "gate": false,
-      "reason": "79.0s, 1 attempt(s), 12 components",
+      "reason": "77.9s, 1 attempt(s), 13 components",
       "details": {
-        "duration_seconds": 79.0,
+        "duration_seconds": 77.9,
         "attempts": 1,
         "retries_in_output": 0,
-        "components": 12,
-        "rejected_components": 27,
+        "components": 13,
+        "rejected_components": 19,
         "agent_model": "claude-sonnet-5-5",
-        "trace_id": "lb-20261130-115044-77ba3e"
+        "trace_id": "lb-20261203-090245-338b2f",
+        "http_status": 200,
+        "kb_version": "sha256:6713429c8b54",
+        "prompt_version": "103c65d8bd14",
+        "likely_gateway_cached": false
       },
       "error": ""
     },
@@ -346,10 +296,10 @@
       "threshold": 0.8,
       "passed": true,
       "gate": false,
-      "reason": "The score is 1.00 because the output aligns with the retrieval context with no contradictions.",
+      "reason": "The score is 1.00 because the actual output aligns with the retrieval context and contains no contradictions.",
       "details": {
         "success": true,
-        "context_items": 13
+        "context_items": 15
       },
       "error": ""
     },
@@ -357,14 +307,14 @@
       "id": "J1",
       "name": "Requirement Coverage Quality",
       "type": "deepeval",
-      "score": 0.5,
+      "score": 0.7,
       "threshold": 0.7,
-      "passed": false,
+      "passed": true,
       "gate": false,
-      "reason": "The output maps all 11 functional and 12 non-functional requirements and links exception workflows, parcel queries, account isolation, MFA, and retention to relevant components. The source-system question partly explains deferring event publication, but email delivery within 60 seconds, replay, on-call alerts, schema versioning, and Dev/SIT/Prod pipelines remain unaddressed without a clear rationale. Some links also overstate coverage: user actors do not implement MFA, generic hosting does not establish the latency targets or zero loss of published events, and cost tracking does not demonstrate compliance with the EUR budgets.",
+      "reason": "All 11 FRs and 12 NFRs are mapped, with fitting links for exception routing, account isolation, event replay and 24-month retention. Some links overstate coverage: user roles do not implement notification preferences or alerting, and gateways and storage alone do not establish event publication, 60-second email delivery or the p95 latency targets. Sizing is explicitly deferred and the recovery ambiguity is raised, but event schema versioning is left unaddressed without a reason or next step.",
       "details": {
-        "success": false,
-        "context_items": 13
+        "success": true,
+        "context_items": 15
       },
       "error": ""
     },
@@ -372,26 +322,29 @@
       "id": "J2",
       "name": "NFR Alignment",
       "type": "deepeval",
-      "score": null,
+      "score": 0.7,
       "threshold": 0.7,
-      "passed": null,
+      "passed": true,
       "gate": false,
-      "reason": "metric failed",
-      "details": {},
-      "error": "ValidationError: 2 validation errors for ReasonScore\nreason\n  Field required [type=missing, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing\nscore\n  Field required [type=missing, input_value={}, input_type=dict]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+      "reason": "The BOM maps every major NFR category to a component and preserves the input’s numeric targets, including 99.9% Prod availability, 5-second and 500-ms p95 latency, and 24-month event retention. Security, GDPR, European residency, and retention have clear ownership. However, the generic deployment, data, and FinOps entries do not show how Azure West Europe will meet the availability, latency, throughput, and cost targets; sizing is deferred. The 1-hour RPO and 4-hour RTO are preserved, and the no-loss requirement is flagged for clarification, but no durable messaging design is selected. Event schema versioning is explicitly unaddressed.",
+      "details": {
+        "success": true,
+        "context_items": 15
+      },
+      "error": ""
     },
     {
       "id": "J3",
       "name": "Scale Appropriateness",
       "type": "deepeval",
-      "score": 0.4,
+      "score": 0.6,
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "For a T2 courier with 250 employees and 8,000 customers, omitting a data warehouse and AI components keeps the BOM lean. Availability, autoscaling, and recovery are explicitly required, but the generic deployment layer does not show how Azure West Europe will handle 100 events per second at peak, scale to 300, or recover without losing published events. Deferring sizing despite the supplied workload and omitting event ingestion, email delivery, and operational alerting leaves the BOM under-engineered even for T2.",
+      "reason": "The component set is broadly lean for a T2 Azure West Europe deployment serving 250 employees and 8,000 customers: it avoids unnecessary multi-region infrastructure and includes requirement-driven autoscaling, monitoring, and recovery. But it leaves the event broker unspecified and defers sizing despite explicit targets of 400 concurrent users and autoscaling to 300 events/s. Generic deployment and backup entries do not show how Prod would meet the four-hour recovery target without losing published events.",
       "details": {
         "success": false,
-        "context_items": 13
+        "context_items": 15
       },
       "error": ""
     },
@@ -403,10 +356,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "Most justifications tie the logical components to concrete courier needs, including parcel lookups, account-level shipment isolation, 99.9% availability, scaling to three times peak, and 24-month retention. The user-role and workflow entries mostly restate their purposes, and the cited GCP mappings support the component categories but do not establish Azure West Europe deployment or the claimed end-to-end audit capability.",
+      "reason": "Most justifications are grounded in the courier’s needs and consistent with file 04: BPM ties delays and missing scans to exception queues, the data store supports parcel history and replay, and FinOps addresses 24-month retention and environment budgets. Some justifications mostly restate their purposes, the deployment rationale omits Azure westeurope and the 99.9% Prod target, and file 04’s workload identity and token delegation capability does not establish customer MFA.",
       "details": {
         "success": true,
-        "context_items": 13
+        "context_items": 15
       },
       "error": ""
     },
@@ -414,60 +367,54 @@
       "id": "J5",
       "name": "Component Selection Quality",
       "type": "deepeval",
-      "score": 0.5,
+      "score": 0.7,
       "threshold": 0.7,
-      "passed": false,
+      "passed": true,
       "gate": false,
-      "reason": "The selected logical components are corroborated by the GCP-only retrieval context, which does not validate an Azure West Europe implementation. The set covers MFA, tenant access, secrets, privacy and backup, and reasonably rejects AI and analytics components. However, it omits durable event publishing with no loss of acknowledged events, 60-second email delivery, backlog and failure alerts within five minutes, and deployment automation across Dev, SIT and Prod. The generic governance layer overlaps more specific controls without establishing 12-month logging, and rejecting perimeter controls outright overlooks the secured scanner API.",
+      "reason": "File 04 supports the selected components, and the set addresses tenant isolation, secrets, GDPR retention, backup and recovery, and on-call alerting for the Azure westeurope deployment across Dev, SIT, and Prod. Rejecting AI and model access is justified. However, durable event transport and the email API integration remain unresolved despite claims of coverage for no-loss event publishing and 60-second notifications. Event versioning is explicitly unaddressed, workload delegation does not establish customer MFA, and the perimeter rejection overlooks the secured scanner API and public tracking endpoints.",
       "details": {
-        "success": false,
-        "context_items": 13
-      },
-      "error": ""
-    },
-    {
-      "id": "V1",
-      "name": "Outcome gate",
-      "type": "deepeval",
-      "score": 0.0,
-      "threshold": 0.7,
-      "passed": false,
-      "gate": false,
-      "reason": "The Outcome gate scored 0.0 because the Level 1 check found NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, and the Level 2 check found that some questions asked for details already in the input, such as the promised delivery time as the reference for lateness and the scan and planning data sources. Both checks returned False, leading to the deterministic False verdict.",
-      "details": {
-        "success": false
+        "success": true,
+        "context_items": 15
       },
       "error": ""
     }
   ],
-  "composite": 0.7092,
-  "grade": "B",
+  "composite": 0.8544,
+  "grade": "A",
   "hard_fail": [],
   "group_scores": {
-    "D": 0.9048,
+    "D": 0.9256,
     "F": 1.0,
-    "J": 0.55,
-    "V": 0.0
+    "J": 0.7
   },
   "missing_groups": [],
   "components": [
     {
       "id": "external-users",
       "name": "External Users",
-      "layer": "User",
+      "layer": "Users",
       "satisfies": [
         "R5",
         "R8",
-        "R10",
-        "R21"
+        "R9",
+        "R10"
       ]
     },
     {
       "id": "enterprise-users",
       "name": "Enterprise Users",
-      "layer": "User",
+      "layer": "Users",
       "satisfies": [
         "R7"
+      ]
+    },
+    {
+      "id": "it-users",
+      "name": "IT Users",
+      "layer": "Users",
+      "satisfies": [
+        "R25",
+        "R27"
       ]
     },
     {
@@ -475,17 +422,19 @@
       "name": "Web Browsers",
       "layer": "Channels",
       "satisfies": [
-        "R5",
-        "R8"
+        "R8",
+        "R13"
       ]
     },
     {
       "id": "bpm-rpa",
       "name": "BPM / RPA",
-      "layer": "Business Process – Workflows & Applications",
+      "layer": "Business Process",
       "satisfies": [
+        "R4",
         "R6",
-        "R7"
+        "R7",
+        "R11"
       ]
     },
     {
@@ -493,7 +442,10 @@
       "name": "API Gateway / Tool Registry",
       "layer": "Tool & Integration",
       "satisfies": [
-        "R9",
+        "R1",
+        "R2",
+        "R3",
+        "R5",
         "R10",
         "R13"
       ]
@@ -503,11 +455,16 @@
       "name": "RDBMS / No-SQL",
       "layer": "Enterprise Data & Systems",
       "satisfies": [
-        "R5",
-        "R7",
+        "R1",
+        "R2",
+        "R3",
+        "R8",
         "R10",
+        "R11",
         "R17",
-        "R18"
+        "R18",
+        "R19",
+        "R22"
       ]
     },
     {
@@ -516,10 +473,20 @@
       "layer": "Deployment Layer",
       "satisfies": [
         "R12",
-        "R13",
+        "R14",
+        "R15",
         "R16",
-        "R19",
-        "R23"
+        "R23",
+        "R27"
+      ]
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R24",
+        "R25"
       ]
     },
     {
@@ -527,6 +494,7 @@
       "name": "Identity & Delegation",
       "layer": "Security & Governance",
       "satisfies": [
+        "R9",
         "R21"
       ]
     },
@@ -553,31 +521,20 @@
       "name": "FinOps & Data Lifecycle",
       "layer": "Security & Governance",
       "satisfies": [
+        "R17",
         "R18",
         "R19",
-        "R22",
         "R28"
-      ]
-    },
-    {
-      "id": "security-governance",
-      "name": "Security & Governance",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R24"
       ]
     }
   ],
   "needs_info": [
-    "R6 is ambiguous (It is not stated what the 2 hours is measured against (lateness versus promised time or revised estimate).): Open an exception case automatically when a delay event exceeds 2 hours or a parcel has no scan for 24 hours.. What exactly is required?",
-    "R7 is ambiguous (Exception types, queues and status values are not defined.): Assign each exception case to an operations agent queue by exception type and track its status until it is resolved.. What exactly is required?",
-    "R8 is ambiguous (The delivery channel of the view (web, mobile) is not stated.): Provide business customers a real-time tracking view showing the current status and full event history of each of their parcels.. What exactly is required?",
-    "R19 is ambiguous (An RPO of 1 hour tolerates data loss, while no loss of published events requires zero loss.): Recovery point objective is 1 hour and recovery time objective is 4 hours for Prod, with no loss of already published events.. What exactly is required?",
-    "R23 is ambiguous (European regions are not enumerated (EU only or wider Europe).): All personal data, backups and logs are stored and processed only within European regions, with no copy outside Europe.. What exactly is required?",
-    "Through which channel do customers use the tracking view (web, mobile, other)?",
-    "Which exception types and operations agent queues exist, and what are the case status values?",
-    "Is the 2 hour delay threshold measured against the promised delivery time or against the revised estimated arrival?",
-    "Which regions count as European (EU only, EEA, or wider Europe including the UK and Switzerland)?",
-    "Which source systems produce scan, delay and delivery data and in what form?"
+    "R7 is ambiguous (Exception types and queue routing rules are not listed.): Assign each exception case to an operations agent queue by exception type and track its status until it is resolved.. What exactly is required?",
+    "R19 is ambiguous (A 1 hour recovery point objective permits data loss, while no loss of published events does not.): Recovery point objective is 1 hour and recovery time objective is 4 hours for Prod, with no loss of already published events.. What exactly is required?",
+    "Which exception types exist and how do they map to operations agent queues?",
+    "Which source systems emit scan, delay and delivery data and how do they connect to the platform?",
+    "How are customer webhook endpoints registered, authenticated and retried on failure?",
+    "Which event streaming or messaging capability will carry published events, since the reference architecture lists none?",
+    "Which email sending capability is to be used for customer notifications?"
   ]
 }

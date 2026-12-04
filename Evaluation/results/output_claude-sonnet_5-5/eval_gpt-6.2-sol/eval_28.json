@@ -1,7 +1,7 @@
 {
   "case_id": "case_28",
   "input_file": "case_28_T7_retail.jsonld",
-  "output_file": "output_sample/output_28.json",
+  "output_file": "output_sample/case_28_T7_retail/output_28.json",
   "tier": "T7",
   "industry": "retail",
   "title": "Commerce API platform for a global retailer",
@@ -10,10 +10,13 @@
   "judge": {
     "provider": "openai",
     "model": "gpt-6.2-sol",
-    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+    "endpoint": "https://api.servicesessentials.ibm.com/v1",
+    "temperature_requested": 0,
+    "temperature_effective": "provider default (gateway rejects temperature while reasoning is active)",
+    "reasoning_effort": "high"
   },
   "agent_model": "claude-sonnet-5-5",
-  "evaluated_at": "2026-12-01T07:04:38+00:00",
+  "evaluated_at": "2026-12-03T09:50:51+00:00",
   "partial": false,
   "metrics": [
     {
@@ -40,9 +43,9 @@
       "threshold": 1.0,
       "passed": true,
       "gate": true,
-      "reason": "15/15 evidence items verified against KB lines",
+      "reason": "13/13 evidence items verified against KB lines",
       "details": {
-        "checked": 15,
+        "checked": 13,
         "bad": []
       },
       "error": ""
@@ -55,7 +58,7 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "15/15 components found in catalog and KB",
+      "reason": "13/13 components found in catalog and KB",
       "details": {
         "bad": []
       },
@@ -69,7 +72,7 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "15/15 components linked to valid requirements; 34/34 covered requirements have a component",
+      "reason": "13/13 components linked to valid requirements; 33/33 covered requirements have a component",
       "details": {
         "component_problems": [],
         "covered_but_unserved_requirements": []
@@ -80,16 +83,16 @@
       "id": "D5",
       "name": "Coverage",
       "type": "deterministic",
-      "score": 0.8947,
+      "score": 0.8462,
       "threshold": 0.9,
       "passed": false,
       "gate": false,
-      "reason": "34/38 requirements covered; unaddressed list has 3",
+      "reason": "33/39 requirements covered; unaddressed list has 4",
       "details": {
         "dispositions": {
-          "covered": 34,
-          "unaddressed": 3,
-          "deferred_sizing": 1
+          "covered": 33,
+          "unaddressed": 4,
+          "deferred_sizing": 2
         },
         "unaddressed_requirements": [
           {
@@ -98,11 +101,15 @@
           },
           {
             "id": "R16",
-            "reason": "No allowed component provides event publishing and subscriber delivery."
+            "reason": "No allowed component provides event publishing of order state changes."
           },
           {
-            "id": "R35",
-            "reason": "No allowed component covers distributed tracing, metrics, structured logs and alerting."
+            "id": "R18",
+            "reason": "Idempotency handling is application behaviour with no matching logical component."
+          },
+          {
+            "id": "R21",
+            "reason": "A synthetic-data test sandbox is not provided by any allowed component."
           }
         ],
         "not_covered": [
@@ -115,12 +122,20 @@
             "disposition": "unaddressed"
           },
           {
-            "id": "R28",
+            "id": "R18",
+            "disposition": "unaddressed"
+          },
+          {
+            "id": "R21",
+            "disposition": "unaddressed"
+          },
+          {
+            "id": "R27",
             "disposition": "deferred_sizing"
           },
           {
-            "id": "R35",
-            "disposition": "unaddressed"
+            "id": "R28",
+            "disposition": "deferred_sizing"
           }
         ]
       },
@@ -134,11 +149,16 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "38/38 input FR/NFR found in output; 0 output requirement(s) with no input counterpart",
+      "reason": "38/38 input FR/NFR found in output; 1 output requirement(s) with no input counterpart",
       "details": {
         "expected": 38,
         "dropped": [],
-        "invented": []
+        "invented": [
+          {
+            "id": "R39",
+            "text": "Support each major API version for at least 12 months after its deprecation notice."
+          }
+        ]
       },
       "error": ""
     },
@@ -164,9 +184,9 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "0 of 1 numbers not found in input or evidence",
+      "reason": "0 of 3 numbers not found in input or evidence",
       "details": {
-        "numbers_checked": 1,
+        "numbers_checked": 3,
         "unsupported": []
       },
       "error": ""
@@ -191,11 +211,11 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 18",
+      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 17",
       "details": {
         "duplicate_names": [],
         "similar_pairs": [],
-        "same_layer_pairs": 18
+        "same_layer_pairs": 17
       },
       "error": ""
     },
@@ -278,15 +298,19 @@
       "threshold": null,
       "passed": null,
       "gate": false,
-      "reason": "181.1s, 1 attempt(s), 15 components",
+      "reason": "86.9s, 1 attempt(s), 13 components",
       "details": {
-        "duration_seconds": 181.1,
+        "duration_seconds": 86.9,
         "attempts": 1,
-        "retries_in_output": 1,
-        "components": 15,
-        "rejected_components": 29,
+        "retries_in_output": 0,
+        "components": 13,
+        "rejected_components": 31,
         "agent_model": "claude-sonnet-5-5",
-        "trace_id": "lb-20261130-123747-5fd5e6"
+        "trace_id": "lb-20261203-091058-6cc204",
+        "http_status": 200,
+        "kb_version": "sha256:6713429c8b54",
+        "prompt_version": "103c65d8bd14",
+        "likely_gateway_cached": false
       },
       "error": ""
     },
@@ -294,14 +318,14 @@
       "id": "F1",
       "name": "Faithfulness",
       "type": "deepeval",
-      "score": 1.0,
+      "score": 0.9643,
       "threshold": 0.8,
       "passed": true,
       "gate": false,
-      "reason": "The score is 1.00 because the output aligns with the retrieval context with no contradictions.",
+      "reason": "The score is 0.96 because the output treats automatic deprecation notifications to subscribed API consumers as mandatory when they are optional, and fails to state that reserved stock must be released after a failed payment.",
       "details": {
         "success": true,
-        "context_items": 16
+        "context_items": 10
       },
       "error": ""
     },
@@ -313,10 +337,10 @@
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "All 24 FRs and 14 NFRs are mapped, with fitting links for Prod approval, stock reservation, tokenisation and audit logging. However, the gateway and datastore expose and store commerce data without specifying service logic for order lifecycle or payment operations. Generic deployment and security links also leave the 40,000 RPS burst, 5-second RPO, annual PCI assessment and pipeline test coverage unsupported. Stock and order events and observability are explicitly flagged with useful questions, but concurrency sizing is deferred without explanation, and questions about environments and systems of record overlook facts supplied in the input.",
+      "reason": "All 24 FRs and 14 NFRs are mapped, with fitting links for approval workflows, subscription scopes, card tokenization, and scheduled pricing. The delivery question helps explain the stock and order event gaps, but idempotency and the synthetic sandbox are left unexplained, and the 25,000 RPS peak, 40,000 RPS burst, and concurrency targets are deferred without a sizing rationale. Several links overstate coverage: gateway and storage components do not implement commerce operations, version routing does not ensure 12 months of post-deprecation support, and generic deployment and monitoring do not establish the peak latency, five-second RPO, or trace retention targets.",
       "details": {
         "success": false,
-        "context_items": 16
+        "context_items": 10
       },
       "error": ""
     },
@@ -324,14 +348,14 @@
       "id": "J2",
       "name": "NFR Alignment",
       "type": "deepeval",
-      "score": 0.7,
+      "score": 0.6,
       "threshold": 0.7,
-      "passed": true,
+      "passed": false,
       "gate": false,
-      "reason": "The BOM preserves the input’s numeric targets and maps most of them to relevant components: dual-region deployment for 99.99% availability, gateway and autoscaling for latency and throughput, security controls for PCI-DSS, and lifecycle controls for retention, backups, and cost. However, it does not explicitly restrict cardholder and order data to us-east-1 and one U.S. secondary region, or show how replication and failover would meet the 5-second RPO and 5-minute RTO. Capacity sizing is deferred and observability is explicitly flagged as missing; the cost clarification also overlooks the five environments already specified.",
+      "reason": "The output preserves the numeric targets and maps most NFRs to components: two-region deployment supports 99.99% availability, identity and security controls support OAuth 2.0, mTLS and PCI-DSS, and lifecycle controls address retention and cost. However, it does not enforce US-only residency for cardholder and order data. The generic gateway and deployment entries do not explain how to meet the 150/400 ms p95 targets or the 5-second RPO and 5-minute RTO. Peak, burst and concurrency sizing is deferred without a specific clarification request.",
       "details": {
-        "success": true,
-        "context_items": 16
+        "success": false,
+        "context_items": 10
       },
       "error": ""
     },
@@ -339,14 +363,14 @@
       "id": "J3",
       "name": "Scale Appropriateness",
       "type": "deepeval",
-      "score": 0.5,
+      "score": 0.7,
       "threshold": 0.7,
-      "passed": false,
+      "passed": true,
       "gate": false,
-      "reason": "For a T7 retailer with 500,000 employees and 40 million end users, the BOM appropriately includes a dual-region deployment, replication, backups, and autoscaling. But it leaves production observability entirely unaddressed, defers concurrency sizing, and provides no concrete AWS capacity or failover design to substantiate 40,000-RPS bursts or 99.99% availability.",
+      "reason": "For a T7 retailer with 500,000 employees and 40 million end users, the BOM appropriately includes two-region deployment, autoscaling, backups, and telemetry. However, it leaves failover routing, cross-region replication, and tracing at a generic level, making the 99.99% availability and 5-second RPO/5-minute RTO targets hard to assess. It also defers sizing for 25,000 requests per second and 40,000-request-per-second bursts without showing how Perf will reproduce the production peak.",
       "details": {
-        "success": false,
-        "context_items": 16
+        "success": true,
+        "context_items": 10
       },
       "error": ""
     },
@@ -354,14 +378,14 @@
       "id": "J4",
       "name": "Justification Quality",
       "type": "deepeval",
-      "score": 0.7,
+      "score": 0.8,
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "Most selected components tie to concrete needs, such as Prod release approvals, stock release on cancellation or payment failure, payment tokenisation, and seven-year retention. The browser, mobile, and identity justifications largely restate their purposes, while the deployment rationale omits key targets such as 99.99% availability and 25,000 requests per second. The logical roles generally fit the GCP-oriented references without proposing GCP for the AWS deployment, but rejecting ERP/CRM because no enterprise application is named directly contradicts the Salesforce Commerce Cloud and SAP S/4HANA dependencies. The clarification about which environments exist also ignores the explicit Dev, SIT, UAT, Perf, and Prod list.",
+      "reason": "Most justifications tie components to concrete needs and align with the authoritative file 04: FinOps cites seven-year order and payment retention and monthly restore tests, while BPM cites Prod release and partner approvals. The clearest error is rejecting ERP / CRM / ITSM on the grounds that no system of record is named, despite the explicit SAP S/4HANA and Salesforce Commerce Cloud dependencies. Some mappings also overreach: threat monitoring does not explain how the platform will alert on API availability or latency breaches.",
       "details": {
         "success": true,
-        "context_items": 16
+        "context_items": 10
       },
       "error": ""
     },
@@ -373,74 +397,24 @@
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "The selected components cover OAuth 2.0 and scoped access, PCI tokenisation, encryption and secrets, audit logging, backups and regional recovery. The logical component names are supported by the retrieval context, but it provides only GCP mappings, so AWS implementations are unverified. Mandatory distributed tracing and one-minute alerting are missing, and stock and order event delivery is left open. The ERP/CRM rejection contradicts the explicit SAP S/4HANA and Salesforce Commerce Cloud dependencies; external payment processor and corporate OIDC integration are also not explicitly covered. Rejecting AI components is justified, but asking which environments exist overlooks the stated Dev, SIT, UAT, Perf and Prod list.",
+      "reason": "File 04 confirms the selected components, including BPM. The set covers scoped OAuth access, PCI tokenization and secrets, two-region recovery, and daily backups without adding unnecessary AI capabilities. But rejecting ERP/CRM contradicts the explicit SAP S/4HANA and Salesforce Commerce Cloud dependencies, and neither the payment processor integration nor corporate OIDC federation is mapped. Runtime metrics and threat monitoring do not establish distributed tracing or one-minute SLO alerts. Stock and order events, mandatory order and payment idempotency, and the synthetic non-production sandbox remain unaddressed.",
       "details": {
         "success": false,
-        "context_items": 16
-      },
-      "error": ""
-    },
-    {
-      "id": "V1",
-      "name": "Outcome gate",
-      "type": "deepeval",
-      "score": 0.0,
-      "threshold": 0.7,
-      "passed": false,
-      "gate": false,
-      "reason": "Outcome gate [DAG] scored 0.0 because both checks returned False. The first found NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, with R28 deferred and R15, R16, and R35 unaddressed. The second found that some questions repeated details already in the input, including the five environments and SAP S/4HANA’s ownership of product, price, and stock data. The final VerdictNode was therefore False.",
-      "details": {
-        "success": false
+        "context_items": 10
       },
       "error": ""
     }
   ],
-  "composite": 0.7421,
+  "composite": 0.8306,
   "grade": "B",
   "hard_fail": [],
   "group_scores": {
-    "D": 0.9287,
-    "F": 1.0,
-    "J": 0.62,
-    "V": 0.0
+    "D": 0.9247,
+    "F": 0.9643,
+    "J": 0.66
   },
   "missing_groups": [],
   "components": [
-    {
-      "id": "external-users",
-      "name": "External Users",
-      "layer": "User",
-      "satisfies": [
-        "R9",
-        "R13"
-      ]
-    },
-    {
-      "id": "enterprise-users",
-      "name": "Enterprise Users",
-      "layer": "User",
-      "satisfies": [
-        "R6",
-        "R8",
-        "R23"
-      ]
-    },
-    {
-      "id": "web-browsers",
-      "name": "Web Browsers",
-      "layer": "Channels",
-      "satisfies": [
-        "R13"
-      ]
-    },
-    {
-      "id": "mobile-applications",
-      "name": "Mobile Applications",
-      "layer": "Channels",
-      "satisfies": [
-        "R13"
-      ]
-    },
     {
       "id": "api-gateway-tool-registry",
       "name": "API Gateway / Tool Registry",
@@ -459,19 +433,9 @@
         "R13",
         "R14",
         "R20",
-        "R23",
         "R26",
-        "R27"
-      ]
-    },
-    {
-      "id": "access-model-registry",
-      "name": "Access & Model Registry",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R9",
-        "R10",
-        "R12"
+        "R35",
+        "R39"
       ]
     },
     {
@@ -479,60 +443,18 @@
       "name": "Identity & Delegation",
       "layer": "Security & Governance",
       "satisfies": [
+        "R9",
         "R12",
         "R31"
       ]
     },
     {
-      "id": "bpm-rpa",
-      "name": "BPM / RPA",
-      "layer": "Business Process – Workflows & Applications",
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "layer": "Security & Governance",
       "satisfies": [
-        "R8",
-        "R9",
-        "R23",
-        "R24"
-      ]
-    },
-    {
-      "id": "rdbms-no-sql",
-      "name": "RDBMS / No-SQL",
-      "layer": "Enterprise Data & Systems",
-      "satisfies": [
-        "R1",
-        "R2",
-        "R3",
-        "R4",
-        "R5",
-        "R17",
-        "R18",
-        "R21",
-        "R24",
-        "R30"
-      ]
-    },
-    {
-      "id": "data-lake-warehouse",
-      "name": "Data Lake / Warehouse",
-      "layer": "Enterprise Data & Systems",
-      "satisfies": [
-        "R20",
-        "R30"
-      ]
-    },
-    {
-      "id": "deployment-layer",
-      "name": "Deployment Layer",
-      "layer": "Deployment Layer",
-      "satisfies": [
-        "R21",
-        "R25",
-        "R26",
-        "R27",
-        "R28",
-        "R29",
-        "R33",
-        "R38"
+        "R10",
+        "R12"
       ]
     },
     {
@@ -540,7 +462,11 @@
       "name": "Security & Governance",
       "layer": "Security & Governance",
       "satisfies": [
+        "R8",
+        "R12",
         "R22",
+        "R32",
+        "R35",
         "R36"
       ]
     },
@@ -562,7 +488,7 @@
       "satisfies": [
         "R31",
         "R32",
-        "R38"
+        "R35"
       ]
     },
     {
@@ -573,20 +499,87 @@
         "R30",
         "R33",
         "R34",
+        "R36",
         "R37"
+      ]
+    },
+    {
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "layer": "Deployment Layer",
+      "satisfies": [
+        "R25",
+        "R26",
+        "R29",
+        "R33",
+        "R35",
+        "R38"
+      ]
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R17",
+        "R22",
+        "R24",
+        "R30"
+      ]
+    },
+    {
+      "id": "data-lake-warehouse",
+      "name": "Data Lake / Warehouse",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R20",
+        "R30",
+        "R36"
+      ]
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "layer": "Business Process – Workflows & Applications",
+      "satisfies": [
+        "R8",
+        "R9",
+        "R23",
+        "R24"
+      ]
+    },
+    {
+      "id": "external-users",
+      "name": "External Users",
+      "layer": "Users",
+      "satisfies": [
+        "R9",
+        "R10",
+        "R13"
+      ]
+    },
+    {
+      "id": "it-users",
+      "name": "IT Users",
+      "layer": "Users",
+      "satisfies": [
+        "R6",
+        "R23",
+        "R38"
       ]
     }
   ],
   "needs_info": [
-    "R21 is ambiguous (Source and volume of the synthetic data are not stated.): Provide a sandbox with synthetic test data in non-production environments so that consumers can test an API without touching real customer data.. What exactly is required?",
-    "R29 is ambiguous (Baseline load and forecast peak are not quantified separately.): Scale out automatically from baseline load to peak load within 5 minutes and keep 100% headroom above the forecast peak, with no manual action.. What exactly is required?",
-    "R37 is ambiguous (The Perf environment and the full environment list are not defined.): Keep the total monthly run cost of all environments at or below USD 2.5 million, with the cost of each environment other than Prod and Perf at or below 5% of Prod and a cost per million API calls of at most USD 20 in Prod.. What exactly is required?",
-    "Conflicting requirements: A recovery time objective of at most 5 minutes can exceed the monthly downtime allowance of 4.4 minutes, so a single regional failover could breach the availability target.. Which one applies?",
-    "How should subscribed consumers receive stock and order status events (push callbacks, streaming or queue) and what delivery guarantees are needed?",
-    "Which tracing, metrics, logging and alerting capability is to be used, since none is in the component list?",
-    "How is synthetic test data produced and refreshed for the sandbox?",
-    "Which external card acquirer or tokenisation vault is used for authorise, capture and refund, and is it in PCI scope?",
-    "Are product, price and stock data mastered in existing enterprise systems that the APIs must read from, or is the platform the master?",
-    "Which environments exist besides Prod, including Perf, and which are used for the sandbox?"
+    "R11 is ambiguous (Limit values and the format of the throttling response are not given.): Enforce a request rate limit and a daily quota per consumer and per API, and return a clear throttling response when a limit is reached.. What exactly is required?",
+    "R15 is ambiguous (Delivery mechanism for subscribed consumers is not stated.): Publish a stock change event whenever the available stock of a product changes at a store or online, and let subscribed consumers receive it.. What exactly is required?",
+    "Conflicting requirements: A recovery time objective of 5 minutes for a regional failover exceeds the 4.4 minutes of allowed monthly downtime, so a single failover could breach the availability target.. Which one applies?",
+    "Do product, price, stock, order and payment data already exist in ERP or commerce systems that the APIs must front, or are they new stores?",
+    "How must subscribed consumers receive stock and order status events, for example push callbacks or a pull stream?",
+    "Which environments exist besides Prod and Perf, and what is the quantity of each?"
   ]
 }

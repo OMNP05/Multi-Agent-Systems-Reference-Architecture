@@ -1,0 +1,1 @@
+{"model": "gpt-6.2-sol", "text": "{\n  \"reason\": \"The score is 0.93 because the output misnames MCP (Model Context Protocol) and implies it is required for an integration that specifies only the Kinaxis API. It also blurs the distinction between mandatory three-year event retention and history search, replay that the platform should support, and optional export.\"\n}"}

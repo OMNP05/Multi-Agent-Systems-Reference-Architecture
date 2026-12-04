@@ -1,7 +1,7 @@
 {
   "case_id": "case_06",
   "input_file": "case_06_T2_manufacturing.jsonld",
-  "output_file": "output_sample/output_06.json",
+  "output_file": "output_sample/case_06_T2_manufacturing/output_06.json",
   "tier": "T2",
   "industry": "manufacturing",
   "title": "Machine sensor monitoring for a components manufacturer",
@@ -10,10 +10,13 @@
   "judge": {
     "provider": "openai",
     "model": "gpt-6.2-sol",
-    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+    "endpoint": "https://api.servicesessentials.ibm.com/v1",
+    "temperature_requested": 0,
+    "temperature_effective": "provider default (gateway rejects temperature while reasoning is active)",
+    "reasoning_effort": "high"
   },
   "agent_model": "claude-sonnet-5-5",
-  "evaluated_at": "2026-12-01T09:11:59+00:00",
+  "evaluated_at": "2026-12-03T09:51:40+00:00",
   "partial": false,
   "metrics": [
     {
@@ -40,9 +43,9 @@
       "threshold": 1.0,
       "passed": true,
       "gate": true,
-      "reason": "14/14 evidence items verified against KB lines",
+      "reason": "12/12 evidence items verified against KB lines",
       "details": {
-        "checked": 14,
+        "checked": 12,
         "bad": []
       },
       "error": ""
@@ -55,7 +58,7 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "14/14 components found in catalog and KB",
+      "reason": "12/12 components found in catalog and KB",
       "details": {
         "bad": []
       },
@@ -69,7 +72,7 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "14/14 components linked to valid requirements; 21/21 covered requirements have a component",
+      "reason": "12/12 components linked to valid requirements; 19/19 covered requirements have a component",
       "details": {
         "component_problems": [],
         "covered_but_unserved_requirements": []
@@ -80,18 +83,36 @@
       "id": "D5",
       "name": "Coverage",
       "type": "deterministic",
-      "score": 0.9545,
+      "score": 0.8636,
       "threshold": 0.9,
-      "passed": true,
+      "passed": false,
       "gate": false,
-      "reason": "21/22 requirements covered; unaddressed list has 0",
+      "reason": "19/22 requirements covered; unaddressed list has 2",
       "details": {
         "dispositions": {
-          "covered": 21,
+          "covered": 19,
+          "unaddressed": 2,
           "deferred_sizing": 1
         },
-        "unaddressed_requirements": [],
+        "unaddressed_requirements": [
+          {
+            "id": "R8",
+            "reason": "Detecting 3 consecutive out-of-range readings is stream rule evaluation; no allowed component provides it, so it is custom logic."
+          },
+          {
+            "id": "R12",
+            "reason": "Offline detection after 60 seconds without a reading is time-based stream evaluation; no allowed component provides it, so it is custom logic."
+          }
+        ],
         "not_covered": [
+          {
+            "id": "R8",
+            "disposition": "unaddressed"
+          },
+          {
+            "id": "R12",
+            "disposition": "unaddressed"
+          },
           {
             "id": "R18",
             "disposition": "deferred_sizing"
@@ -153,11 +174,8 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "3/3 dependency items closed",
-      "details": {
-        "blocking": [],
-        "recommended_but_missing": []
-      },
+      "reason": "no dependencies to check",
+      "details": {},
       "error": ""
     },
     {
@@ -168,11 +186,11 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 10",
+      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 11",
       "details": {
         "duplicate_names": [],
         "similar_pairs": [],
-        "same_layer_pairs": 10
+        "same_layer_pairs": 11
       },
       "error": ""
     },
@@ -255,15 +273,19 @@
       "threshold": null,
       "passed": null,
       "gate": false,
-      "reason": "155.4s, 1 attempt(s), 14 components",
+      "reason": "75.3s, 1 attempt(s), 12 components",
       "details": {
-        "duration_seconds": 155.4,
+        "duration_seconds": 75.3,
         "attempts": 1,
-        "retries_in_output": 1,
-        "components": 14,
-        "rejected_components": 30,
+        "retries_in_output": 0,
+        "components": 12,
+        "rejected_components": 11,
         "agent_model": "claude-sonnet-5-5",
-        "trace_id": "lb-20261201-084811-24465d"
+        "trace_id": "lb-20261203-090234-de08ed",
+        "http_status": 200,
+        "kb_version": "sha256:6713429c8b54",
+        "prompt_version": "103c65d8bd14",
+        "likely_gateway_cached": false
       },
       "error": ""
     },
@@ -275,10 +297,10 @@
       "threshold": 0.8,
       "passed": true,
       "gate": false,
-      "reason": "The score is 1.00 because the output aligns with the retrieval context with no contradictions.",
+      "reason": "The score is 1.00 because the actual output aligns with the retrieval context and contains no contradictions.",
       "details": {
         "success": true,
-        "context_items": 15
+        "context_items": 14
       },
       "error": ""
     },
@@ -286,14 +308,14 @@
       "id": "J1",
       "name": "Requirement Coverage Quality",
       "type": "deepeval",
-      "score": 0.7,
+      "score": 0.6,
       "threshold": 0.7,
-      "passed": true,
+      "passed": false,
       "gate": false,
-      "reason": "All 12 FRs and 10 NFRs are mapped, with fitting links for queryable history, editable thresholds, SAP work-order handling, identity, and retention. Deferring storage sizing is justified by the ambiguity between 60 three-value sets per second and 60 individual readings. However, generic hosting does not explain how both floors’ readings are collected and tagged or how five-minute bursts are absorbed without loss. The browser link does not address the SAP latency target, and the availability and cost links lack concrete mechanisms. User roles are also credited with delivering features, and generative AI serves no stated requirement.",
+      "reason": "All 22 FRs and NFRs are mapped, with fitting components for queryable history, dashboard trends, threshold editing, SAP work-order deduplication, and retention. But the gateway does not establish 10-second collection or metadata tagging, the database stores rejects without validating readings, and generic hosting does not substantiate lossless bursts or latency targets. The three-consecutive-reading detector and 60-second offline flag are explicitly unaddressed without explanation, and storage sizing is deferred without a plan. The sets-versus-readings question is useful, but the SAP interface question overlooks the specified HTTPS API and dedicated technical user.",
       "details": {
-        "success": true,
-        "context_items": 15
+        "success": false,
+        "context_items": 14
       },
       "error": ""
     },
@@ -301,14 +323,14 @@
       "id": "J2",
       "name": "NFR Alignment",
       "type": "deepeval",
-      "score": 0.7,
+      "score": 0.6,
       "threshold": 0.7,
-      "passed": true,
+      "passed": false,
       "gate": false,
-      "reason": "The BOM preserves the stated numeric targets and maps autoscaling, encryption, gateway identity, corporate SSO, audit logging, and retention to relevant components, including automatic deletion for 180-day raw data and 3-year aggregates. It appropriately flags whether 60 readings/s counts sets or individual values. However, generic hosting, backup, and cost-control entries do not substantiate 99.5% availability, the 12-hour RPO and 4-hour RTO, lossless 300/s bursts, dashboard and SAP latency targets, or the USD 3,000/month cap. The BOM also does not explicitly anchor deployment or data storage to GCP us-central1.",
+      "reason": "The BOM preserves the stated numeric targets and maps autoscaling, retention and deletion, gateway identity, SSO/RBAC, one-year audit logging, and off-hours Dev/UAT scaling to components. It appropriately asks whether 60 readings/sec means individual readings or reading sets. However, it does not specify GCP us-central1 placement or explicitly implement encryption in transit. Generic deployment and backup entries do not show how it will meet 99.5% availability, a 12-hour RPO and 4-hour RTO, absorb lossless bursts, or meet dashboard and SAP latency targets. Storage sizing is deferred, and the USD 3,000/month cap lacks a cost estimate.",
       "details": {
-        "success": true,
-        "context_items": 15
+        "success": false,
+        "context_items": 14
       },
       "error": ""
     },
@@ -316,14 +338,14 @@
       "id": "J3",
       "name": "Scale Appropriateness",
       "type": "deepeval",
-      "score": 0.5,
+      "score": 0.7,
       "threshold": 0.7,
-      "passed": false,
+      "passed": true,
       "gate": false,
-      "reason": "For a T2 manufacturer with 250 employees and 250 end users, the output avoids multi-region infrastructure and appropriately includes autoscaling for the 600-machine workload, observability, and backups for the explicit 12-hour RPO and 4-hour RTO. But agent orchestration, a generative model that meets no requirement, and a separate BPM/RPA layer overcomplicate the deterministic SAP workflow. Generic component labels and deferred sizing also make it hard to verify that the three GCP environments in us-central1 fit the $3,000 monthly target.",
+      "reason": "The component set is broadly proportionate for a T2 organization with 250 employees and 250 end users. It avoids multi-region deployment and a data warehouse, while backup, autoscaling, and monitoring are justified by explicit requirements. However, the BOM is too generic to show how a lean deployment in us-central1 would absorb bursts of 300 readings per second without data loss or stay within $3,000 per month across three environments. The BPM/RPA layer may also be heavier than the SAP API workflow requires.",
       "details": {
-        "success": false,
-        "context_items": 15
+        "success": true,
+        "context_items": 14
       },
       "error": ""
     },
@@ -335,10 +357,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "Most justifications tie components to concrete needs, such as the live dashboard for 50 concurrent users, one open SAP S/4HANA work order per machine and reading type, and retention of raw readings and hourly aggregates. Some security justifications mostly restate their purposes, and the cited Cloud Identity/KMS/DLP mapping does not substantiate operational monitoring and alerting. The clearest gap is using agent orchestration and Gemini for a deterministic three-reading rule: the KB maps those components to GCP products but does not establish a need for them.",
+      "reason": "Most justifications tie the file 04 component roles to concrete needs, including authenticated ingestion from both factory floors, sensor history queries by machine, reading type and time, and one open SAP S/4HANA work order per machine and reading type. Some security rationales mostly restate their purposes, and file 04 does not establish planner SSO as an Identity & Delegation capability or incremental streaming as a browser responsibility. The SAP integration rationale also omits the specified HTTPS API and dedicated technical user.",
       "details": {
         "success": true,
-        "context_items": 15
+        "context_items": 14
       },
       "error": ""
     },
@@ -350,57 +372,24 @@
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "All selected logical components are confirmed by the retrieval context, and the set covers corporate SSO, per-gateway identity, encryption, secrets, retention and recovery. Most exclusions are justified, but Vertex AI orchestration and a generative model are unnecessary for the fixed three-reading rule and SAP workflow. Generic hosting does not establish lossless buffering for 300 readings per second over five minutes, and the cited Security & Governance entry does not substantiate metrics, traces or five-minute alerting. The daily SAP equipment mapping and protection of the dedicated SAP technical-user credential are also not explicitly covered.",
+      "reason": "File 04 supports the main selections, including BPM for SAP work orders and RBAC under Access & Model Registry. The set covers gateway identity, planner SSO, secrets, audit logging, alerting, retention, and backup/recovery, and correctly excludes AI components. However, it leaves the mandatory three-consecutive-reading detector unaddressed, identifies no durable buffering for five-minute bursts at 300 readings/s, and omits the daily SAP equipment import. The API Gateway is justified, but a Tool Registry is not. The perimeter rejection understates the security requirements, and the SAP interface question overlooks the specified HTTPS API and dedicated technical user.",
       "details": {
         "success": false,
-        "context_items": 15
-      },
-      "error": ""
-    },
-    {
-      "id": "V1",
-      "name": "Outcome gate",
-      "type": "deepeval",
-      "score": 0.0,
-      "threshold": 0.7,
-      "passed": false,
-      "gate": false,
-      "reason": "Outcome gate [DAG] scored 0.0 because both judgment nodes returned False. At Level 1, the status was NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, with R18 deferred pending storage sizing clarification. At Level 2, some questions repeated details already in the input, such as the dedicated SAP technical user and one gateway per floor, even though other questions addressed genuine gaps. This path led to the final False verdict.",
-      "details": {
-        "success": false
+        "context_items": 14
       },
       "error": ""
     }
   ],
-  "composite": 0.7578,
+  "composite": 0.8391,
   "grade": "B",
   "hard_fail": [],
   "group_scores": {
-    "D": 0.9337,
+    "D": 0.9261,
     "F": 1.0,
-    "J": 0.66,
-    "V": 0.0
+    "J": 0.66
   },
   "missing_groups": [],
   "components": [
-    {
-      "id": "enterprise-users",
-      "name": "Enterprise Users",
-      "layer": "User",
-      "satisfies": [
-        "R6",
-        "R7",
-        "R20"
-      ]
-    },
-    {
-      "id": "it-users",
-      "name": "IT Users",
-      "layer": "User",
-      "satisfies": [
-        "R21"
-      ]
-    },
     {
       "id": "web-browsers",
       "name": "Web Browsers",
@@ -408,36 +397,54 @@
       "satisfies": [
         "R5",
         "R6",
+        "R7",
         "R11",
-        "R12",
         "R15",
         "R16"
       ]
     },
     {
-      "id": "agent-orchestration",
-      "name": "Agent Orchestration",
-      "layer": "Agentic Orchestration",
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "layer": "Users",
       "satisfies": [
-        "R8",
-        "R9",
-        "R10",
-        "R12"
+        "R6",
+        "R7",
+        "R20"
       ]
     },
     {
-      "id": "generative-ai-model",
-      "name": "Generative AI Model",
-      "layer": "AI Model",
-      "satisfies": []
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "layer": "Tool & Integration",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R20"
+      ]
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R3",
+        "R4",
+        "R6",
+        "R7",
+        "R10",
+        "R11",
+        "R19"
+      ]
     },
     {
       "id": "bpm-rpa",
       "name": "BPM / RPA",
-      "layer": "Business Process - Workflows & Applications",
+      "layer": "Business Process – Workflows & Applications",
       "satisfies": [
         "R9",
-        "R10"
+        "R10",
+        "R11"
       ]
     },
     {
@@ -447,32 +454,7 @@
       "satisfies": [
         "R9",
         "R10",
-        "R11",
-        "R16"
-      ]
-    },
-    {
-      "id": "rdbms-no-sql",
-      "name": "RDBMS / No-SQL",
-      "layer": "Enterprise Data & Systems",
-      "satisfies": [
-        "R3",
-        "R5",
-        "R7",
-        "R10",
-        "R11",
-        "R20"
-      ]
-    },
-    {
-      "id": "data-lake-warehouse",
-      "name": "Data Lake / Warehouse",
-      "layer": "Enterprise Data & Systems",
-      "satisfies": [
-        "R4",
-        "R6",
-        "R18",
-        "R19"
+        "R11"
       ]
     },
     {
@@ -480,24 +462,12 @@
       "name": "Deployment Layer",
       "layer": "Deployment Layer",
       "satisfies": [
-        "R1",
-        "R2",
-        "R3",
         "R13",
         "R14",
         "R15",
         "R16",
         "R17",
         "R22"
-      ]
-    },
-    {
-      "id": "security-governance",
-      "name": "Security & Governance",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R20",
-        "R21"
       ]
     },
     {
@@ -517,6 +487,24 @@
       ]
     },
     {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R7",
+        "R20"
+      ]
+    },
+    {
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R20",
+        "R21"
+      ]
+    },
+    {
       "id": "finops-data-lifecycle",
       "name": "FinOps & Data Lifecycle",
       "layer": "Security & Governance",
@@ -528,13 +516,14 @@
     }
   ],
   "needs_info": [
-    "R1 is ambiguous (The stated rate of 60 readings per second and about 5 million readings per day does not obviously match three reading types per machine every 10 seconds.): Collect temperature, vibration and output readings from each of the 600 machines every 10 seconds.. What exactly is required?",
-    "R14 is ambiguous (A reading set per machine may contain several reading types, so 60 readings per second may be a count of sets rather than individual readings.): Ingestion sustains 60 readings per second (600 machines, one reading set every 10 seconds) and absorbs bursts of 300 readings per second for 5 minutes without losing data.. What exactly is required?",
-    "Conflicting requirements: Reading temperature, vibration and output from 600 machines every 10 seconds may produce more individual readings than the stated 60 readings per second and about 5 million readings per day, unless a reading set counts as one reading.. Which one applies?",
-    "Does a reading set per machine contain one reading per type, so that the real rate is higher than 60 readings per second, or is 60 readings per second the true count of individual readings?",
-    "Which SAP S/4HANA interface and authentication are available for creating work orders and reading open order status, and how is an open order identified per machine and reading type?",
-    "Which protocol and message format do the machine gateways use to send readings, and how many gateways exist per floor?",
-    "How many machine types exist and what initial allowed ranges and plausible-value limits apply per reading type?",
-    "When is a work order considered closed so that a new one may be created for the same machine and reading type?"
+    "R7 is ambiguous (How machines are assigned to machine types is not stated.): Let maintenance planners define and change the allowed range for each reading type per machine type without a software release.. What exactly is required?",
+    "R9 is ambiguous (The SAP integration interface is not stated.): Create a work order in SAP S/4HANA automatically for each detected out-of-range condition, including machine ID, reading type, measured value, allowed range and detection time.. What exactly is required?",
+    "R14 is ambiguous (A reading set of three reading types per machine would be more than 60 individual readings per second; unclear whether 60 counts sets or readings.): Ingestion sustains 60 readings per second (600 machines, one reading set every 10 seconds) and absorbs bursts of 300 readings per second for 5 minutes without losing data.. What exactly is required?",
+    "Does 60 readings per second count reading sets (all three types per machine) or individual readings?",
+    "Which interface and authentication does SAP S/4HANA offer for work order creation, and what defines an open work order?",
+    "Where is the mapping of machines to machine types and floors maintained?",
+    "What protocol and message format do machine gateways use to send readings?",
+    "Must any part run on premise at the factory, or can everything run in a central cloud environment?",
+    "Which sign-in protocol does the corporate identity provider support and how are roles delivered?"
   ]
 }

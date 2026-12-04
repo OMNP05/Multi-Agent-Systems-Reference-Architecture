@@ -1,0 +1,1 @@
+{"model": "gpt-6.2-sol", "text": "{\n  \"verdict\": false,\n  \"reason\": \"Neither. The output explicitly reports NEEDS_INFO, defers concurrency and throughput sizing (R12), and lists unresolved questions.\"\n}"}

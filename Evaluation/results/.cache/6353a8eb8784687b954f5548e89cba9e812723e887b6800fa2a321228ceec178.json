@@ -1,1 +1,0 @@
-{"model": "gpt-6.2-sol", "text": "{\n  \"reason\": \"The Outcome gate scored 0.0 because Level 1 found the status was REJECTED, and Level 2 found that some clarification questions treated already-stated availability, recovery, retention, erasure, and peak-load requirements as missing. The traversal ended at a deterministic False verdict.\"\n}"}

@@ -72,7 +72,7 @@ def _kb_violations(case):
             continue
         ev = cat.get('evidence') or {}
         line = case.kb.line(ev.get('id', ''))
-        if line is None or norm(cat.get('name', '')).lower() not in norm(line).lower():
+        if line is None or not case.kb.names_component(cat.get('name', ''), ev.get('id', '')):
             bad.append({'component': c.get('id'), 'problem': 'catalog entry not backed by a KB line naming the component',
                         'catalog_evidence': ev.get('id')})
     return len(comps), bad
@@ -389,8 +389,12 @@ def d13(case):
     info = {'duration_seconds': m.get('duration_seconds'), 'attempts': m.get('attempts'),
             'retries_in_output': (o.get('summary') or {}).get('retries'), 'components': len(o.get('components') or []),
             'rejected_components': len(o.get('rejected_components') or []), 'agent_model': m.get('model'),
-            'trace_id': o.get('trace_id') or m.get('trace_id')}
-    return make_result('D13', None, f"{info['duration_seconds']}s, {info['attempts']} attempt(s), {info['components']} components", info)
+            'trace_id': o.get('trace_id') or m.get('trace_id'), 'http_status': m.get('http_status'),
+            'kb_version': (o.get('versions') or {}).get('kb'), 'prompt_version': (o.get('versions') or {}).get('prompt')}
+    d = info['duration_seconds']
+    info['likely_gateway_cached'] = bool(d is not None and d < config.CACHED_SECONDS)
+    return make_result('D13', None, f"{d}s, {info['attempts']} attempt(s), {info['components']} components"
+                       + (' (fast: likely served from the gateway cache)' if info['likely_gateway_cached'] else ''), info)
 
 
 REGISTRY = [('D1', d1), ('D2', d2), ('D3', d3), ('D4', d4), ('D5', d5), ('D6', d6), ('D7', d7), ('D8', d8),

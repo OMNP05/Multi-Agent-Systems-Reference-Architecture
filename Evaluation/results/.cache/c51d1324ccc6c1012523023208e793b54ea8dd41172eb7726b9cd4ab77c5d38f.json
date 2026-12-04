@@ -1,1 +1,0 @@
-{"model": "gpt-6.2-sol", "text": "{\n  \"verdict\": false,\n  \"reason\": \"The actual output explicitly states NEEDS_INFO, not ACCEPTED or ACCEPTED_WITH_WARNINGS. Clarification is still required, and two requirements are deferred for sizing.\"\n}"}

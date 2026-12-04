@@ -1,7 +1,7 @@
 {
   "case_id": "case_24",
   "input_file": "case_24_T6_telecom.jsonld",
-  "output_file": "output_sample/output_24.json",
+  "output_file": "output_sample/case_24_T6_telecom/output_24.json",
   "tier": "T6",
   "industry": "telecom",
   "title": "Network usage analytics for a national telecom operator",
@@ -10,10 +10,13 @@
   "judge": {
     "provider": "openai",
     "model": "gpt-6.2-sol",
-    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+    "endpoint": "https://api.servicesessentials.ibm.com/v1",
+    "temperature_requested": 0,
+    "temperature_effective": "provider default (gateway rejects temperature while reasoning is active)",
+    "reasoning_effort": "high"
   },
   "agent_model": "claude-sonnet-5-5",
-  "evaluated_at": "2026-12-01T06:57:23+00:00",
+  "evaluated_at": "2026-12-03T10:02:24+00:00",
   "partial": false,
   "metrics": [
     {
@@ -40,9 +43,9 @@
       "threshold": 1.0,
       "passed": true,
       "gate": true,
-      "reason": "14/14 evidence items verified against KB lines",
+      "reason": "15/15 evidence items verified against KB lines",
       "details": {
-        "checked": 14,
+        "checked": 15,
         "bad": []
       },
       "error": ""
@@ -55,7 +58,7 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "14/14 components found in catalog and KB",
+      "reason": "15/15 components found in catalog and KB",
       "details": {
         "bad": []
       },
@@ -69,7 +72,7 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "14/14 components linked to valid requirements; 29/29 covered requirements have a component",
+      "reason": "15/15 components linked to valid requirements; 27/27 covered requirements have a component",
       "details": {
         "component_problems": [],
         "covered_but_unserved_requirements": []
@@ -80,38 +83,54 @@
       "id": "D5",
       "name": "Coverage",
       "type": "deterministic",
-      "score": 0.8788,
+      "score": 0.8182,
       "threshold": 0.9,
       "passed": false,
       "gate": false,
-      "reason": "29/33 requirements covered; unaddressed list has 3",
+      "reason": "27/33 requirements covered; unaddressed list has 5",
       "details": {
         "dispositions": {
-          "covered": 29,
-          "unaddressed": 3,
+          "unaddressed": 5,
+          "covered": 27,
           "deferred_sizing": 1
         },
         "unaddressed_requirements": [
           {
-            "id": "R4",
-            "reason": "Schema validation of every record and a quarantine area with rejection reasons is data pipeline functionality; no allowed component provides it."
+            "id": "R1",
+            "reason": "No allowed component provides streaming ingestion pipelines from network elements; the analytics store is only the target."
           },
           {
-            "id": "R18",
-            "reason": "End-to-end data lineage from source to report is not provided by any allowed component."
+            "id": "R2",
+            "reason": "No allowed component provides stream and batch file ingestion pipelines for usage records."
+          },
+          {
+            "id": "R4",
+            "reason": "Schema validation, registry and quarantine of malformed records have no matching allowed component."
+          },
+          {
+            "id": "R5",
+            "reason": "A data catalog with owner, schema, classification and refresh schedule has no matching allowed component; the agent registry covers agents only."
           },
           {
             "id": "R21",
-            "reason": "Automated daily data quality checks with results published to data owners are not covered by any allowed component."
+            "reason": "Automated completeness and duplicate checks with published results have no matching allowed component; drift monitoring covers model quality, not dataset checks."
           }
         ],
         "not_covered": [
+          {
+            "id": "R1",
+            "disposition": "unaddressed"
+          },
+          {
+            "id": "R2",
+            "disposition": "unaddressed"
+          },
           {
             "id": "R4",
             "disposition": "unaddressed"
           },
           {
-            "id": "R18",
+            "id": "R5",
             "disposition": "unaddressed"
           },
           {
@@ -164,9 +183,9 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "0 of 6 numbers not found in input or evidence",
+      "reason": "0 of 1 numbers not found in input or evidence",
       "details": {
-        "numbers_checked": 6,
+        "numbers_checked": 1,
         "unsupported": []
       },
       "error": ""
@@ -191,11 +210,11 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 17",
+      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 23",
       "details": {
         "duplicate_names": [],
         "similar_pairs": [],
-        "same_layer_pairs": 17
+        "same_layer_pairs": 23
       },
       "error": ""
     },
@@ -278,15 +297,19 @@
       "threshold": null,
       "passed": null,
       "gate": false,
-      "reason": "85.2s, 1 attempt(s), 14 components",
+      "reason": "90.8s, 1 attempt(s), 15 components",
       "details": {
-        "duration_seconds": 85.2,
+        "duration_seconds": 90.8,
         "attempts": 1,
         "retries_in_output": 0,
-        "components": 14,
-        "rejected_components": 19,
+        "components": 15,
+        "rejected_components": 29,
         "agent_model": "claude-sonnet-5-5",
-        "trace_id": "lb-20261130-123026-c57fc5"
+        "trace_id": "lb-20261203-090927-5a9a4c",
+        "http_status": 200,
+        "kb_version": "sha256:6713429c8b54",
+        "prompt_version": "103c65d8bd14",
+        "likely_gateway_cached": false
       },
       "error": ""
     },
@@ -298,10 +321,10 @@
       "threshold": 0.8,
       "passed": true,
       "gate": false,
-      "reason": "The score is 1.00 because the output aligns with the retrieval context with no contradictions.",
+      "reason": "The score is 1.00 because the actual output aligns with the retrieval context and contains no contradictions.",
       "details": {
         "success": true,
-        "context_items": 15
+        "context_items": 14
       },
       "error": ""
     },
@@ -309,14 +332,14 @@
       "id": "J1",
       "name": "Requirement Coverage Quality",
       "type": "deepeval",
-      "score": 0.6,
+      "score": 0.5,
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "All 21 FRs and 12 NFRs are mapped, with fitting links for the daily Amdocs count check, corporate SSO, finance access controls, and SOX audit logging. However, the lake is an ingestion destination, not a mechanism for lossless streaming at 10,000–20,000 records/sec, and browsers and user personas do not implement dashboard refresh, export controls, or role enforcement. Generic hosting and replication links do not establish the query latency targets at 20,000 concurrent users or the 5-minute RPO and 15-minute RTO. Schema quarantine, finance lineage, and daily quality checks are explicitly flagged but left without a resolution path; capacity sizing is deferred without a rationale.",
+      "reason": "All 21 FRs and 12 NFRs are mapped. The billing workflow, corporate SSO, dataset access controls and retention rules have fitting components. The output flags five gaps and asks about external tooling, but leaves both ingestion requirements, schema quarantine, cataloging and daily quality checks unaddressed while marking 20,000 records/sec and five-minute queryability covered. Browsers, user roles and ML model types are credited for capabilities they do not implement, and finance auditing omits old/new values. The generic deployment layer does not substantiate the 20,000-user performance target, and clarification questions repeat the supplied Amdocs SFTP delivery and Dev/SIT/UAT environments.",
       "details": {
         "success": false,
-        "context_items": 15
+        "context_items": 14
       },
       "error": ""
     },
@@ -324,14 +347,14 @@
       "id": "J2",
       "name": "NFR Alignment",
       "type": "deepeval",
-      "score": 0.7,
+      "score": 0.6,
       "threshold": 0.7,
-      "passed": true,
+      "passed": false,
       "gate": false,
-      "reason": "The BOM maps most NFRs to components and preserves the stated numeric targets. Identity, encryption, SOX audit logging, retention workflows, and the 80% budget alert have clear support, and replication targets a second US region. However, the generic deployment and data lake entries assert rather than substantiate 99.95% availability, 5-minute RPO and 15-minute RTO, peak throughput and latency, or automatic scaling. The BOM also does not explicitly enforce US residency for backups or the 20% non-production cost cap, and storage sizing is deferred.",
+      "reason": "The BOM preserves the input’s numeric targets and gives credible component-level support for MFA, SOX auditing, dataset retention, 35-day backups, and spend alerts against the USD 600,000 monthly ceiling. It explicitly defers storage sizing. However, the generic Deployment Layer asserts 99.95% availability, 5-minute RPO/15-minute RTO, and autoscaling without showing how they would be achieved or ensuring that replicas and backups stay in the US. No streaming component supports the 20,000-record/s peak, and the BOM does not substantiate p95 query latency, Perf load testing, or 2-minute alerting.",
       "details": {
-        "success": true,
-        "context_items": 15
+        "success": false,
+        "context_items": 14
       },
       "error": ""
     },
@@ -339,14 +362,14 @@
       "id": "J3",
       "name": "Scale Appropriateness",
       "type": "deepeval",
-      "score": 0.6,
+      "score": 0.5,
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "For a T6 telecom operator with 100,000 employees and 100,000 end users, the output correctly includes autoscaling, 99.95% production availability, second-US-region disaster recovery, and logs, metrics, traces, and alerts. However, generic deployment and governance categories mostly restate those targets rather than identifying AWS components for multi-AZ availability, regional failover, or scaling to 20,000 concurrent users and 20,000 records per second. With 100–400 TB capacity sizing also deferred, the BOM is directionally appropriate but under-specified for T6.",
+      "reason": "For a T6 telecom operator with 100,000 employees and 100,000 end users, the response recognizes the need for 99.95% availability, autoscaling, second-US-region recovery, and monitoring. But it groups these under generic component labels rather than identifying AWS components for failover, observability, and query scaling at 20,000 concurrent users. It also leaves stream ingestion unaddressed despite the 20,000-records-per-second peak and defers sizing for the 100–400 TB data lake, leaving the BOM under-engineered for the tier.",
       "details": {
         "success": false,
-        "context_items": 15
+        "context_items": 14
       },
       "error": ""
     },
@@ -358,10 +381,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "Most justifications cite concrete telecom needs, including the daily Amdocs count check, five-minute dashboard refresh, subscriber pseudonymisation, and seven-year SOX audit retention. Identity, classical ML, and finance reporting largely restate their purposes, while browser delivery is assumed rather than required. The GCP references support several logical roles but do not validate deployment on AWS us-east-2, and the cited Security & Governance entry does not substantiate tamper-evident auditing or platform-wide monitoring.",
+      "reason": "Most justifications tie components to concrete needs, such as BPM for the daily Amdocs load and record-count check, RBAC for the finance-only zone with auditor access, and lifecycle controls for 35-day backups. The browser rationale is generic, and the deployment rationale omits AWS us-east-2 and the US-only recovery constraint. Several mappings overreach file 04: agent workload identity does not establish corporate SSO or MFA, decision provenance does not establish source-to-report finance lineage, and a classical ML model does not provide a training workspace.",
       "details": {
         "success": true,
-        "context_items": 15
+        "context_items": 14
       },
       "error": ""
     },
@@ -373,36 +396,21 @@
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "The selection covers corporate SSO/MFA, role-based finance access, encryption, pseudonymisation, model training, and backup and recovery in a second US region. Most exclusions are justified, including generative AI and vector search. However, mandatory schema validation and quarantine and SOX source-to-report lineage are left unaddressed, as are daily data-quality checks. The data lake alone does not explain lossless ingestion at 20,000 records per second or secure Amdocs file transfer, and the cited Security & Governance entry does not substantiate the claimed monitoring and alerting. A new browser front end and separate Finance Transformation component are weakly justified given the existing SQL-connected BI tools. The retrieval confirms the logical component names, but only provides GCP mappings, not implementations for AWS us-east-2.",
+      "reason": "File 04 validates the selected components, including BPM. The response addresses corporate SSO/MFA, role-based access, pseudonymisation, SOX audit controls, and backup and recovery in a second US region; most agentic and generative AI exclusions are justified. But it leaves streaming and batch ingestion, schema validation and quarantine, the catalog, and daily quality checks unaddressed while claiming coverage at 20,000 records/sec. Perimeter monitoring does not establish platform-wide telemetry and two-minute alerting, a classical ML model is not a training workspace, and decision provenance does not establish source-to-report lineage. It also asks for the Amdocs transfer method and environments already specified.",
       "details": {
         "success": false,
-        "context_items": 15
-      },
-      "error": ""
-    },
-    {
-      "id": "V1",
-      "name": "Outcome gate",
-      "type": "deepeval",
-      "score": 0.0,
-      "threshold": 0.7,
-      "passed": false,
-      "gate": false,
-      "reason": "Outcome gate [DAG] scored 0.0 because both checks returned False. First, the status was NEEDS_INFO, not ACCEPTED or ACCEPTED_WITH_WARNINGS: R4, R18, and R21 were unaddressed, and R22 sizing was deferred. Second, some follow-up questions asked for details the input already provided, including the environment list and delivery methods for network measurements and Amdocs billing extracts. This path reached the deterministic False verdict.",
-      "details": {
-        "success": false
+        "context_items": 14
       },
       "error": ""
     }
   ],
-  "composite": 0.7416,
+  "composite": 0.7987,
   "grade": "B",
   "hard_fail": [],
   "group_scores": {
-    "D": 0.9274,
+    "D": 0.9224,
     "F": 1.0,
-    "J": 0.62,
-    "V": 0.0
+    "J": 0.56
   },
   "missing_groups": [],
   "components": [
@@ -411,8 +419,6 @@
       "name": "Data Lake / Warehouse",
       "layer": "Enterprise Data & Systems",
       "satisfies": [
-        "R1",
-        "R2",
         "R3",
         "R6",
         "R7",
@@ -422,8 +428,25 @@
         "R20",
         "R22",
         "R23",
-        "R24",
-        "R25"
+        "R24"
+      ]
+    },
+    {
+      "id": "erp-crm-itsm",
+      "name": "ERP / CRM / ITSM",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R3",
+        "R7"
+      ]
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "layer": "Business Process",
+      "satisfies": [
+        "R3",
+        "R11"
       ]
     },
     {
@@ -433,18 +456,16 @@
       "satisfies": [
         "R6",
         "R10",
-        "R12",
-        "R25"
+        "R12"
       ]
     },
     {
       "id": "enterprise-users",
       "name": "Enterprise Users",
-      "layer": "User",
+      "layer": "Users",
       "satisfies": [
         "R7",
         "R8",
-        "R11",
         "R13",
         "R15"
       ]
@@ -452,11 +473,9 @@
     {
       "id": "it-users",
       "name": "IT Users",
-      "layer": "User",
+      "layer": "Users",
       "satisfies": [
         "R6",
-        "R9",
-        "R10",
         "R13"
       ]
     },
@@ -466,25 +485,6 @@
       "layer": "AI Model",
       "satisfies": [
         "R9"
-      ]
-    },
-    {
-      "id": "bpm-rpa",
-      "name": "BPM / RPA",
-      "layer": "Business Process - Workflows & Applications",
-      "satisfies": [
-        "R3",
-        "R11",
-        "R19"
-      ]
-    },
-    {
-      "id": "finance-transformation",
-      "name": "Finance Transformation",
-      "layer": "Business Process - Workflows & Applications",
-      "satisfies": [
-        "R7",
-        "R11"
       ]
     },
     {
@@ -503,8 +503,7 @@
       "satisfies": [
         "R13",
         "R15",
-        "R29",
-        "R30"
+        "R29"
       ]
     },
     {
@@ -512,7 +511,6 @@
       "name": "Data, Secrets & Privacy",
       "layer": "Security & Governance",
       "satisfies": [
-        "R8",
         "R15",
         "R16",
         "R29"
@@ -523,8 +521,19 @@
       "name": "Perimeter & Threat Posture",
       "layer": "Security & Governance",
       "satisfies": [
-        "R15",
-        "R29"
+        "R29",
+        "R31"
+      ]
+    },
+    {
+      "id": "finops-data-lifecycle",
+      "name": "FinOps & Data Lifecycle",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R19",
+        "R23",
+        "R28",
+        "R32"
       ]
     },
     {
@@ -539,15 +548,11 @@
       ]
     },
     {
-      "id": "finops-data-lifecycle",
-      "name": "FinOps & Data Lifecycle",
+      "id": "responsible-ai-quality",
+      "name": "Responsible AI & Quality",
       "layer": "Security & Governance",
       "satisfies": [
-        "R5",
-        "R19",
-        "R23",
-        "R28",
-        "R32"
+        "R18"
       ]
     },
     {
@@ -565,17 +570,15 @@
     }
   ],
   "needs_info": [
-    "R7 is ambiguous (Matching keys and tolerance for differences are not defined.): Let finance users run reconciliation reports that compare usage records with billed amounts per billing cycle.. What exactly is required?",
-    "R8 is ambiguous (Segment attributes and the tool used to build segments are not specified.): Let marketing users build customer segments from usage data using pseudonymised subscriber identifiers.. What exactly is required?",
-    "R9 is ambiguous (Model types, tooling and whether models are served online are not specified.): Provide a workspace where data scientists train, evaluate and run models on data in the analytics store.. What exactly is required?",
-    "R20 is ambiguous (Scope of historical data and how long previous versions are kept are not defined.): Support reprocessing of historical data to correct errors, keeping the previous version of each corrected dataset.. What exactly is required?",
-    "R33 is ambiguous (Unclear whether Perf runs continuously or only for the duration of load tests.): Make the Perf environment able to reproduce the Prod peak load of 20,000 concurrent users and 5,000 requests per second for load tests before each major release.. What exactly is required?",
-    "Conflicting requirements: Expired data must be deleted within 30 days of expiry, but backups are kept for 35 days, so expired data may remain in backups beyond 30 days.. Which one applies?",
-    "Conflicting requirements: The Perf environment must reproduce the Prod peak load of 20,000 concurrent users and 5,000 requests per second, while non-production environments are limited to 20% of the monthly cost ceiling. This may not hold if Perf runs at full scale for long periods.. Which one applies?",
-    "Which environments are required (for example Dev, SIT, Perf, Prod), and is Perf permanent or created only for load tests?",
-    "How do network elements, usage sources and the Amdocs billing system deliver data (protocol, file format, extract method)?",
-    "What are the matching keys and tolerance rules for reconciling usage records with billed amounts?",
-    "Who may re-identify pseudonymised subscribers, and how are the pseudonymisation keys managed?",
-    "Who are the designated auditors, data loaders and report approvers for finance data?"
+    "R12 is ambiguous (Which users are authorised and which export formats are allowed is not stated.): Allow authorised users to export query results as files, with each export recorded in the audit log.. What exactly is required?",
+    "R20 is ambiguous (How long previous versions are kept is not stated.): Support reprocessing of historical data to correct errors, keeping the previous version of each corrected dataset.. What exactly is required?",
+    "Conflicting requirements: Expired data must be deleted within 30 days of expiry, but backups are kept for 35 days, so deleted data can remain in backups beyond the deletion deadline.. Which one applies?",
+    "Conflicting requirements: Non-production environments are capped at 20% of the cost ceiling, yet Perf must reproduce Prod peak load; this may not fit unless Perf is run only on demand.. Which one applies?",
+    "How is billing data extracted from the Amdocs billing system (file, API, database) and who owns the extract?",
+    "Which environments exist besides Perf and Prod, and what is the sizing of each non-production environment?",
+    "Which user groups make up the 20,000 concurrent users, and which roles are authorised to export results?",
+    "Does the corporate identity provider already enforce multi-factor authentication and quarterly access review?",
+    "Will ingestion, schema validation, catalog and data quality tooling be provided outside this reference architecture?",
+    "Is the monthly cost ceiling, with non-production capped, sufficient for a Perf environment that reproduces Prod peak load plus a second-region replica?"
   ]
 }

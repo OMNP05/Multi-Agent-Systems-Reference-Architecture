@@ -1,7 +1,7 @@
 {
   "case_id": "case_20",
   "input_file": "case_20_T5_insurance.jsonld",
-  "output_file": "output_sample/output_20.json",
+  "output_file": "output_sample/case_20_T5_insurance/output_20.json",
   "tier": "T5",
   "industry": "insurance",
   "title": "Claims handling assistant for a large insurer",
@@ -10,10 +10,13 @@
   "judge": {
     "provider": "openai",
     "model": "gpt-6.2-sol",
-    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+    "endpoint": "https://api.servicesessentials.ibm.com/v1",
+    "temperature_requested": 0,
+    "temperature_effective": "provider default (gateway rejects temperature while reasoning is active)",
+    "reasoning_effort": "high"
   },
   "agent_model": "claude-sonnet-5-5",
-  "evaluated_at": "2026-12-01T09:16:28+00:00",
+  "evaluated_at": "2026-12-03T09:49:56+00:00",
   "partial": false,
   "metrics": [
     {
@@ -40,9 +43,9 @@
       "threshold": 1.0,
       "passed": true,
       "gate": true,
-      "reason": "26/26 evidence items verified against KB lines",
+      "reason": "24/24 evidence items verified against KB lines",
       "details": {
-        "checked": 26,
+        "checked": 24,
         "bad": []
       },
       "error": ""
@@ -55,7 +58,7 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "26/26 components found in catalog and KB",
+      "reason": "24/24 components found in catalog and KB",
       "details": {
         "bad": []
       },
@@ -69,7 +72,7 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "26/26 components linked to valid requirements; 29/29 covered requirements have a component",
+      "reason": "24/24 components linked to valid requirements; 29/29 covered requirements have a component",
       "details": {
         "component_problems": [],
         "covered_but_unserved_requirements": []
@@ -142,9 +145,9 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "0 of 1 numbers not found in input or evidence",
+      "reason": "0 of 2 numbers not found in input or evidence",
       "details": {
-        "numbers_checked": 1,
+        "numbers_checked": 2,
         "unsupported": []
       },
       "error": ""
@@ -157,7 +160,7 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "12/12 dependency items closed",
+      "reason": "13/13 dependency items closed",
       "details": {
         "blocking": [],
         "recommended_but_missing": []
@@ -172,11 +175,11 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 39",
+      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 29",
       "details": {
         "duplicate_names": [],
         "similar_pairs": [],
-        "same_layer_pairs": 39
+        "same_layer_pairs": 29
       },
       "error": ""
     },
@@ -259,15 +262,19 @@
       "threshold": null,
       "passed": null,
       "gate": false,
-      "reason": "258.7s, 1 attempt(s), 26 components",
+      "reason": "166.7s, 1 attempt(s), 24 components",
       "details": {
-        "duration_seconds": 258.7,
+        "duration_seconds": 166.7,
         "attempts": 1,
-        "retries_in_output": 2,
-        "components": 26,
-        "rejected_components": 18,
+        "retries_in_output": 1,
+        "components": 24,
+        "rejected_components": 20,
         "agent_model": "claude-sonnet-5-5",
-        "trace_id": "lb-20261201-085358-67ea4d"
+        "trace_id": "lb-20261203-090641-ef9c8e",
+        "http_status": 200,
+        "kb_version": "sha256:6713429c8b54",
+        "prompt_version": "103c65d8bd14",
+        "likely_gateway_cached": false
       },
       "error": ""
     },
@@ -279,10 +286,10 @@
       "threshold": 0.8,
       "passed": true,
       "gate": false,
-      "reason": "The score is 1.00 because the output aligns with the retrieval context with no contradictions.",
+      "reason": "The score is 1.00 because the actual output aligns with the retrieval context and contains no contradictions.",
       "details": {
         "success": true,
-        "context_items": 27
+        "context_items": 2
       },
       "error": ""
     },
@@ -294,10 +301,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "All 18 FRs and 13 NFRs are mapped. Strong links include orchestration for agent coordination, policy retrieval for clause citations, and a human approval gate for payments. The output sensibly asks about low confidence and what counts as a standard claim. However, 5,000 concurrent users at 1,000 requests per second and 25 TB of launch storage are deferred without a sizing rationale. Generic deployment and governance links do not establish the 99.95% availability target, 15-minute RPO and 30-minute RTO, UK-only backups and model processing, or 90% regression coverage. Linking customer and adjuster roles to controls they merely use also overstates coverage.",
+      "reason": "All 18 FRs and 13 NFRs are mapped. The payment approval gate, five-business-day reminder workflow, and agent orchestration are strong matches, and the questions on readability and low confidence are useful. Several links overstate coverage: the generic policy connector does not check whether the Duck Creek policy was in force on the loss date, ServiceNow case creation is not specified, and browsers do not establish the p95 latency targets. Privacy and perimeter controls leave the GDPR workflows, distributed tracing, and 13-month telemetry retention unspecified. Sizing for 5,000 concurrent users and 25 TB is deferred without explanation, and the hosting question reopens the binding GCP europe-west2 choice.",
       "details": {
         "success": true,
-        "context_items": 27
+        "context_items": 2
       },
       "error": ""
     },
@@ -309,10 +316,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "The output preserves the numeric targets and maps security, UK model routing, retention, and cost to relevant components. However, generic hosting and lifecycle entries do not show how GCP europe-west2 will deliver 99.95% availability, UK-only failover with a 15-minute RPO and 30-minute RTO, or five-minute autoscaling. The browser and orchestrator do not substantiate the p95 latency targets, GDPR workflows are underspecified, and sizing for 5,000 concurrent users, 1,000 requests per second, and 25 TB at launch is explicitly deferred.",
+      "reason": "The BOM maps every NFR to at least one component and preserves the input’s numeric targets. SSO/MFA, team-level access, model cost metering, and seven-year retention with automatic deletion have clear supporting controls. However, the generic deployment layer does not show how GCP europe-west2 and UK-based DR would achieve 99.95% availability, a 15-minute RPO, or a 30-minute RTO. The p95 latency targets lack a credible design rationale, and GDPR controls omit lawful-basis records, 30-day rights workflows, and the pre-release DPIA. Sizing for 5,000 concurrent users, 1,000 requests per second, and 25 TB at launch is explicitly deferred.",
       "details": {
         "success": true,
-        "context_items": 27
+        "context_items": 2
       },
       "error": ""
     },
@@ -324,10 +331,10 @@
       "threshold": 0.7,
       "passed": false,
       "gate": false,
-      "reason": "For a T5 insurer with 25,000 employees and 25,000 end users, the component set appropriately includes autoscaling, DR, backups and workflow observability. However, high availability and UK-only failover are left to a generic deployment layer, with no concrete GCP design for 99.95% availability or the 15-minute RPO and 30-minute RTO. Deferring sizing for 5,000 concurrent users, 1,000 requests per second and 25 TB at launch also leaves the BOM under-specified for this tier.",
+      "reason": "The BOM is appropriately broad for a T5 insurer with 25,000 employees and 25,000 end users: it includes high availability, autoscaling, backup and recovery, and monitoring. However, it defers sizing for 5,000 concurrent users, 1,000 requests per second, and 25 TB at launch. It also leaves the GCP design for 99.95% availability and UK-only DR with a 15-minute RPO and 30-minute RTO unspecified, and does not show how distributed traces and 13-month telemetry retention would be delivered.",
       "details": {
         "success": false,
-        "context_items": 27
+        "context_items": 2
       },
       "error": ""
     },
@@ -339,10 +346,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "Most justifications tie components to concrete needs, including Duck Creek policy lookup, ServiceNow case updates, five-business-day evidence reminders, and recorded adjuster approval before payment. Some merely restate the purpose or omit key constraints, such as GCP europe-west2 and the 15-minute RPO and 30-minute RTO. The KB also does not establish that Model Garden enforces UK-only processing or that Responsible AI & Quality delivers the required per-claim traces and alerts.",
+      "reason": "Most selections align with file 04 and tie directly to claims requirements, including recorded adjuster approval before payment, clause citations for cover decisions, five-business-day reminders, and seven-year retention. Task Decomposition largely restates its purpose, and the Generative AI Model justification makes an unnecessary blanket claim despite citing free-text submissions. Integration justifications omit Duck Creek and ServiceNow by name, Deployment does not cite the binding GCP europe-west2 constraint, and Perimeter & Threat Posture overstates its role in workflow error-rate alerting.",
       "details": {
         "success": true,
-        "context_items": 27
+        "context_items": 2
       },
       "error": ""
     },
@@ -354,36 +361,21 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "The retrieval context confirms the selected logical components, and the set covers SSO/MFA, team-based access, secrets, encryption, model access, retention, backup and human payment approval. Most rejections are justified, but the API gateway rejection only addresses Duck Creek and ServiceNow, leaving the intake feed, email API and approved payment event without clear integration coverage. Generic AI monitoring does not establish 13-month workflow telemetry or the required five-minute alert, and the design does not substantiate UK-only model processing and DR with a 15-minute RPO and 30-minute RTO. Planning and routing also overlap with other selections without a clear division of responsibilities.",
+      "reason": "File 04 supports the selected components, including Agentic Orchestration and BPM. The set covers human payment approval, SSO/MFA and team access, secrets and encryption, model access, retention, and backup/recovery. Most exclusions are justified, but timed reminders justify BPM, not RPA. The design does not explicitly cover the intake and payment approval event integrations, and threat monitoring alone does not establish distributed traces, 13-month telemetry retention, or five-minute alerting. UK-only model processing and DR feasibility remain unverified, while the hosting question repeats the binding GCP europe-west2 constraint.",
       "details": {
         "success": true,
-        "context_items": 27
-      },
-      "error": ""
-    },
-    {
-      "id": "V1",
-      "name": "Outcome gate",
-      "type": "deepeval",
-      "score": 0.0,
-      "threshold": 0.7,
-      "passed": false,
-      "gate": false,
-      "reason": "Outcome gate scored 0.0 because Level 1 returned False: the status was NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, and sizing for R21 and R23 was deferred. Level 2 also returned False: although several questions identified genuine gaps, the payment question was partly redundant because D-5 already specified an approval-event integration, even though it did not name the payment system. The path ended at VerdictNode=False.",
-      "details": {
-        "success": false
+        "context_items": 2
       },
       "error": ""
     }
   ],
-  "composite": 0.7712,
-  "grade": "B",
+  "composite": 0.8569,
+  "grade": "A",
   "hard_fail": [],
   "group_scores": {
     "D": 0.9321,
     "F": 1.0,
-    "J": 0.7,
-    "V": 0.0
+    "J": 0.7
   },
   "missing_groups": [],
   "components": [
@@ -394,7 +386,7 @@
       "satisfies": [
         "R1",
         "R12",
-        "R20"
+        "R16"
       ]
     },
     {
@@ -413,17 +405,7 @@
         "R4",
         "R5",
         "R9",
-        "R16",
         "R18"
-      ]
-    },
-    {
-      "id": "reflection",
-      "name": "Reflection",
-      "layer": "Agentic Orchestration",
-      "satisfies": [
-        "R4",
-        "R16"
       ]
     },
     {
@@ -443,7 +425,10 @@
       "satisfies": [
         "R2",
         "R4",
-        "R9"
+        "R5",
+        "R8",
+        "R9",
+        "R18"
       ]
     },
     {
@@ -451,6 +436,7 @@
       "name": "Foundation Model Gateway",
       "layer": "AI Model",
       "satisfies": [
+        "R15",
         "R27",
         "R29"
       ]
@@ -461,29 +447,7 @@
       "layer": "AI Model",
       "satisfies": [
         "R26",
-        "R27"
-      ]
-    },
-    {
-      "id": "document-processing",
-      "name": "Document Processing",
-      "layer": "Business Process - Workflows & Applications",
-      "satisfies": [
-        "R2",
-        "R8"
-      ]
-    },
-    {
-      "id": "bpm-rpa",
-      "name": "BPM / RPA",
-      "layer": "Business Process - Workflows & Applications",
-      "satisfies": [
-        "R1",
-        "R5",
-        "R6",
-        "R7",
-        "R16",
-        "R17"
+        "R29"
       ]
     },
     {
@@ -493,6 +457,67 @@
       "satisfies": [
         "R3",
         "R13"
+      ]
+    },
+    {
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "layer": "Tool & Integration",
+      "satisfies": [
+        "R3",
+        "R13",
+        "R31"
+      ]
+    },
+    {
+      "id": "vector-db-rag-pipeline",
+      "name": "Vector DB / RAG Pipeline",
+      "layer": "Knowledge & Memory",
+      "satisfies": [
+        "R4",
+        "R9"
+      ]
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "layer": "Business Process - Workflows & Applications",
+      "satisfies": [
+        "R1",
+        "R6",
+        "R7",
+        "R17"
+      ]
+    },
+    {
+      "id": "external-users",
+      "name": "External Users",
+      "layer": "Users",
+      "satisfies": [
+        "R6",
+        "R7",
+        "R17"
+      ]
+    },
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "layer": "Users",
+      "satisfies": [
+        "R10",
+        "R11",
+        "R14",
+        "R16"
+      ]
+    },
+    {
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "layer": "Channels",
+      "satisfies": [
+        "R6",
+        "R14",
+        "R20"
       ]
     },
     {
@@ -510,9 +535,7 @@
       "layer": "Enterprise Data & Systems",
       "satisfies": [
         "R1",
-        "R8",
         "R10",
-        "R11",
         "R14"
       ]
     },
@@ -523,48 +546,8 @@
       "satisfies": [
         "R8",
         "R15",
+        "R23",
         "R30"
-      ]
-    },
-    {
-      "id": "vector-db-rag-pipeline",
-      "name": "Vector DB / RAG Pipeline",
-      "layer": "Knowledge & Memory",
-      "satisfies": [
-        "R4"
-      ]
-    },
-    {
-      "id": "web-browsers",
-      "name": "Web Browsers",
-      "layer": "Channels",
-      "satisfies": [
-        "R6",
-        "R11",
-        "R14",
-        "R20"
-      ]
-    },
-    {
-      "id": "external-users",
-      "name": "External Users",
-      "layer": "User",
-      "satisfies": [
-        "R6",
-        "R7",
-        "R17"
-      ]
-    },
-    {
-      "id": "enterprise-users",
-      "name": "Enterprise Users",
-      "layer": "User",
-      "satisfies": [
-        "R10",
-        "R11",
-        "R14",
-        "R15",
-        "R16"
       ]
     },
     {
@@ -572,22 +555,12 @@
       "name": "Deployment Layer",
       "layer": "Deployment Layer",
       "satisfies": [
-        "R1",
         "R19",
         "R20",
+        "R21",
         "R22",
         "R24",
         "R27"
-      ]
-    },
-    {
-      "id": "security-governance",
-      "name": "Security & Governance",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R25",
-        "R26",
-        "R28"
       ]
     },
     {
@@ -596,6 +569,26 @@
       "layer": "Security & Governance",
       "satisfies": [
         "R25"
+      ]
+    },
+    {
+      "id": "data-secrets-privacy",
+      "name": "Data, Secrets & Privacy",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R25",
+        "R26",
+        "R27"
+      ]
+    },
+    {
+      "id": "perimeter-threat-posture",
+      "name": "Perimeter & Threat Posture",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R25",
+        "R27",
+        "R28"
       ]
     },
     {
@@ -608,30 +601,13 @@
       ]
     },
     {
-      "id": "data-secrets-privacy",
-      "name": "Data, Secrets & Privacy",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R25",
-        "R26"
-      ]
-    },
-    {
-      "id": "perimeter-threat-posture",
-      "name": "Perimeter & Threat Posture",
-      "layer": "Security & Governance",
-      "satisfies": [
-        "R25",
-        "R27"
-      ]
-    },
-    {
       "id": "responsible-ai-quality",
       "name": "Responsible AI & Quality",
       "layer": "Security & Governance",
       "satisfies": [
+        "R4",
         "R15",
-        "R28",
+        "R26",
         "R31"
       ]
     },
@@ -641,21 +617,20 @@
       "layer": "Security & Governance",
       "satisfies": [
         "R24",
-        "R26",
         "R29",
         "R30"
       ]
     }
   ],
   "needs_info": [
-    "R16 is ambiguous (Low confidence threshold and how confidence is measured are not defined.): Escalate a claim to a senior adjuster when the proposed settlement exceeds 50,000 pounds or when the cover decision has low confidence.. What exactly is required?",
-    "R18 is ambiguous (Fraud indicator rules and what counts as close to the policy start are not defined.): Flag claims that show fraud indicators, such as repeated claims on the same policy or a loss date close to the policy start, for adjuster review.. What exactly is required?",
+    "R8 is ambiguous (Readable is not defined per document type.): Attach received evidence to the correct claim and confirm that each requested item is present and readable.. What exactly is required?",
+    "R16 is ambiguous (Low confidence is not defined by a threshold.): Escalate a claim to a senior adjuster when the proposed settlement exceeds 50,000 pounds or when the cover decision has low confidence.. What exactly is required?",
+    "R18 is ambiguous (Full list of fraud indicators and what counts as close to policy start are not defined.): Flag claims that show fraud indicators, such as repeated claims on the same policy or a loss date close to the policy start, for adjuster review.. What exactly is required?",
     "R20 is ambiguous (Standard claim is not defined.): Adjuster-facing screens respond in under 2 seconds at p95, and an agent produces a cover decision for a standard claim in under 90 seconds at p95.. What exactly is required?",
-    "How are claims registered and submitted (portal, email, broker feed) and in what formats?",
-    "What evidence is required per claim type and who maintains these rules?",
-    "What are the fraud indicator rules and thresholds, such as repeat claim count and close to policy start period?",
-    "How is cover decision confidence measured and what threshold counts as low?",
-    "What defines a standard claim for the cover decision response time target?",
-    "Which system receives released payment instructions and how is it integrated?"
+    "What confidence score or rule defines a low confidence cover decision for escalation?",
+    "What is the full list of fraud indicators and what counts as a loss date close to the policy start?",
+    "What evidence types are required for each claim type and what makes an item readable?",
+    "What defines a standard claim for the 90 second cover decision target?",
+    "Is the platform hosted in a UK cloud region, on-premise or hybrid?"
   ]
 }

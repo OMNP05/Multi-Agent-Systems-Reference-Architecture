@@ -1,0 +1,1 @@
+{"model": "gpt-6.2-sol", "text": "{\n  \"reason\": \"The score is 0.96 because the output treats automatic deprecation notifications to subscribed API consumers as mandatory when they are optional, and fails to state that reserved stock must be released after a failed payment.\"\n}"}

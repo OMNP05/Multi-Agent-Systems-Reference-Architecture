@@ -1,7 +1,7 @@
 {
   "case_id": "case_16",
   "input_file": "case_16_T4_manufacturing.jsonld",
-  "output_file": "output_sample/output_16.json",
+  "output_file": "output_sample/case_16_T4_manufacturing/output_16.json",
   "tier": "T4",
   "industry": "manufacturing",
   "title": "Maintenance knowledge assistant for a heavy equipment maker",
@@ -10,10 +10,13 @@
   "judge": {
     "provider": "openai",
     "model": "gpt-6.2-sol",
-    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+    "endpoint": "https://api.servicesessentials.ibm.com/v1",
+    "temperature_requested": 0,
+    "temperature_effective": "provider default (gateway rejects temperature while reasoning is active)",
+    "reasoning_effort": "high"
   },
   "agent_model": "claude-sonnet-5-5",
-  "evaluated_at": "2026-12-01T06:44:21+00:00",
+  "evaluated_at": "2026-12-03T09:59:50+00:00",
   "partial": false,
   "metrics": [
     {
@@ -40,9 +43,9 @@
       "threshold": 1.0,
       "passed": true,
       "gate": true,
-      "reason": "19/19 evidence items verified against KB lines",
+      "reason": "22/22 evidence items verified against KB lines",
       "details": {
-        "checked": 19,
+        "checked": 22,
         "bad": []
       },
       "error": ""
@@ -55,7 +58,7 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "19/19 components found in catalog and KB",
+      "reason": "22/22 components found in catalog and KB",
       "details": {
         "bad": []
       },
@@ -69,7 +72,7 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "19/19 components linked to valid requirements; 22/22 covered requirements have a component",
+      "reason": "22/22 components linked to valid requirements; 25/25 covered requirements have a component",
       "details": {
         "component_problems": [],
         "covered_but_unserved_requirements": []
@@ -80,47 +83,21 @@
       "id": "D5",
       "name": "Coverage",
       "type": "deterministic",
-      "score": 0.8462,
+      "score": 0.9615,
       "threshold": 0.9,
-      "passed": false,
+      "passed": true,
       "gate": false,
-      "reason": "22/26 requirements covered; unaddressed list has 3",
+      "reason": "25/26 requirements covered; unaddressed list has 0",
       "details": {
         "dispositions": {
-          "covered": 22,
-          "unaddressed": 3,
+          "covered": 25,
           "deferred_sizing": 1
         },
-        "unaddressed_requirements": [
-          {
-            "id": "R14",
-            "reason": "No allowed component covers collecting and analysing user ratings and comments; this needs application-level feedback capture."
-          },
-          {
-            "id": "R24",
-            "reason": "No allowed logical component covers end-to-end tracing, centralized logs, dashboards and alerting."
-          },
-          {
-            "id": "R25",
-            "reason": "No allowed component covers infrastructure-as-code, environment promotion or runtime-editable prompt and retrieval configuration."
-          }
-        ],
+        "unaddressed_requirements": [],
         "not_covered": [
-          {
-            "id": "R14",
-            "disposition": "unaddressed"
-          },
           {
             "id": "R21",
             "disposition": "deferred_sizing"
-          },
-          {
-            "id": "R24",
-            "disposition": "unaddressed"
-          },
-          {
-            "id": "R25",
-            "disposition": "unaddressed"
           }
         ]
       },
@@ -178,7 +155,7 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "5/5 dependency items closed",
+      "reason": "6/6 dependency items closed",
       "details": {
         "blocking": [],
         "recommended_but_missing": []
@@ -193,11 +170,11 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 22",
+      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 30",
       "details": {
         "duplicate_names": [],
         "similar_pairs": [],
-        "same_layer_pairs": 22
+        "same_layer_pairs": 30
       },
       "error": ""
     },
@@ -280,15 +257,19 @@
       "threshold": null,
       "passed": null,
       "gate": false,
-      "reason": "75.2s, 1 attempt(s), 19 components",
+      "reason": "139.3s, 1 attempt(s), 22 components",
       "details": {
-        "duration_seconds": 75.2,
+        "duration_seconds": 139.3,
         "attempts": 1,
-        "retries_in_output": 0,
-        "components": 19,
-        "rejected_components": 25,
+        "retries_in_output": 1,
+        "components": 22,
+        "rejected_components": 22,
         "agent_model": "claude-sonnet-5-5",
-        "trace_id": "lb-20261130-120726-b29eb6"
+        "trace_id": "lb-20261203-090549-eca221",
+        "http_status": 200,
+        "kb_version": "sha256:6713429c8b54",
+        "prompt_version": "103c65d8bd14",
+        "likely_gateway_cached": false
       },
       "error": ""
     },
@@ -296,14 +277,14 @@
       "id": "F1",
       "name": "Faithfulness",
       "type": "deepeval",
-      "score": 1.0,
+      "score": 0.9677,
       "threshold": 0.8,
       "passed": true,
       "gate": false,
-      "reason": "The score is 1.00 because the output aligns with the retrieval context with no contradictions.",
+      "reason": "The score is 0.97 because the output correctly identifies browser access from plant terminals as required but incorrectly treats answer ratings and comments as mandatory when the context makes them optional.",
       "details": {
         "success": true,
-        "context_items": 20
+        "context_items": 18
       },
       "error": ""
     },
@@ -315,10 +296,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "All 15 FRs and 11 NFRs are mapped. RAG and citation metadata, ticket creation and number return, session memory, and SSO have fitting links. Some links overclaim: scheduled ingestion does not establish the 24-hour or daily deadlines, streaming does not establish either p95 latency target, and budget tracking does not ensure the $25k/$8k caps. The 5 TB sizing deferral has no follow-up, observability and configuration promotion lack plans, and chat ratings are described but not linked to R14. Some clarification questions also repeat facts already given about browsers, ServiceNow REST, and SAP OData.",
+      "reason": "All 15 FRs and 11 NFRs are mapped, with strong links for manual citations, grounded refusals, ticket creation and number return, and session context. Some links are weak: Enterprise Users does not provide authentication, generic backup and streaming do not establish the one-hour recovery or 2/6-second p95 latency targets, and monitoring does not fully address end-to-end tracing or five-minute alerts. The 5 TB launch capacity and 1 TB annual growth are deferred without a sizing question or rationale. The NEEDS_INFO questions also repeat facts already supplied about ServiceNow, SAP S/4HANA, and standard-browser plant terminals.",
       "details": {
         "success": true,
-        "context_items": 20
+        "context_items": 18
       },
       "error": ""
     },
@@ -330,10 +311,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "The BOM preserves the numeric targets and maps multi-zone autoscaling to 99.9% availability and 1,000 concurrent users at 200 requests/s. It also assigns controls for encryption, least privilege, auditing, and 3-/10-year retention. However, generic backup/DR and streaming do not establish the 1-hour RPO/RTO or both p95 latency targets. The BOM does not verify asia-south1 residency across all services or size the deployment against the USD 25,000 Prod and USD 8,000 combined non-Prod caps. Capacity sizing for 5 TB plus 1 TB/year is deferred, and observability with 5-minute alerts and version-controlled deployment and configuration promotion are unaddressed.",
+      "reason": "The BOM preserves the input’s numeric targets and maps multi-zone deployment and autoscaling to 99.9% Prod availability and 1,000 concurrent users at 200 requests/s. It also identifies encryption, least-privilege access, auditing, and lifecycle controls for the 3- and 10-year retention periods, and explicitly defers sizing for the 5 TB launch footprint and 1 TB/year growth. However, streaming alone does not substantiate the 2-second first-text and 6-second complete-answer p95 targets. Generic backup and FinOps entries do not show how the 1-hour RPO/RTO or the USD 25,000 Prod and USD 8,000 combined non-Prod monthly caps would be met, and the BOM does not verify that model processing, telemetry, and backups stay in asia-south1.",
       "details": {
         "success": true,
-        "context_items": 20
+        "context_items": 18
       },
       "error": ""
     },
@@ -341,14 +322,14 @@
       "id": "J3",
       "name": "Scale Appropriateness",
       "type": "deepeval",
-      "score": 0.6,
+      "score": 0.7,
       "threshold": 0.7,
-      "passed": false,
+      "passed": true,
       "gate": false,
-      "reason": "For a T4 organisation with 5,000 employees and 5,000 end users, multi-zone deployment in asia-south1 and autoscaling are appropriate for 99.9% availability and 200 requests per second, without adding multi-region complexity. However, the BOM omits required tracing, dashboards and alerting, lists backup and DR without showing how they meet the one-hour recovery targets, and defers sizing for the 5 TB knowledge base.",
+      "reason": "The component set is broadly appropriate for a T4 organisation with 5,000 employees and 5,000 end users: multi-zone hosting, autoscaling for 200 requests per second, and centralized monitoring are justified without adding a second region. However, generic deployment and backup components do not show how GCP in asia-south1 will meet the one-hour RPO and RTO. The response also defers sizing the 5 TB knowledge base and leaves reduced capacity for Dev, SIT, and UAT unspecified.",
       "details": {
-        "success": false,
-        "context_items": 20
+        "success": true,
+        "context_items": 18
       },
       "error": ""
     },
@@ -360,10 +341,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "Most justifications tie components to concrete needs and are consistent with the GCP knowledge-base mappings: context engineering preserves manual title, section and page citations; session memory supports follow-ups and ticket summaries; and retrieval grounds answers in manuals, repair tickets and parts catalogues. Some rationales mostly restate their purpose or stay generic, notably the claim that agents always need orchestration. The integration rationale omits the specified ServiceNow REST and SAP S/4HANA OData APIs, and the deployment rationale does not explain how it meets the one-hour recovery targets within asia-south1.",
+      "reason": "Most justifications align with file 04 and tie components to concrete needs: Context Engineering preserves manual title, section, and page metadata, while Guardrail & Routing supports refusal when no retrieved source backs an answer. A few mostly restate their purpose or omit specifics such as ServiceNow REST and SAP S/4HANA OData. File 04 supports authorization for Access & Model Registry but does not establish prompt promotion, and private endpoints alone do not ensure asia-south1 residency or five-minute availability alerts.",
       "details": {
         "success": true,
-        "context_items": 20
+        "context_items": 18
       },
       "error": ""
     },
@@ -371,49 +352,66 @@
       "id": "J5",
       "name": "Component Selection Quality",
       "type": "deepeval",
-      "score": 0.6,
+      "score": 0.7,
       "threshold": 0.7,
-      "passed": false,
+      "passed": true,
       "gate": false,
-      "reason": "All selected logical components appear in the GCP knowledge base. The set covers model access, retrieval with page citations, SSO, least privilege, secrets, encryption, retention, and backup/DR. However, it omits mandatory tracing, dashboards, and five-minute alerting, as well as version-controlled deployment and configuration promotion across Dev, SIT, UAT, and Prod. It does not show that the selected services and recovery design can meet strict asia-south1 residency and one-hour RPO/RTO. The generic Security & Governance entry duplicates specific controls, and rejecting separate document processing is underexplained because scheduled PDF ingestion must preserve section and page metadata. The clarification questions also repeat facts already supplied about browser access, ServiceNow REST, and SAP OData.",
+      "reason": "File 04 supports the selected components, which cover grounded answers, SSO, least privilege, keys and secrets, retention, and backup/recovery for the one-hour objectives. Most exclusions are justified, but rejecting document processing leaves scheduled PDF ingestion and title, section, and page extraction unexplained. Generic governance does not clearly cover end-to-end tracing and five-minute alerts, and the model choice does not establish processing in asia-south1. MCP and a tool registry are not clearly needed alongside the specified APIs. The NEEDS_INFO questions also repeat facts already supplied: ServiceNow REST, SAP S/4HANA OData, and corporate-network browser access.",
       "details": {
-        "success": false,
-        "context_items": 20
-      },
-      "error": ""
-    },
-    {
-      "id": "V1",
-      "name": "Outcome gate",
-      "type": "deepeval",
-      "score": 0.0,
-      "threshold": 0.7,
-      "passed": false,
-      "gate": false,
-      "reason": "Outcome gate [DAG] scored 0.0 because both binary checks returned False. The status was NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, with R14, R24, and R25 unaddressed. Several clarification questions also asked for details the input already supplied, including browser access, ServiceNow REST, and SAP S/4HANA OData. The traversal therefore reached the deterministic False VerdictNode.",
-      "details": {
-        "success": false
+        "success": true,
+        "context_items": 18
       },
       "error": ""
     }
   ],
-  "composite": 0.7616,
-  "grade": "B",
+  "composite": 0.8584,
+  "grade": "A",
   "hard_fail": [],
   "group_scores": {
-    "D": 0.9247,
-    "F": 1.0,
-    "J": 0.68,
-    "V": 0.0
+    "D": 0.9343,
+    "F": 0.9677,
+    "J": 0.72
   },
   "missing_groups": [],
   "components": [
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "layer": "Users",
+      "satisfies": [
+        "R1",
+        "R11",
+        "R14"
+      ]
+    },
+    {
+      "id": "web-browsers",
+      "name": "Web Browsers",
+      "layer": "Channels",
+      "satisfies": [
+        "R8",
+        "R14"
+      ]
+    },
+    {
+      "id": "co-pilot-chat",
+      "name": "Co-pilot Chat",
+      "layer": "Channels",
+      "satisfies": [
+        "R1",
+        "R7",
+        "R8",
+        "R18"
+      ]
+    },
     {
       "id": "agent-orchestration",
       "name": "Agent Orchestration",
       "layer": "Agentic Orchestration",
       "satisfies": [
         "R1",
+        "R2",
+        "R3",
         "R5",
         "R6",
         "R7",
@@ -427,20 +425,38 @@
       "layer": "AI Model",
       "satisfies": [
         "R1",
+        "R4",
         "R6",
         "R18"
       ]
     },
     {
-      "id": "deployment-layer",
-      "name": "Deployment Layer",
-      "layer": "Deployment Layer",
+      "id": "guardrail-routing",
+      "name": "Guardrail & Routing",
+      "layer": "AI Model",
       "satisfies": [
-        "R16",
-        "R17",
-        "R18",
-        "R19",
-        "R23"
+        "R4",
+        "R9"
+      ]
+    },
+    {
+      "id": "context-engineering",
+      "name": "Context Engineering",
+      "layer": "Knowledge & Memory",
+      "satisfies": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R10"
+      ]
+    },
+    {
+      "id": "short-term-session-memory",
+      "name": "Short-Term Session Memory",
+      "layer": "Knowledge & Memory",
+      "satisfies": [
+        "R10"
       ]
     },
     {
@@ -451,27 +467,43 @@
         "R1",
         "R2",
         "R3",
+        "R4",
         "R9",
         "R12",
-        "R13"
+        "R13",
+        "R21"
       ]
     },
     {
-      "id": "context-engineering",
-      "name": "Context Engineering",
-      "layer": "Knowledge & Memory",
+      "id": "model-tool-connectors-mcp",
+      "name": "Model-Tool Connectors (MCP)",
+      "layer": "Tool & Integration",
       "satisfies": [
-        "R4",
-        "R9"
+        "R5",
+        "R6",
+        "R7",
+        "R15"
       ]
     },
     {
-      "id": "short-term-session-memory",
-      "name": "Short-Term Session Memory",
-      "layer": "Knowledge & Memory",
+      "id": "api-gateway-tool-registry",
+      "name": "API Gateway / Tool Registry",
+      "layer": "Tool & Integration",
       "satisfies": [
-        "R10",
-        "R6"
+        "R5",
+        "R13",
+        "R15",
+        "R20"
+      ]
+    },
+    {
+      "id": "erp-crm-itsm",
+      "name": "ERP / CRM / ITSM",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R5",
+        "R13",
+        "R15"
       ]
     },
     {
@@ -490,55 +522,29 @@
       "name": "RDBMS / No-SQL",
       "layer": "Enterprise Data & Systems",
       "satisfies": [
+        "R14",
         "R20",
         "R22"
       ]
     },
     {
-      "id": "model-tool-connectors-mcp",
-      "name": "Model-Tool Connectors (MCP)",
-      "layer": "Tool & Integration",
+      "id": "deployment-layer",
+      "name": "Deployment Layer",
+      "layer": "Deployment Layer",
       "satisfies": [
-        "R5",
-        "R6",
-        "R7",
-        "R15"
+        "R16",
+        "R19",
+        "R23",
+        "R25"
       ]
     },
     {
-      "id": "erp-crm-itsm",
-      "name": "ERP / CRM / ITSM",
-      "layer": "Enterprise Data & Systems",
+      "id": "security-governance",
+      "name": "Security & Governance",
+      "layer": "Security & Governance",
       "satisfies": [
-        "R5",
-        "R7",
-        "R13",
-        "R15"
-      ]
-    },
-    {
-      "id": "web-browsers",
-      "name": "Web Browsers",
-      "layer": "Channels",
-      "satisfies": [
-        "R8"
-      ]
-    },
-    {
-      "id": "co-pilot-chat",
-      "name": "Co-pilot Chat",
-      "layer": "Channels",
-      "satisfies": [
-        "R8",
-        "R7"
-      ]
-    },
-    {
-      "id": "enterprise-users",
-      "name": "Enterprise Users",
-      "layer": "User",
-      "satisfies": [
-        "R11"
+        "R20",
+        "R24"
       ]
     },
     {
@@ -555,7 +561,8 @@
       "name": "Access & Model Registry",
       "layer": "Security & Governance",
       "satisfies": [
-        "R20"
+        "R20",
+        "R25"
       ]
     },
     {
@@ -572,17 +579,17 @@
       "name": "Perimeter & Threat Posture",
       "layer": "Security & Governance",
       "satisfies": [
-        "R20",
-        "R23"
+        "R23",
+        "R24"
       ]
     },
     {
-      "id": "security-governance",
-      "name": "Security & Governance",
+      "id": "responsible-ai-quality",
+      "name": "Responsible AI & Quality",
       "layer": "Security & Governance",
       "satisfies": [
-        "R20",
-        "R23"
+        "R14",
+        "R24"
       ]
     },
     {
@@ -597,13 +604,11 @@
     }
   ],
   "needs_info": [
-    "R8 is ambiguous (The type of plant terminal (browser, kiosk, thin client) is not stated.): Provide a chat interface accessible from plant terminals in India.. What exactly is required?",
-    "R9 is ambiguous (The threshold for a source supporting an answer is not defined.): Decline to answer and offer ticket creation when no retrieved source supports an answer.. What exactly is required?",
-    "R20 is ambiguous (The roles and their permissions are not defined.): Encrypt all data in transit and at rest, enforce role-based access with least privilege, and keep audit logs of every access to the knowledge base and every ticket created.. What exactly is required?",
-    "What kind of plant terminals are used and can they run a standard web browser?",
-    "Which ticketing and ERP systems are used, and what APIs or connectors do they expose for ticket creation, closed-ticket export and stock lookup?",
-    "Which company identity provider and sign-in method must technicians use?",
-    "Which user roles exist (technician, support team, administrator) and what may each do?",
-    "What rule decides that no retrieved source supports an answer?"
+    "R8 is ambiguous (The terminal type and client software are not stated.): Provide a chat interface accessible from plant terminals in India.. What exactly is required?",
+    "Which ticketing system is used and what interface does it offer for creating tickets and exporting closed tickets?",
+    "Which enterprise resource planning system holds stock levels and what interface does it expose for part lookups?",
+    "Which company sign-in service must technicians use and does it support federation?",
+    "Do the source manuals carry machine-readable section and page information needed for citations?",
+    "What client software is available on the plant terminals?"
   ]
 }

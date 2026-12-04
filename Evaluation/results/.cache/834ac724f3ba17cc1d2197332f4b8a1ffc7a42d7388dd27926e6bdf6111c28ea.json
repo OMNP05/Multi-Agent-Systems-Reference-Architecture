@@ -1,0 +1,1 @@
+{"model": "gpt-6.2-sol", "text": "{\n  \"reason\": \"The score is 0.95 because the output is mostly faithful but gives the Moon as the deployment location instead of Azure’s australiaeast region, misstates Agentic Orchestration’s role in planning and coordinating agent behavior, and treats a monthly availability target of at least 99.5% as a guarantee of perpetual uptime.\"\n}"}

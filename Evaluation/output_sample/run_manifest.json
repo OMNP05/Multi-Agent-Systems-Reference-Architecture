@@ -1,0 +1,610 @@
+[
+  {
+    "case_id": "case_01",
+    "input_file": "case_01_T1_hr.jsonld",
+    "output_file": "output_sample/case_01_T1_hr/output_01.json",
+    "http_status": 200,
+    "agent_status": "NEEDS_INFO",
+    "trace_id": "lb-20261203-090134-2af2b9",
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "duration_seconds": 71.3,
+    "started_at": "2026-12-03T09:01:32+00:00",
+    "error": "",
+    "schema": {
+      "top_level_keys_match": true,
+      "missing_nested_keys": []
+    },
+    "kb_version": "sha256:6713429c8b54",
+    "prompt_version": "103c65d8bd14"
+  },
+  {
+    "case_id": "case_02",
+    "input_file": "case_02_T1_legal.jsonld",
+    "output_file": "output_sample/case_02_T1_legal/output_02.json",
+    "http_status": 200,
+    "agent_status": "NEEDS_INFO",
+    "trace_id": "lb-20261203-090134-95479b",
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "duration_seconds": 71.4,
+    "started_at": "2026-12-03T09:01:32+00:00",
+    "error": "",
+    "schema": {
+      "top_level_keys_match": true,
+      "missing_nested_keys": []
+    },
+    "kb_version": "sha256:6713429c8b54",
+    "prompt_version": "103c65d8bd14"
+  },
+  {
+    "case_id": "case_03",
+    "input_file": "case_03_T1_saas.jsonld",
+    "output_file": "output_sample/case_03_T1_saas/output_03.json",
+    "http_status": 200,
+    "agent_status": "NEEDS_INFO",
+    "trace_id": "lb-20261203-090134-57c889",
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "duration_seconds": 59.5,
+    "started_at": "2026-12-03T09:01:32+00:00",
+    "error": "",
+    "schema": {
+      "top_level_keys_match": true,
+      "missing_nested_keys": []
+    },
+    "kb_version": "sha256:6713429c8b54",
+    "prompt_version": "103c65d8bd14"
+  },
+  {
+    "case_id": "case_04",
+    "input_file": "case_04_T1_retail.jsonld",
+    "output_file": "output_sample/case_04_T1_retail/output_04.json",
+    "http_status": 200,
+    "agent_status": "NEEDS_INFO",
+    "trace_id": "lb-20261203-090134-937bd7",
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "duration_seconds": 60.4,
+    "started_at": "2026-12-03T09:01:32+00:00",
+    "error": "",
+    "schema": {
+      "top_level_keys_match": true,
+      "missing_nested_keys": []
+    },
+    "kb_version": "sha256:6713429c8b54",
+    "prompt_version": "103c65d8bd14"
+  },
+  {
+    "case_id": "case_05",
+    "input_file": "case_05_T1_education.jsonld",
+    "output_file": "output_sample/case_05_T1_education/output_05.json",
+    "http_status": 200,
+    "agent_status": "NEEDS_INFO",
+    "trace_id": "lb-20261203-090233-cfc099",
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "duration_seconds": 70.2,
+    "started_at": "2026-12-03T09:02:31+00:00",
+    "error": "",
+    "schema": {
+      "top_level_keys_match": true,
+      "missing_nested_keys": []
+    },
+    "kb_version": "sha256:6713429c8b54",
+    "prompt_version": "103c65d8bd14"
+  },
+  {
+    "case_id": "case_06",
+    "input_file": "case_06_T2_manufacturing.jsonld",
+    "output_file": "output_sample/case_06_T2_manufacturing/output_06.json",
+    "http_status": 200,
+    "agent_status": "NEEDS_INFO",
+    "trace_id": "lb-20261203-090234-de08ed",
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "duration_seconds": 75.3,
+    "started_at": "2026-12-03T09:02:32+00:00",
+    "error": "",
+    "schema": {
+      "top_level_keys_match": true,
+      "missing_nested_keys": []
+    },
+    "kb_version": "sha256:6713429c8b54",
+    "prompt_version": "103c65d8bd14"
+  },
+  {
+    "case_id": "case_07",
+    "input_file": "case_07_T2_healthcare.jsonld",
+    "output_file": "output_sample/case_07_T2_healthcare/output_07.json",
+    "http_status": 200,
+    "agent_status": "NEEDS_INFO",
+    "trace_id": "lb-20261203-090245-dc7888",
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "duration_seconds": 77.2,
+    "started_at": "2026-12-03T09:02:43+00:00",
+    "error": "",
+    "schema": {
+      "top_level_keys_match": true,
+      "missing_nested_keys": []
+    },
+    "kb_version": "sha256:6713429c8b54",
+    "prompt_version": "103c65d8bd14"
+  },
+  {
+    "case_id": "case_08",
+    "input_file": "case_08_T2_logistics.jsonld",
+    "output_file": "output_sample/case_08_T2_logistics/output_08.json",
+    "http_status": 200,
+    "agent_status": "NEEDS_INFO",
+    "trace_id": "lb-20261203-090245-338b2f",
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "duration_seconds": 77.9,
+    "started_at": "2026-12-03T09:02:43+00:00",
+    "error": "",
+    "schema": {
+      "top_level_keys_match": true,
+      "missing_nested_keys": []
+    },
+    "kb_version": "sha256:6713429c8b54",
+    "prompt_version": "103c65d8bd14"
+  },
+  {
+    "case_id": "case_09",
+    "input_file": "case_09_T2_media.jsonld",
+    "output_file": "output_sample/case_09_T2_media/output_09.json",
+    "http_status": 200,
+    "agent_status": "NEEDS_INFO",
+    "trace_id": "lb-20261203-090344-00d2c6",
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "duration_seconds": 124.9,
+    "started_at": "2026-12-03T09:03:42+00:00",
+    "error": "",
+    "schema": {
+      "top_level_keys_match": true,
+      "missing_nested_keys": []
+    },
+    "kb_version": "sha256:6713429c8b54",
+    "prompt_version": "103c65d8bd14"
+  },
+  {
+    "case_id": "case_10",
+    "input_file": "case_10_T3_banking.jsonld",
+    "output_file": "output_sample/case_10_T3_banking/output_10.json",
+    "http_status": 200,
+    "agent_status": "NEEDS_INFO",
+    "trace_id": "lb-20261203-090349-e5404b",
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "duration_seconds": 66.8,
+    "started_at": "2026-12-03T09:03:47+00:00",
+    "error": "",
+    "schema": {
+      "top_level_keys_match": true,
+      "missing_nested_keys": []
+    },
+    "kb_version": "sha256:6713429c8b54",
+    "prompt_version": "103c65d8bd14"
+  },
+  {
+    "case_id": "case_11",
+    "input_file": "case_11_T3_insurance.jsonld",
+    "output_file": "output_sample/case_11_T3_insurance/output_11.json",
+    "http_status": 200,
+    "agent_status": "NEEDS_INFO",
+    "trace_id": "lb-20261203-090402-35e1ea",
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "duration_seconds": 81.8,
+    "started_at": "2026-12-03T09:04:00+00:00",
+    "error": "",
+    "schema": {
+      "top_level_keys_match": true,
+      "missing_nested_keys": []
+    },
+    "kb_version": "sha256:6713429c8b54",
+    "prompt_version": "103c65d8bd14"
+  },
+  {
+    "case_id": "case_12",
+    "input_file": "case_12_T3_energy.jsonld",
+    "output_file": "output_sample/case_12_T3_energy/output_12.json",
+    "http_status": 200,
+    "agent_status": "NEEDS_INFO",
+    "trace_id": "lb-20261203-090403-e7490d",
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "duration_seconds": 80.1,
+    "started_at": "2026-12-03T09:04:01+00:00",
+    "error": "",
+    "schema": {
+      "top_level_keys_match": true,
+      "missing_nested_keys": []
+    },
+    "kb_version": "sha256:6713429c8b54",
+    "prompt_version": "103c65d8bd14"
+  },
+  {
+    "case_id": "case_13",
+    "input_file": "case_13_T3_education.jsonld",
+    "output_file": "output_sample/case_13_T3_education/output_13.json",
+    "http_status": 200,
+    "agent_status": "NEEDS_INFO",
+    "trace_id": "lb-20261203-090456-c1cc0d",
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "duration_seconds": 85.9,
+    "started_at": "2026-12-03T09:04:54+00:00",
+    "error": "",
+    "schema": {
+      "top_level_keys_match": true,
+      "missing_nested_keys": []
+    },
+    "kb_version": "sha256:6713429c8b54",
+    "prompt_version": "103c65d8bd14"
+  },
+  {
+    "case_id": "case_14",
+    "input_file": "case_14_T3_saas.jsonld",
+    "output_file": "output_sample/case_14_T3_saas/output_14.json",
+    "http_status": 200,
+    "agent_status": "NEEDS_INFO",
+    "trace_id": "lb-20261203-090523-636794",
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "duration_seconds": 64.3,
+    "started_at": "2026-12-03T09:05:21+00:00",
+    "error": "",
+    "schema": {
+      "top_level_keys_match": true,
+      "missing_nested_keys": []
+    },
+    "kb_version": "sha256:6713429c8b54",
+    "prompt_version": "103c65d8bd14"
+  },
+  {
+    "case_id": "case_15",
+    "input_file": "case_15_T4_retail.jsonld",
+    "output_file": "output_sample/case_15_T4_retail/output_15.json",
+    "http_status": 200,
+    "agent_status": "NEEDS_INFO",
+    "trace_id": "lb-20261203-090524-3e68ec",
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "duration_seconds": 73.7,
+    "started_at": "2026-12-03T09:05:22+00:00",
+    "error": "",
+    "schema": {
+      "top_level_keys_match": true,
+      "missing_nested_keys": []
+    },
+    "kb_version": "sha256:6713429c8b54",
+    "prompt_version": "103c65d8bd14"
+  },
+  {
+    "case_id": "case_16",
+    "input_file": "case_16_T4_manufacturing.jsonld",
+    "output_file": "output_sample/case_16_T4_manufacturing/output_16.json",
+    "http_status": 200,
+    "agent_status": "NEEDS_INFO",
+    "trace_id": "lb-20261203-090549-eca221",
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "duration_seconds": 139.3,
+    "started_at": "2026-12-03T09:05:47+00:00",
+    "error": "",
+    "schema": {
+      "top_level_keys_match": true,
+      "missing_nested_keys": []
+    },
+    "kb_version": "sha256:6713429c8b54",
+    "prompt_version": "103c65d8bd14"
+  },
+  {
+    "case_id": "case_17",
+    "input_file": "case_17_T4_public_sector.jsonld",
+    "output_file": "output_sample/case_17_T4_public_sector/output_17.json",
+    "http_status": 200,
+    "agent_status": "NEEDS_INFO",
+    "trace_id": "lb-20261203-090622-4ca594",
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "duration_seconds": 130.9,
+    "started_at": "2026-12-03T09:06:20+00:00",
+    "error": "",
+    "schema": {
+      "top_level_keys_match": true,
+      "missing_nested_keys": []
+    },
+    "kb_version": "sha256:6713429c8b54",
+    "prompt_version": "103c65d8bd14"
+  },
+  {
+    "case_id": "case_18",
+    "input_file": "case_18_T4_healthcare.jsonld",
+    "output_file": "output_sample/case_18_T4_healthcare/output_18.json",
+    "http_status": 200,
+    "agent_status": "NEEDS_INFO",
+    "trace_id": "lb-20261203-090628-4fb3dc",
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "duration_seconds": 80.0,
+    "started_at": "2026-12-03T09:06:26+00:00",
+    "error": "",
+    "schema": {
+      "top_level_keys_match": true,
+      "missing_nested_keys": []
+    },
+    "kb_version": "sha256:6713429c8b54",
+    "prompt_version": "103c65d8bd14"
+  },
+  {
+    "case_id": "case_19",
+    "input_file": "case_19_T5_banking.jsonld",
+    "output_file": "output_sample/case_19_T5_banking/output_19.json",
+    "http_status": 200,
+    "agent_status": "NEEDS_INFO",
+    "trace_id": "lb-20261203-090638-68bbdb",
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "duration_seconds": 2.8,
+    "started_at": "2026-12-03T09:06:36+00:00",
+    "error": "",
+    "schema": {
+      "top_level_keys_match": true,
+      "missing_nested_keys": []
+    },
+    "kb_version": "sha256:6713429c8b54",
+    "prompt_version": "103c65d8bd14"
+  },
+  {
+    "case_id": "case_20",
+    "input_file": "case_20_T5_insurance.jsonld",
+    "output_file": "output_sample/case_20_T5_insurance/output_20.json",
+    "http_status": 200,
+    "agent_status": "NEEDS_INFO",
+    "trace_id": "lb-20261203-090641-ef9c8e",
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "duration_seconds": 166.7,
+    "started_at": "2026-12-03T09:06:39+00:00",
+    "error": "",
+    "schema": {
+      "top_level_keys_match": true,
+      "missing_nested_keys": []
+    },
+    "kb_version": "sha256:6713429c8b54",
+    "prompt_version": "103c65d8bd14"
+  },
+  {
+    "case_id": "case_21",
+    "input_file": "case_21_T5_logistics.jsonld",
+    "output_file": "output_sample/case_21_T5_logistics/output_21.json",
+    "http_status": 200,
+    "agent_status": "NEEDS_INFO",
+    "trace_id": "lb-20261203-090748-f377cb",
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "duration_seconds": 166.7,
+    "started_at": "2026-12-03T09:07:46+00:00",
+    "error": "",
+    "schema": {
+      "top_level_keys_match": true,
+      "missing_nested_keys": []
+    },
+    "kb_version": "sha256:6713429c8b54",
+    "prompt_version": "103c65d8bd14"
+  },
+  {
+    "case_id": "case_22",
+    "input_file": "case_22_T5_retail.jsonld",
+    "output_file": "output_sample/case_22_T5_retail/output_22.json",
+    "http_status": 200,
+    "agent_status": "NEEDS_INFO",
+    "trace_id": "lb-20261203-090808-c713e6",
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "duration_seconds": 84.3,
+    "started_at": "2026-12-03T09:08:06+00:00",
+    "error": "",
+    "schema": {
+      "top_level_keys_match": true,
+      "missing_nested_keys": []
+    },
+    "kb_version": "sha256:6713429c8b54",
+    "prompt_version": "103c65d8bd14"
+  },
+  {
+    "case_id": "case_23",
+    "input_file": "case_23_T5_energy.jsonld",
+    "output_file": "output_sample/case_23_T5_energy/output_23.json",
+    "http_status": 200,
+    "agent_status": "NEEDS_INFO",
+    "trace_id": "lb-20261203-090833-5d45a4",
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "duration_seconds": 94.5,
+    "started_at": "2026-12-03T09:08:31+00:00",
+    "error": "",
+    "schema": {
+      "top_level_keys_match": true,
+      "missing_nested_keys": []
+    },
+    "kb_version": "sha256:6713429c8b54",
+    "prompt_version": "103c65d8bd14"
+  },
+  {
+    "case_id": "case_24",
+    "input_file": "case_24_T6_telecom.jsonld",
+    "output_file": "output_sample/case_24_T6_telecom/output_24.json",
+    "http_status": 200,
+    "agent_status": "NEEDS_INFO",
+    "trace_id": "lb-20261203-090927-5a9a4c",
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "duration_seconds": 90.8,
+    "started_at": "2026-12-03T09:09:25+00:00",
+    "error": "",
+    "schema": {
+      "top_level_keys_match": true,
+      "missing_nested_keys": []
+    },
+    "kb_version": "sha256:6713429c8b54",
+    "prompt_version": "103c65d8bd14"
+  },
+  {
+    "case_id": "case_25",
+    "input_file": "case_25_T6_healthcare.jsonld",
+    "output_file": "output_sample/case_25_T6_healthcare/output_25.json",
+    "http_status": 200,
+    "agent_status": "NEEDS_INFO",
+    "trace_id": "lb-20261203-090932-949394",
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "duration_seconds": 85.4,
+    "started_at": "2026-12-03T09:09:30+00:00",
+    "error": "",
+    "schema": {
+      "top_level_keys_match": true,
+      "missing_nested_keys": []
+    },
+    "kb_version": "sha256:6713429c8b54",
+    "prompt_version": "103c65d8bd14"
+  },
+  {
+    "case_id": "case_26",
+    "input_file": "case_26_T6_public_sector.jsonld",
+    "output_file": "output_sample/case_26_T6_public_sector/output_26.json",
+    "http_status": 200,
+    "agent_status": "NEEDS_INFO",
+    "trace_id": "lb-20261203-091008-9f95bf",
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "duration_seconds": 95.1,
+    "started_at": "2026-12-03T09:10:06+00:00",
+    "error": "",
+    "schema": {
+      "top_level_keys_match": true,
+      "missing_nested_keys": []
+    },
+    "kb_version": "sha256:6713429c8b54",
+    "prompt_version": "103c65d8bd14"
+  },
+  {
+    "case_id": "case_27",
+    "input_file": "case_27_T6_manufacturing.jsonld",
+    "output_file": "output_sample/case_27_T6_manufacturing/output_27.json",
+    "http_status": 200,
+    "agent_status": "NEEDS_INFO",
+    "trace_id": "lb-20261203-091034-ea1437",
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "duration_seconds": 84.0,
+    "started_at": "2026-12-03T09:10:32+00:00",
+    "error": "",
+    "schema": {
+      "top_level_keys_match": true,
+      "missing_nested_keys": []
+    },
+    "kb_version": "sha256:6713429c8b54",
+    "prompt_version": "103c65d8bd14"
+  },
+  {
+    "case_id": "case_28",
+    "input_file": "case_28_T7_retail.jsonld",
+    "output_file": "output_sample/case_28_T7_retail/output_28.json",
+    "http_status": 200,
+    "agent_status": "NEEDS_INFO",
+    "trace_id": "lb-20261203-091058-6cc204",
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "duration_seconds": 86.9,
+    "started_at": "2026-12-03T09:10:56+00:00",
+    "error": "",
+    "schema": {
+      "top_level_keys_match": true,
+      "missing_nested_keys": []
+    },
+    "kb_version": "sha256:6713429c8b54",
+    "prompt_version": "103c65d8bd14"
+  },
+  {
+    "case_id": "case_29",
+    "input_file": "case_29_T7_banking.jsonld",
+    "output_file": "output_sample/case_29_T7_banking/output_29.json",
+    "http_status": 200,
+    "agent_status": "NEEDS_INFO",
+    "trace_id": "lb-20261203-091058-808119",
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "duration_seconds": 4.8,
+    "started_at": "2026-12-03T09:10:56+00:00",
+    "error": "",
+    "schema": {
+      "top_level_keys_match": true,
+      "missing_nested_keys": []
+    },
+    "kb_version": "sha256:6713429c8b54",
+    "prompt_version": "103c65d8bd14"
+  },
+  {
+    "case_id": "case_30",
+    "input_file": "case_30_T7_telecom.jsonld",
+    "output_file": "output_sample/case_30_T7_telecom/output_30.json",
+    "http_status": 200,
+    "agent_status": "NEEDS_INFO",
+    "trace_id": "lb-20261203-091103-356cb6",
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "duration_seconds": 88.7,
+    "started_at": "2026-12-03T09:11:01+00:00",
+    "error": "",
+    "schema": {
+      "top_level_keys_match": true,
+      "missing_nested_keys": []
+    },
+    "kb_version": "sha256:6713429c8b54",
+    "prompt_version": "103c65d8bd14"
+  },
+  {
+    "case_id": "case_31",
+    "input_file": "case_31_T7_hr.jsonld",
+    "output_file": "output_sample/case_31_T7_hr/output_31.json",
+    "http_status": 200,
+    "agent_status": "NEEDS_INFO",
+    "trace_id": "lb-20261203-091143-ad1e4a",
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "duration_seconds": 6.0,
+    "started_at": "2026-12-03T09:11:41+00:00",
+    "error": "",
+    "schema": {
+      "top_level_keys_match": true,
+      "missing_nested_keys": []
+    },
+    "kb_version": "sha256:6713429c8b54",
+    "prompt_version": "103c65d8bd14"
+  },
+  {
+    "case_id": "case_32",
+    "input_file": "case_32_T7_insurance.jsonld",
+    "output_file": "output_sample/case_32_T7_insurance/output_32.json",
+    "http_status": 200,
+    "agent_status": "NEEDS_INFO",
+    "trace_id": "lb-20261203-091149-21ee97",
+    "model": "claude-sonnet-5-5",
+    "attempts": 1,
+    "duration_seconds": 89.4,
+    "started_at": "2026-12-03T09:11:47+00:00",
+    "error": "",
+    "schema": {
+      "top_level_keys_match": true,
+      "missing_nested_keys": []
+    },
+    "kb_version": "sha256:6713429c8b54",
+    "prompt_version": "103c65d8bd14"
+  }
+]

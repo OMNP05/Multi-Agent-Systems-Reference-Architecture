@@ -1,1 +1,0 @@
-{"model": "gpt-6.2-sol", "text": "{\n  \"verdict\": false,\n  \"reason\": \"The status is NEEDS_INFO, not ACCEPTED or ACCEPTED_WITH_WARNINGS. R16 remains unaddressed, while R23 and R25 are deferred for sizing.\"\n}"}

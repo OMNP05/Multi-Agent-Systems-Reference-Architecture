@@ -1,0 +1,133 @@
+{
+  "reason": "V1 (Outcome gate, DeepEval DAGMetric) was removed. Every agent output has status NEEDS_INFO, so the decision tree always ended at its last question and could only return 0.0 or 0.4 (never 0.6 or 1.0). It was therefore a binary check, not a graded score: it did not show how far a case is from its target or where to improve, and it largely repeated D11, which already penalises NEEDS_INFO. The graded metrics (D1-D12, F1, J1-J5) carry the quality signal.",
+  "scores": {
+    "case_01": {
+      "score": 0.0,
+      "reason": "The Outcome gate scored 0.0 because both checks returned False. At Level 1, the output reported NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS and deferred R12 concurrency and throughput sizing. At Level 2, several questions revisited details the input already provided, such as PDF/text policy formats and Slack for HR handoffs, rather than focusing only on missing information. The final VerdictNode therefore returned False."
+    },
+    "case_02": {
+      "score": 0.0,
+      "reason": "Outcome gate [DAG] scored 0.0 because both checks returned False: Level 1 found NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, and Level 2 found that not all clarification questions concerned missing information. The input already named Dev and Prod and stated that the £1,500 monthly cap covered both. The deterministic VerdictNode returned False."
+    },
+    "case_03": {
+      "score": 0.4,
+      "reason": "The Outcome gate scored 0.4 because the first check returned False: the status was NEEDS_INFO, not ACCEPTED or ACCEPTED_WITH_WARNINGS. The second check returned True because the input genuinely lacked rules for offline log reconciliation, non-daily streak calculations, and handling deleted users’ data in retained backups. That False → True path led to a True VerdictNode."
+    },
+    "case_04": {
+      "score": 0.0,
+      "reason": "The Outcome gate scored 0.0 because both checks returned False: the output reported NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS and left R5 (card payments at checkout with a clear success or failure result) unaddressed. It also asked for details the input already specified: Xero API invoicing, payment results via an event callback, and order emails via an email API. This path led to a deterministic False verdict."
+    },
+    "case_05": {
+      "score": 0.0,
+      "reason": "Outcome gate scored 0.0 because both binary checks returned False: the status was NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, and some follow-up questions asked about details the input already provided, such as the source of timetables and supported file formats. This path ended at a deterministic False verdict."
+    },
+    "case_06": {
+      "score": 0.0,
+      "reason": "Outcome gate scored 0.0 because both checks returned False: the status was NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, with must-have R8 unaddressed; and although some questions identified genuine gaps, others treated details already provided, such as the SAP HTTPS API and dedicated technical user, as missing. The path ended at the deterministic False verdict."
+    },
+    "case_07": {
+      "score": 0.0,
+      "reason": "Outcome gate [DAG] scored 0.0 because Level 1 returned False for NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS. Level 2 also returned False: some questions concerned genuine gaps, but others revisited facts already specified in the input, including Epic’s web API and the 200 GB total storage limit. The final VerdictNode was False."
+    },
+    "case_08": {
+      "score": 0.0,
+      "reason": "Outcome gate scored 0.0 because Level 1 returned False: the output was NEEDS_INFO, not ACCEPTED or ACCEPTED_WITH_WARNINGS. Level 2 also returned False: several questions concerned details already in the input, and R26 event versioning was specified in NFR-11 but left unaddressed in the output. This path reached the deterministic False verdict."
+    },
+    "case_09": {
+      "score": 0.4,
+      "reason": "Outcome gate scored 0.4 because the Level 1 check was False: the output was NEEDS_INFO, not ACCEPTED or ACCEPTED_WITH_WARNINGS. The Level 2 check was True because the questions concerned details genuinely missing from the input, such as how reader IDs are matched and which time zone applies to the 07:00 deadline. That False → True path led to the deterministic True verdict."
+    },
+    "case_10": {
+      "score": 0.0,
+      "reason": "Outcome gate [DAG] scored 0.0 because both checks returned False. Level 1 found that the status was NEEDS_INFO, not ACCEPTED or ACCEPTED_WITH_WARNINGS. Level 2 found that several questions asked for details already in the input, including the regulator-register import, the bank’s authentication API for consent approval and revocation, and the Temenos integrations. The final VerdictNode returned False."
+    },
+    "case_11": {
+      "score": 0.0,
+      "reason": "The Outcome gate scored 0.0 because both checks returned False: the output was marked NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, and some questions revisited details the input already provided, including ClaimCenter REST API operations and EU-only data residency. The path therefore ended at a deterministic False verdict."
+    },
+    "case_12": {
+      "score": 0.0,
+      "reason": "Outcome gate scored 0.0 because both checks returned False. The status was NEEDS_INFO, not ACCEPTED or ACCEPTED_WITH_WARNINGS, with six requirements unaddressed. The output also asked about the meter registry, notification channels, and billing interface even though D-3, D-5, and D-2 already specified them. This path reached the deterministic False verdict."
+    },
+    "case_13": {
+      "score": 0.0,
+      "reason": "Outcome gate [DAG] scored 0.0 because both checks returned False. The status was NEEDS_INFO, not ACCEPTED or ACCEPTED_WITH_WARNINGS, and not all questions concerned missing information: D-1 already specified polling the Canvas REST API at least every 15 minutes. R24 was specified in NFR-10 but left unaddressed in the output. The traversal therefore ended at VerdictNode: False."
+    },
+    "case_14": {
+      "score": 0.0,
+      "reason": "Outcome gate [DAG] scored 0.0 because the first check found NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, and the second check found that not all questions addressed missing information: D-4 already specified that reporting tools query the clean tables via SQL using named roles. This path ended at VerdictNode: False."
+    },
+    "case_15": {
+      "score": 0.0,
+      "reason": "The Outcome gate scored 0.0 because the Level 1 check found NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, even though all 25 requirements were marked covered. The Level 2 check also returned False: some questions repeated details already specified in D-3 and D-4, including at-least-hourly Salesforce Commerce Cloud reads for catalog and stock data and a daily per-customer recommendations file for email. This path ended at the deterministic False verdict."
+    },
+    "case_16": {
+      "score": 0.0,
+      "reason": "Outcome gate [DAG] scored 0.0 because both checks returned False. The status was NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, with R21 deferred for sizing. Although the identity provider, federation support, and PDF metadata were unspecified, several questions repeated details already provided about ServiceNow REST, SAP S/4HANA OData, and browser access on plant terminals. The final VerdictNode therefore returned False."
+    },
+    "case_17": {
+      "score": 0.0,
+      "reason": "Outcome gate [DAG] scored 0.0 because the Level 1 check found NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS. The Level 2 check also returned False: although some questions concerned missing details, the input already named GOV.UK Notify and stated the payment and notification requirements (FR-7 and FR-9). Leaving those requirements unaddressed was a gap in the output, not the input. The final VerdictNode was False."
+    },
+    "case_18": {
+      "score": 0.0,
+      "reason": "Outcome gate scored 0.0 because both judgment nodes returned False. The first found that the output was NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, with R18 capacity sizing deferred. The second found that most clarification questions concerned details already in the input, such as the Azure region, environments, and existing system interfaces. This path led to a deterministic False verdict."
+    },
+    "case_19": {
+      "score": 0.0,
+      "reason": "The Outcome gate scored 0.0 because both checks returned False: the output was NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, and not all clarification questions concerned missing information. NFR-1 already excludes fallback-only decisions from the availability target, and D-4 already identifies the existing messaging gateway as the notification route. The deterministic VerdictNode therefore returned False."
+    },
+    "case_20": {
+      "score": 0.0,
+      "reason": "The Outcome gate scored 0.0 because both DAG checks returned False: the output reported NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, and it asked about hosting even though the input already specified GCP europe-west2 and a UK disaster recovery environment. This path led to the deterministic False verdict."
+    },
+    "case_21": {
+      "score": 0.0,
+      "reason": "Outcome gate scored 0.0 because both DAG checks returned False: the status was NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, and not all clarification questions concerned missing information—the input already specified the Oracle Transportation Management REST API and existing alert gateway APIs. R5, R9, R10, and R15 were gaps in the output, not in the input. The final VerdictNode returned False."
+    },
+    "case_22": {
+      "score": 0.0,
+      "reason": "Outcome gate [DAG] scored 0.0 because the level-1 check found NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, and the level-2 check found that some clarification requests concerned details already specified in the input, including the inventory source, update frequency, and POS transaction events. Both checks returned False, leading to a deterministic False verdict."
+    },
+    "case_23": {
+      "score": 0.0,
+      "reason": "Outcome gate [DAG] scored 0.0 because both checks returned False: the status was NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, and some clarification questions repeated information already in the input, such as the five environments. R3 was explicitly required but left unaddressed in the output, so it was not a gap in the input. This path reached the deterministic False verdict."
+    },
+    "case_24": {
+      "score": 0.0,
+      "reason": "The Outcome gate scored 0.0 because both checks returned False: the status was NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, with five requirements unaddressed and R22 deferred; and some questions revisited details the input already specified, including secure file transfer and the environment list. This path led to the deterministic False verdict."
+    },
+    "case_25": {
+      "score": 0.0,
+      "reason": "The Outcome gate scored 0.0 because the Level 1 check found NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, and the Level 2 check found that some questions concerned details already specified in the input, including the deployment environments, the identity provider as the source of role and specialty data, and the source update mechanisms. This False → False path led to the deterministic False verdict at Level 3."
+    },
+    "case_26": {
+      "score": 0.0,
+      "reason": "The Outcome gate scored 0.0 because both checks returned False: the status was NEEDS_INFO, not ACCEPTED or ACCEPTED_WITH_WARNINGS, and some clarification questions asked for details the input already provided, such as taxpayer-record API access and resubmission delivery. The path ended at a deterministic False verdict."
+    },
+    "case_27": {
+      "score": 0.0,
+      "reason": "Outcome gate [DAG] scored 0.0 because both checks in the traversal were False: the output reported NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, and several clarification questions asked about details already in the input, such as the Kinaxis API, notification channels, and the 100 TB maximum. R5, R6, and R31 were gaps in the output, not missing input, so the traversal ended at VerdictNode: False."
+    },
+    "case_28": {
+      "score": 0.0,
+      "reason": "The Outcome gate scored 0.0 because both judgment nodes returned False. The first found NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS. The second found that although some implementation details were missing, the input already named the existing systems and environments and stated both the failover and availability targets as simultaneous constraints. This path led to a deterministic False verdict."
+    },
+    "case_29": {
+      "score": 0.0,
+      "reason": "Outcome gate scored 0.0 because both checks returned False. The status was NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS. Although some questions identified genuine gaps, the availability and recovery targets, seven-year audit retention, and GDPR compliance were already specified. Reconciling them was a design question, not a missing input, so the deterministic VerdictNode returned False."
+    },
+    "case_30": {
+      "score": 0.4,
+      "reason": "Outcome gate [DAG] scored 0.4 because the acceptance check was False: the status was NEEDS_INFO and R1–R4 remained unaddressed. The missing-information check was True because several questions identified genuine gaps, including the source of subscriber-impact data and the thresholds for call failures. This False → True path led to the deterministic True verdict."
+    },
+    "case_31": {
+      "score": 0.0,
+      "reason": "Outcome gate [DAG] scored 0.0 because both checks returned False: the output was NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, and not all follow-up questions concerned missing information. FR-22 already specified keyword search and the content sources, although the notification mechanisms were unspecified. This path ended at a deterministic False verdict."
+    },
+    "case_32": {
+      "score": 0.0,
+      "reason": "Outcome gate [DAG] scored 0.0 because both checks returned False. At Level 1, the status was NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS, and R26 and R29 were deferred for sizing. At Level 2, not all clarifications addressed missing information: the input already specified secured REST scoring and batch file delivery after model promotion, and it stated peak scoring rate and concurrent users as separate targets that did not require conversion. The traversal therefore reached the Level 3 VerdictNode with a deterministic False verdict."
+    }
+  }
+}

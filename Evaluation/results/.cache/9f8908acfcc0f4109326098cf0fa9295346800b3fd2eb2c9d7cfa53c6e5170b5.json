@@ -1,0 +1,1 @@
+{"model": "gpt-6.2-sol", "text": "{\n  \"verdict\": false,\n  \"reason\": \"Neither. Both the outcome summary and the actual output explicitly state NEEDS_INFO. Clarifications are outstanding, and three requirements are deferred for sizing.\"\n}"}

@@ -1,0 +1,1 @@
+{"model": "gpt-6.2-sol", "text": "{\n  \"verdict\": false,\n  \"reason\": \"Both the outcome summary and the actual output report NEEDS_INFO, not ACCEPTED or ACCEPTED_WITH_WARNINGS. Requirements R1–R4 remain unaddressed.\"\n}"}

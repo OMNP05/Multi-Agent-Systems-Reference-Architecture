@@ -1,7 +1,7 @@
 {
   "case_id": "case_01",
   "input_file": "case_01_T1_hr.jsonld",
-  "output_file": "output_sample/output_01.json",
+  "output_file": "output_sample/case_01_T1_hr/output_01.json",
   "tier": "T1",
   "industry": "HR",
   "title": "HR leave and policy assistant for a small consultancy",
@@ -10,10 +10,13 @@
   "judge": {
     "provider": "openai",
     "model": "gpt-6.2-sol",
-    "endpoint": "https://api.servicesessentials.ibm.com/v1"
+    "endpoint": "https://api.servicesessentials.ibm.com/v1",
+    "temperature_requested": 0,
+    "temperature_effective": "provider default (gateway rejects temperature while reasoning is active)",
+    "reasoning_effort": "high"
   },
   "agent_model": "claude-sonnet-5-5",
-  "evaluated_at": "2026-12-01T06:10:48+00:00",
+  "evaluated_at": "2026-12-03T09:38:25+00:00",
   "partial": false,
   "metrics": [
     {
@@ -40,9 +43,9 @@
       "threshold": 1.0,
       "passed": true,
       "gate": true,
-      "reason": "15/15 evidence items verified against KB lines",
+      "reason": "18/18 evidence items verified against KB lines",
       "details": {
-        "checked": 15,
+        "checked": 18,
         "bad": []
       },
       "error": ""
@@ -55,7 +58,7 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "15/15 components found in catalog and KB",
+      "reason": "18/18 components found in catalog and KB",
       "details": {
         "bad": []
       },
@@ -69,7 +72,7 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "15/15 components linked to valid requirements; 21/21 covered requirements have a component",
+      "reason": "18/18 components linked to valid requirements; 17/17 covered requirements have a component",
       "details": {
         "component_problems": [],
         "covered_but_unserved_requirements": []
@@ -80,24 +83,20 @@
       "id": "D5",
       "name": "Coverage",
       "type": "deterministic",
-      "score": 0.913,
+      "score": 0.9444,
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "21/23 requirements covered; unaddressed list has 0",
+      "reason": "17/18 requirements covered; unaddressed list has 0",
       "details": {
         "dispositions": {
-          "covered": 21,
-          "deferred_sizing": 2
+          "covered": 17,
+          "deferred_sizing": 1
         },
         "unaddressed_requirements": [],
         "not_covered": [
           {
-            "id": "R13",
-            "disposition": "deferred_sizing"
-          },
-          {
-            "id": "R22",
+            "id": "R12",
             "disposition": "deferred_sizing"
           }
         ]
@@ -108,44 +107,18 @@
       "id": "D6",
       "name": "Requirement fidelity",
       "type": "deterministic",
-      "score": 0.9412,
+      "score": 1.0,
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "16/17 input FR/NFR found in output; 6 output requirement(s) with no input counterpart",
+      "reason": "17/17 input FR/NFR found in output; 1 output requirement(s) with no input counterpart",
       "details": {
         "expected": 17,
-        "dropped": [
-          {
-            "id": "NFR-4",
-            "text": "Employee data is encrypted in transit and at rest, access is limited to authenticated employees through single sign-on, and each employee can only view their own leave data. Managers can only view requests from their direct reports.",
-            "best_similarity": 0.45
-          }
-        ],
+        "dropped": [],
         "invented": [
           {
             "id": "R14",
-            "text": "Employee data is encrypted in transit and at rest."
-          },
-          {
-            "id": "R15",
-            "text": "Access is limited to authenticated employees through single sign-on."
-          },
-          {
-            "id": "R16",
-            "text": "Each employee can only view their own leave data."
-          },
-          {
-            "id": "R17",
             "text": "Managers can only view requests from their direct reports."
-          },
-          {
-            "id": "R20",
-            "text": "An alert goes to the HR team when the error rate exceeds 5% over 15 minutes."
-          },
-          {
-            "id": "R23",
-            "text": "Conversation records are retained for 24 months."
           }
         ]
       },
@@ -173,9 +146,9 @@
       "threshold": 0.9,
       "passed": true,
       "gate": false,
-      "reason": "0 of 3 numbers not found in input or evidence",
+      "reason": "0 of 4 numbers not found in input or evidence",
       "details": {
-        "numbers_checked": 3,
+        "numbers_checked": 4,
         "unsupported": []
       },
       "error": ""
@@ -203,11 +176,11 @@
       "threshold": 1.0,
       "passed": true,
       "gate": false,
-      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 9",
+      "reason": "0 duplicate name(s), 0 near-identical same-layer pair(s) out of 18",
       "details": {
         "duplicate_names": [],
         "similar_pairs": [],
-        "same_layer_pairs": 9
+        "same_layer_pairs": 18
       },
       "error": ""
     },
@@ -290,15 +263,19 @@
       "threshold": null,
       "passed": null,
       "gate": false,
-      "reason": "85.3s, 1 attempt(s), 15 components",
+      "reason": "71.3s, 1 attempt(s), 18 components",
       "details": {
-        "duration_seconds": 85.3,
+        "duration_seconds": 71.3,
         "attempts": 1,
         "retries_in_output": 0,
-        "components": 15,
-        "rejected_components": 29,
+        "components": 18,
+        "rejected_components": 26,
         "agent_model": "claude-sonnet-5-5",
-        "trace_id": "lb-20261130-105250-d9753d"
+        "trace_id": "lb-20261203-090134-2af2b9",
+        "http_status": 200,
+        "kb_version": "sha256:6713429c8b54",
+        "prompt_version": "103c65d8bd14",
+        "likely_gateway_cached": false
       },
       "error": ""
     },
@@ -310,10 +287,10 @@
       "threshold": 0.8,
       "passed": true,
       "gate": false,
-      "reason": "The score is 1.00 because the output aligns with the retrieval context with no contradictions.",
+      "reason": "The score is 1.00 because the actual output aligns with the retrieval context and contains no contradictions.",
       "details": {
         "success": true,
-        "context_items": 16
+        "context_items": 20
       },
       "error": ""
     },
@@ -321,14 +298,14 @@
       "id": "J1",
       "name": "Requirement Coverage Quality",
       "type": "deepeval",
-      "score": 0.8,
+      "score": 0.7,
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "All nine FRs and eight NFRs are mapped. RAG supports cited policy answers, and the HR/chat connectors and human checkpoints support BambooHR filing after confirmation and Slack approvals. The HR handover and alert questions flag real ambiguities. However, the links do not show how the manager notification gets every required field or how the employee is notified within one minute. Generic hosting does not substantiate the 99.5% Prod availability or p95 latency targets, user roles alone do not enforce record-level access, and concurrency and storage sizing are deferred without a clear reason.",
+      "reason": "All nine FRs and eight NFRs are mapped, with NFR-4 split into two entries. RAG supports cited policy answers, session memory and human checkpoints support confirmation before filing, and the workflow engine supports Slack approvals and the one-minute employee notification. But BambooHR and Slack are described only generically, and some links overclaim what components do: Enterprise Users does not implement approvals or HR handoffs, and the HR system supplies balances without enforcing the pre-filing rejection rule. The generic Dev/Prod runtime does not substantiate 99.5% availability or either p95 latency target, and sizing for 15 concurrent users and 3 requests per second is deferred without explanation. Logging, backup, and lifecycle links also leave the exact alert threshold, policy-document backups, and storage growth limits unclear.",
       "details": {
         "success": true,
-        "context_items": 16
+        "context_items": 20
       },
       "error": ""
     },
@@ -336,14 +313,14 @@
       "id": "J2",
       "name": "NFR Alignment",
       "type": "deepeval",
-      "score": 0.7,
+      "score": 0.6,
       "threshold": 0.7,
-      "passed": true,
+      "passed": false,
       "gate": false,
-      "reason": "The BOM maps encryption, SSO and role-scoped access, traceable audit logs, 12- and 24-month retention, daily backups with a 24-hour RPO and 8-hour RTO, and separate Prod/Dev cost caps to relevant components. Numeric targets are preserved, and concurrency and storage sizing are explicitly deferred. However, generic hosting does not substantiate 99.5% availability or the 8s/15s p95 latency targets, and no component addresses the binding requirement to keep employee data and backups in us-east-1.",
+      "reason": "The output preserves the input’s numeric targets and maps encryption, SSO, access controls, trace logging, retention, and Dev/Prod cost caps to relevant components. But the generic deployment layer does not explain how it meets 99.5% availability or the 8s/15s p95 targets, and sizing for 15 concurrent users and 3 requests per second is deferred. Daily backups are proposed without showing how policy documents are covered or how the 24-hour RPO and 8-hour RTO are met. No component enforces us-east-1 residency for employee data and backups or shows how the storage and growth limits will be maintained.",
       "details": {
-        "success": true,
-        "context_items": 16
+        "success": false,
+        "context_items": 20
       },
       "error": ""
     },
@@ -351,14 +328,14 @@
       "id": "J3",
       "name": "Scale Appropriateness",
       "type": "deepeval",
-      "score": 0.7,
+      "score": 0.6,
       "threshold": 0.7,
-      "passed": true,
+      "passed": false,
       "gate": false,
-      "reason": "For a T1 consultancy with 50 employees and 50 end users, the proposal avoids multi-region failover and heavy scaling while retaining the required daily backups and trace-based alerting. It is less lean than it could be: MCP, a separate human-approval gateway, and session memory could be consolidated into the application and its data store. The generic deployment layer also leaves sizing for 15 concurrent users and 3 requests per second unsubstantiated.",
+      "reason": "For a T1 consultancy with 50 employees and 50 end users, the BOM avoids multi-region and heavy scaling components, and daily backups and trace logging are explicitly required. However, separate MCP, human-in-the-loop, and BPM layers add overlap for a simple BambooHR–Slack workflow. The generic deployment layer also defers sizing despite the stated load of 15 concurrent users and 3 requests per second.",
       "details": {
-        "success": true,
-        "context_items": 16
+        "success": false,
+        "context_items": 20
       },
       "error": ""
     },
@@ -370,10 +347,10 @@
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "Most justifications tie components to concrete needs, including policy citations, carrying confirmed leave dates and type across turns, manager approval buttons, direct-report access, and retention and backup targets. Some merely restate the purpose or use generic labels instead of naming Slack and BambooHR. The deployment justification claims availability, latency, concurrency, and cost targets are met without evidence and omits AWS us-east-1 and data residency. The GCP references support several logical component choices but do not establish that the cited Security & Governance entry provides trace logging and error-rate alerts.",
+      "reason": "Most justifications tie component choices to concrete needs and align with the authoritative file 04: session memory preserves dates and leave type until confirmation, RAG grounds answers in cited policy documents, and BPM supports the one-minute decision notification. Some integration justifications largely repeat their purposes and omit BambooHR and Slack by name. Deployment uses generic runtime reasoning without tying it to AWS us-east-1, and the perimeter justification treats keeping traffic off the public internet as a requirement when the input mandates encryption in transit.",
       "details": {
         "success": true,
-        "context_items": 16
+        "context_items": 20
       },
       "error": ""
     },
@@ -381,40 +358,25 @@
       "id": "J5",
       "name": "Component Selection Quality",
       "type": "deepeval",
-      "score": 0.7,
+      "score": 0.8,
       "threshold": 0.7,
       "passed": true,
       "gate": false,
-      "reason": "The selection covers the main needs for a 50-person Slack/BambooHR assistant: model access, SSO and role-based access, secrets and encryption, trace logging and alerting, daily backups, and cost controls. The retrieval context confirms the logical component labels but provides only GCP mappings; the output does not show how AWS Dev and Prod would keep employee data and backups in us-east-1. It also leaves the policy file store and PDF ingestion implicit, does not justify separate session memory alongside the database that already stores pending state, and dismisses an API gateway solely because there are two integrations without explaining how Slack callbacks are secured.",
+      "reason": "File 04 validates the selected components, which cover agent routing, cited answers, Slack approvals, BambooHR access, SSO and scoped permissions, secrets, trace logging and alerts, and backup and recovery. The design does not explicitly identify the PDF/text policy store or show how employee data and backups stay in AWS us-east-1. For 50 users, a separate BPM engine is not clearly distinguished from orchestration and human approval handling, and private-only traffic goes beyond the encryption requirement. Most rejections are sound, including A2A and a separate model gateway, but the clarification about manager relationships repeats a stated assumption.",
       "details": {
         "success": true,
-        "context_items": 16
-      },
-      "error": ""
-    },
-    {
-      "id": "V1",
-      "name": "Outcome gate",
-      "type": "deepeval",
-      "score": 0.0,
-      "threshold": 0.7,
-      "passed": false,
-      "gate": false,
-      "reason": "Outcome gate [DAG] scored 0.0 because the Level 1 check found NEEDS_INFO rather than ACCEPTED or ACCEPTED_WITH_WARNINGS. The Level 2 check also returned False: although some questions addressed real gaps, others asked for details already specified in D-4 (PDF or text policy files) and FR-8 (handoff to HR in Slack when the assistant cannot answer from policy documents). The traversal ended at the Level 3 VerdictNode with False.",
-      "details": {
-        "success": false
+        "context_items": 20
       },
       "error": ""
     }
   ],
-  "composite": 0.7829,
-  "grade": "B",
+  "composite": 0.8572,
+  "grade": "A",
   "hard_fail": [],
   "group_scores": {
-    "D": 0.9254,
+    "D": 0.9329,
     "F": 1.0,
-    "J": 0.74,
-    "V": 0.0
+    "J": 0.7
   },
   "missing_groups": [],
   "components": [
@@ -426,11 +388,9 @@
         "R1",
         "R2",
         "R3",
-        "R6",
         "R7",
-        "R9",
-        "R11",
-        "R12"
+        "R8",
+        "R9"
       ]
     },
     {
@@ -440,9 +400,7 @@
       "satisfies": [
         "R1",
         "R7",
-        "R8",
-        "R9",
-        "R11"
+        "R9"
       ]
     },
     {
@@ -452,33 +410,7 @@
       "satisfies": [
         "R10",
         "R11",
-        "R12",
-        "R13",
-        "R18"
-      ]
-    },
-    {
-      "id": "co-pilot-chat",
-      "name": "Co-pilot Chat",
-      "layer": "Channels",
-      "satisfies": [
-        "R1",
-        "R2",
-        "R3",
-        "R4",
-        "R5",
-        "R6",
-        "R8"
-      ]
-    },
-    {
-      "id": "enterprise-users",
-      "name": "Enterprise Users",
-      "layer": "User",
-      "satisfies": [
-        "R15",
-        "R16",
-        "R17"
+        "R12"
       ]
     },
     {
@@ -486,32 +418,7 @@
       "name": "Vector DB / RAG Pipeline",
       "layer": "Knowledge & Memory",
       "satisfies": [
-        "R1",
-        "R8"
-      ]
-    },
-    {
-      "id": "model-tool-connectors-mcp",
-      "name": "Model-Tool Connectors (MCP)",
-      "layer": "Tool & Integration",
-      "satisfies": [
-        "R2",
-        "R3",
-        "R4",
-        "R5",
-        "R6",
-        "R8",
-        "R9"
-      ]
-    },
-    {
-      "id": "skill-mgmt-hitl-gateway",
-      "name": "Skill Mgmt / HITL Gateway",
-      "layer": "Agentic Orchestration",
-      "satisfies": [
-        "R3",
-        "R5",
-        "R8"
+        "R1"
       ]
     },
     {
@@ -519,8 +426,17 @@
       "name": "Short-Term Session Memory",
       "layer": "Knowledge & Memory",
       "satisfies": [
-        "R3",
-        "R8"
+        "R3"
+      ]
+    },
+    {
+      "id": "rdbms-no-sql",
+      "name": "RDBMS / No-SQL",
+      "layer": "Enterprise Data & Systems",
+      "satisfies": [
+        "R16",
+        "R17",
+        "R18"
       ]
     },
     {
@@ -535,12 +451,57 @@
       ]
     },
     {
-      "id": "rdbms-no-sql",
-      "name": "RDBMS / No-SQL",
-      "layer": "Enterprise Data & Systems",
+      "id": "model-tool-connectors-mcp",
+      "name": "Model-Tool Connectors (MCP)",
+      "layer": "Tool & Integration",
       "satisfies": [
-        "R22",
-        "R23"
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6"
+      ]
+    },
+    {
+      "id": "skill-mgmt-hitl-gateway",
+      "name": "Skill Mgmt / HITL Gateway",
+      "layer": "Agentic Orchestration",
+      "satisfies": [
+        "R3",
+        "R5",
+        "R8"
+      ]
+    },
+    {
+      "id": "bpm-rpa",
+      "name": "BPM / RPA",
+      "layer": "Business Process",
+      "satisfies": [
+        "R4",
+        "R5",
+        "R6"
+      ]
+    },
+    {
+      "id": "co-pilot-chat",
+      "name": "Co-pilot Chat",
+      "layer": "Channels",
+      "satisfies": [
+        "R1",
+        "R4",
+        "R5",
+        "R6",
+        "R8"
+      ]
+    },
+    {
+      "id": "enterprise-users",
+      "name": "Enterprise Users",
+      "layer": "Users",
+      "satisfies": [
+        "R1",
+        "R5",
+        "R8"
       ]
     },
     {
@@ -548,9 +509,16 @@
       "name": "Identity & Delegation",
       "layer": "Security & Governance",
       "satisfies": [
-        "R15",
-        "R16",
-        "R17"
+        "R13"
+      ]
+    },
+    {
+      "id": "access-model-registry",
+      "name": "Access & Model Registry",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R13",
+        "R14"
       ]
     },
     {
@@ -558,8 +526,15 @@
       "name": "Data, Secrets & Privacy",
       "layer": "Security & Governance",
       "satisfies": [
-        "R14",
-        "R16"
+        "R13"
+      ]
+    },
+    {
+      "id": "perimeter-threat-posture",
+      "name": "Perimeter & Threat Posture",
+      "layer": "Security & Governance",
+      "satisfies": [
+        "R13"
       ]
     },
     {
@@ -567,8 +542,7 @@
       "name": "Security & Governance",
       "layer": "Security & Governance",
       "satisfies": [
-        "R19",
-        "R20"
+        "R16"
       ]
     },
     {
@@ -576,19 +550,19 @@
       "name": "FinOps & Data Lifecycle",
       "layer": "Security & Governance",
       "satisfies": [
-        "R18",
-        "R19",
-        "R21",
-        "R23"
+        "R15",
+        "R17",
+        "R18"
       ]
     }
   ],
   "needs_info": [
-    "R8 is ambiguous (The criterion for cannot answer is not defined, and HR team availability hours are not stated.): Hand a conversation over to the two-person HR team in Slack when the assistant cannot answer a question from the policy documents.. What exactly is required?",
-    "R20 is ambiguous (The alert channel and the definition of an error (request failure, tool failure or both) are not stated.): An alert goes to the HR team when the error rate exceeds 5% over 15 minutes.. What exactly is required?",
-    "Which corporate identity provider is used for single sign-on and how are chat workspace users mapped to HR system employee records?",
-    "In what format and where are the policy documents kept today, and how many are there and how often do they change?",
-    "Through which channel should the HR team receive error-rate alerts, and what counts as an error?",
-    "What are the HR team working hours and what happens to a handed-over conversation outside those hours?"
+    "R7 is ambiguous (The number and kinds of specialist agents and whether they run as independent agents are not stated.): Coordinate the question answering, request filing and notification steps through cooperating agents, with one agent routing each employee message to the right specialist agent.. What exactly is required?",
+    "R8 is ambiguous (The criterion for cannot answer is not defined.): Hand a conversation over to the two-person HR team in team chat when the assistant cannot answer a question from the policy documents.. What exactly is required?",
+    "R15 is ambiguous (It is not stated whether integration subscriptions or support are included in recurring cost.): Recurring cloud and model usage cost stays under 800 USD per month for Prod and under 150 USD per month for Dev.. What exactly is required?",
+    "What defines that the assistant cannot answer from the policy documents (for example no relevant passage or low confidence), and how should the HR team receive the handover?",
+    "In what formats and languages are the policy documents, and how often do they change?",
+    "Which costs count toward the monthly cost limits (cloud, model usage only, or also integration subscriptions)?",
+    "Is the manager and direct-report relationship available from the HR system?"
   ]
 }

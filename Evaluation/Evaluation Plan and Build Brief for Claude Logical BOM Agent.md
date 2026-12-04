@@ -249,3 +249,7 @@ Test it on the current results, tell me the command to rebuild the report, and w
 - **D11 assumption:** all 32 inputs are complete, so NEEDS\_INFO counts against the agent. If the agent legitimately asks about something truly absent, V1 captures that nuance.
 - **Judge choice and cost:** pick one strong judge from a different model family than the agent's model. Each case makes about 7 judge metrics, each with several internal calls. Use the cache and `--skip-llm` while developing.
 - **Model comparison later:** run the runner with `--out-subdir MODEL`, evaluate with `--run-subdir MODEL`, and add the run selector to the report.
+
+## 12. Change log
+
+- **V1 removed (2026-12-04).** V1 (Outcome gate, DeepEval DAGMetric) was removed. Every agent output has status NEEDS_INFO, so the decision tree always ended at its last question and could only return 0.0 or 0.4 (never 0.6 or 1.0). It was therefore a binary check, not a graded score: it did not show how far a case is from its target or where to improve, and it largely repeated D11, which already penalises NEEDS_INFO. The graded metrics (D1-D12, F1, J1-J5) carry the quality signal. The composite is now 0.35 x mean(D1 to D12) + 0.20 x F1 + 0.35 x mean(J1 to J5), with the weights renormalised over the groups present (effective D 0.389, F 0.222, J 0.389). D11 is kept unchanged. Sections 2, 3.4, 3.5 and 9 above describe the original design including V1.

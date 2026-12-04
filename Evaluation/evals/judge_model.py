@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 import re
+import threading
 import time
 import warnings
 
@@ -17,6 +18,13 @@ from . import config
 
 RETRIES, BACKOFF = 3, 5
 _STATS = {'calls': 0, 'cache_hits': 0}
+_LOCK = threading.Lock()
+NO_CACHE = {'on': False}      # set by --judge-stability: bypass reads (still writes nothing new that matters)
+
+
+def _bump(k):
+    with _LOCK:
+        _STATS[k] += 1
 
 
 def judge_settings():
@@ -28,7 +36,10 @@ def judge_settings():
 
 def judge_description():
     s = judge_settings()
-    return {'provider': s['provider'], 'model': s['model'], 'endpoint': s['endpoint']}
+    return {'provider': s['provider'], 'model': s['model'], 'endpoint': s['endpoint'],
+            'temperature_requested': config.JUDGE_SETTINGS['temperature'],
+            'temperature_effective': 'provider default (gateway rejects temperature while reasoning is active)',
+            'reasoning_effort': config.JUDGE_SETTINGS['reasoning_effort']}
 
 
 def check_independence(agent_model):
@@ -76,15 +87,18 @@ class GatewayJudge(DeepEvalBaseLLM):
         if schema is not None:
             text += ('\n\nRespond with ONE valid JSON object only (no markdown fences) that matches this JSON schema:\n'
                      + json.dumps(schema.model_json_schema()))
-        key = hashlib.sha256(json.dumps([self._s['model'], text], ensure_ascii=False).encode('utf-8')).hexdigest()
+        key = hashlib.sha256(json.dumps([self._s['model'], config.JUDGE_SETTINGS['reasoning_effort'], text],
+                                        ensure_ascii=False).encode('utf-8')).hexdigest()
         cp = _cache_path(key)
-        if cp.exists():
-            _STATS['cache_hits'] += 1
+        if cp.exists() and not NO_CACHE['on']:
+            _bump('cache_hits')
             raw = json.loads(cp.read_text(encoding='utf-8'))['text']
         else:
             raw = self._request(text, json_mode=schema is not None)
             config.CACHE_DIR.mkdir(parents=True, exist_ok=True)
-            cp.write_text(json.dumps({'model': self._s['model'], 'text': raw}, ensure_ascii=False), encoding='utf-8')
+            tmp = cp.with_suffix(f'.{os.getpid()}.{threading.get_ident()}.tmp')
+            tmp.write_text(json.dumps({'model': self._s['model'], 'text': raw}, ensure_ascii=False), encoding='utf-8')
+            os.replace(tmp, cp)                      # atomic: concurrent writers never leave a half-written cache file
         if schema is None:
             return raw
         return schema.model_validate_json(_extract_json(raw))
@@ -93,21 +107,21 @@ class GatewayJudge(DeepEvalBaseLLM):
         last = None
         for attempt in range(1, RETRIES + 1):
             try:
-                kw = {'model': self._s['model'], 'messages': [{'role': 'user', 'content': text}], 'temperature': 0.0}
+                # Requested settings are sent as they are. Stage 0: this gateway rejects temperature while reasoning is active,
+                # so only reasoning_effort is sent (recorded as 'temperature_effective: provider default' in judge_description()).
+                kw = {'model': self._s['model'], 'messages': [{'role': 'user', 'content': text}],
+                      'reasoning_effort': config.JUDGE_SETTINGS['reasoning_effort']}
                 if json_mode:
                     kw['response_format'] = {'type': 'json_object'}
                 try:
                     r = self.model.chat.completions.create(**kw)
                 except Exception as e:
-                    msg = str(e).lower()
-                    if 'temperature' in msg:
-                        kw.pop('temperature', None)
-                    elif 'response_format' in msg or 'json' in msg:
+                    if 'response_format' in str(e).lower() and json_mode:     # only the JSON-mode flag may be dropped; the prompt asks for JSON anyway
                         kw.pop('response_format', None)
+                        r = self.model.chat.completions.create(**kw)
                     else:
                         raise
-                    r = self.model.chat.completions.create(**kw)
-                _STATS['calls'] += 1
+                _bump('calls')
                 return r.choices[0].message.content or ''
             except Exception as e:                      # rate limit, timeout, transient gateway error
                 last = e
